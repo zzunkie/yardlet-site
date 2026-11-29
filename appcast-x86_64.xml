@@ -3,6 +3,60 @@
     <channel>
         <title>Yardlet</title>
         <item>
+            <title>0.11.20</title>
+            <pubDate>Sun, 29 Nov 2026 12:31:44 +0900</pubDate>
+            <link>https://yardlet.app</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>42</sparkle:version>
+            <sparkle:shortVersionString>0.11.20</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[# Yardlet 0.11.20
+
+## Google Workspace and Mailbox
+
+- Gmail, Google Calendar, Google Drive, Docs, Sheets, and Slides now connect through Google's official Workspace MCP servers (69 tools in total) with per-account Personal Mode OAuth setup and unified single-card approvals for sensitive actions.
+- Existing Calendar UI connections and custom OAuth apps stay connected. Agent access to Gmail and Drive uses the new Personal Mode OAuth setup in **Settings › Connectors › Google** (or a Gmail App Password in Mail (IMAP) for reading mail).
+- **Mail (IMAP)** now supports Gmail App Passwords. Disconnecting or removing a mail or calendar account clears its saved sync cursors, calendar selections, mailbox cache, and delivered notifications.
+
+## Performance and memory
+
+- Hidden browser tabs now share a global 16-tab renderer budget with an improved memory saver, releasing idle background renderers across tasks.
+- Conversation rows are measured lazily near the viewport and torn down asynchronously, removing main-thread stalls in long conversations.
+- Vault Keychain reads, code-signing checks, usage-log writes, and remote snapshot reads now run off the main thread.
+- Theme colors are cached once per appearance change, and the sidebar watches only stopped subtasks.
+
+## Harnesses, models and sign-in
+
+- Account model catalogs refresh automatically across pickers, so newly released models appear without restarting Yardlet.
+- Claude Code accounts show a 10-day sign-in expiry warning and recheck authentication automatically after usage failures.
+- Antigravity finishes browser sign-in (`agy acp --login`) before refreshing quota, and sign-in, sign-out, and account switching are fixed across all 10 harnesses.
+- Cursor's folder trust prompt now appears directly on the task card.
+- Pi tasks receive Yardlet's tools through a per-process extension that cleans itself up when the session ends.
+
+## Browser, passwords and macOS permissions
+
+- **Settings › Passwords** adds encrypted password backup and import, along with CSV export.
+- Saved sign-in suggestions now appear at the field you focus, and autofill works across same-site out-of-process iframes without an extra click.
+- When an agent holds a browser tab, a clearer glowing border and take-control pill make the hold easy to spot at a glance.
+- Switching tabs, resizing hidden tabs, and waiting on agent browser tools repaint immediately without stale frames.
+- **macOS permissions note:** Agent CLIs now request macOS privacy permissions under **Yardlet Agents** (or their own app name such as Claude Code) instead of Yardlet's main app bundle, so macOS may ask once after updating.
+
+## Tasks, schedules and polish
+
+- Daily and weekly schedules can run at multiple times of day, and each schedule's detail view shows its 7-day token usage summary.
+- Tasks with nested subtasks whose pull requests are merged can now archive those subtasks in one step.
+- Notifications for waiting tasks (approval requests and questions) now appear even while Yardlet is in front, unless that task is already visible on screen.
+- Repeated schedule creation calls from the same task reuse the matching active schedule instead of creating duplicates.
+- Suggestion chip titles and summaries follow the language you write in.
+- Streaming blocks no longer keep old heights, bullet lists align to their first line, the image viewer has a right-click menu, and folders become sidebar projects only when you explicitly add them.
+
+## Thanks
+
+- Thanks to `@Greensy24` for waiting-task notifications while Yardlet is in front (#1133), one-step archiving of nested tasks with merged pull requests (#1135), multiple times of day per schedule (#1136), and 7-day schedule usage summaries (#1137).
+]]></description>
+            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.20/Yardlet-0.11.20-x86_64.dmg" length="211562199" type="application/octet-stream" sparkle:edSignature="uPe+MEwz8aufuCI+MM4BDU8Kb+ls3eKautSwQ/85jz613b+J5rrZ/cLwC0vRO0pDadXxEFHqHUbR+xKjawJDCA=="/>
+        </item>
+        <item>
             <title>0.11.19</title>
             <pubDate>Fri, 27 Nov 2026 15:10:43 +0900</pubDate>
             <link>https://yardlet.app</link>
@@ -70,63 +124,6 @@
 - The Yardlet account sign-in messages are translated into Korean, Japanese and Simplified Chinese.
 ]]></description>
             <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.18/Yardlet-0.11.18-x86_64.dmg" length="209230967" type="application/octet-stream" sparkle:edSignature="96v08tZV3hTnkTYoNjjAVsrGQNiUdM9ZOTH0X0XaIambxAwFJLCc8P0H5tNCjLw2X4AzESXLpFAaG0empBO2CQ=="/>
-        </item>
-        <item>
-            <title>0.11.17</title>
-            <pubDate>Thu, 26 Nov 2026 12:13:12 +0900</pubDate>
-            <link>https://yardlet.app</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>39</sparkle:version>
-            <sparkle:shortVersionString>0.11.17</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# Yardlet 0.11.17
-
-## Tool approvals
-
-- Yardlet now weighs each agent tool call where it runs, so a call made inside a script, a connector wrapper or a browser batch asks the same way the direct call would.
-- In a task that asks you, a connector's first read of a service asks once for the task, and every connector write, scheduled-task change and saved sign-in fill asks on Yardlet's card.
-- A task's first read of your personal agents asks once, and adding, hiding or showing a project in the sidebar asks each time, naming the project and its folder.
-- A tool call now shows one card: Codex and Antigravity leave the calls Yardlet weighs to Yardlet's card, and scheduled-task cards name the task the runs continue and the mode they use.
-- Subagents run at their harness's actual permission level, never freer than their caller, and a subagent waiting on you says which task's conversation shows its card.
-
-## Browser
-
-- The agent reads and views its own tabs without asking. Going to another site asks by site, with **Allow once** or **Allow it in this task**, and redirects to another site and downloads from a site ask too.
-- Servers a task starts itself, including Antigravity's and those listening on 0.0.0.0, open without a card.
-- While the agent drives a tab, the page keeps your stray clicks and keys out and shows **Take control** to hand it back to you.
-- A browser tab no longer turns white or stale when the same task is also shown in a split pane or another window tab.
-
-## MCP Code Mode
-
-- **MCP Code Mode** is now **Auto** (the default), **On** or **Off**. Auto uses it in Claude Code tasks with 30 or more connector tools and in other agents' tasks with any connector tool, never in Codex, which has its own. A switch you set earlier keeps its meaning.
-- Tool searches answer in JSON that a script can filter.
-
-## Harnesses
-
-- **Kiro CLI** joins the ACP agents, with its mode, Autopilot, model and effort, sign-in and sign-out, and importing and resuming sessions.
-- New experimental setting **Steer Antigravity turns** (off by default): a message sent while an Antigravity task works reaches it at its next step, as with Claude Code. It adds a small plugin under `~/.gemini/config/plugins` and removes it when turned off.
-- Antigravity tool calls titled "Run <tool>" now show the tool's name in the conversation and on permission cards.
-- A message another task sends into a running Claude Code turn is marked as not coming from you.
-
-## Conversation and layout
-
-- Request cards are cleaner: answered questions sit in one quiet block, option rows show the number key that picks them, and a reply to Codex's questions no longer repeats as a separate bubble.
-- The composer now lines up with the conversation's column.
-- The new-task screen fits inside a narrow split pane.
-- A personal agent's conversation now looks like a task's, with grouped messages, day dividers and actions on hover.
-
-## Sidebar and feedback
-
-- The sidebar footer shows your name, a Settings gear and a Feedback button side by side.
-- **Send Feedback** sends a private note to the Yardlet team, and error cards offer **Send problem report**. The sheet shows what goes with the note before sending and never attaches conversations, paths, accounts, logs or screenshots.
-
-## Fixes and performance
-
-- Quitting while tasks were set to continue no longer continues one of them twice at the next launch.
-- A scheduled run no longer fails with "ACP transport stopped" when another session on the same agent process closes while it opens.
-- Long answers redraw faster: a message's Markdown is read again only where it changed.
-]]></description>
-            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.17/Yardlet-0.11.17-x86_64.dmg" length="209035290" type="application/octet-stream" sparkle:edSignature="fufb3IGoy22ieSfyUPffpMt8OCvyQYLG7sD3m8QDfQ29kve+lozpj1r+dZxDpLZEeVPHo6sbSnqVmDROX4isCw=="/>
         </item>
     </channel>
 </rss>

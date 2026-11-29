@@ -102,6 +102,53 @@
     <h1>Yardlet Changelog</h1>
     <p class="summary">What changed in each version of the Yardlet app. Yardlet updates itself, and <a href="https://github.com/zzunkie/yardlet/releases">GitHub Releases</a> has the downloads. Changes on <code>main</code> that are not released yet are not listed.</p>
 
+    <section class="release" id="v0.11.20" aria-labelledby="v0.11.20-title">
+      <h2 id="v0.11.20-title">Yardlet 0.11.20</h2>
+      <p class="updated"><time datetime="2026-11-29">November 29, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.20">Release on GitHub</a></p>
+      <h3>Google Workspace and Mailbox</h3>
+      <ul>
+        <li>Gmail, Google Calendar, Google Drive, Docs, Sheets, and Slides now connect through Google's official Workspace MCP servers (69 tools in total) with per-account Personal Mode OAuth setup and unified single-card approvals for sensitive actions.</li>
+        <li>Existing Calendar UI connections and custom OAuth apps stay connected. Agent access to Gmail and Drive uses the new Personal Mode OAuth setup in <strong>Settings › Connectors › Google</strong> (or a Gmail App Password in Mail (IMAP) for reading mail).</li>
+        <li><strong>Mail (IMAP)</strong> now supports Gmail App Passwords. Disconnecting or removing a mail or calendar account clears its saved sync cursors, calendar selections, mailbox cache, and delivered notifications.</li>
+      </ul>
+      <h3>Performance and memory</h3>
+      <ul>
+        <li>Hidden browser tabs now share a global 16-tab renderer budget with an improved memory saver, releasing idle background renderers across tasks.</li>
+        <li>Conversation rows are measured lazily near the viewport and torn down asynchronously, removing main-thread stalls in long conversations.</li>
+        <li>Vault Keychain reads, code-signing checks, usage-log writes, and remote snapshot reads now run off the main thread.</li>
+        <li>Theme colors are cached once per appearance change, and the sidebar watches only stopped subtasks.</li>
+      </ul>
+      <h3>Harnesses, models and sign-in</h3>
+      <ul>
+        <li>Account model catalogs refresh automatically across pickers, so newly released models appear without restarting Yardlet.</li>
+        <li>Claude Code accounts show a 10-day sign-in expiry warning and recheck authentication automatically after usage failures.</li>
+        <li>Antigravity finishes browser sign-in (<code>agy acp --login</code>) before refreshing quota, and sign-in, sign-out, and account switching are fixed across all 10 harnesses.</li>
+        <li>Cursor's folder trust prompt now appears directly on the task card.</li>
+        <li>Pi tasks receive Yardlet's tools through a per-process extension that cleans itself up when the session ends.</li>
+      </ul>
+      <h3>Browser, passwords and macOS permissions</h3>
+      <ul>
+        <li><strong>Settings › Passwords</strong> adds encrypted password backup and import, along with CSV export.</li>
+        <li>Saved sign-in suggestions now appear at the field you focus, and autofill works across same-site out-of-process iframes without an extra click.</li>
+        <li>When an agent holds a browser tab, a clearer glowing border and take-control pill make the hold easy to spot at a glance.</li>
+        <li>Switching tabs, resizing hidden tabs, and waiting on agent browser tools repaint immediately without stale frames.</li>
+        <li><strong>macOS permissions note:</strong> Agent CLIs now request macOS privacy permissions under <strong>Yardlet Agents</strong> (or their own app name such as Claude Code) instead of Yardlet's main app bundle, so macOS may ask once after updating.</li>
+      </ul>
+      <h3>Tasks, schedules and polish</h3>
+      <ul>
+        <li>Daily and weekly schedules can run at multiple times of day, and each schedule's detail view shows its 7-day token usage summary.</li>
+        <li>Tasks with nested subtasks whose pull requests are merged can now archive those subtasks in one step.</li>
+        <li>Notifications for waiting tasks (approval requests and questions) now appear even while Yardlet is in front, unless that task is already visible on screen.</li>
+        <li>Repeated schedule creation calls from the same task reuse the matching active schedule instead of creating duplicates.</li>
+        <li>Suggestion chip titles and summaries follow the language you write in.</li>
+        <li>Streaming blocks no longer keep old heights, bullet lists align to their first line, the image viewer has a right-click menu, and folders become sidebar projects only when you explicitly add them.</li>
+      </ul>
+      <h3>Thanks</h3>
+      <ul>
+        <li>Thanks to <code>@Greensy24</code> for waiting-task notifications while Yardlet is in front (#1133), one-step archiving of nested tasks with merged pull requests (#1135), multiple times of day per schedule (#1136), and 7-day schedule usage summaries (#1137).</li>
+      </ul>
+    </section>
+
     <section class="release" id="v0.11.19" aria-labelledby="v0.11.19-title">
       <h2 id="v0.11.19-title">Yardlet 0.11.19</h2>
       <p class="updated"><time datetime="2026-11-27">November 27, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.19">Release on GitHub</a></p>

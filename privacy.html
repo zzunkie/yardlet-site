@@ -100,7 +100,7 @@
 <main class="doc" id="main">
   <div class="narrow">
     <h1>Yardlet Privacy Policy</h1>
-    <p class="updated">Last updated: November 27, 2026</p>
+    <p class="updated">Last updated: November 29, 2026</p>
 
     <p class="summary">Yardlet runs your agents on your Mac. Yardlet Remote lets you use those tasks from a
       paired phone. Task contents are encrypted between your devices. This policy explains what stays on each
@@ -134,31 +134,28 @@
       to receive.</p>
 
     <h2 id="google-user-data">Google user data</h2>
-    <p>Yardlet asks for access to Google services only when you connect a Google account in its settings. Depending
-      on the services you turn on, it requests these permissions, and reads only what the features you use ask for:</p>
+    <p>Yardlet’s built-in Google OAuth app signs you in only to the Calendar screen. It uses
+      <code>calendar.calendarlist.readonly</code> to list your calendars, <code>calendar.events</code> to show and
+      change events, and <code>calendar.events.freebusy</code> to check availability. It uses <code>openid</code>
+      and <code>userinfo.email</code> to identify the account.</p>
+    <p>When you connect Google tools for an agent, you supply your own OAuth client, such as a Personal Mode
+      client for one account or an internal app for your Workspace organization. Requests go directly from
+      your Mac to Google. Neither Yardlet’s developer nor a Yardlet server receives those requests or tokens.</p>
     <ul>
-      <li><strong>Gmail</strong> (<code>gmail.modify</code>): searches and reads messages and threads (their headers,
-        text and attachment names) and your labels; creates, sends and deletes drafts; sends messages; and adds or
-        removes labels. Yardlet does not ask for full mail access, so it cannot permanently delete messages. A draft
-        it deletes is gone for good, as when you discard a draft in Gmail.</li>
-      <li><strong>Google Calendar</strong> (<code>calendar.calendarlist.readonly</code>, <code>calendar.events</code>,
-        <code>calendar.events.freebusy</code>): lists your calendars; reads events with their time, place,
-        description, attendees and meeting link; creates, changes, deletes and responds to events; and checks
-        free/busy times to suggest a time.</li>
-      <li><strong>Google Drive</strong> (<code>drive.readonly</code>, <code>drive.file</code>): searches your files
-        and reads their names, details, sharing settings, content and comments; creates new files and copies; and
-        changes only files that Yardlet created, including the content of Docs, Sheets and Slides it created.</li>
+      <li>Gmail, Calendar and Drive use Google’s official Workspace MCP endpoints
+        (<code>*mcp.googleapis.com/mcp/v1</code>). Gmail can read, draft, send and organize mail and manage
+        filters (<code>gmail.modify</code>, <code>gmail.settings.basic</code>). Calendar uses the calendar scopes
+        above. Drive can read and change files you can access, including existing Docs, Sheets and Slides
+        (<code>drive</code>, <code>documents</code>, <code>spreadsheets</code>, <code>presentations</code>).</li>
+      <li>Analytics and Ads use Google’s REST APIs to read reports (<code>analytics.readonly</code> and
+        <code>adwords</code>).</li>
     </ul>
-    <p>If you sign in through a Google OAuth app of your own instead of Yardlet's, you can also turn on Google
-      Analytics (<code>analytics.readonly</code>) and Google Ads (<code>adwords</code>) to read reports, with
-      <code>userinfo.email</code> to show which account they belong to. Yardlet sends Google Ads only read requests.
-      Yardlet's own Google app does not ask for these permissions.</p>
     <p>Yardlet does not make aggregated or anonymized data out of Google user data.</p>
 
     <h2 id="how-google-data-is-used">How Google data is used</h2>
-    <p>Yardlet calls Google's APIs directly from your Mac, only for features you use: when a coding agent you are
-      running asks for it through Yardlet's tools, and, if you turn on the mailbox in Settings, to show your Gmail
-      mail there and check for new mail once a minute. Yardlet uses Google user data for nothing else.</p>
+    <p>Yardlet contacts Google when an agent uses a connected tool or when you use the Calendar or Mailbox
+      screen. The mailbox checks for new mail while enabled. You can connect Gmail over IMAP and SMTP
+      with a Google App Password. A mailbox with a separate custom Google OAuth grant can use the Gmail API.</p>
     <p>What an agent asks for, Yardlet passes only to that agent, so the agent can complete the task you gave it.
       The result then becomes part of that conversation:</p>
     <ul>
@@ -180,20 +177,28 @@
       and turn training off if you do not want that data used for it.</p>
 
     <h2 id="how-google-data-is-protected">How Google data is protected</h2>
-    <p>Yardlet has no server. Google data travels only between Google and your Mac, over HTTPS. Signing in uses
-      Google's sign-in for desktop apps with PKCE, and the sign-in tokens are stored in the macOS Keychain. The
-      developer never receives your Google data or tokens, so no person working on Yardlet can read them.</p>
+    <p>Your Mac connects directly to Google over encrypted connections. OAuth sign-in uses PKCE for desktop
+      apps. Yardlet stores sign-in tokens and mail app passwords in the macOS Keychain.</p>
+    <p>An email, invitation or shared document may contain instructions that try to mislead your agent.
+      Yardlet limits which connectors a task can use, blocks writes in Plan mode and asks about the first read
+      from each service. When Google requests approval for a sensitive action, Yardlet shows Google’s choices
+      in the conversation. Check the recipients, target file, action and duration before approving. Yardlet
+      does not forward content to third-party cloud scanners because that would disclose your original mail
+      or documents to another service.</p>
 
     <h2 id="storage-and-removal">Storage and removal</h2>
     <p>Google data an agent reads stays in that task's conversation on your Mac: in the agent's own session history
       and in Yardlet's cache of the conversation. It stays there until you delete the conversation, in Yardlet and,
       for an agent that keeps its own history, in that agent. What the agent sent to its provider is kept as that
       provider's terms and your account settings say.</p>
-    <p>The mailbox keeps the mail it shows in memory only. On disk it keeps one marker per account, how far it has
-      read the inbox, which turning the mailbox off removes.</p>
-    <p>Your Google sign-in tokens are stored in the macOS Keychain on your Mac. Removing the Google account in
-      Yardlet's settings deletes the stored sign-in. If you delete the Yardlet app without removing the account
-      first, the sign-in stays in your Keychain until you remove it in Keychain Access.</p>
+    <p>Disconnecting agent access clears its Keychain tokens. A separate sign-in for Calendar or Mailbox
+      remains available until you remove the account. Removing the whole Google account deletes its Keychain
+      credentials. As soon as an account leaves Mailbox or Calendar, Yardlet clears its in-memory mail or calendar
+      data, local mailbox sync cursor, calendar selections and open window state for that account. It removes
+      delivered local mail notifications associated with the account. A separate IMAP connection has its own
+      app password and can be removed in Mail (IMAP).</p>
+    <p>If you delete the Yardlet app first, stored credentials stay in Keychain until you remove them in
+      Keychain Access.</p>
     <p>Removing the account in Yardlet does not cancel the access you granted at Google. You can revoke Yardlet's
       access at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
     <p>Yardlet keeps no copy of your Google data anywhere but your Mac, so there is nothing for the developer to
