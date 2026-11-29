@@ -3,6 +3,31 @@
     <channel>
         <title>Yardlet</title>
         <item>
+            <title>0.11.21</title>
+            <pubDate>Mon, 30 Nov 2026 02:23:39 +0900</pubDate>
+            <link>https://yardlet.app</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>43</sparkle:version>
+            <sparkle:shortVersionString>0.11.21</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[# Yardlet 0.11.21
+
+## Sign-in and accounts
+
+- Yardlet Account sign-in on the Mac now opens directly in your default browser and finishes through `yardlet-remote://auth`. This fixes cases where Safari launched without showing a sign-in page. While Yardlet waits, Settings offers **Copy link** so you can finish in another browser or profile. (#1157)
+- The account menu at the bottom of the sidebar now has **Add account…**, which opens the Add Account flow in **Settings › Harness Accounts** directly. (#1158)
+
+## Projects
+
+- Starting a task in a folder picked with **Choose folder…** (in New Task or a task suggestion's options) now registers that folder as a project. Importing or following Claude Code and Codex conversations does the same for real workspace folders, and a linked Git worktree maps to its main repository. Chat folders, hidden projects and tasks started by agents stay as they were. (#1159)
+
+## Settings
+
+- **Settings › General** now explains that Yardlet already keeps your Mac from sleeping while tasks work, and that **Keep the screen unlocked while tasks work** also keeps the display awake and unlocked for computer use. (#1158)
+]]></description>
+            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.21/Yardlet-0.11.21-x86_64.dmg" length="211518707" type="application/octet-stream" sparkle:edSignature="dqATsH7RSrvUOofdW3tP8MmymkSHhu0jCKRYlpgfPhU2Hwhr2HieKpxodlyh9xjsp8db52EPkO6xi4hgVWeUDg=="/>
+        </item>
+        <item>
             <title>0.11.20</title>
             <pubDate>Sun, 29 Nov 2026 12:31:44 +0900</pubDate>
             <link>https://yardlet.app</link>
@@ -71,59 +96,6 @@
 - The composer accepts pasted text again. 0.11.18 narrowed its paste types to the modern string UTI, which left AppKit's **Paste** and **Paste and Match Style** with nothing to read from the clipboard: text pastes dropped silently and both menu items were grayed out. Listing the legacy string pasteboard type alongside the modern UTI brings pasting back.
 ]]></description>
             <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.19/Yardlet-0.11.19-x86_64.dmg" length="209222911" type="application/octet-stream" sparkle:edSignature="CcbEUl/fUGDrtn1UV9KB4V34iiWl/90v4olMdfJT7BkQFLdvQzhg3Es//Pmjb4H4/IAhIrB7BoqGe5q59VUKDA=="/>
-        </item>
-        <item>
-            <title>0.11.18</title>
-            <pubDate>Fri, 27 Nov 2026 10:09:48 +0900</pubDate>
-            <link>https://yardlet.app</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>40</sparkle:version>
-            <sparkle:shortVersionString>0.11.18</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# Yardlet 0.11.18
-
-## Touch ID passkeys
-
-- The built-in browser can now save a passkey on this Mac with Touch ID, instead of only offering the phone QR code.
-- Passkeys are saved on this Mac only and are not synced or backed up; keep another sign-in method as well.
-
-## Home and desk
-
-- The home now opens on the desk, which gathers what waits on you, what is running and what just finished. Choose **Projects** to switch back; the **Now | Projects** switch shows once you have a project or a task.
-- The desk shows a command to approve in a code box and any other request as a sentence, and each request line names its kind: command, approval or question.
-- Everything waiting on you uses the same colors as the sidebar: green for an approval, orange for a question or a browser wait, red for a failure.
-- With no task yet, the home offers a single import action. With no harness connected, the composer points you to **Manage harnesses**.
-
-## Composer and conversation
-
-- The composer shows Markdown as you type: bold, italic, inline and fenced code, quotes and headings take their look while the marks stay visible.
-- Lists continue on Return and end on an empty item, Tab and Shift-Tab indent and outdent list lines, and Cmd-B, Cmd-I and Cmd-E toggle bold, italic and code.
-- Request cards, the composer row and the side panel are tidier, and a waiting status line is easier to read.
-- `conversation://` links, which Antigravity writes for its subagents, now open in Yardlet: the subagent in the side panel, or the matching task.
-
-## Browser
-
-- A saved sign-in now fills inside a frame when the frame and every page around it are https pages of the item's own sites. Frames from other sites stay refused.
-
-## Harnesses
-
-- OpenCode tasks that share a folder now run on separate processes, so one task's tools no longer reach Yardlet as another task.
-- Archiving or restoring a Codex task archives or unarchives its thread in Codex too, whether or not the task is attached, so the Codex app and CLI show the same list.
-
-## Settings and look
-
-- Harness Accounts groups each harness's accounts with tighter detail lines.
-- **Messages sent while a task works** replaces "Follow-up behavior", with **After the turn** and **Send now** and a line on what each does.
-- In dark mode the sidebar draws Codex's dark mark, and approval and question marks are easier to read in light mode.
-- `show_widget` views follow Yardlet's light and dark theme.
-
-## Fixes and performance
-
-- Signing in to a Yardlet account no longer flashes and closes when the sign-in sheet can't show, most often with a default browser other than Safari: Yardlet finishes the sign-in in your default browser instead. A long Mac name no longer makes the sign-in fail, and errors are readable.
-- MCP Code Mode's tool search runs off the main thread, so it no longer stalls the window with hundreds of connector tools.
-- The Yardlet account sign-in messages are translated into Korean, Japanese and Simplified Chinese.
-]]></description>
-            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.18/Yardlet-0.11.18-x86_64.dmg" length="209230967" type="application/octet-stream" sparkle:edSignature="96v08tZV3hTnkTYoNjjAVsrGQNiUdM9ZOTH0X0XaIambxAwFJLCc8P0H5tNCjLw2X4AzESXLpFAaG0empBO2CQ=="/>
         </item>
     </channel>
 </rss>

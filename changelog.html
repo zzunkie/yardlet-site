@@ -102,6 +102,24 @@
     <h1>Yardlet Changelog</h1>
     <p class="summary">What changed in each version of the Yardlet app. Yardlet updates itself, and <a href="https://github.com/zzunkie/yardlet/releases">GitHub Releases</a> has the downloads. Changes on <code>main</code> that are not released yet are not listed.</p>
 
+    <section class="release" id="v0.11.21" aria-labelledby="v0.11.21-title">
+      <h2 id="v0.11.21-title">Yardlet 0.11.21</h2>
+      <p class="updated"><time datetime="2026-11-29">November 29, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.21">Release on GitHub</a></p>
+      <h3>Sign-in and accounts</h3>
+      <ul>
+        <li>Yardlet Account sign-in on the Mac now opens directly in your default browser and finishes through <code>yardlet-remote://auth</code>. This fixes cases where Safari launched without showing a sign-in page. While Yardlet waits, Settings offers <strong>Copy link</strong> so you can finish in another browser or profile. (#1157)</li>
+        <li>The account menu at the bottom of the sidebar now has <strong>Add account…</strong>, which opens the Add Account flow in <strong>Settings › Harness Accounts</strong> directly. (#1158)</li>
+      </ul>
+      <h3>Projects</h3>
+      <ul>
+        <li>Starting a task in a folder picked with <strong>Choose folder…</strong> (in New Task or a task suggestion's options) now registers that folder as a project. Importing or following Claude Code and Codex conversations does the same for real workspace folders, and a linked Git worktree maps to its main repository. Chat folders, hidden projects and tasks started by agents stay as they were. (#1159)</li>
+      </ul>
+      <h3>Settings</h3>
+      <ul>
+        <li><strong>Settings › General</strong> now explains that Yardlet already keeps your Mac from sleeping while tasks work, and that <strong>Keep the screen unlocked while tasks work</strong> also keeps the display awake and unlocked for computer use. (#1158)</li>
+      </ul>
+    </section>
+
     <section class="release" id="v0.11.20" aria-labelledby="v0.11.20-title">
       <h2 id="v0.11.20-title">Yardlet 0.11.20</h2>
       <p class="updated"><time datetime="2026-11-29">November 29, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.20">Release on GitHub</a></p>
