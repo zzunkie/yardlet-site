@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; media-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Yardlet: Lightweight, non-intrusive ADE for Claude Code and Codex</title>
-<meta name="description" content="Yardlet runs Claude Code, Codex and other agents side by side in a free native Mac app, with no hooks, no wrappers and nothing written into their settings.">
+<meta name="description" content="Yardlet is a native macOS Agentic Development Environment (ADE) and coding agent multiplexer that runs Claude Code, Codex and other agent CLIs side by side, with no hooks, no wrappers and nothing written into their settings.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191a1c" media="(prefers-color-scheme: dark)">
@@ -27,8 +27,10 @@
   "@type": "SoftwareApplication",
   "name": "Yardlet",
   "url": "https://yardlet.app/",
-  "description": "Lightweight, non-intrusive, yet versatile ADE. A free, open-source native Mac app that runs the real Claude Code, Codex and other coding agent CLIs side by side, each with its own sign-in and session history, with no hooks, no wrappers and nothing written into their settings.",
+  "description": "Lightweight, non-intrusive, yet versatile Agentic Development Environment (ADE) and coding agent multiplexer. A free, open-source native Mac app that runs the real Claude Code, Codex and other coding agent CLIs side by side, each with its own sign-in and session history, with no hooks, no wrappers and nothing written into their settings.",
   "applicationCategory": "DeveloperApplication",
+  "applicationSubCategory": "Agentic Development Environment (ADE), Coding Agent Multiplexer",
+  "keywords": "Agentic Development Environment, ADE, coding agent multiplexer, AI agent multiplexer, Claude Code Mac app, Codex Mac app, MCP, Git worktree",
   "operatingSystem": "macOS 15 or later, Apple silicon or Intel",
   "softwareVersion": "0.11.21",
   "softwareRequirements": "At least one agent CLI installed and signed in, such as codex or claude",
@@ -47,14 +49,16 @@
     "Connectors and a mailbox for agents",
     "Tasks that read, message and start other tasks",
     "Scheduled tasks",
-    "An Android app to answer approvals and start tasks from your phone"
+    "iOS (App Store) and Android companion apps to answer approvals and start tasks from your phone"
   ],
   "license": "https://opensource.org/licenses/MIT",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "sameAs": [
     "https://github.com/zzunkie/yardlet",
+    "https://apps.apple.com/app/id6830269853",
     "https://x.com/zzunkiedev",
+    "https://dev.to/zzunkie",
     "https://www.producthunt.com/products/yardlet-2"
   ]
 }
@@ -166,6 +170,30 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yardlet is notarized by Apple and updates itself with Sparkle. It installs only updates signed with Yardlet's release key."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is an Agentic Development Environment (ADE)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An Agentic Development Environment (ADE) is a workspace built for running and reviewing multiple coding agents in parallel rather than editing files by hand in an IDE. Yardlet is a native macOS ADE that runs each agent's real CLI side by side in one window of projects, tasks, diffs, pull requests, terminals and a built-in browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is Yardlet different from a terminal multiplexer like tmux or cmux?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Terminal multiplexers split and watch terminal panes over PTYs. Yardlet talks to each agent's own structured interface instead (Codex's app server, Claude Code's stream JSON mode, and ACP for OpenCode, Cursor Agent, Antigravity CLI and others), so it can show approvals, diffs, account limits and session history without hooks, command wrappers or terminal scraping."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I follow and approve tasks from my iPhone or Android phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Yardlet Remote is available on the iOS App Store and as an Android APK or Google Play test build. Pair it with your Mac by QR code or optional sign-in to follow tasks, answer approvals and start new tasks over your local network or an end-to-end encrypted relay."
       }
     }
   ]
