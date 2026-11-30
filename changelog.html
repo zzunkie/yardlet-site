@@ -102,6 +102,35 @@
     <h1>Yardlet Changelog</h1>
     <p class="summary">What changed in each version of the Yardlet app. Yardlet updates itself, and <a href="https://github.com/zzunkie/yardlet/releases">GitHub Releases</a> has the downloads. Changes on <code>main</code> that are not released yet are not listed.</p>
 
+    <section class="release" id="v0.11.22" aria-labelledby="v0.11.22-title">
+      <h2 id="v0.11.22-title">Yardlet 0.11.22</h2>
+      <p class="updated"><time datetime="2026-11-30">November 30, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.22">Release on GitHub</a></p>
+      <h3>Built-in browser</h3>
+      <ul>
+        <li>Command-click or middle-click a link to open it in a background tab. Hover over a link to see its address, or right-click to copy a link, save an image, search for selected text, or fill a saved sign-in. You can zoom with ⌘+ and ⌘−, reset with ⌘0, and move between Find results with ⌘G and ⇧⌘G. Choose a saved passkey from the address field to sign in with Touch ID. (#1170)</li>
+        <li>Press ⌘P to open the print dialog. The browser stays responsive while the dialog is open, and you can still quit Yardlet. Closing a tab also closes its Chromium windows cleanly, including any open dialogs. (#1175, #1162)</li>
+        <li>When a site asks for a password on a second page, the vault sign-in bar now offers the saved account named on that page. (#1166)</li>
+        <li>Yardlet clears rebuildable caches from idle browser profiles and limits how much DevTools event history it keeps during long browsing sessions. (#1172, #1161)</li>
+      </ul>
+      <h3>Harness Accounts and Connectors</h3>
+      <ul>
+        <li><strong>Settings › Harness Accounts</strong> identifies accounts by address and organization and shows when usage limits reset. Choose <strong>Sign In Again…</strong> from an account's menu, or use <strong>Renew sign-in</strong> when its sign-in is about to expire. (#1174)</li>
+        <li>To see a connected Google account's Gmail in Mail, choose <strong>Show in Mail</strong> in Google settings and enter an app password. This also works with Google Workspace addresses. (#1165)</li>
+        <li>Google settings now has a button to open Personal Mode setup. Google and Microsoft service labels stay on one line. (#1176)</li>
+      </ul>
+      <h3>Workspace and keyboard</h3>
+      <ul>
+        <li>Escape, Return, keyboard focus, and list navigation now work consistently across sheets and popovers. (#1168)</li>
+        <li>Side panels and conversation previews support familiar Mac shortcuts and menus. Press ⌘S to save an edited file, ⌘K to clear the terminal, or ⌘C to copy selected lines in a diff. Right-click an image in a conversation to copy or save it. (#1167)</li>
+      </ul>
+      <h3>Approvals, mobile and performance</h3>
+      <ul>
+        <li>A task can remember approval to read from a connector service or act on a browser page. New sites and saved sign-in fills still ask for approval. Antigravity uses the same permission setting for tasks, child tasks and schedules. (#1171)</li>
+        <li>Simulator and emulator approvals apply to the task that requested them. The iPhone app also asks you to confirm elevated permissions such as <strong>Full access</strong> when you choose them. (#1173, #1169)</li>
+        <li>Switching away from a long conversation and reaching the end of a scroll are smoother. Long browser sessions and conversations with many scheduled actions also take less processing time. (#1178, #1161)</li>
+      </ul>
+    </section>
+
     <section class="release" id="v0.11.21" aria-labelledby="v0.11.21-title">
       <h2 id="v0.11.21-title">Yardlet 0.11.21</h2>
       <p class="updated"><time datetime="2026-11-29">November 29, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.21">Release on GitHub</a></p>

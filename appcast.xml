@@ -3,6 +3,43 @@
     <channel>
         <title>Yardlet</title>
         <item>
+            <title>0.11.22</title>
+            <pubDate>Tue, 01 Dec 2026 03:33:26 +0900</pubDate>
+            <link>https://yardlet.app</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>44</sparkle:version>
+            <sparkle:shortVersionString>0.11.22</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[# Yardlet 0.11.22
+
+## Built-in browser
+
+- Command-click or middle-click a link to open it in a background tab. Hover over a link to see its address, or right-click to copy a link, save an image, search for selected text, or fill a saved sign-in. You can zoom with ⌘+ and ⌘−, reset with ⌘0, and move between Find results with ⌘G and ⇧⌘G. Choose a saved passkey from the address field to sign in with Touch ID. (#1170)
+- Press ⌘P to open the print dialog. The browser stays responsive while the dialog is open, and you can still quit Yardlet. Closing a tab also closes its Chromium windows cleanly, including any open dialogs. (#1175, #1162)
+- When a site asks for a password on a second page, the vault sign-in bar now offers the saved account named on that page. (#1166)
+- Yardlet clears rebuildable caches from idle browser profiles and limits how much DevTools event history it keeps during long browsing sessions. (#1172, #1161)
+
+## Harness Accounts and Connectors
+
+- **Settings › Harness Accounts** identifies accounts by address and organization and shows when usage limits reset. Choose **Sign In Again…** from an account's menu, or use **Renew sign-in** when its sign-in is about to expire. (#1174)
+- To see a connected Google account's Gmail in Mail, choose **Show in Mail** in Google settings and enter an app password. This also works with Google Workspace addresses. (#1165)
+- Google settings now has a button to open Personal Mode setup. Google and Microsoft service labels stay on one line. (#1176)
+
+## Workspace and keyboard
+
+- Escape, Return, keyboard focus, and list navigation now work consistently across sheets and popovers. (#1168)
+- Side panels and conversation previews support familiar Mac shortcuts and menus. Press ⌘S to save an edited file, ⌘K to clear the terminal, or ⌘C to copy selected lines in a diff. Right-click an image in a conversation to copy or save it. (#1167)
+
+## Approvals, mobile and performance
+
+- A task can remember approval to read from a connector service or act on a browser page. New sites and saved sign-in fills still ask for approval. Antigravity uses the same permission setting for tasks, child tasks and schedules. (#1171)
+- Simulator and emulator approvals apply to the task that requested them. The iPhone app also asks you to confirm elevated permissions such as **Full access** when you choose them. (#1173, #1169)
+- Switching away from a long conversation and reaching the end of a scroll are smoother. Long browser sessions and conversations with many scheduled actions also take less processing time. (#1178, #1161)
+]]></description>
+            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.22/Yardlet-0.11.22.dmg" length="195514519" type="application/octet-stream" sparkle:edSignature="WFIJEC3KNaoka1VWrQt1mXuCAztJkDl8LBsdoQcKA8CcOJGrbdduImOdE9YoVzL0WPXiZ9cnXwR+NxxPe4ToBQ=="/>
+        </item>
+        <item>
             <title>0.11.21</title>
             <pubDate>Mon, 30 Nov 2026 02:19:34 +0900</pubDate>
             <link>https://yardlet.app</link>
@@ -82,23 +119,6 @@
 - Thanks to `@Greensy24` for waiting-task notifications while Yardlet is in front (#1133), one-step archiving of nested tasks with merged pull requests (#1135), multiple times of day per schedule (#1136), and 7-day schedule usage summaries (#1137).
 ]]></description>
             <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.20/Yardlet-0.11.20.dmg" length="194324482" type="application/octet-stream" sparkle:edSignature="LR83Orb7+vJn7iYynWTYHkX4doM0i3GiZBBEr7nE6u4yxbZJQebHgm8a1XyPHhHBHvdlylJSt3GH1GaCkJ98BQ=="/>
-        </item>
-        <item>
-            <title>0.11.19</title>
-            <pubDate>Fri, 27 Nov 2026 15:06:58 +0900</pubDate>
-            <link>https://yardlet.app</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>41</sparkle:version>
-            <sparkle:shortVersionString>0.11.19</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[# Yardlet 0.11.19
-
-## Fixes and performance
-
-- The composer accepts pasted text again. 0.11.18 narrowed its paste types to the modern string UTI, which left AppKit's **Paste** and **Paste and Match Style** with nothing to read from the clipboard: text pastes dropped silently and both menu items were grayed out. Listing the legacy string pasteboard type alongside the modern UTI brings pasting back.
-]]></description>
-            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.19/Yardlet-0.11.19.dmg" length="192201338" type="application/octet-stream" sparkle:edSignature="SiGkvtNGNaurQEHpouEinmrDTp4R8RgBu+OvZbxz4ZI+8KZ0a5VXt1BXCD1pmXirXw/inwyhyxRWTQbRE2z5CQ=="/>
         </item>
     </channel>
 </rss>
