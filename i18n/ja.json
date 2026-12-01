@@ -135,7 +135,7 @@
       "h1": "軽量で、\n邪魔せず、\n多機能なADE。",
       "lead": "Yardletは、Claude CodeやCodexなどのエージェントCLIを1つのネイティブMacアプリ内で並べて実行します。フックもラッパーも不要で、各エージェントの設定には一切書き込みません。",
       "approve_title": "Yardletをインストールしますか？",
-      "approve_version": "バージョン 0.11.22",
+      "approve_version": "バージョン 0.11.23",
       "approve_macos": "macOS 15以降",
       "approve_arch": "Appleシリコンまたは[Intel](dl_intel)",
       "approve_homebrew_sr": "Homebrewでインストールする場合：",

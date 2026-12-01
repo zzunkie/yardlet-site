@@ -135,7 +135,7 @@
       "h1": "Leichte,\nunaufdringliche und\nvielseitige ADE.",
       "lead": "Yardlet führt Claude Code, Codex und weitere Agent-CLIs parallel in einer nativen Mac-App aus – ohne Hooks, ohne Wrapper und ohne Änderungen an ihren Einstellungen.",
       "approve_title": "Yardlet installieren?",
-      "approve_version": "Version 0.11.22",
+      "approve_version": "Version 0.11.23",
       "approve_macos": "macOS 15 oder neuer",
       "approve_arch": "Apple Silicon oder [Intel](dl_intel)",
       "approve_homebrew_sr": "Oder mit Homebrew: ",

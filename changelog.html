@@ -102,6 +102,34 @@
     <h1>Yardlet Changelog</h1>
     <p class="summary">What changed in each version of the Yardlet app. Yardlet updates itself, and <a href="https://github.com/zzunkie/yardlet/releases">GitHub Releases</a> has the downloads. Changes on <code>main</code> that are not released yet are not listed.</p>
 
+    <section class="release" id="v0.11.23" aria-labelledby="v0.11.23-title">
+      <h2 id="v0.11.23-title">Yardlet 0.11.23</h2>
+      <p class="updated"><time datetime="2026-12-01">December 1, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.23">Release on GitHub</a></p>
+      <h3>Files and the browser panel</h3>
+      <ul>
+        <li>A link to a local HTML file in a conversation now offers <strong>Open in the browser panel</strong>. In the Files panel, the globe button in the header or the file's right-click menu opens the selected HTML file in the task's browser panel. (#1180)</li>
+        <li>The Files panel can show Markdown, CSV and TSV files as a preview or as source. Markdown renders like a conversation, diagrams included. CSV and TSV open as a table with fixed headers, column sorting and <strong>Copy cell</strong>. Each kind remembers the view you chose last, and unsaved edits and undo history stay while you switch. (#1184)</li>
+      </ul>
+      <h3>Tasks and the sidebar</h3>
+      <ul>
+        <li>The current turn's checklist now sits above the composer. It starts as a one-line summary that you can open to see every step, and it leaves once the checklist is complete. (#1185)</li>
+        <li>A task with nested tasks shows its disclosure arrow right after its title. Hovering over a task shows <strong>⋯</strong> for its menu and <strong>+</strong> to start a nested task, as a project's label does. <strong>Pin</strong> and <strong>Archive</strong> are in that menu, the context menu and their shortcuts. (#1188)</li>
+      </ul>
+      <h3>Accounts and mail</h3>
+      <ul>
+        <li><strong>Settings › Harness Accounts</strong> shows the <strong>In use</strong>, <strong>All</strong> and harness filters below the search field. Adding an account without a harness chosen offers each harness as a button with its icon. (#1186)</li>
+        <li>An account that signed out, whose sign-in expired or whose folder went missing keeps showing the email address and organization it last signed in to, and signing in again fills in that address. (#1182)</li>
+        <li>Mail setup offers <strong>Create app password</strong> right below the password field. For Gmail it opens the App Passwords page for the address you entered, so Google Workspace addresses and additional Google accounts land on the right account. (#1181)</li>
+      </ul>
+      <h3>Permissions and reliability</h3>
+      <ul>
+        <li>Every agent, Claude Code included, now runs under <strong>Yardlet Agents</strong>, so macOS no longer asks again for permissions each time Claude Code updates itself. If you allowed something to Claude Code directly before, allow it once more to Yardlet Agents when asked. (#1183)</li>
+        <li>A tool call waiting on an approval card no longer fails after 3 minutes with "Yardlet did not answer within 180 seconds". (#1190)</li>
+        <li>Long conversations update their rows with less work, and closing or switching away from a long conversation no longer stalls the window. (#1191)</li>
+        <li>The README is now available in nine languages. (#1187)</li>
+      </ul>
+    </section>
+
     <section class="release" id="v0.11.22" aria-labelledby="v0.11.22-title">
       <h2 id="v0.11.22-title">Yardlet 0.11.22</h2>
       <p class="updated"><time datetime="2026-11-30">November 30, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.22">Release on GitHub</a></p>

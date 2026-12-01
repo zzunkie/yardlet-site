@@ -3,6 +3,41 @@
     <channel>
         <title>Yardlet</title>
         <item>
+            <title>0.11.23</title>
+            <pubDate>Wed, 02 Dec 2026 01:43:15 +0900</pubDate>
+            <link>https://yardlet.app</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>45</sparkle:version>
+            <sparkle:shortVersionString>0.11.23</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[# Yardlet 0.11.23
+
+## Files and the browser panel
+
+- A link to a local HTML file in a conversation now offers **Open in the browser panel**. In the Files panel, the globe button in the header or the file's right-click menu opens the selected HTML file in the task's browser panel. (#1180)
+- The Files panel can show Markdown, CSV and TSV files as a preview or as source. Markdown renders like a conversation, diagrams included. CSV and TSV open as a table with fixed headers, column sorting and **Copy cell**. Each kind remembers the view you chose last, and unsaved edits and undo history stay while you switch. (#1184)
+
+## Tasks and the sidebar
+
+- The current turn's checklist now sits above the composer. It starts as a one-line summary that you can open to see every step, and it leaves once the checklist is complete. (#1185)
+- A task with nested tasks shows its disclosure arrow right after its title. Hovering over a task shows **⋯** for its menu and **+** to start a nested task, as a project's label does. **Pin** and **Archive** are in that menu, the context menu and their shortcuts. (#1188)
+
+## Accounts and mail
+
+- **Settings › Harness Accounts** shows the **In use**, **All** and harness filters below the search field. Adding an account without a harness chosen offers each harness as a button with its icon. (#1186)
+- An account that signed out, whose sign-in expired or whose folder went missing keeps showing the email address and organization it last signed in to, and signing in again fills in that address. (#1182)
+- Mail setup offers **Create app password** right below the password field. For Gmail it opens the App Passwords page for the address you entered, so Google Workspace addresses and additional Google accounts land on the right account. (#1181)
+
+## Permissions and reliability
+
+- Every agent, Claude Code included, now runs under **Yardlet Agents**, so macOS no longer asks again for permissions each time Claude Code updates itself. If you allowed something to Claude Code directly before, allow it once more to Yardlet Agents when asked. (#1183)
+- A tool call waiting on an approval card no longer fails after 3 minutes with "Yardlet did not answer within 180 seconds". (#1190)
+- Long conversations update their rows with less work, and closing or switching away from a long conversation no longer stalls the window. (#1191)
+- The README is now available in nine languages. (#1187)
+]]></description>
+            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.23/Yardlet-0.11.23-x86_64.dmg" length="212437989" type="application/octet-stream" sparkle:edSignature="Mf0l9SOO5hZb5LI4hWtNLNMVUngbg+Mue3FKNz250PK+Ztaogh08B5ZZ0u9j+u4IA4wy8cstw3CffyCrDmrrAw=="/>
+        </item>
+        <item>
             <title>0.11.22</title>
             <pubDate>Tue, 01 Dec 2026 03:37:15 +0900</pubDate>
             <link>https://yardlet.app</link>
@@ -62,60 +97,6 @@
 - **Settings › General** now explains that Yardlet already keeps your Mac from sleeping while tasks work, and that **Keep the screen unlocked while tasks work** also keeps the display awake and unlocked for computer use. (#1158)
 ]]></description>
             <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.21/Yardlet-0.11.21-x86_64.dmg" length="211518707" type="application/octet-stream" sparkle:edSignature="dqATsH7RSrvUOofdW3tP8MmymkSHhu0jCKRYlpgfPhU2Hwhr2HieKpxodlyh9xjsp8db52EPkO6xi4hgVWeUDg=="/>
-        </item>
-        <item>
-            <title>0.11.20</title>
-            <pubDate>Sun, 29 Nov 2026 12:31:44 +0900</pubDate>
-            <link>https://yardlet.app</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>42</sparkle:version>
-            <sparkle:shortVersionString>0.11.20</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# Yardlet 0.11.20
-
-## Google Workspace and Mailbox
-
-- Gmail, Google Calendar, Google Drive, Docs, Sheets, and Slides now connect through Google's official Workspace MCP servers (69 tools in total) with per-account Personal Mode OAuth setup and unified single-card approvals for sensitive actions.
-- Existing Calendar UI connections and custom OAuth apps stay connected. Agent access to Gmail and Drive uses the new Personal Mode OAuth setup in **Settings › Connectors › Google** (or a Gmail App Password in Mail (IMAP) for reading mail).
-- **Mail (IMAP)** now supports Gmail App Passwords. Disconnecting or removing a mail or calendar account clears its saved sync cursors, calendar selections, mailbox cache, and delivered notifications.
-
-## Performance and memory
-
-- Hidden browser tabs now share a global 16-tab renderer budget with an improved memory saver, releasing idle background renderers across tasks.
-- Conversation rows are measured lazily near the viewport and torn down asynchronously, removing main-thread stalls in long conversations.
-- Vault Keychain reads, code-signing checks, usage-log writes, and remote snapshot reads now run off the main thread.
-- Theme colors are cached once per appearance change, and the sidebar watches only stopped subtasks.
-
-## Harnesses, models and sign-in
-
-- Account model catalogs refresh automatically across pickers, so newly released models appear without restarting Yardlet.
-- Claude Code accounts show a 10-day sign-in expiry warning and recheck authentication automatically after usage failures.
-- Antigravity finishes browser sign-in (`agy acp --login`) before refreshing quota, and sign-in, sign-out, and account switching are fixed across all 10 harnesses.
-- Cursor's folder trust prompt now appears directly on the task card.
-- Pi tasks receive Yardlet's tools through a per-process extension that cleans itself up when the session ends.
-
-## Browser, passwords and macOS permissions
-
-- **Settings › Passwords** adds encrypted password backup and import, along with CSV export.
-- Saved sign-in suggestions now appear at the field you focus, and autofill works across same-site out-of-process iframes without an extra click.
-- When an agent holds a browser tab, a clearer glowing border and take-control pill make the hold easy to spot at a glance.
-- Switching tabs, resizing hidden tabs, and waiting on agent browser tools repaint immediately without stale frames.
-- **macOS permissions note:** Agent CLIs now request macOS privacy permissions under **Yardlet Agents** (or their own app name such as Claude Code) instead of Yardlet's main app bundle, so macOS may ask once after updating.
-
-## Tasks, schedules and polish
-
-- Daily and weekly schedules can run at multiple times of day, and each schedule's detail view shows its 7-day token usage summary.
-- Tasks with nested subtasks whose pull requests are merged can now archive those subtasks in one step.
-- Notifications for waiting tasks (approval requests and questions) now appear even while Yardlet is in front, unless that task is already visible on screen.
-- Repeated schedule creation calls from the same task reuse the matching active schedule instead of creating duplicates.
-- Suggestion chip titles and summaries follow the language you write in.
-- Streaming blocks no longer keep old heights, bullet lists align to their first line, the image viewer has a right-click menu, and folders become sidebar projects only when you explicitly add them.
-
-## Thanks
-
-- Thanks to `@Greensy24` for waiting-task notifications while Yardlet is in front (#1133), one-step archiving of nested tasks with merged pull requests (#1135), multiple times of day per schedule (#1136), and 7-day schedule usage summaries (#1137).
-]]></description>
-            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.20/Yardlet-0.11.20-x86_64.dmg" length="211562199" type="application/octet-stream" sparkle:edSignature="uPe+MEwz8aufuCI+MM4BDU8Kb+ls3eKautSwQ/85jz613b+J5rrZ/cLwC0vRO0pDadXxEFHqHUbR+xKjawJDCA=="/>
         </item>
     </channel>
 </rss>
