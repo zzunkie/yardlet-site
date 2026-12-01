@@ -2,14 +2,17 @@
 title: "¿Qué significa \"harness\"? Las 4 capas de una pila de agentes de programación"
 slug: harness-multiplexer-ade
 date: 2026-12-01
+keywords: "coding agent harness, qué es un harness IA, entorno de desarrollo agéntico, ADE, multiplexor de agentes, MCP, ACP, AGENTS.md, Claude Code, Codex, OpenCode, Yardlet"
 description: "Se usan \"harness\", \"multiplexor\", \"orquestador\" y \"ADE\" para distintas partes del mismo montaje. Dividir la pila de agentes de programación en cuatro capas explica por qué chocan los nombres, por qué caducan los apaños de la Capa 3 y qué debería hacer realmente la Capa 4."
 ---
 
 El 30 de noviembre, Theo Browne [publicó](https://x.com/theo/status/2127339634900578580): «Me rindo. Pueden llamar harness a T3 Code». Esa sola frase resume lo enredado que se ha vuelto el vocabulario en torno a los agentes de programación. A un entorno de ejecución CLI se le llama harness. A un paquete de skills, hooks y reglas de prompt se le llama harness. A una app de escritorio que ejecuta Claude Code y Codex en paralelo se le llama «un harness para tus harnesses», orquestador, multiplexor de agentes, superficie de control, espacio de trabajo o ADE (Agentic Development Environment).
 
+![Publicación de Theo Browne en X: "I give up. You can call T3 Code a harness."](/blog/assets/theo-harness-tweet.png)
+
 Una misma palabra se estira una y otra vez porque en realidad hay **cuatro capas distintas** en una configuración moderna de agentes de programación y, en la práctica, esas capas suelen meterse unas dentro de otras.
 
-```text
+```diagram 4-layers
 Layer 4  Outer Workspace   PTY multiplexers, protocol workbenches, session bridges
          -- ACP (emerging Layer 2 <-> Layer 4 protocol) --
 Layer 3  Sub-Harness       Version patches, taste rules, workflow plugins, domain context & hooks

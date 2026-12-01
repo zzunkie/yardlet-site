@@ -120,13 +120,223 @@ def highlight(code, lang):
 
 LANGUAGE_NAMES = {"swift": "Swift", "python": "Python", "": "Output", "text": "Output", "sh": "Shell"}
 
+OG_LOCALE = {
+    "en": "en_US",
+    "ko": "ko_KR",
+    "ja": "ja_JP",
+    "zh-Hans": "zh_CN",
+    "zh-Hant": "zh_TW",
+    "es": "es_ES",
+    "de": "de_DE",
+    "fr": "fr_FR",
+    "pt-BR": "pt_BR",
+}
+
+STACK_4_LAYERS = {
+    "en": {
+        "aria": "The 4 layers of a coding agent stack",
+        "l4_name": "Outer Workspace", "l4_en": "",
+        "l4_desc": "PTY multiplexers (tmux, cmux), protocol workbenches (Yardlet, T3 Code), session bridges",
+        "acp": "Layer 2 ↔ Layer 4 protocol",
+        "l3_name": "Sub-Harness", "l3_en": "",
+        "l3_desc": "Version patches, taste rules, workflow plugins, domain context & hooks",
+        "files": "Shared file conventions",
+        "l2_name": "Core Harness", "l2_en": "",
+        "l2_desc": "Provider-shipped runtimes (Claude Code, Codex) & independent runtimes (OpenCode, Pi)",
+        "l1_name": "Model", "l1_en": "",
+        "l1_desc": "Frontier and open-weight LLMs (Claude, GPT, Gemini)",
+        "mcp_sub": "Tool standard",
+        "mcp_note": "Connects tools across Layers 2, 3 & 4",
+        "l1_note": "Calls tools through Layer 2",
+    },
+    "ko": {
+        "aria": "코딩 에이전트 스택의 4개 계층",
+        "l4_name": "바깥 작업 공간", "l4_en": "Outer Workspace",
+        "l4_desc": "PTY 멀티플렉서(tmux, cmux) · 프로토콜 워크벤치(Yardlet, T3 Code) · 세션 브리지",
+        "acp": "Layer 2 ↔ Layer 4 프로토콜",
+        "l3_name": "서브 하네스", "l3_en": "Sub-Harness",
+        "l3_desc": "버전 우회책 · 취향 규칙 · 워크플로 플러그인 · 도메인 맥락과 훅",
+        "files": "공유 파일 규약",
+        "l2_name": "코어 하네스", "l2_en": "Core Harness",
+        "l2_desc": "모델사 제공 런타임(Claude Code, Codex) · 독립형 런타임(OpenCode, Pi)",
+        "l1_name": "모델", "l1_en": "Model",
+        "l1_desc": "프론티어 및 오픈 웨이트 LLM (Claude, GPT, Gemini)",
+        "mcp_sub": "공용 도구 표준",
+        "mcp_note": "Layer 2·3·4를 가로질러 연결",
+        "l1_note": "Layer 2를 거쳐 도구 호출",
+    },
+    "ja": {
+        "aria": "コーディングエージェントスタックの4層",
+        "l4_name": "外側のワークスペース", "l4_en": "Outer Workspace",
+        "l4_desc": "PTYマルチプレクサ(tmux, cmux) · プロトコルワークベンチ(Yardlet, T3 Code) · セッションブリッジ",
+        "acp": "Layer 2 ↔ Layer 4 プロトコル",
+        "l3_name": "サブハーネス", "l3_en": "Sub-Harness",
+        "l3_desc": "バージョン回避策 · スタイル規約 · ワークフロープラグイン · ドメイン文脈とフック",
+        "files": "共通ファイル規約",
+        "l2_name": "コアハーネス", "l2_en": "Core Harness",
+        "l2_desc": "プロバイダ提供ランタイム(Claude Code, Codex) · 独立系(OpenCode, Pi)",
+        "l1_name": "モデル", "l1_en": "Model",
+        "l1_desc": "フロンティアおよびオープンウェイトLLM (Claude, GPT, Gemini)",
+        "mcp_sub": "ツール標準",
+        "mcp_note": "Layer 2・3・4を横断して接続",
+        "l1_note": "Layer 2経由でツール実行",
+    },
+    "zh-Hans": {
+        "aria": "编程代理技术栈的四层结构",
+        "l4_name": "外层工作空间", "l4_en": "Outer Workspace",
+        "l4_desc": "PTY 多路复用器（tmux、cmux）· 协议工作台（Yardlet、T3 Code）· 会话桥接",
+        "acp": "Layer 2 ↔ Layer 4 协议",
+        "l3_name": "子 Harness", "l3_en": "Sub-Harness",
+        "l3_desc": "版本临时补丁 · 风格规则 · 工作流插件 · 领域上下文与 Hook",
+        "files": "共享文件约定",
+        "l2_name": "核心 Harness", "l2_en": "Core Harness",
+        "l2_desc": "厂商自带运行时（Claude Code、Codex）· 独立运行时（OpenCode、Pi）",
+        "l1_name": "模型", "l1_en": "Model",
+        "l1_desc": "前沿模型与开源权重 LLM（Claude、GPT、Gemini）",
+        "mcp_sub": "通用工具标准",
+        "mcp_note": "横跨 Layer 2、3、4 连接外部工具",
+        "l1_note": "经由 Layer 2 调用工具",
+    },
+    "zh-Hant": {
+        "aria": "程式設計代理技術堆疊的四層架構",
+        "l4_name": "外層工作空間", "l4_en": "Outer Workspace",
+        "l4_desc": "PTY 多工器（tmux、cmux）· 協定工作台（Yardlet、T3 Code）· 工作階段橋接",
+        "acp": "Layer 2 ↔ Layer 4 協定",
+        "l3_name": "子 Harness", "l3_en": "Sub-Harness",
+        "l3_desc": "版本修補 · 風格規則 · 工作流程外掛 · 領域脈絡與 Hook",
+        "files": "共用檔案慣例",
+        "l2_name": "核心 Harness", "l2_en": "Core Harness",
+        "l2_desc": "原廠執行時期（Claude Code、Codex）· 獨立執行時期（OpenCode、Pi）",
+        "l1_name": "模型", "l1_en": "Model",
+        "l1_desc": "前沿與開放權重 LLM（Claude、GPT、Gemini）",
+        "mcp_sub": "通用工具標準",
+        "mcp_note": "橫跨 Layer 2、3、4 連接外部工具",
+        "l1_note": "透過 Layer 2 呼叫工具",
+    },
+    "es": {
+        "aria": "Las 4 capas de una pila de agentes de programación",
+        "l4_name": "Espacio de trabajo externo", "l4_en": "Outer Workspace",
+        "l4_desc": "Multiplexores PTY (tmux, cmux), bancos por protocolo (Yardlet, T3 Code), puentes de sesión",
+        "acp": "Protocolo Capa 2 ↔ Capa 4",
+        "l3_name": "Sub-harness", "l3_en": "Sub-Harness",
+        "l3_desc": "Parches de versión, reglas de estilo, plugins de flujo, contexto de dominio y hooks",
+        "files": "Convenciones de archivos",
+        "l2_name": "Harness central", "l2_en": "Core Harness",
+        "l2_desc": "Runtimes oficiales (Claude Code, Codex) e independientes (OpenCode, Pi)",
+        "l1_name": "Modelo", "l1_en": "Model",
+        "l1_desc": "LLMs de frontera y pesos abiertos (Claude, GPT, Gemini)",
+        "mcp_sub": "Estándar de herramientas",
+        "mcp_note": "Conecta herramientas en Capas 2, 3 y 4",
+        "l1_note": "Invoca herramientas vía Capa 2",
+    },
+    "de": {
+        "aria": "Die 4 Schichten eines Coding-Agent-Stacks",
+        "l4_name": "Äußerer Arbeitsbereich", "l4_en": "Outer Workspace",
+        "l4_desc": "PTY-Multiplexer (tmux, cmux), Protokoll-Workbenches (Yardlet, T3 Code), Session-Bridges",
+        "acp": "Layer 2 ↔ Layer 4 Protokoll",
+        "l3_name": "Sub-Harness", "l3_en": "",
+        "l3_desc": "Versions-Workarounds, Stilregeln, Workflow-Plugins, Domänenkontext & Hooks",
+        "files": "Gemeinsame Dateikonventionen",
+        "l2_name": "Core-Harness", "l2_en": "",
+        "l2_desc": "Anbieter-Runtimes (Claude Code, Codex) & unabhängige Runtimes (OpenCode, Pi)",
+        "l1_name": "Modell", "l1_en": "Model",
+        "l1_desc": "Frontier- und Open-Weight-LLMs (Claude, GPT, Gemini)",
+        "mcp_sub": "Tool-Standard",
+        "mcp_note": "Verbindet Tools über Layer 2, 3 & 4",
+        "l1_note": "Tool-Aufrufe über Layer 2",
+    },
+    "fr": {
+        "aria": "Les 4 couches d'une pile d'agents de programmation",
+        "l4_name": "Espace de travail externe", "l4_en": "Outer Workspace",
+        "l4_desc": "Multiplexeurs PTY (tmux, cmux), établis par protocole (Yardlet, T3 Code), passerelles de session",
+        "acp": "Protocole Couche 2 ↔ Couche 4",
+        "l3_name": "Sous-harnais", "l3_en": "Sub-Harness",
+        "l3_desc": "Correctifs de version, règles de style, plugins de workflow, contexte métier et hooks",
+        "files": "Conventions de fichiers",
+        "l2_name": "Harnais principal", "l2_en": "Core Harness",
+        "l2_desc": "Runtimes éditeurs (Claude Code, Codex) et indépendants (OpenCode, Pi)",
+        "l1_name": "Modèle", "l1_en": "Model",
+        "l1_desc": "LLMs de pointe et à poids ouverts (Claude, GPT, Gemini)",
+        "mcp_sub": "Standard d'outils",
+        "mcp_note": "Relie les outils aux Couches 2, 3 et 4",
+        "l1_note": "Appelle les outils via Couche 2",
+    },
+    "pt-BR": {
+        "aria": "As 4 camadas de uma pilha de agentes de programação",
+        "l4_name": "Espaço de trabalho externo", "l4_en": "Outer Workspace",
+        "l4_desc": "Multiplexadores PTY (tmux, cmux), bancadas por protocolo (Yardlet, T3 Code), pontes de sessão",
+        "acp": "Protocolo Camada 2 ↔ Camada 4",
+        "l3_name": "Sub-harness", "l3_en": "Sub-Harness",
+        "l3_desc": "Ajustes de versão, regras de estilo, plugins de fluxo, contexto de domínio e hooks",
+        "files": "Convenções de arquivos",
+        "l2_name": "Harness principal", "l2_en": "Core Harness",
+        "l2_desc": "Runtimes oficiais (Claude Code, Codex) e independentes (OpenCode, Pi)",
+        "l1_name": "Modelo", "l1_en": "Model",
+        "l1_desc": "LLMs de fronteira e pesos abertos (Claude, GPT, Gemini)",
+        "mcp_sub": "Padrão de ferramentas",
+        "mcp_note": "Conecta ferramentas nas Camadas 2, 3 e 4",
+        "l1_note": "Chama ferramentas pela Camada 2",
+    },
+}
+
+
+def stack_4_layers_html(lang="en"):
+    c = STACK_4_LAYERS.get(lang, STACK_4_LAYERS["en"])
+    def layer(cls, tag, name, en, desc):
+        sub = f'<span class="stack-sub">{html.escape(en)}</span>' if en else ""
+        return (
+            f'<div class="stack-layer {cls}">'
+            f'<div class="stack-layer-head"><div class="stack-layer-title">'
+            f'<span class="stack-tag">{tag}</span><span class="stack-name">{html.escape(name)}</span></div>{sub}</div>'
+            f'<div class="stack-desc">{html.escape(desc)}</div></div>'
+        )
+    return (
+        f'<figure class="stack-diagram" role="img" aria-label="{html.escape(c["aria"], quote=True)}">'
+        f'<div class="stack-upper-grid">'
+        f'<div class="stack-col">'
+        + layer("l4", "Layer 4", c["l4_name"], c["l4_en"], c["l4_desc"])
+        + f'<div class="stack-conn"><span class="stack-conn-label"><span class="stack-conn-code">ACP</span><span>{html.escape(c["acp"])}</span></span></div>'
+        + layer("l3", "Layer 3", c["l3_name"], c["l3_en"], c["l3_desc"])
+        + f'<div class="stack-conn"><span class="stack-conn-label"><span class="stack-conn-code">AGENTS.md / SKILL.md</span><span>{html.escape(c["files"])}</span></span></div>'
+        + layer("l2", "Layer 2", c["l2_name"], c["l2_en"], c["l2_desc"])
+        + '</div>'
+        + f'<div class="stack-rail"><span class="stack-rail-code">MCP</span>'
+        + f'<span class="stack-rail-sub">{html.escape(c["mcp_sub"])}</span>'
+        + f'<span class="stack-rail-note">{html.escape(c["mcp_note"])}</span></div>'
+        + '</div>'
+        + '<div class="stack-lower-grid">'
+        + layer("l1", "Layer 1", c["l1_name"], c["l1_en"], c["l1_desc"])
+        + f'<div class="stack-l1-note">{html.escape(c["l1_note"])}</div>'
+        + '</div></figure>'
+    )
+
+
+def media_html(alt, src, caption=""):
+    dims = ""
+    if src.startswith("/"):
+        local = ROOT / src.lstrip("/")
+        if local.is_file():
+            try:
+                from PIL import Image
+                with Image.open(local) as im:
+                    dims = f' width="{im.width}" height="{im.height}"'
+            except Exception:
+                pass
+    cap = f"<figcaption>{html.escape(caption)}</figcaption>" if caption else ""
+    return (
+        f'<figure class="media"><div class="media-frame">'
+        f'<img src="{html.escape(src, quote=True)}" alt="{html.escape(alt, quote=True)}"{dims} loading="lazy" decoding="async">'
+        f'</div>{cap}</figure>'
+    )
+
 
 def table_html(rows, lang="en", localized_slugs=None, table_aria="Table"):
-    """A | table |: the first row is the head and the second its |---| rule; a wide table scrolls on its own."""
+    """A | table |: the first row is the head and the second its |---| rule; a wide or prose table wraps."""
     head, rule, body = rows[0], rows[1], rows[2:]
     right = [cell.endswith(":") for cell in rule]
 
-    wrap = " wrap" if len(head) >= 5 else ""  # too many columns to keep each cell on one line
+    is_prose = any(len(c) > 45 for r in body for c in r)
+    wrap = " wrap" if len(head) >= 5 or is_prose else ""
     labels = [html.escape(re.sub(r"\[\^\w+\]|[`*]", "", c), quote=True) for c in head] if wrap else []
 
     def cells(row, tag):
@@ -211,11 +421,18 @@ def body_html(markdown, lang="en", ui=None, blog_ui=None, localized_slugs=None):
             while i < len(lines) and not lines[i].startswith("```"):
                 code.append(lines[i])
                 i += 1
-            default_label = output_label if lang_name in ("", "text") else LANGUAGE_NAMES.get(lang_name, lang_name.capitalize())
-            label = given.strip() or default_label
-            blocks.append(f'<figure class="code"><figcaption><span>{html.escape(label)}</span>'
-                          f'<button class="copy" type="button" {copy_attrs} hidden>{html.escape(copy_label)}</button></figcaption>'
-                          f'<pre><code>{highlight(chr(10).join(code), lang_name)}</code></pre></figure>')
+            if lang_name == "diagram" and given.strip() == "4-layers":
+                blocks.append(stack_4_layers_html(lang))
+            else:
+                default_label = output_label if lang_name in ("", "text") else LANGUAGE_NAMES.get(lang_name, lang_name.capitalize())
+                label = given.strip() or default_label
+                blocks.append(f'<figure class="code"><figcaption><span>{html.escape(label)}</span>'
+                              f'<button class="copy" type="button" {copy_attrs} hidden>{html.escape(copy_label)}</button></figcaption>'
+                              f'<pre><code>{highlight(chr(10).join(code), lang_name)}</code></pre></figure>')
+        elif re.match(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$', line):
+            flush()
+            m_img = re.match(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$', line)
+            blocks.append(media_html(m_img.group(1), m_img.group(2), m_img.group(3) or ""))
         elif line.startswith("|"):
             flush()
             rows = []
@@ -491,6 +708,7 @@ def post_page(p, others, lang, d, available_codes):
     url = locales.page_url(lang, rel_path)
     # Reuse existing English OG image for all locales (avoids missing CJK glyphs and preserves PNGs).
     image = f"{SITE}/blog/og/{p['slug']}.png" if (ROOT / "blog" / "og" / f"{p['slug']}.png").exists() else f"{SITE}/screens/og.jpg"
+    plain_words = len(re.findall(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]|[A-Za-z0-9_'-]+", p.get("_raw_body", "")))
     ld = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
@@ -498,25 +716,40 @@ def post_page(p, others, lang, d, available_codes):
         "headline": p["title"],
         "description": p["description"],
         "datePublished": p["day"].isoformat(),
+        "dateModified": p.get("updated") or p["day"].isoformat(),
+        "wordCount": plain_words,
         "url": url,
         "image": image,
         "mainEntityOfPage": url,
         "author": {"@type": "Organization", "name": "Yardlet", "url": SITE + "/"},
-        "publisher": {"@type": "Organization", "name": "Yardlet", "url": SITE + "/"},
+        "publisher": {
+            "@type": "Organization",
+            "name": "Yardlet",
+            "url": SITE + "/",
+            "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/icon-256.png"},
+        },
     }
-    if p.get("updated"):
-        ld["dateModified"] = p["updated"]
+    if p.get("keywords"):
+        ld["keywords"] = p["keywords"]
+    og_loc = OG_LOCALE.get(lang, "en_US")
+    og_alt_locales = "".join(
+        f'<meta property="og:locale:alternate" content="{OG_LOCALE[c]}">\n'
+        for c in available_codes if c != lang and c in OG_LOCALE
+    )
+    img_alt = html.escape(p["title"], quote=True)
     head = (
         f'<meta property="og:type" content="article">\n<meta property="og:site_name" content="Yardlet">\n'
+        f'<meta property="og:locale" content="{og_loc}">\n{og_alt_locales}'
         f'<meta property="og:url" content="{url}">\n<meta property="og:title" content="{html.escape(p["title"], quote=True)}">\n'
         f'<meta property="og:description" content="{html.escape(p["description"], quote=True)}">\n'
         f'<meta property="og:image" content="{image}">\n<meta property="og:image:width" content="1200">\n'
-        f'<meta property="og:image:height" content="630">\n<meta property="article:published_time" content="{p["day"].isoformat()}">\n'
+        f'<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="{img_alt}">\n'
+        f'<meta property="article:published_time" content="{p["day"].isoformat()}">\n'
         + (f'<meta property="article:modified_time" content="{p["updated"]}">\n' if p.get("updated") else "")
         + f'<meta name="twitter:card" content="summary_large_image">\n'
         f'<meta name="twitter:title" content="{html.escape(p["title"], quote=True)}">\n'
         f'<meta name="twitter:description" content="{html.escape(p["description"], quote=True)}">\n'
-        f'<meta name="twitter:image" content="{image}">\n'
+        f'<meta name="twitter:image" content="{image}">\n<meta name="twitter:image:alt" content="{img_alt}">\n'
         f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
     )
     i = others.index(p)

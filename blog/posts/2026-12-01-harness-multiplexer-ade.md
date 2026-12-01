@@ -2,14 +2,17 @@
 title: What Does "Harness" Mean? The 4 Layers of a Coding Agent Stack
 slug: harness-multiplexer-ade
 date: 2026-12-01
+keywords: "coding agent harness, what is an AI harness, harness engineering, agentic development environment, ADE, coding agent multiplexer, MCP, ACP, AGENTS.md, Claude Code, Codex, OpenCode, Yardlet"
 description: People use "harness", "multiplexer", "orchestrator", and "ADE" for different parts of the same setup. Splitting the coding agent stack into four layers explains why the names collide, why Layer 3 workarounds expire, and what Layer 4 should actually do.
 ---
 
 On November 30, Theo Browne [posted](https://x.com/theo/status/2127339634900578580), "I give up. You can call T3 Code a harness." That single line sums up how messy the vocabulary around coding agents has become. A CLI runtime is called a harness. A bundle of skills, hooks, and prompt rules is called a harness. A desktop app that runs Claude Code and Codex side by side is called "a harness for your harnesses", an orchestrator, an agent multiplexer, a control surface, a workbench, or an ADE (Agentic Development Environment).
 
+![Theo Browne X post: "I give up. You can call T3 Code a harness."](/blog/assets/theo-harness-tweet.png)
+
 One word keeps getting stretched because there are actually **four different layers** in a modern coding agent setup, and in practice those layers frequently reach into each other.
 
-```text
+```diagram 4-layers
 Layer 4  Outer Workspace   PTY multiplexers, protocol workbenches, session bridges
          -- ACP (emerging Layer 2 <-> Layer 4 protocol) --
 Layer 3  Sub-Harness       Version patches, taste rules, workflow plugins, domain context & hooks

@@ -2,14 +2,17 @@
 title: "「Harness」到底是什麼？拆解編碼代理技術堆疊的四個層級"
 slug: harness-multiplexer-ade
 date: 2026-12-01
+keywords: "程式設計代理 harness, AI harness 是什麼, 智能體開發環境, ADE, 多工器, MCP, ACP, AGENTS.md, Claude Code, Codex, OpenCode, Yardlet"
 description: "大家把 harness、multiplexer、orchestrator 和 ADE 用在同一套架構的不同位置。將編碼代理堆疊拆成四個層級，能看清為什麼名詞不斷撞車、為什麼第 3 層的權宜之計會過期，以及第 4 層真正該做什麼。"
 ---
 
 11 月 30 日，Theo Browne [發文說](https://x.com/theo/status/2127339634900578580)：「我放棄了，你想把 T3 Code 叫成 harness 就叫吧。」這一句話道盡了編碼代理周邊的名詞已經有多混亂。CLI 執行環境叫 harness；一組 skills、hooks 和提示詞規則叫 harness；一款把 Claude Code 和 Codex 並排跑起來的桌面應用程式，被叫成「harness 的 harness」、orchestrator、agent multiplexer、control surface、workbench，或是 ADE（Agentic Development Environment）。
 
+![Theo Browne 的 X 貼文：「I give up. You can call T3 Code a harness.」](/blog/assets/theo-harness-tweet.png)
+
 同一個詞不斷被拉長套用，是因為現代編碼代理的配置其實包含**四個不同的層級**，而在實務上，這些層級又常常互相跨界。
 
-```text
+```diagram 4-layers
 Layer 4  Outer Workspace   PTY multiplexers, protocol workbenches, session bridges
          -- ACP (emerging Layer 2 <-> Layer 4 protocol) --
 Layer 3  Sub-Harness       Version patches, taste rules, workflow plugins, domain context & hooks

@@ -2,14 +2,17 @@
 title: "\"하네스\"란 무엇인가? 코딩 에이전트 스택의 4개 계층"
 slug: harness-multiplexer-ade
 date: 2026-12-01
+keywords: "코딩 에이전트 하네스, 하네스란, 하네스 엔지니어링, 에이전트 개발 환경, ADE, 코딩 에이전트 멀티플렉서, MCP, ACP, AGENTS.md, Claude Code, Codex, OpenCode, Yardlet"
 description: "사람들은 같은 작업 환경의 서로 다른 부분을 가리키며 \"하네스\", \"멀티플렉서\", \"오케스트레이터\", \"ADE\"라고 부른다. 코딩 에이전트 스택을 네 계층으로 나누어 보면 왜 용어가 충돌하는지, Layer 3 우회책이 왜 금방 수명을 다하는지, 그리고 Layer 4가 실제로 맡아야 할 역할이 무엇인지 선명해진다."
 ---
 
 11월 30일, Theo Browne이 [올린 글](https://x.com/theo/status/2127339634900578580)은 이랬다. "포기했다. T3 Code도 하네스라고 불러도 된다." 코딩 에이전트 주변 용어가 얼마나 뒤섞여 있는지를 한 줄로 보여 주는 말이다. CLI 런타임도 하네스라고 부른다. 스킬, 훅, 프롬프트 규칙 묶음도 하네스라고 부른다. Claude Code와 Codex를 나란히 실행하는 데스크톱 앱은 "하네스를 위한 하네스", 오케스트레이터, 에이전트 멀티플렉서, 컨트롤 서피스, 워크벤치, 또는 ADE(Agentic Development Environment)라고 불린다.
 
+![Theo Browne의 X 포스트: "I give up. You can call T3 Code a harness."](/blog/assets/theo-harness-tweet.png)
+
 단어 하나가 이렇게까지 늘어나는 이유는 현대 코딩 에이전트 환경에 실제로 **네 개의 서로 다른 계층**이 존재하고, 현실에서는 이 계층들이 서로의 영역을 자주 넘나들기 때문이다.
 
-```text
+```diagram 4-layers
 Layer 4  Outer Workspace   PTY multiplexers, protocol workbenches, session bridges
          -- ACP (emerging Layer 2 <-> Layer 4 protocol) --
 Layer 3  Sub-Harness       Version patches, taste rules, workflow plugins, domain context & hooks

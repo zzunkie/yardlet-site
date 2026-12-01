@@ -2,14 +2,17 @@
 title: "「Harness」とは何か？コーディングエージェントスタックの4層構造"
 slug: harness-multiplexer-ade
 date: 2026-12-01
+keywords: "コーディングエージェント ハーネス, AI ハーネスとは, エージェント開発環境, ADE, マルチプレクサ, MCP, ACP, AGENTS.md, Claude Code, Codex, OpenCode, Yardlet"
 description: "「harness」「multiplexer」「orchestrator」「ADE」という言葉が、同じ構成の別々の部分を指して飛び交っている。コーディングエージェントのスタックを4層に分けて整理すると、呼び名が衝突する理由、Layer 3の回避策がすぐ腐る理由、そしてLayer 4が本来担うべき役割が見えてくる。"
 ---
 
 11月30日、Theo Browne氏がこう[投稿した](https://x.com/theo/status/2127339634900578580)。「もう諦めた。T3 Codeもharnessと呼んでいいよ」。この一言が、コーディングエージェント周りの用語がいかに混乱しているかを象徴している。CLIランタイムもharnessと呼ばれる。スキル・フック・プロンプトルールの束もharnessと呼ばれる。Claude CodeとCodexを並べて動かすデスクトップアプリは「harnessのためのharness」、orchestrator、agent multiplexer、control surface、workbench、あるいはADE（Agentic Development Environment）と呼ばれる。
 
+![Theo Browne の X 投稿: "I give up. You can call T3 Code a harness."](/blog/assets/theo-harness-tweet.png)
+
 1つの言葉がここまで引き伸ばされているのは、現代のコーディングエージェント構成には実際には**4つの異なる層**があり、しかも実運用では互いの境界をしょっちゅう跨いでいるからだ。
 
-```text
+```diagram 4-layers
 Layer 4  Outer Workspace   PTY multiplexers, protocol workbenches, session bridges
          -- ACP (emerging Layer 2 <-> Layer 4 protocol) --
 Layer 3  Sub-Harness       Version patches, taste rules, workflow plugins, domain context & hooks
