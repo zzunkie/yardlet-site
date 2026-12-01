@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Was bedeutet „Harness“? Die 4 Schichten eines Coding-Agent-Stacks · Yardlet-Blog</title>
+<meta name="description" content="Begriffe wie „Harness“, „Multiplexer“, „Orchestrator“ und „ADE“ meinen oft verschiedene Teile desselben Setups. Teilt man den Coding-Agent-Stack in vier Schichten, wird klar, warum sich die Wörter beißen, warum Workarounds in Schicht 3 veralten und was Schicht 4 eigentlich tun sollte.">
+<link rel="canonical" href="https://yardlet.app/de/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/harness-multiplexer-ade.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet-Blog" href="https://yardlet.app/de/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/de/blog/harness-multiplexer-ade.html">
+<meta property="og:title" content="Was bedeutet „Harness“? Die 4 Schichten eines Coding-Agent-Stacks">
+<meta property="og:description" content="Begriffe wie „Harness“, „Multiplexer“, „Orchestrator“ und „ADE“ meinen oft verschiedene Teile desselben Setups. Teilt man den Coding-Agent-Stack in vier Schichten, wird klar, warum sich die Wörter beißen, warum Workarounds in Schicht 3 veralten und was Schicht 4 eigentlich tun sollte.">
+<meta property="og:image" content="https://yardlet.app/blog/og/harness-multiplexer-ade.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-01">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Was bedeutet „Harness“? Die 4 Schichten eines Coding-Agent-Stacks">
+<meta name="twitter:description" content="Begriffe wie „Harness“, „Multiplexer“, „Orchestrator“ und „ADE“ meinen oft verschiedene Teile desselben Setups. Teilt man den Coding-Agent-Stack in vier Schichten, wird klar, warum sich die Wörter beißen, warum Workarounds in Schicht 3 veralten und was Schicht 4 eigentlich tun sollte.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/harness-multiplexer-ade.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "de", "headline": "Was bedeutet „Harness“? Die 4 Schichten eines Coding-Agent-Stacks", "description": "Begriffe wie „Harness“, „Multiplexer“, „Orchestrator“ und „ADE“ meinen oft verschiedene Teile desselben Setups. Teilt man den Coding-Agent-Stack in vier Schichten, wird klar, warum sich die Wörter beißen, warum Workarounds in Schicht 3 veralten und was Schicht 4 eigentlich tun sollte.", "datePublished": "2026-12-01", "url": "https://yardlet.app/de/blog/harness-multiplexer-ade.html", "image": "https://yardlet.app/blog/og/harness-multiplexer-ade.png", "mainEntityOfPage": "https://yardlet.app/de/blog/harness-multiplexer-ade.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Abschnitte">
+      <div class="side-inner">
+        <a class="brand" href="/de/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Abschnitte der Startseite">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/de/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Was Yardlet ist</a></li>
+            <li><a class="task" href="/de/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Limits pro Konto</a></li>
+            <li><a class="task" href="/de/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agents im Zusammenspiel</a></li>
+            <li><a class="task" href="/de/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Alle Agents, ein Interface</a></li>
+            <li><a class="task" href="/de/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Freigaben im Wortlaut</a></li>
+            <li><a class="task" href="/de/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Prüfen, dann mergen</a></li>
+            <li><a class="task" href="/de/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>Browser für Agents</a></li>
+            <li><a class="task" href="/de/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Konnektoren für alle Agents</a></li>
+            <li><a class="task" href="/de/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>Vom Smartphone</a></li>
+            <li><a class="task" href="/de/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Sicher ausprobieren</a></li>
+            <li><a class="task" href="/de/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Installieren</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Dokumente">
+          <p class="group">Dokumente</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Datenschutz</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Nutzungsbedingungen</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Änderungsprotokoll</a></li>
+            <li><a class="task" href="/de/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Kostenlos &amp; Open Source, MIT-Lizenz</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/de/#what">Was Yardlet ist</a></li>
+            <li><a href="/de/#accounts">Limits pro Konto</a></li>
+            <li><a href="/de/#together">Agents im Zusammenspiel</a></li>
+            <li><a href="/de/#agents">Alle Agents, ein Interface</a></li>
+            <li><a href="/de/#approvals">Freigaben im Wortlaut</a></li>
+            <li><a href="/de/#review">Prüfen, dann mergen</a></li>
+            <li><a href="/de/#browser">Browser für Agents</a></li>
+            <li><a href="/de/#connectors">Konnektoren für alle Agents</a></li>
+            <li><a href="/de/#phone">Vom Smartphone</a></li>
+            <li><a href="/de/#trust">Sicher ausprobieren</a></li>
+            <li><a href="/de/#install">Installieren</a></li>
+            <li class="sep"><a href="/privacy.html">Datenschutz</a></li>
+            <li><a href="/terms.html">Nutzungsbedingungen</a></li>
+            <li><a href="/changelog.html">Änderungsprotokoll</a></li>
+            <li><a href="/de/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Quellcode auf GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Website">
+          <details class="lang-switch">
+            <summary aria-label="Sprache: Deutsch" title="Sprache"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">DE</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/harness-multiplexer-ade.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/harness-multiplexer-ade.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/harness-multiplexer-ade.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/harness-multiplexer-ade.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/harness-multiplexer-ade.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/harness-multiplexer-ade.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/harness-multiplexer-ade.html" hreflang="de" lang="de" aria-current="page">Deutsch</a></li>
+              <li><a href="/fr/blog/harness-multiplexer-ade.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/harness-multiplexer-ade.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/de/">Startseite</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Download</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">Engineering</span><span><time datetime="2026-12-01">1. Dezember 2026</time></span><span>8 Min. Lesezeit</span></p>
+<h1>Was bedeutet „Harness“? Die 4 Schichten eines Coding-Agent-Stacks</h1>
+<p class="dek">Begriffe wie „Harness“, „Multiplexer“, „Orchestrator“ und „ADE“ meinen oft verschiedene Teile desselben Setups. Teilt man den Coding-Agent-Stack in vier Schichten, wird klar, warum sich die Wörter beißen, warum Workarounds in Schicht 3 veralten und was Schicht 4 eigentlich tun sollte.</p>
+</header>
+<div class="post-body">
+<p>Am 30. November <a href="https://x.com/theo/status/2127339634900578580">schrieb</a> Theo Browne: „I give up. You can call T3 Code a harness.“ Dieser eine Satz fasst zusammen, wie unübersichtlich das Vokabular rund um Coding-Agents geworden ist. Eine CLI-Laufzeit heißt Harness. Ein Paket aus Skills, Hooks und Prompt-Regeln heißt Harness. Eine Desktop-App, die Claude Code und Codex nebeneinander ausführt, heißt „Harness für deine Harnesses“, Orchestrator, Agent-Multiplexer, Control Surface, Workbench oder ADE (Agentic Development Environment).</p>
+<p>Ein einziges Wort wird ständig überdehnt, weil ein modernes Coding-Agent-Setup in Wahrheit aus <strong>vier verschiedenen Schichten</strong> besteht – und diese Schichten in der Praxis regelmäßig ineinander übergreifen.</p>
+<figure class="code"><figcaption><span>Ausgabe</span><button class="copy" type="button" data-label-copy="Kopieren" data-label-copied="Kopiert" data-label-fallback="Auswählen und kopieren" hidden>Kopieren</button></figcaption><pre><code>Layer 4  Outer Workspace   PTY multiplexers, protocol workbenches, session bridges
+         -- ACP (emerging Layer 2 &lt;-&gt; Layer 4 protocol) --
+Layer 3  Sub-Harness       Version patches, taste rules, workflow plugins, domain context &amp; hooks
+         -- AGENTS.md / SKILL.md (emerging shared file conventions) --
+Layer 2  Core Harness      Provider-shipped CLIs (Claude Code, Codex) / independent CLIs (OpenCode, Pi)
+Layer 1  Model             Frontier and open-weight LLMs
+
+Cross-cutting tool standard: MCP (connects external tools across Layers 2, 3, and 4)</code></pre></figure>
+<h2 id="die-4-schichten-im-berblick"><a class="anchor" href="#die-4-schichten-im-berblick" aria-hidden="true">#</a>Die 4 Schichten im Überblick</h2>
+<div class="table" role="region" aria-label="Tabelle" tabindex="0"><table><thead><tr><th>Schicht</th><th>Wofür sie zuständig ist</th><th>Beispiele</th></tr></thead><tbody><tr><td><strong>Schicht 1: Modell</strong></td><td>Gewichte, Reasoning, reine Token-Generierung</td><td>Claude, GPT, Gemini, Open-Weight-Modelle</td></tr><tr><td><strong>Schicht 2: Core Harness</strong></td><td>Der Agent-Loop: Tool-Ausführung, Dateibearbeitung, Shell-Befehle, Kontext-Komprimierung, Berechtigungsabfragen, Sitzungsverlauf</td><td>Vom Anbieter geliefert: Claude Code, Codex, Antigravity CLI, Kimi Code, Grok Build. Unabhängig: OpenCode, Pi, Hermes Agent</td></tr><tr><td><strong>Schicht 3: Sub-Harness (Workflow-Overlay)</strong></td><td>Alles, was auf einem Core Harness aufsetzt, ohne sein Binary zu ersetzen: Regeln, Skills, Hooks, Domänenkontext und Orchestrierungs-Workflows</td><td><code>AGENTS.md</code>, <code>CLAUDE.md</code>, Skill-Pakete, Hooks, <code>superpowers</code>, <code>oh-my-claudecode</code>, <code>oh-my-opencode</code>, <code>gstack</code></td></tr><tr><td><strong>Schicht 4: Äußere Arbeitsumgebung</strong></td><td>Mehrere Sitzungen, Konten, Diffs, Browser, gemeinsame MCP-Konnektoren oder mobile Geräte um die Schichten 1 bis 3 herum organisieren</td><td>PTY-Multiplexer (<code>tmux</code>, <code>cmux</code>), protokollgebundene Workbenches (<code>Yardlet</code>, <code>T3 Code</code>), Remote-/Team-Session-Bridges</td></tr></tbody></table></div>
+<h2 id="schicht-1-und-schicht-2-modelle-und-core-harnesses"><a class="anchor" href="#schicht-1-und-schicht-2-modelle-und-core-harnesses" aria-hidden="true">#</a>Schicht 1 und Schicht 2: Modelle und Core Harnesses</h2>
+<p>Ein <strong>Core Harness</strong> ist die eigentliche Agent-Architektur: die Laufzeitumgebung, die aus einem Sprachmodell einen Coding-Agent macht, indem sie die Schleife ausführt, Tools aufruft, Kontext komprimiert, Berechtigungen durchsetzt und Sitzungen auf der Festplatte speichert.</p>
+<p>Core Harnesses teilen sich bereits in zwei klare Muster:</p>
+<ul>
+<li><strong>Vom Anbieter gelieferte Harnesses</strong>, bei denen ein Labor Modell und Laufzeit gemeinsam ausliefert (Claude Code, Codex, Antigravity CLI, Kimi Code, Grok Build). Prompt-Caching, Komprimierung und Änderungen beim Laden von Tools, die genau auf die eigenen Modelle zugeschnitten sind, erscheinen hier meist zuerst.</li>
+<li><strong>Unabhängige Harnesses</strong>, die Modelle über APIs oder bestehende Logins ansprechen und den Harness-Loop von Grund auf selbst bauen (OpenCode, Pi, Hermes Agent). Entwickler greifen zu ihnen, wenn sie Modelle frei wechseln, den Loop-Code direkt lesen oder die Laufzeit anpassen wollen.</li>
+</ul>
+<p>Beide gehören in Schicht 2, weil beide die Modellschleife besitzen.</p>
+<p>Aktuelle Benchmarks machen außerdem deutlich, dass es keinen universell „besten“ Harness über alle Frontier-Modelle hinweg gibt. Im <a href="https://arxiv.org/abs/2611.37957">MultiVerse-Benchmark</a> von Google DeepMind (12 Modelle über 35 simulierte Dienste und 809 Tools unter einer schlichten Basis-Schleife und vier Endnutzer-Harnesses: OpenCode, OpenClaw, OpenHands und Hermes) schnitt kein Harness durchgängig am besten ab. Im Schnitt lagen die Endnutzer-Harnesses fast gleichauf mit einer einfachen Modell-und-Tool-Schleife – obwohl sie bei einzelnen Modell-Szenario-Paaren deutliche Gewinne und bei anderen deutliche Verluste brachten. Starke Modelle hängen nicht an einem magischen Harness, und ein Harness, der einem Modell hilft, kann einem anderen schaden.</p>
+<h2 id="schicht-3-der-sub-harness-und-warum-hier-vier-sehr-verschiedene-dinge-vermischt-werden"><a class="anchor" href="#schicht-3-der-sub-harness-und-warum-hier-vier-sehr-verschiedene-dinge-vermischt-werden" aria-hidden="true">#</a>Schicht 3: Der Sub-Harness (und warum hier vier sehr verschiedene Dinge vermischt werden)</h2>
+<p>Schicht 3 ist die vollste und schnelllebigste Schicht im gesamten Stack. Kaum jemand trainiert ein Modell in Schicht 1, und nur relativ wenige Teams pflegen eine CLI-Laufzeit in Schicht 2. Schicht 3 besteht dagegen meist aus schlichtem Markdown, Skripten und Hooks – jede Woche veröffentlichen Entwickler auf GitHub neue Skill-Pakete, Review-Schleifen und Multi-Agent-Setups und nennen sie „mein Harness“.</p>
+<p>Wenn heute von „Harness Engineering“ die Rede ist, ist fast immer Schicht 3 gemeint. Doch wer Schicht 3 nach Dateityp sortiert, verdeckt das Wesentliche. Viel hilfreicher ist es, Schicht 3 danach zu gliedern, <strong>welches Problem sie löst und wie lange sie hält</strong>:</p>
+<div class="table" role="region" aria-label="Tabelle" tabindex="0"><table><thead><tr><th>Typ in Schicht 3</th><th>Welches Problem er löst</th><th>Beispiele</th><th>Haltbarkeit</th></tr></thead><tbody><tr><td><strong>1. Modell- oder CLI-Versions-Workarounds</strong></td><td>Flickt Eigenheiten, Bugs oder fehlende Funktionen einer bestimmten Modellgeneration oder CLI-Version</td><td>Hooks, die ein Modell am vorzeitigen Abbrechen hindern, Drittanbieter-Shims für Speicher oder Tool-Suche älterer CLIs, CLI-spezifische Prompt-Workarounds</td><td><strong>Am kürzesten.</strong> Läuft oft beim nächsten Modell- oder CLI-Update ab und kann neueren Modellen aktiv schaden</td></tr><tr><td><strong>2. Gegensteuerung bei Standard-Stil und Geschmack</strong></td><td>Wirkt generischen LLM-Gewohnheiten entgegen, die auch bei klügeren Modellen bleiben</td><td>Schreibstil- und Anti-Klischee-Skills, UI-Designregeln, Code-Style- und Teststandards</td><td><strong>Lang.</strong> Auch stärkere Modelle fallen auf einen Durchschnittsstil zurück; eigener Geschmack muss explizit bleiben</td></tr><tr><td><strong>3. Komplexe Workflows und Orchestrierung</strong></td><td>Zerlegt mehrstufige Arbeit in Spezifikationen, Pläne, Tests, unabhängige Reviews und Rollenübergaben</td><td><code>superpowers</code>, <code>gstack</code>, <code>oh-my-claudecode</code>, <code>oh-my-opencode</code>, eigene Koordinator-Worker-Pipelines</td><td><strong>Mittel bis lang, wandelbare Form.</strong> Generische Schleifen wandern nach Schicht 2 ab; teamspezifische Review-Gates bleiben</td></tr><tr><td><strong>4. Domänenkontext und harte Leitplanken</strong></td><td>Liefert lokale Fakten, Repo-Regeln und Sicherheitsgrenzen, die kein Modellgewicht je enthalten kann</td><td>Repo-<code>AGENTS.md</code>, Unternehmenskontext, Deploy-Checklisten, deterministische Hooks gegen destruktive Befehle</td><td><strong>Dauerhaft.</strong> Kein künftiges Modell kennt ohne sie deine private Codebasis, Personen oder Deploy-Grenzen</td></tr></tbody></table></div>
+<p>Ein großer Teil der Unruhe in Schicht 3 entsteht dadurch, dass alle vier Typen im selben Ordner landen. Schlichte Anweisungsdateien wandern recht problemlos zwischen Claude Code, Codex und OpenCode hin und her. Versionsspezifische Workarounds, Hook-Formate und Plugin-APIs hängen dagegen eng an einem bestimmten Core Harness und verrotten rasch, sobald sich Schicht 1 oder Schicht 2 weiterbewegt.</p>
+<h2 id="schicht-4-die-u-ere-arbeitsumgebung"><a class="anchor" href="#schicht-4-die-u-ere-arbeitsumgebung" aria-hidden="true">#</a>Schicht 4: Die äußere Arbeitsumgebung</h2>
+<p>Sobald du mehrere Sitzungen über verschiedene Repositories oder Konten hinweg betreibst, brauchst du eine äußere Schicht, um sie zu ordnen. Schicht 4 selbst hat sich bereits in mindestens drei Formen aufgespalten:</p>
+<ul>
+<li><strong>PTY-Multiplexer</strong> (<code>tmux</code>, Ghostty-Splits, agentenorientierte Terminals wie <code>cmux</code>). Jeder Harness läuft in einem Terminal-Pane, und das äußere Werkzeug beobachtet die Ausgabe oder OSC-Escape-Sequenzen auf Wartezustände. Du bekommst null Adapter-Verzögerung und die native TUI jeder CLI – zum Preis, dass du nur Terminaltext statt typisierter Ereignisse hast.</li>
+<li><strong>Protokollgebundene Workbenches</strong> (Desktop-Apps, die über strukturierte CLI-Protokolle andocken). Statt ein PTY auszulesen, spricht die App das Maschinenprotokoll jedes Harness. Beim Bau von <a href="https://github.com/zzunkie/yardlet">Yardlet</a> haben wir 10 eingebaute Harnesses über 6 Transportprotokolle angebunden: <code>codex app-server --stdio</code> (Codex), <code>stream-json</code> (Claude Code, Cursor Agent), ACP (OpenCode, Antigravity CLI, Kimi Code, Grok Build, Hermes Agent), MSP (Muse Code) und RPC (Pi). Strukturierte Ereignisse ermöglichen native Freigabekarten, Smartphone-Freigaben, kontoübergreifendes Quota-Routing und gemeinsame Panels – zum Preis, dass Adapter mit den Upstream-CLIs mitgepflegt werden müssen.</li>
+<li><strong>Session-Bridges und Remote-Oberflächen</strong>, die laufende CLI-Sitzungen auf ein Smartphone, in den Browser oder in einen Team-Chat bringen, statt eine vollständige Desktop-IDE zu sein.</li>
+</ul>
+<h2 id="protokolle-die-zwischen-den-schichten-entstehen"><a class="anchor" href="#protokolle-die-zwischen-den-schichten-entstehen" aria-hidden="true">#</a>Protokolle, die zwischen den Schichten entstehen</h2>
+<p>Dass sich diese Grenzen heute leichter benennen lassen, liegt auch daran, dass mehrere Bausteine aus einzelnen Harnesses herauswachsen und zu gemeinsamen Protokollen oder Konventionen zwischen den Schichten werden:</p>
+<ul>
+<li><strong>MCP (Model Context Protocol)</strong> liegt quer über den Schichten 2, 3 und 4. Ähnlich wie LSP bei Editoren gehört es zu keinem einzelnen Harness mehr. Laufzeiten in Schicht 2 sprechen es nativ, Workflows in Schicht 3 rufen seine Tools auf, und Workspaces in Schicht 4 können gemeinsame MCP-Server an jede CLI anhängen.</li>
+<li><strong>ACP (Agent Client Protocol)</strong> zielt auf die Grenze zwischen Schicht 2 und Schicht 4. Fünf der zehn Harnesses, die wir in Yardlet angebunden haben (OpenCode, Antigravity CLI, Kimi Code, Grok Build und Hermes Agent), sprechen bereits ACP, während andere noch eigene Transporte nutzen (<code>app-server</code>, <code>stream-json</code>, MSP, RPC). Mit reiferem ACP sinkt der Adapter-Aufwand, um in Schicht 4 mehrere Harnesses zu unterstützen.</li>
+<li>**<code>AGENTS.md</code> und <code>SKILL.md</code>** sind keine Drahtprotokolle, erfüllen aber innerhalb von Schicht 3 eine ähnliche Rolle: Repo-Anweisungen und wiederverwendbare Skills lassen sich zwischen CLIs mitnehmen, ohne für jede neu geschrieben zu werden.</li>
+</ul>
+<p>Je mehr sich diese schichtübergreifenden Standards setzen, desto leichter lässt sich jede einzelne Schicht austauschen, ohne den Rest anzutasten.</p>
+<h2 id="warum-die-schichten-in-der-praxis-verschwimmen-und-sich-st-ren"><a class="anchor" href="#warum-die-schichten-in-der-praxis-verschwimmen-und-sich-st-ren" aria-hidden="true">#</a>Warum die Schichten in der Praxis verschwimmen und sich stören</h2>
+<p>Auf dem Diagramm wirkt der Stack aufgeräumt, doch echte Werkzeuge überschreiten diese Grenzen ständig. Genau diese Überlappung hält das Vokabular unscharf.</p>
+<p><strong>Schicht 2 und Schicht 3 ziehen ständig aneinander.</strong> Muster, die als Plugins oder Prompt-Workarounds in Schicht 3 beginnen (Memory-Dateien, Skill-Laden, Subagent-Delegation, Tool-Suche, Lifecycle-Hooks), wandern regelmäßig als eingebaute CLI-Funktionen in Schicht 2. Gleichzeitig überschreiben schwere Plugins aus Schicht 3 mit Hooks und injizierten Anweisungen die Standardschleife von Schicht 2 – sodass ein kleines CLI-Update ein Setup in Schicht 3 über Nacht zerlegen kann.</p>
+<p><strong>Werkzeuge in Schicht 4 greifen oft tief in Schicht 2 und Schicht 3 hinein.</strong> Um Sitzungszustände zu verfolgen, Benachrichtigungen auszulösen oder eigene Vorstellungen in den Ablauf zu packen, schreiben viele äußere Arbeitsumgebungen Hooks in <code>~/.claude/settings.json</code>, legen globale Skill-Dateien im Konfigurationsordner eines Harness ab oder ändern gemeinsame MCP-Konfigurationsdateien. Sobald eine App aus Schicht 4 deine Dateien aus Schicht 2 und Schicht 3 verändert, verhält sie sich wie ein Sub-Harness, kollidiert mit deinen eigenen Regeln und hinterlässt Rückstände, wenn du ein anderes Werkzeug ausprobierst.</p>
+<h2 id="wof-r-schicht-4-eigentlich-da-ist-und-wie-das-yardlet-gepr-gt-hat"><a class="anchor" href="#wof-r-schicht-4-eigentlich-da-ist-und-wie-das-yardlet-gepr-gt-hat" aria-hidden="true">#</a>Wofür Schicht 4 eigentlich da ist (und wie das Yardlet geprägt hat)</h2>
+<p>In meiner eigenen privaten wie geschäftlichen Arbeit tausche ich Schicht 2 und Schicht 3 ständig aus und experimentiere damit. Verschiedene Aufgaben verlangen verschiedene Modelle und Harnesses, alte Versions-Workarounds fliegen raus, und Repo-Regeln entwickeln sich jede Woche weiter.</p>
+<p>Weil die Schichten 1, 2 und 3 ständig in Bewegung bleiben, sollte Schicht 4 meiner Meinung nach niemanden in eine schwere, stark meinungsgeprägte ADE einsperren. Die Arbeitsweisen oberhalb von Schicht 2 gehen ohnehin weit auseinander: Manche Entwickler sind in <code>tmux</code> rundum zufrieden, andere bevorzugen ein paar kleine Einzelwerkzeuge, und weil Coding-Agents persönliche Software günstig machen, bauen sich viele ihr eigenes äußeres Setup.</p>
+<p>Worauf es in Schicht 4 wirklich ankommt, ist eine <strong>leichte, unaufdringliche Schicht, die dich die Schichten 1, 2 und 3 frei wechseln lässt und dir im Alltag echten Komfort drumherum bietet</strong>. Praktisch heißt das: flüchtige, prozessbezogene Konfiguration und MCP-Server beim Start übergeben (<code>--mcp-config</code>, Thread-<code>config</code>, ACP-<code>mcpServers</code>), niemals in <code>~/.claude</code> oder <code>~/.codex</code> schreiben und Komfortfunktionen (strukturierte Freigabekarten, Quota-Routing über mehrere Konten, gemeinsame Diff-/Browser-/Simulator-Panels, mobiler Fernzugriff) sauber außerhalb der eigenen Dateien jeder CLI halten. Wenn dir nächsten Monat ein Terminal-Multiplexer oder ein anderes Werkzeug besser passt, sollten beim Entfernen von Schicht 4 deine Laufzeiten aus Schicht 2 und deine Regeln aus Schicht 3 völlig unberührt bleiben.</p>
+<p>Genau dieses Prinzip hat <a href="https://github.com/zzunkie/yardlet">Yardlet</a> geprägt – die quelloffene Workbench in Swift und AppKit, die ich für meine eigene tägliche Arbeit unter macOS gebaut habe (MIT-lizenziert, Überblick auf <a href="https://yardlet.app">yardlet.app</a>). Ich gehe nicht davon aus, dass eine einzige ADE für alle passt. Ich habe sie so gebaut, dass sie leicht bleibt und den Schichten 1, 2 und 3 aus dem Weg geht – damit jeder, der Komfort auf Protokollebene möchte, ohne Adapter für sechs CLI-Transporte selbst zu schreiben, sofort loslegen und genauso sauber jederzeit wieder gehen kann.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/de/">Yardlet</a></strong> ist eine kostenlose, quelloffene native Mac-App, die die echten CLIs von Claude Code, Codex und anderen Coding-Agents parallel ausführt – jeweils mit eigenem Login und eigenem Verlauf.</p>
+<p class="links"><a class="btn btn-small" href="/de/#install">Für Mac laden</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Auf GitHub ansehen</a></p></div>
+</div>
+<nav class="post-nav" aria-label="Beiträge"><a href="./">← Alle Beiträge</a><a href="feed.xml">Feed</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Fußzeile">
+            <a href="/de/">Startseite</a>
+            <a href="/privacy.html">Datenschutz</a>
+            <a href="/terms.html">Nutzungsbedingungen</a>
+            <a href="/changelog.html">Änderungsprotokoll</a>
+            <a href="/de/blog/">Blog</a>
+            <a href="/support.html">Support</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet ist ein persönliches Open-Source-Projekt unter der MIT-Lizenz. Diese Website verwendet weder Cookies noch Analyse-Tools oder Drittanbieter-Anfragen.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

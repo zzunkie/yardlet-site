@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>我只跟一個工作階段對話，其餘都交給它去跑 · Yardlet 部落格</title>
+<meta name="description" content="Andrej Karpathy 寫到他現在只跟 Claude 對話，只有三件事自己動手。Yardlet 自己的開發好幾週來也是這樣運作的：一個由我對話的長駐工作階段、它啟動的子工作階段，以及少數仍由我點頭的環節。最後落到我身上的幾乎不是核准，大部分反而是閱讀。">
+<link rel="canonical" href="https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/one-session-runs-the-rest.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 部落格" href="https://yardlet.app/zh-Hant/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html">
+<meta property="og:title" content="我只跟一個工作階段對話，其餘都交給它去跑">
+<meta property="og:description" content="Andrej Karpathy 寫到他現在只跟 Claude 對話，只有三件事自己動手。Yardlet 自己的開發好幾週來也是這樣運作的：一個由我對話的長駐工作階段、它啟動的子工作階段，以及少數仍由我點頭的環節。最後落到我身上的幾乎不是核准，大部分反而是閱讀。">
+<meta property="og:image" content="https://yardlet.app/blog/og/one-session-runs-the-rest.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-05">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="我只跟一個工作階段對話，其餘都交給它去跑">
+<meta name="twitter:description" content="Andrej Karpathy 寫到他現在只跟 Claude 對話，只有三件事自己動手。Yardlet 自己的開發好幾週來也是這樣運作的：一個由我對話的長駐工作階段、它啟動的子工作階段，以及少數仍由我點頭的環節。最後落到我身上的幾乎不是核准，大部分反而是閱讀。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/one-session-runs-the-rest.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hant", "headline": "我只跟一個工作階段對話，其餘都交給它去跑", "description": "Andrej Karpathy 寫到他現在只跟 Claude 對話，只有三件事自己動手。Yardlet 自己的開發好幾週來也是這樣運作的：一個由我對話的長駐工作階段、它啟動的子工作階段，以及少數仍由我點頭的環節。最後落到我身上的幾乎不是核准，大部分反而是閱讀。", "datePublished": "2026-11-05", "url": "https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html", "image": "https://yardlet.app/blog/og/one-session-runs-the-rest.png", "mainEntityOfPage": "https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章節">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hant/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首頁章節">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hant/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>什麼是 Yardlet</a></li>
+            <li><a class="task" href="/zh-Hant/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>掌握各帳號額度</a></li>
+            <li><a class="task" href="/zh-Hant/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>讓代理協同作業</a></li>
+            <li><a class="task" href="/zh-Hant/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>各家代理，統一操作</a></li>
+            <li><a class="task" href="/zh-Hant/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原句傳遞你的核准</a></li>
+            <li><a class="task" href="/zh-Hant/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>審查後直接合併</a></li>
+            <li><a class="task" href="/zh-Hant/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理專用的瀏覽器</a></li>
+            <li><a class="task" href="/zh-Hant/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>所有代理共用的連結器</a></li>
+            <li><a class="task" href="/zh-Hant/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>用手機隨時掌握</a></li>
+            <li><a class="task" href="/zh-Hant/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>安心試用</a></li>
+            <li><a class="task" href="/zh-Hant/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安裝</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文件">
+          <p class="group">文件</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隱私權政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用條款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日誌</a></li>
+            <li><a class="task" href="/zh-Hant/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>部落格</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免費且開源，MIT 授權</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">部落格</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hant/#what">什麼是 Yardlet</a></li>
+            <li><a href="/zh-Hant/#accounts">掌握各帳號額度</a></li>
+            <li><a href="/zh-Hant/#together">讓代理協同作業</a></li>
+            <li><a href="/zh-Hant/#agents">各家代理，統一操作</a></li>
+            <li><a href="/zh-Hant/#approvals">原句傳遞你的核准</a></li>
+            <li><a href="/zh-Hant/#review">審查後直接合併</a></li>
+            <li><a href="/zh-Hant/#browser">代理專用的瀏覽器</a></li>
+            <li><a href="/zh-Hant/#connectors">所有代理共用的連結器</a></li>
+            <li><a href="/zh-Hant/#phone">用手機隨時掌握</a></li>
+            <li><a href="/zh-Hant/#trust">安心試用</a></li>
+            <li><a href="/zh-Hant/#install">安裝</a></li>
+            <li class="sep"><a href="/privacy.html">隱私權政策</a></li>
+            <li><a href="/terms.html">使用條款</a></li>
+            <li><a href="/changelog.html">更新日誌</a></li>
+            <li><a href="/zh-Hant/blog/">部落格</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 原始碼</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">部落格</span></p>
+        <nav class="bar-links" aria-label="網站導覽">
+          <details class="lang-switch">
+            <summary aria-label="語言: 繁體中文" title="語言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">繁體</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/one-session-runs-the-rest.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/one-session-runs-the-rest.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/one-session-runs-the-rest.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/one-session-runs-the-rest.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/one-session-runs-the-rest.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a></li>
+              <li><a href="/es/blog/one-session-runs-the-rest.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/one-session-runs-the-rest.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/one-session-runs-the-rest.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/one-session-runs-the-rest.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hant/">首頁</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下載</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-11-05">2026年11月5日</time></span><span>閱讀約 4 分鐘</span></p>
+<h1>我只跟一個工作階段對話，其餘都交給它去跑</h1>
+<p class="dek">Andrej Karpathy 寫到他現在只跟 Claude 對話，只有三件事自己動手。Yardlet 自己的開發好幾週來也是這樣運作的：一個由我對話的長駐工作階段、它啟動的子工作階段，以及少數仍由我點頭的環節。最後落到我身上的幾乎不是核准，大部分反而是閱讀。</p>
+</header>
+<div class="post-body">
+<p>我開發了 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>，這是一款免費、開源的 Mac 應用程式，可以在單一視窗中並行執行 Codex 與 Claude Code 等編碼代理。</p>
+<p>上週 Andrej Karpathy 花了一個早上<a href="https://karpathy.bearblog.dev/hacker-tube/">做出 HackerTube</a>，並順手記下他現在的工作方式：「我其實不再做任何類似傳統工程的事（讀寫程式碼、在終端機跑指令等等），我只跟 Claude 對話，讓它包辦一切。」整個專案裡他親手做的只有三件事：從 Google Cloud 畫面拿 API 金鑰、開一台 VPS、註冊網域名稱。讀起來非常熟悉。過去好幾週，我自己開發 Yardlet 本身就是這樣運作的，所以我讓一個工作階段比較這兩種做法，看看差別在哪裡。</p>
+<h2 id="只跟一個工作階段對話"><a class="anchor" href="#只跟一個工作階段對話" aria-hidden="true">#</a>只跟一個工作階段對話</h2>
+<p>我在 Yardlet 裡隨時都開著十個左右的任務。其中一個是從 10 月中旬一路跑至今的 Yardlet 專案協調工作階段（coordinating session）。我不會貼程式碼給它。我只跟它說像是「有多個帳號時，郵件清單一開始應該收合起來」或是「手機上的長指令核准問題有在修了嗎？」，它就會啟動子任務——每個都是獨立的工作階段、各有各的 worktree——審查它們交回來的結果、把 Pull Request 合併到 <code>main</code>、編譯簽署好的版本，並暫存到我的幾台 Mac 上等待更新。</p>
+<p>我自己的紀錄裡有兩個數字可以看出我有多依賴這個工作階段。10 月 16 日到 31 日間，我從手機傳了 128 則訊息到 Mac 上的任務。其中 45 則（35%）都送給了這個協調工作階段，第二忙碌的任務只有 13 則。這兩週內，我在手機上回答的核准請求是零，回答的問題也是零。</p>
+<p>昨晚就是很典型的一天。從我說「我裝好更新了」到「把完成的封存起來」之間，協調工作階段合併了一批 Pull Request、編譯並暫存了一個簽署版本，還把子任務回報的兩個缺陷派給新的子任務處理。那天回到我手上處理的事有：把這台 Mac 的 SSH 金鑰貼到一台 Windows 電腦上、確認螢幕上真的跳出了通知、核准一封測試郵件、安裝建置版本。Karpathy 的清單是 API 金鑰、伺服器與網域。兩份清單歸根究底都是必須用到我自己的雙手或帳號的事，穿插在代理工作期間完成。</p>
+<h2 id="差別在哪裡"><a class="anchor" href="#差別在哪裡" aria-hidden="true">#</a>差別在哪裡</h2>
+<p><strong>延續好幾週的工作階段。</strong> HackerTube 大約花了兩小時。我的協調工作階段從 10 月中旬扛著專案一路走到現在，撐住它的不是工作階段的記憶，而是放在程式碼旁邊的一份交接檔案（handoff file）：每天一個帶日期的章節，記下合併了什麼、哪台 Mac 暫存了哪個版本、哪些東西在等 CI、哪些在等我。重啟或壓縮上下文後都從這份檔案重新接續。要把工作階段維持這麼久，主要工作其實就是讓這份檔案保持最新。</p>
+<p><strong>幹活的都是獨立的工作階段。</strong> Karpathy 是用 Claude Code 的 Workflow 功能讓 Claude 展開多個 Sonnet 處理 Hacker News 留言，那些工作單元跑在啟動它們的工作階段內部。我的子任務則是完整的工作階段，有自己的 worktree 與對話紀錄。它們就跟其他任務一樣列在側邊欄裡，我隨時可以點開直接跟它對話，不必透過協調者。這樣要介入很方便，但多出來的閱讀負擔也正是從這裡來的。</p>
+<p><strong>我保留了幾個必須由我點頭的地方。</strong> 他把伺服器 IP 交給 Claude 讓它自行部署，這很適合沒有使用者帳號、改壞也不會影響別人的個人網站。我允許協調工作階段自行合併與編譯，但正式環境部署、公開發布、任何其他人會看到的內容，以及刪除資料，都必須等我明確點頭，因為這些地方一出錯就會影響到使用者或同事。10 月 28 日，有個代理問某句話適不適合放進網站和 README；我回了一句其實像是在自問的單行想法，結果它當成同意，直接部署了網站也合併了 README 變更。從那以後，代理只接受明確的同意或毫無歧義的指令。</p>
+<h2 id="還能放手到什麼程度"><a class="anchor" href="#還能放手到什麼程度" aria-hidden="true">#</a>還能放手到什麼程度</h2>
+<p>讀完他的筆記後，我真正想知道的是：我還能不能再多放一點手？於是我請一個工作階段統計目前還落在我身上的工作到底是什麼。</p>
+<p>並不是核准。我兩週沒在手機上按過核准，那天早上也沒有任何任務在等我點頭。而是閱讀。我的側邊欄裡有十一個未讀任務，其中七個是子任務。子任務在結束前本來就會向啟動它的工作階段回報，所以等我點開那個子任務時，它的結果早就送回協調者，也已經透過協調者的報告轉達給我了。我等於把同一份結果讀了兩次。</p>
+<p>原因出在 Yardlet 標記已讀的方式：只有當視窗顯示該任務時未讀標記才會清除，而另一個工作階段透過工具讀取它的結果並不會清除未讀。只要改成「協調者讀取子任務時就順手清除未讀」，我的側邊欄立刻就乾淨了。但我決定不這麼做。這樣會在毫無提示的情況下改變所有 Yardlet 使用者看到的狀態，而習慣直接點開子任務看結果的人可能會漏掉訊息。這只是我個人的工作習慣，別人未必喜歡，所以不該寫進應用程式裡。</p>
+<p>我改把這條規則寫進自己的指令檔：啟動子任務的工作階段，在該項工作已落地且沒有任何事項等待我處理時，主動將子任務封存，並在報告中寫明封存了哪些任務。需要時我還是能在封存區找到它們，而已完成的子任務不再佔據我的未讀清單。</p>
+<p>最後留下來的，就跟 Karpathy 描述的一樣：一個跟我對話的工作階段、一份只有我能做的小清單（穿插在代理工作空檔完成），以及在出錯會影響他人時由我親口同意。Yardlet 就是這些工作階段所在的視窗，而協調工作階段調度其他任務時用的，正是每個代理在 Yardlet 裡都拿得到的同一套任務工具。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hant/">Yardlet</a></strong> 是一款免費、開源的原生 Mac 應用程式，可並行執行真正的 Claude Code、Codex 與其他編碼代理 CLI，各自保留原有的登入狀態與對話紀錄。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hant/#install">下載 Mac 版</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">在 GitHub 檢視</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章導覽"><a href="./">← 所有文章</a><a href="codex-reviewed-claude-codes-patch.html">Codex 三度審查 Claude Code 的修補：抓出兩個真正的迴歸問題，也有一次誤判 →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="頁尾">
+            <a href="/zh-Hant/">首頁</a>
+            <a href="/privacy.html">隱私權政策</a>
+            <a href="/terms.html">使用條款</a>
+            <a href="/changelog.html">更新日誌</a>
+            <a href="/zh-Hant/blog/">部落格</a>
+            <a href="/support.html">支援</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是以 MIT 授權釋出的個人開源專案。本網站不使用任何 Cookie、分析追蹤工具或第三方請求。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

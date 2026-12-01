@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>98 % unserer Claude-Code-Tokens waren Cache-Reads – aber nur 52 % der Kosten · Yardlet-Blog</title>
+<meta name="description" content="Über 8 Tage Claude-Code-Transkripte auf meinem Mac machten Cache-Reads 98 % der Tokens aus, aber nur 52 % der API-Vergleichskosten – während Cache-Writes und Output bei 35 % und 13 % lagen.">
+<link rel="canonical" href="https://yardlet.app/de/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet-Blog" href="https://yardlet.app/de/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/de/blog/claude-code-tokens-cache-reads-cost.html">
+<meta property="og:title" content="98 % unserer Claude-Code-Tokens waren Cache-Reads – aber nur 52 % der Kosten">
+<meta property="og:description" content="Über 8 Tage Claude-Code-Transkripte auf meinem Mac machten Cache-Reads 98 % der Tokens aus, aber nur 52 % der API-Vergleichskosten – während Cache-Writes und Output bei 35 % und 13 % lagen.">
+<meta property="og:image" content="https://yardlet.app/blog/og/claude-code-tokens-cache-reads-cost.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-23">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="98 % unserer Claude-Code-Tokens waren Cache-Reads – aber nur 52 % der Kosten">
+<meta name="twitter:description" content="Über 8 Tage Claude-Code-Transkripte auf meinem Mac machten Cache-Reads 98 % der Tokens aus, aber nur 52 % der API-Vergleichskosten – während Cache-Writes und Output bei 35 % und 13 % lagen.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/claude-code-tokens-cache-reads-cost.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "de", "headline": "98 % unserer Claude-Code-Tokens waren Cache-Reads – aber nur 52 % der Kosten", "description": "Über 8 Tage Claude-Code-Transkripte auf meinem Mac machten Cache-Reads 98 % der Tokens aus, aber nur 52 % der API-Vergleichskosten – während Cache-Writes und Output bei 35 % und 13 % lagen.", "datePublished": "2026-11-23", "url": "https://yardlet.app/de/blog/claude-code-tokens-cache-reads-cost.html", "image": "https://yardlet.app/blog/og/claude-code-tokens-cache-reads-cost.png", "mainEntityOfPage": "https://yardlet.app/de/blog/claude-code-tokens-cache-reads-cost.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Abschnitte">
+      <div class="side-inner">
+        <a class="brand" href="/de/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Abschnitte der Startseite">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/de/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Was Yardlet ist</a></li>
+            <li><a class="task" href="/de/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Limits pro Konto</a></li>
+            <li><a class="task" href="/de/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agents im Zusammenspiel</a></li>
+            <li><a class="task" href="/de/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Alle Agents, ein Interface</a></li>
+            <li><a class="task" href="/de/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Freigaben im Wortlaut</a></li>
+            <li><a class="task" href="/de/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Prüfen, dann mergen</a></li>
+            <li><a class="task" href="/de/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>Browser für Agents</a></li>
+            <li><a class="task" href="/de/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Konnektoren für alle Agents</a></li>
+            <li><a class="task" href="/de/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>Vom Smartphone</a></li>
+            <li><a class="task" href="/de/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Sicher ausprobieren</a></li>
+            <li><a class="task" href="/de/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Installieren</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Dokumente">
+          <p class="group">Dokumente</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Datenschutz</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Nutzungsbedingungen</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Änderungsprotokoll</a></li>
+            <li><a class="task" href="/de/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Kostenlos &amp; Open Source, MIT-Lizenz</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/de/#what">Was Yardlet ist</a></li>
+            <li><a href="/de/#accounts">Limits pro Konto</a></li>
+            <li><a href="/de/#together">Agents im Zusammenspiel</a></li>
+            <li><a href="/de/#agents">Alle Agents, ein Interface</a></li>
+            <li><a href="/de/#approvals">Freigaben im Wortlaut</a></li>
+            <li><a href="/de/#review">Prüfen, dann mergen</a></li>
+            <li><a href="/de/#browser">Browser für Agents</a></li>
+            <li><a href="/de/#connectors">Konnektoren für alle Agents</a></li>
+            <li><a href="/de/#phone">Vom Smartphone</a></li>
+            <li><a href="/de/#trust">Sicher ausprobieren</a></li>
+            <li><a href="/de/#install">Installieren</a></li>
+            <li class="sep"><a href="/privacy.html">Datenschutz</a></li>
+            <li><a href="/terms.html">Nutzungsbedingungen</a></li>
+            <li><a href="/changelog.html">Änderungsprotokoll</a></li>
+            <li><a href="/de/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Quellcode auf GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Website">
+          <details class="lang-switch">
+            <summary aria-label="Sprache: Deutsch" title="Sprache"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">DE</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/claude-code-tokens-cache-reads-cost.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/claude-code-tokens-cache-reads-cost.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/claude-code-tokens-cache-reads-cost.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/claude-code-tokens-cache-reads-cost.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/claude-code-tokens-cache-reads-cost.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/claude-code-tokens-cache-reads-cost.html" hreflang="de" lang="de" aria-current="page">Deutsch</a></li>
+              <li><a href="/fr/blog/claude-code-tokens-cache-reads-cost.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/claude-code-tokens-cache-reads-cost.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/de/">Startseite</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Download</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">Engineering</span><span><time datetime="2026-11-23">23. November 2026</time></span><span>4 Min. Lesezeit</span></p>
+<h1>98 % unserer Claude-Code-Tokens waren Cache-Reads – aber nur 52 % der Kosten</h1>
+<p class="dek">Über 8 Tage Claude-Code-Transkripte auf meinem Mac machten Cache-Reads 98 % der Tokens aus, aber nur 52 % der API-Vergleichskosten – während Cache-Writes und Output bei 35 % und 13 % lagen.</p>
+</header>
+<div class="post-body">
+<p>Am 3. November um 18:39 Uhr (koreanischer Zeit) schrieb ich meiner Koordinations-Sitzung (einer Agent-Sitzung, die Arbeit an die übrigen Sitzungen verteilt) auf Koreanisch: „Es sieht so aus, als würden Leute gern Dinge wie den Token-Verbrauch im Blick behalten. Sollen wir das auf den Startbildschirm packen oder an eine passende Stelle?“ Um 18:49 Uhr schrieb ich hinterher: „Schauen wir nach, was gut ankommt, und vergleichen es.“</p>
+<p><a href="https://github.com/zzunkie/yardlet">Yardlet</a> ist eine kostenlose, quelloffene Mac-App, die ich entwickle und die Coding-Agents wie Claude Code und Codex nebeneinander in einem Fenster ausführt. Eine Sitzung sah sich die Nutzungsseiten in den eigenen Apps der Agents sowie die Community-Tools an, die dieselbe Lücke schließen. Die eigenen Seiten der Agents stellen das Tariflimit (verbrauchte Prozente im 5-Stunden- und Wochenfenster) und den Rücksetzzeitpunkt in den Vordergrund. Sie lassen weg, welche Aufgabe oder welches Projekt die Tokens verbraucht hat, wann ein Limit beim aktuellen Tempo erschöpft ist und wie hoch die API-Vergleichskosten sind – genau das decken die Community-Tools ab.</p>
+<p>Vier Entscheidungen kamen zurück: ein Verbrauchsband auf dem Startbildschirm, dort ebenfalls die API-Vergleichskosten zu zeigen, das Zählen standardmäßig zu aktivieren und die Daten ein Jahr lang aufzubewahren. Ich überließ sie dem Koordinator, der jeweils die empfohlene Option nahm.</p>
+<h2 id="was-8-tage-transkripte-zeigten"><a class="anchor" href="#was-8-tage-transkripte-zeigten" aria-hidden="true">#</a>Was 8 Tage Transkripte zeigten</h2>
+<p>Bevor eine Zeile Code entstand, las die Sitzung 8 Tage Claude-Code-Transkripte auf meinem Mac rein lesend aus, vom 27. Oktober bis zum 3. November.</p>
+<p>In diesen 8 Tagen waren 98 % der Claude-Code-Tokens Cache-Reads, die aber nur 52 % der API-Vergleichskosten ausmachten. Cache-Writes lagen bei 2 % der Tokens und 35 % der Kosten, Output bei 0,2 % der Tokens und 13 % der Kosten, und neuer (nicht gecachter) Input lag bei beiden unter 0,01 %. Am 17. November zählte eine Sitzung dieselben 8 Tage mit der ausgelieferten Funktion erneut durch und kam auf dieselben Anteile. In den folgenden zwei Wochen, vom 4. bis 16. November, ergab dieselbe Zählung 98 % der Tokens und 49 % der Kosten für Cache-Reads, 35 % der Kosten für Cache-Writes und 16 % für Output.</p>
+<div class="table" role="region" aria-label="Tabelle" tabindex="0"><table><thead><tr><th>Art</th><th>Anteil an den Tokens</th><th>Anteil an den API-Vergleichskosten</th></tr></thead><tbody><tr><td>Cache-Reads</td><td>98 %</td><td>52 %</td></tr><tr><td>Cache-Writes</td><td>2 %</td><td>35 %</td></tr><tr><td>Output</td><td>0,2 %</td><td>13 %</td></tr><tr><td>Neuer Input</td><td>unter 0,01 %</td><td>unter 0,01 %</td></tr></tbody></table></div>
+<p>Claude Opus 5.5 machte 99,6 % dieser Tokens aus. Laut Anthropics öffentlicher Preisseite (wie am 3. November in Yardlet übernommen) liegen die Preise pro Million Tokens bei 4 $ für Input, 5 $ für einen 5-Minuten-Cache-Write oder 8 $ für einen 1-Stunden-Cache-Write, 0,20 $ für einen Cache-Read und 20 $ für Output. Ein Cache-Read kostet also 1/20 von neuem Input, ein Cache-Write das 25- bis 40-Fache eines Cache-Reads und Output das 100-Fache.</p>
+<p>Diese Dollarbeträge sind API-Äquivalente. Ein Abo zahlt sie nicht; es rechnet in Tariflimits ab, und die App beschriftet den Wert mit „API-Äquivalent“. Im Startbildschirm-Band und auf der Nutzungsseite zeichnen wir die Balken nach API-Vergleichskosten statt nach Tokens und zeigen bei der Aufschlüsselung nach Art zwei Balken übereinander – Tokens über Kosten –, damit beide Bilder direkt vergleichbar sind.</p>
+<h2 id="wo-das-z-hlen-schiefging"><a class="anchor" href="#wo-das-z-hlen-schiefging" aria-hidden="true">#</a>Wo das Zählen schiefging</h2>
+<p>Claude Code schreibt pro Inhaltsblock einer Antwort eine Transkriptzeile, und jede dieser Zeilen trägt die Nutzungsdaten der Antwort, während der Output auf seinen Endstand wächst. Jede Antwort (<code>message.id</code>) wird deshalb genau einmal gezählt, mit ihrem jeweils höchsten Output-Wert.</p>
+<p>Eine geforkte oder verzweigte Unterhaltung kopiert frühere Antworten in eine neue Datei. Unsere erste Idee, Kopien anhand der Erstellungszeit der Datei zu erkennen, funktionierte nicht. Von den Dateien der letzten 3 Tage hatten 94 von 222 eine erste Antwort, die älter war als die Erstellungszeit der Datei – etwa weil Konto-Ordner aufgeräumt wurden. Stattdessen speichern wir die Response-IDs der letzten 14 Tage in einer kleinen SQLite-Datei, und eine erneut gesehene ID ergänzt nur den noch nicht gezählten Output. Dieselbe ID tauchte 152-mal in zwei Dateien auf, bei rund 79.000 Antworten insgesamt.</p>
+<p>Codex schreibt laufende Summen; jeder Wert ist also die Differenz zum vorherigen, und die Datei eines Codex-Subagents spielt zunächst den Verlauf seiner Elternsitzung ab, den wir überspringen.</p>
+<h2 id="tariflimits-auslesen"><a class="anchor" href="#tariflimits-auslesen" aria-hidden="true">#</a>Tariflimits auslesen</h2>
+<p>Wir schätzen Tariflimits niemals aus lokalen Tokens, sondern zeigen ausschließlich die Limit-Werte, die der Anbieter selbst zurückgibt. Unsere Angabe „erschöpft in“ entsteht aus zwei eigenen Abfragen desselben Fensters beim Anbieter, mindestens 15 Minuten auseinander innerhalb der letzten Stunde. Das Abrufen der Limits alle 5 Minuten bei offenem Startbildschirm startete die CLIs von drei Konten 36-mal pro Stunde – wir haben das Intervall daher auf 15 Minuten umgestellt.</p>
+<p>Die Zählung wurde mit Yardlet 0.11.9 standardmäßig aktiv ausgeliefert; schaltest du sie aus, wird der Zählordner (<code>~/.yardlet/usage/</code>) gelöscht.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/de/">Yardlet</a></strong> ist eine kostenlose, quelloffene native Mac-App, die die echten CLIs von Claude Code, Codex und anderen Coding-Agents parallel ausführt – jeweils mit eigenem Login und eigenem Verlauf.</p>
+<p class="links"><a class="btn btn-small" href="/de/#install">Für Mac laden</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Auf GitHub ansehen</a></p></div>
+</div>
+<nav class="post-nav" aria-label="Beiträge"><a href="./">← Alle Beiträge</a><a href="harness-multiplexer-ade.html">Was bedeutet „Harness“? Die 4 Schichten eines Coding-Agent-Stacks →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Fußzeile">
+            <a href="/de/">Startseite</a>
+            <a href="/privacy.html">Datenschutz</a>
+            <a href="/terms.html">Nutzungsbedingungen</a>
+            <a href="/changelog.html">Änderungsprotokoll</a>
+            <a href="/de/blog/">Blog</a>
+            <a href="/support.html">Support</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet ist ein persönliches Open-Source-Projekt unter der MIT-Lizenz. Diese Website verwendet weder Cookies noch Analyse-Tools oder Drittanbieter-Anfragen.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

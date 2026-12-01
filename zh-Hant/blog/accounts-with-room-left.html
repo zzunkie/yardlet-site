@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>讓每個代理任務都從剩餘額度最多的帳號啟動 · Yardlet 部落格</title>
+<meta name="description" content="我在 Claude Code 與 Codex 上都同時有工作與個人帳號。Yardlet 會直接從 CLI 讀取每個帳號的剩餘額度，自動在空間最多的帳號上啟動任務，不再每次都要我手動挑選。">
+<link rel="canonical" href="https://yardlet.app/zh-Hant/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/accounts-with-room-left.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 部落格" href="https://yardlet.app/zh-Hant/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/zh-Hant/blog/accounts-with-room-left.html">
+<meta property="og:title" content="讓每個代理任務都從剩餘額度最多的帳號啟動">
+<meta property="og:description" content="我在 Claude Code 與 Codex 上都同時有工作與個人帳號。Yardlet 會直接從 CLI 讀取每個帳號的剩餘額度，自動在空間最多的帳號上啟動任務，不再每次都要我手動挑選。">
+<meta property="og:image" content="https://yardlet.app/blog/og/accounts-with-room-left.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-04">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="讓每個代理任務都從剩餘額度最多的帳號啟動">
+<meta name="twitter:description" content="我在 Claude Code 與 Codex 上都同時有工作與個人帳號。Yardlet 會直接從 CLI 讀取每個帳號的剩餘額度，自動在空間最多的帳號上啟動任務，不再每次都要我手動挑選。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/accounts-with-room-left.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hant", "headline": "讓每個代理任務都從剩餘額度最多的帳號啟動", "description": "我在 Claude Code 與 Codex 上都同時有工作與個人帳號。Yardlet 會直接從 CLI 讀取每個帳號的剩餘額度，自動在空間最多的帳號上啟動任務，不再每次都要我手動挑選。", "datePublished": "2026-11-04", "url": "https://yardlet.app/zh-Hant/blog/accounts-with-room-left.html", "image": "https://yardlet.app/blog/og/accounts-with-room-left.png", "mainEntityOfPage": "https://yardlet.app/zh-Hant/blog/accounts-with-room-left.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章節">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hant/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首頁章節">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hant/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>什麼是 Yardlet</a></li>
+            <li><a class="task" href="/zh-Hant/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>掌握各帳號額度</a></li>
+            <li><a class="task" href="/zh-Hant/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>讓代理協同作業</a></li>
+            <li><a class="task" href="/zh-Hant/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>各家代理，統一操作</a></li>
+            <li><a class="task" href="/zh-Hant/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原句傳遞你的核准</a></li>
+            <li><a class="task" href="/zh-Hant/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>審查後直接合併</a></li>
+            <li><a class="task" href="/zh-Hant/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理專用的瀏覽器</a></li>
+            <li><a class="task" href="/zh-Hant/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>所有代理共用的連結器</a></li>
+            <li><a class="task" href="/zh-Hant/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>用手機隨時掌握</a></li>
+            <li><a class="task" href="/zh-Hant/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>安心試用</a></li>
+            <li><a class="task" href="/zh-Hant/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安裝</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文件">
+          <p class="group">文件</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隱私權政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用條款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日誌</a></li>
+            <li><a class="task" href="/zh-Hant/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>部落格</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免費且開源，MIT 授權</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">部落格</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hant/#what">什麼是 Yardlet</a></li>
+            <li><a href="/zh-Hant/#accounts">掌握各帳號額度</a></li>
+            <li><a href="/zh-Hant/#together">讓代理協同作業</a></li>
+            <li><a href="/zh-Hant/#agents">各家代理，統一操作</a></li>
+            <li><a href="/zh-Hant/#approvals">原句傳遞你的核准</a></li>
+            <li><a href="/zh-Hant/#review">審查後直接合併</a></li>
+            <li><a href="/zh-Hant/#browser">代理專用的瀏覽器</a></li>
+            <li><a href="/zh-Hant/#connectors">所有代理共用的連結器</a></li>
+            <li><a href="/zh-Hant/#phone">用手機隨時掌握</a></li>
+            <li><a href="/zh-Hant/#trust">安心試用</a></li>
+            <li><a href="/zh-Hant/#install">安裝</a></li>
+            <li class="sep"><a href="/privacy.html">隱私權政策</a></li>
+            <li><a href="/terms.html">使用條款</a></li>
+            <li><a href="/changelog.html">更新日誌</a></li>
+            <li><a href="/zh-Hant/blog/">部落格</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 原始碼</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">部落格</span></p>
+        <nav class="bar-links" aria-label="網站導覽">
+          <details class="lang-switch">
+            <summary aria-label="語言: 繁體中文" title="語言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">繁體</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/accounts-with-room-left.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/accounts-with-room-left.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/accounts-with-room-left.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/accounts-with-room-left.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/accounts-with-room-left.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a></li>
+              <li><a href="/es/blog/accounts-with-room-left.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/accounts-with-room-left.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/accounts-with-room-left.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/accounts-with-room-left.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hant/">首頁</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下載</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-11-04">2026年11月4日</time></span><span>閱讀約 3 分鐘</span></p>
+<h1>讓每個代理任務都從剩餘額度最多的帳號啟動</h1>
+<p class="dek">我在 Claude Code 與 Codex 上都同時有工作與個人帳號。Yardlet 會直接從 CLI 讀取每個帳號的剩餘額度，自動在空間最多的帳號上啟動任務，不再每次都要我手動挑選。</p>
+</header>
+<div class="post-body">
+<p>我開發了 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>，這是一款免費、開源的 Mac 應用程式，可以在單一視窗中並行執行 Codex 與 Claude Code 等編碼代理。</p>
+<p>兩個代理我都各自有不只一個帳號（工作用與個人用），平常手上通常同時跑著十個左右的工作階段。11 月 1 日那天，我的工作階段撞上額度上限三次：清晨 5 點 21 分遇到一次五小時上限、晚上 9 點 27 分跳出「You've hit your weekly limit · resets 3am」，10 點 57 分又撞到另一次五小時上限。每一次要面對的問題都一樣：現在哪個帳號還有額度？</p>
+<h2 id="cli"><a class="anchor" href="#cli" aria-hidden="true">#</a>直接從 CLI 讀取每個帳號的額度</h2>
+<p>「設定 › Accounts」會列出每個登入帳號的五小時與每週配額視窗，以及各自的重置時間。Yardlet 不會拿自己的 token 去呼叫供應商。它直接向各個 CLI 以該 CLI 既有的登入狀態查詢：Claude Code 透過不消耗模型回合的 <code>get_usage</code> 控制請求、Codex 透過 App Server 的速率限制讀取介面、Antigravity CLI 則透過 <code>agy --print /usage</code>。CLI 沒有回報的額度會顯示為不可用，絕不會顯示成零。</p>
+<h2 id="由任務自動挑選帳號"><a class="anchor" href="#由任務自動挑選帳號" aria-hidden="true">#</a>由任務自動挑選帳號</h2>
+<p>除非我手動指定，否則新任務的帳號選單預設是 Automatic。由代理啟動的任務（子任務或子代理）、我接受的建議任務，或是我以 Automatic 啟動的新任務，都會指派給剩餘額度最多的帳號；同時啟動的多個任務也會分散到各帳號。任務卡片會標示最後選了哪個帳號以及原因：</p>
+<figure class="code"><figcaption><span>Task card</span><button class="copy" type="button" data-label-copy="複製" data-label-copied="已複製" data-label-fallback="選取並複製" hidden>複製</button></figcaption><pre><code>work@example.com · Chosen automatically · 5 hour limit 12% used · Resets 3:00 PM</code></pre></figure>
+<p>帳號在任務啟動時就會綁定存下來，因此之後接續這個任務時，用的仍是同一個帳號。</p>
+<p>排程任務在執行前也會先檢查。如果原本要用的帳號在某個配額視窗裡剩餘 10% 以下，該次執行就會改用剩餘空間最多的帳號；要是所有帳號都快用盡，則選最早重置的那一個。排程紀錄裡的那一行會註明這次改用哪個帳號、取代了原本的哪個帳號。</p>
+<p>另外還有兩個小改動，都是我自己撞上限時衍生出來的。從 0.11.7 開始，Claude 的額度上限卡片在配額重置後會提供 Resume 按鈕，我回來時就不用自己打「continue」。從 0.11.8 開始，在任務執行中切換到另一個帳號，會在當前回合結束時生效，這段期間我送出的訊息也會送到新帳號；在此之前，執行中切換帳號會被靜默忽略。</p>
+<h2 id="哪些代理可以同時保留多個帳號"><a class="anchor" href="#哪些代理可以同時保留多個帳號" aria-hidden="true">#</a>哪些代理可以同時保留多個帳號</h2>
+<ul>
+<li><strong>Claude Code：</strong> 可以，每個帳號各自使用一個 <code>CLAUDE_CONFIG_DIR</code> 資料夾。由 Yardlet 建立的資料夾會共用預設資料夾的對話紀錄，因此任務可以移到另一個帳號同時保留對話。</li>
+<li><strong>Codex：</strong> 可以，每個帳號各自使用一個 <code>CODEX_HOME</code>。每個資料夾各自保存對話紀錄，所以額外帳號只有在我明確勾選納入時才會參與自動分配。</li>
+<li><strong>Kimi Code 與 Grok Build：</strong> 可以，透過 <code>KIMI_CODE_HOME</code> 與 <code>GROK_HOME</code>，運作方式與 Codex 相同。</li>
+<li><strong>Cursor Agent 與 Antigravity CLI：</strong> 不行。兩者都將登入狀態存放在單一固定的鑰匙圈項目裡。</li>
+</ul>
+<h2 id="它不會做的事"><a class="anchor" href="#它不會做的事" aria-hidden="true">#</a>它不會做的事</h2>
+<p>每一個帳號都是我自己用該代理的 CLI 登入的。Yardlet 不會建立帳號、不會把登入憑證從一個資料夾複製到另一個資料夾，也不會中途搬動正在執行中的回合。它只負責決定下一個任務該從哪裡啟動。</p>
+<p>完整規則記錄在 <a href="https://github.com/zzunkie/yardlet/blob/main/docs/NATIVE_SESSION_STORAGE.md">docs/NATIVE_SESSION_STORAGE.md</a>（「Automatic account assignment」）與 <a href="https://github.com/zzunkie/yardlet/blob/main/docs/PROVIDER_CONNECTIONS.md">docs/PROVIDER_CONNECTIONS.md</a>。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hant/">Yardlet</a></strong> 是一款免費、開源的原生 Mac 應用程式，可並行執行真正的 Claude Code、Codex 與其他編碼代理 CLI，各自保留原有的登入狀態與對話紀錄。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hant/#install">下載 Mac 版</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">在 GitHub 檢視</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章導覽"><a href="./">← 所有文章</a><a href="moving-a-task-costs-its-cache.html">把 Claude Code 任務移到另一個帳號，代價是多少 →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="頁尾">
+            <a href="/zh-Hant/">首頁</a>
+            <a href="/privacy.html">隱私權政策</a>
+            <a href="/terms.html">使用條款</a>
+            <a href="/changelog.html">更新日誌</a>
+            <a href="/zh-Hant/blog/">部落格</a>
+            <a href="/support.html">支援</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是以 MIT 授權釋出的個人開源專案。本網站不使用任何 Cookie、分析追蹤工具或第三方請求。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

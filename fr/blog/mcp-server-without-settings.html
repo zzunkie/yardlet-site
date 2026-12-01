@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Fournir un serveur MCP aux agents de codage sans écrire dans leurs paramètres · Blog Yardlet</title>
+<meta name="description" content="Yardlet transmet son serveur MCP à Codex, Claude Code et aux agents ACP une session à la fois : un argument de lancement pour l&#x27;un, un champ de requête pour les autres. Rien n&#x27;est écrit dans leurs paramètres.">
+<link rel="canonical" href="https://yardlet.app/fr/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mcp-server-without-settings.html">
+<link rel="alternate" type="application/atom+xml" title="Blog Yardlet" href="https://yardlet.app/fr/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/fr/blog/mcp-server-without-settings.html">
+<meta property="og:title" content="Fournir un serveur MCP aux agents de codage sans écrire dans leurs paramètres">
+<meta property="og:description" content="Yardlet transmet son serveur MCP à Codex, Claude Code et aux agents ACP une session à la fois : un argument de lancement pour l&#x27;un, un champ de requête pour les autres. Rien n&#x27;est écrit dans leurs paramètres.">
+<meta property="og:image" content="https://yardlet.app/blog/og/mcp-server-without-settings.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-01">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fournir un serveur MCP aux agents de codage sans écrire dans leurs paramètres">
+<meta name="twitter:description" content="Yardlet transmet son serveur MCP à Codex, Claude Code et aux agents ACP une session à la fois : un argument de lancement pour l&#x27;un, un champ de requête pour les autres. Rien n&#x27;est écrit dans leurs paramètres.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/mcp-server-without-settings.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "fr", "headline": "Fournir un serveur MCP aux agents de codage sans écrire dans leurs paramètres", "description": "Yardlet transmet son serveur MCP à Codex, Claude Code et aux agents ACP une session à la fois : un argument de lancement pour l'un, un champ de requête pour les autres. Rien n'est écrit dans leurs paramètres.", "datePublished": "2026-11-01", "url": "https://yardlet.app/fr/blog/mcp-server-without-settings.html", "image": "https://yardlet.app/blog/og/mcp-server-without-settings.png", "mainEntityOfPage": "https://yardlet.app/fr/blog/mcp-server-without-settings.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Sections">
+      <div class="side-inner">
+        <a class="brand" href="/fr/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Sections de la page d&#x27;accueil">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/fr/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Qu&#x27;est-ce que Yardlet</a></li>
+            <li><a class="task" href="/fr/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Limites de chaque compte</a></li>
+            <li><a class="task" href="/fr/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agents qui collaborent</a></li>
+            <li><a class="task" href="/fr/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Chaque agent, mêmes contrôles</a></li>
+            <li><a class="task" href="/fr/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Approbations dans vos mots</a></li>
+            <li><a class="task" href="/fr/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Relire, puis fusionner</a></li>
+            <li><a class="task" href="/fr/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>Un navigateur pour agents</a></li>
+            <li><a class="task" href="/fr/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Connecteurs pour chaque agent</a></li>
+            <li><a class="task" href="/fr/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>Depuis votre téléphone</a></li>
+            <li><a class="task" href="/fr/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Sans risque à essayer</a></li>
+            <li><a class="task" href="/fr/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Installer</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Documents">
+          <p class="group">Documents</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Politique de confidentialité</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Conditions d&#x27;utilisation</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Journal des modifications</a></li>
+            <li><a class="task" href="/fr/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Gratuit et open source, licence MIT</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/fr/#what">Qu&#x27;est-ce que Yardlet</a></li>
+            <li><a href="/fr/#accounts">Limites de chaque compte</a></li>
+            <li><a href="/fr/#together">Agents qui collaborent</a></li>
+            <li><a href="/fr/#agents">Chaque agent, mêmes contrôles</a></li>
+            <li><a href="/fr/#approvals">Approbations dans vos mots</a></li>
+            <li><a href="/fr/#review">Relire, puis fusionner</a></li>
+            <li><a href="/fr/#browser">Un navigateur pour agents</a></li>
+            <li><a href="/fr/#connectors">Connecteurs pour chaque agent</a></li>
+            <li><a href="/fr/#phone">Depuis votre téléphone</a></li>
+            <li><a href="/fr/#trust">Sans risque à essayer</a></li>
+            <li><a href="/fr/#install">Installer</a></li>
+            <li class="sep"><a href="/privacy.html">Politique de confidentialité</a></li>
+            <li><a href="/terms.html">Conditions d&#x27;utilisation</a></li>
+            <li><a href="/changelog.html">Journal des modifications</a></li>
+            <li><a href="/fr/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Code source sur GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Site">
+          <details class="lang-switch">
+            <summary aria-label="Langue: Français" title="Langue"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">FR</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/mcp-server-without-settings.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/mcp-server-without-settings.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/mcp-server-without-settings.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/mcp-server-without-settings.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/mcp-server-without-settings.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/mcp-server-without-settings.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/mcp-server-without-settings.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/mcp-server-without-settings.html" hreflang="fr" lang="fr" aria-current="page">Français</a></li>
+              <li><a href="/pt-BR/blog/mcp-server-without-settings.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/fr/">Accueil</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Télécharger</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">Ingénierie</span><span><time datetime="2026-11-01">1er novembre 2026</time></span><span>6 min de lecture</span></p>
+<h1>Fournir un serveur MCP aux agents de codage sans écrire dans leurs paramètres</h1>
+<p class="dek">Yardlet transmet son serveur MCP à Codex, Claude Code et aux agents ACP une session à la fois : un argument de lancement pour l'un, un champ de requête pour les autres. Rien n'est écrit dans leurs paramètres.</p>
+</header>
+<div class="post-body">
+<p>Je développe <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, une application Mac gratuite et open source qui exécute des agents de codage comme Codex et Claude Code dans une seule fenêtre. Les agents y reçoivent quelques outils supplémentaires : un panneau de navigateur qu'ils peuvent piloter sous mes yeux, un aperçu de mes autres tâches et les connecteurs auxquels je me suis connecté une seule fois. Tout cela passe par un petit serveur MCP inclus dans le bundle de l'application, <code>yardlet-mcp</code>.</p>
+<p>La manière habituelle de donner un serveur MCP à un agent consiste à l'enregistrer dans ses paramètres : <code>claude mcp add</code> pour Claude Code, ou une entrée <code>mcp_servers</code> dans <code>config.toml</code> pour Codex. Yardlet ne le fait pas. Il transmet le serveur à chaque session au démarrage, via le mécanisme qu'accepte cet agent pour une session isolée. Cet article explique pourquoi, et ce que chaque agent accepte.</p>
+<h2 id="pourquoi-viter-le-fichier-de-param-tres"><a class="anchor" href="#pourquoi-viter-le-fichier-de-param-tres" aria-hidden="true">#</a>Pourquoi éviter le fichier de paramètres</h2>
+<p>Au début, j'avais envisagé des mécanismes qui auraient rendu Yardlet plus présent auprès de l'agent : un hook gérant les approbations, ou des indicateurs de performance envoyés à chaque tour. J'y ai renoncé. Yardlet exécute le propre CLI de chaque agent, et tout ce qu'il ajuste pour une session s'applique uniquement à ce processus, via un argument ou une variable d'environnement. Je tenais à deux garanties :</p>
+<ul>
+<li>Tout ce que Yardlet ajoute peut être désactivé dans ses réglages, sans que les fichiers propres à l'agent changent dans un cas comme dans l'autre.</li>
+<li>Quittez Yardlet ou glissez-le dans la Corbeille, et les agents, leurs connexions et leurs sessions restent exactement tels qu'ils étaient.</li>
+</ul>
+<p>Un serveur inscrit dans les paramètres de l'agent briserait la seconde garantie. Chaque session, lancée dans Yardlet ou ailleurs, démarrerait le serveur. Une fois Yardlet fermé, il continuerait à annoncer ses outils de navigateur et répondrait à chaque appel par une erreur. Supprimez l'application, et l'entrée reste là, pointant vers une commande qui n'existe plus.</p>
+<h2 id="ce-que-chaque-agent-accepte-pour-une-session"><a class="anchor" href="#ce-que-chaque-agent-accepte-pour-une-session" aria-hidden="true">#</a>Ce que chaque agent accepte pour une session</h2>
+<p><strong>Claude Code</strong> accepte <code>--mcp-config &lt;file&gt;</code>. Yardlet écrit un fichier par session, contenant le serveur et le jeton de la session dans son environnement :</p>
+<figure class="code"><figcaption><span>claude-&lt;session&gt;.json</span><button class="copy" type="button" data-label-copy="Copier" data-label-copied="Copié" data-label-fallback="Sélectionner et copier" hidden>Copier</button></figcaption><pre><code>{
+  "mcpServers": {
+    "yardlet": {
+      "type": "stdio",
+      "command": "/Applications/Yardlet.app/Contents/Helpers/yardlet-mcp",
+      "args": [],
+      "env": {
+        "YARDLET_TOOLS_SOCKET": "…/tools.sock",
+        "YARDLET_TOOLS_TOKEN": "…",
+        "YARDLET_TOOLS_SESSION": "…",
+        "YARDLET_TOOLS_APP_PID": "…"
+      }
+    }
+  }
+}</code></pre></figure>
+<p>Passer du JSON en argument fonctionnerait aussi, mais le jeton apparaîtrait alors dans la liste des processus. Le fichier réside donc dans un dossier accessible uniquement à l'utilisateur, dans le répertoire temporaire de cette exécution de Yardlet. Il disparaît lorsque Yardlet se ferme ; si une exécution plante et le laisse sur place, le lancement suivant le supprime. L'argument est placé en dernier, car il accepte plusieurs valeurs, afin que rien de ce qui suit ne soit interprété comme l'une d'elles. Je ne passe pas <code>--strict-mcp-config</code>, qui éliminerait les serveurs que vous avez enregistrés vous-même. Ils se chargent donc à côté de celui de Yardlet, à une exception près : lorsqu'un connecteur Yardlet pointe vers la même adresse que l'un de vos serveurs Claude, ce serveur est exclu pour ce processus via <code>--settings</code>, afin que le même service ne soit pas proposé deux fois à l'agent. Là aussi, il s'agit d'un argument de lancement.</p>
+<p><strong>Codex</strong> fonctionne en mode App Server, et <code>thread/start</code>, <code>thread/resume</code> ainsi que <code>thread/fork</code> acceptent un objet <code>config</code> propre au fil :</p>
+<figure class="code"><figcaption><span>config in thread/start</span><button class="copy" type="button" data-label-copy="Copier" data-label-copied="Copié" data-label-fallback="Sélectionner et copier" hidden>Copier</button></figcaption><pre><code>{
+  "mcp_servers": {
+    "yardlet": {
+      "command": "/Applications/Yardlet.app/Contents/Helpers/yardlet-mcp",
+      "args": [],
+      "env": {
+        "YARDLET_TOOLS_SOCKET": "…/tools.sock",
+        "YARDLET_TOOLS_TOKEN": "…",
+        "YARDLET_TOOLS_SESSION": "…",
+        "YARDLET_TOOLS_APP_PID": "…"
+      },
+      "tool_timeout_sec": 1800
+    }
+  }
+}</code></pre></figure>
+<p>Codex fusionne cet objet par-dessus la configuration de l'utilisateur. Je l'ai vérifié avec un serveur personnel dans le <code>config.toml</code> d'un dossier personnel temporaire : <code>mcpServerStatus/list</code> a bien affiché les deux comme connectés. Le délai d'expiration est relevé parce qu'un appel navigateur peut attendre le chargement d'une page plus longtemps que la limite par défaut de Codex.</p>
+<p><strong>Les agents ACP</strong> (OpenCode, Kimi Code, Grok Build, Hermes) acceptent <code>mcpServers</code> dans <code>session/new</code> et <code>session/load</code>. Le protocole impose la prise en charge des serveurs stdio. Testé dans un dossier personnel temporaire, OpenCode a démarré le serveur à partir de ce champ et lui a demandé la liste des outils.</p>
+<p><strong>Cursor Agent, Antigravity CLI, Pi et Muse Code</strong> n'ont pas de mécanisme équivalent. Les interfaces via lesquelles Yardlet les exécute ne proposent aucun champ pour passer des serveurs MCP à une session ; ce qu'ils chargent provient uniquement de leur configuration. Leurs tâches dans Yardlet s'exécutent donc sans ces outils. Je préfère laisser ces tâches sans outils plutôt que d'écrire dans les paramètres des agents.</p>
+<h2 id="antigravity-l-a-charg-mais-en-a-gard-une-trace"><a class="anchor" href="#antigravity-l-a-charg-mais-en-a-gard-une-trace" aria-hidden="true">#</a>Antigravity l'a chargé, mais en a gardé une trace</h2>
+<p>Antigravity a presque fonctionné. Son CLI charge <code>.agents/mcp_config.json</code> depuis tout dossier transmis via <code>--add-dir</code> ; Yardlet pouvait donc lui passer son propre dossier, et le serveur se chargeait bien. Puis j'ai regardé ce que le CLI enregistre. Il inscrit ce dossier dans les <code>workspace_uris</code> de la conversation, et lorsque vous poursuivez cette conversation dans un terminal, il recharge ce dossier et tente de démarrer à nouveau le serveur. Une conversation reprise hors de Yardlet continuait donc d'essayer de charger le serveur de Yardlet. J'ai annulé ce changement le jour même, avant qu'il n'atteigne une version publiée.</p>
+<p>Depuis, la question que je me pose n'est plus seulement de savoir si le serveur se charge, mais ce que l'agent inscrit sur disque à son sujet. Pour les trois catégories ci-dessus, le serveur n'apparaît dans aucun de leurs fichiers. Leurs transcriptions conservent les appels d'outils effectués par l'agent, comme n'importe quel autre appel d'outil ; une session reprise hors de Yardlet n'a tout simplement plus accès à ces outils.</p>
+<h2 id="lier-le-jeton-sa-session"><a class="anchor" href="#lier-le-jeton-sa-session" aria-hidden="true">#</a>Lier le jeton à sa session</h2>
+<p>Le serveur lui-même fait très peu de choses. Il demande à l'application en cours d'exécution la liste des outils de la tâche et relaie chaque appel via un socket local ; c'est l'application qui pilote le navigateur et les connecteurs. Chaque session reçoit un jeton aléatoire de 256 bits dans l'environnement du serveur. L'application n'exécute un appel que si le jeton et l'identifiant de tâche correspondent et si le processus connecté s'exécute bien sous l'agent lancé par Yardlet pour cette tâche : le processus Claude Code de cette tâche, l'un des serveurs Codex App Server démarrés par Yardlet, ou Yardlet lui-même pour un agent ACP. Un autre processus appartenant au même utilisateur pourrait lire le jeton dans l'environnement, mais pas l'utiliser depuis un autre contexte. Les approbations restent du ressort de l'agent — la carte d'autorisation de Claude ou la politique d'approbation de Codex ; Yardlet ne redemande jamais une seconde validation.</p>
+<h2 id="ce-qui-reste-lorsque-vous-le-supprimez"><a class="anchor" href="#ce-qui-reste-lorsque-vous-le-supprimez" aria-hidden="true">#</a>Ce qui reste lorsque vous le supprimez</h2>
+<p>Rien dans les paramètres des agents. Les fichiers propres à Yardlet sont listés dans le README : <code>~/.yardlet</code> (tâches, brouillons), <code class="long">~/Library/Application Support/Yardlet</code> (profils du navigateur), ses journaux et caches, ainsi que les éléments du trousseau nommés Yardlet pour les connecteurs. Si vous avez activé l'option permettant de garder les tâches actives lorsque le capot est fermé, désactivez-la avant de supprimer l'application : macOS conserve l'élément en arrière-plan même une fois l'application supprimée.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/fr/">Yardlet</a></strong> est une application Mac native, gratuite et open source, qui exécute les véritables CLI de Claude Code, Codex et d'autres agents de codage côte à côte, chacun avec sa propre connexion et son historique.</p>
+<p class="links"><a class="btn btn-small" href="/fr/#install">Télécharger pour Mac</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Voir sur GitHub</a></p></div>
+</div>
+<nav class="post-nav" aria-label="Articles"><a href="./">← Tous les articles</a><a href="mail-for-agents.html">Confier mes e-mails aux agents de codage, tout en gardant le bouton Envoyer →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Pied de page">
+            <a href="/fr/">Accueil</a>
+            <a href="/privacy.html">Politique de confidentialité</a>
+            <a href="/terms.html">Conditions d&#x27;utilisation</a>
+            <a href="/changelog.html">Journal des modifications</a>
+            <a href="/fr/blog/">Blog</a>
+            <a href="/support.html">Assistance</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet est un projet personnel open source, distribué sous licence MIT. Ce site n&#x27;utilise ni cookies, ni outils d&#x27;analyse, ni requêtes tierces.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

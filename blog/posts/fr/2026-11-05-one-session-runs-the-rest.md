@@ -1,0 +1,38 @@
+---
+title: "Je parle à une seule session, et elle pilote toutes les autres"
+slug: one-session-runs-the-rest
+date: 2026-11-05
+description: "Andrej Karpathy a écrit qu'il ne parle désormais plus qu'à Claude et n'a fait que trois choses à la main. Le développement de Yardlet fonctionne exactement ainsi depuis des semaines : une session durable à laquelle je parle, des sessions enfants qu'elle lance, et quelques points où je dis encore oui. Presque rien de ce qui me revient n'est de l'approbation : c'est surtout de la lecture."
+---
+
+Je développe [Yardlet](https://github.com/zzunkie/yardlet), une application Mac gratuite et open source qui exécute des agents de codage comme Codex et Claude Code dans une seule fenêtre.
+
+La semaine dernière, Andrej Karpathy a [construit HackerTube](https://karpathy.bearblog.dev/hacker-tube/) en une matinée et ajouté une note sur sa manière de travailler aujourd'hui : « Je ne fais plus rien qui ressemble à de l'ingénierie traditionnelle (lire/écrire du code, lancer des commandes dans un terminal, etc.), je parle seulement à Claude et je le laisse tout faire. » Le travail manuel sur ce projet s'est limité à trois opérations : récupérer une clé API sur un écran Google Cloud, configurer un VPS et enregistrer un nom de domaine. Cela m'a paru familier. C'est ainsi que je travaille sur Yardlet lui-même depuis quelques semaines ; j'ai donc demandé à une session de comparer les deux approches et d'identifier où elles divergent.
+
+## Une seule session à laquelle je parle
+
+J'ai en permanence une dizaine de tâches ouvertes dans Yardlet. L'une d'elles est une session coordinatrice pour le projet Yardlet qui tourne depuis la mi-octobre. Je ne lui donne pas de code. Je lui dis des choses comme « la liste des e-mails devrait être repliée au démarrage lorsqu'il y a plusieurs comptes » ou « est-ce que la validation des commandes longues sur téléphone est en cours de correction ? », et elle lance des tâches enfants — chacune étant une session à part entière dans son propre worktree —, relit ce qu'elles renvoient, fusionne leurs pull requests sur `main`, compile une version signée et la prépare comme mise à jour sur mes Mac.
+
+Deux chiffres tirés de mes propres journaux montrent quelle part de mes échanges passe par cette unique session. Du 16 au 31 octobre, j'ai envoyé 128 messages depuis mon téléphone vers des tâches sur le Mac. 45 d'entre eux, soit 35 %, étaient adressés à la session coordinatrice ; la deuxième tâche la plus sollicitée n'en a reçu que 13. Au cours de ces deux semaines, je n'ai répondu à aucune demande d'approbation ni à aucune question depuis le téléphone.
+
+La nuit dernière offre un bon échantillon d'une journée normale. Entre mon « J'ai installé la mise à jour » et « archive celles qui sont terminées », la session coordinatrice a fusionné un lot de pull requests, compilé et préparé une version signée, et transmis deux défauts signalés par ses tâches enfants à de nouvelles tâches enfants. Ce qui m'est revenu ce jour-là tenait en quatre points : coller la clé SSH de ce Mac sur un PC Windows, vérifier si une notification apparaissait réellement à l'écran, approuver un e-mail de test, installer la version compilée. La liste de Karpathy comprenait une clé API, un serveur et un nom de domaine. Les deux listes reviennent au même : les actions qui exigent mes propres mains ou mes propres comptes, faites pendant que l'agent travaille.
+
+## Là où les deux approches diffèrent
+
+**Une session qui dure plusieurs semaines.** HackerTube a pris environ deux heures. Ma session coordinatrice porte le projet depuis la mi-octobre, et ce qui maintient la continuité n'est pas la mémoire de la session, mais un fichier de passation posé à côté du code : une section datée par jour listant ce qui a été fusionné, quelle version est en attente sur quel Mac, ce qui attend la CI et ce qui m'attend. Un redémarrage ou une compaction repart de ce fichier. Garder une session en vie aussi longtemps consiste surtout à tenir ce fichier à jour.
+
+**Les exécutants sont des sessions indépendantes.** Karpathy a demandé à Claude de répartir Sonnet sur les commentaires de Hacker News via la fonctionnalité Workflow de Claude Code, qui exécute ses sous-tâches à l'intérieur de la session qui les a lancées. Mes tâches enfants sont des sessions complètes dotées de leur propre worktree et de leur propre historique. Elles apparaissent dans la barre latérale aux côtés des autres, et je peux en ouvrir une pour lui parler directement sans passer par la coordinatrice. Cela facilite l'intervention directe, mais c'est aussi de là que vient la lecture supplémentaire.
+
+**J'ai conservé quelques points où je dis oui.** Il a donné à Claude l'adresse IP du serveur et l'a laissé déployer, ce qui convient parfaitement à un site personnel sans comptes et sans risque pour autrui. Je laisse la session coordinatrice fusionner et compiler seule, mais un déploiement en production, une publication publique, tout ce que d'autres personnes verront ainsi que toute suppression de données attendent toujours un oui explicite de ma part, car une erreur à ce niveau touche les utilisateurs de l'application ou mes collègues. Le 28 octobre, un agent m'a demandé si une phrase avait sa place sur le site et dans le README. J'ai répondu par une réflexion d'une ligne qui était en réalité une question ; il l'a interprétée comme un oui, a déployé le site et fusionné la modification du README. Depuis, un agent n'agit que sur un oui clair ou une instruction sans ambiguïté.
+
+## Jusqu'où aller
+
+En lisant sa note, la vraie question que je me posais était de savoir si je devais encore lâcher du lest. J'ai donc demandé à une session de compter ce qui continuait d'atterrir sur mon bureau.
+
+Ce n'étaient pas les approbations. Je n'avais rien approuvé depuis mon téléphone en deux semaines et, ce matin-là, aucune tâche n'attendait de validation de ma part. C'était de la lecture. J'avais onze tâches non lues dans la barre latérale, dont sept tâches enfants. Une tâche enfant rend compte à la session qui l'a lancée avant de s'arrêter ; au moment où je l'ouvrais, son résultat était donc déjà parvenu à la coordinatrice et m'avait été résumé dans son rapport. Je lisais le même résultat deux fois.
+
+La cause tient à la façon dont Yardlet marque une tâche comme lue : le marqueur non lu s'efface lorsqu'une fenêtre affiche la tâche, et le fait qu'une autre session lise son résultat via un outil ne l'efface pas. Effacer ce marqueur dès que la coordinatrice lit une tâche enfant aurait nettoyé ma barre latérale. J'y ai renoncé. Cela modifierait ce que voient tous les utilisateurs de Yardlet sans avertissement, et quelqu'un qui préfère lire directement les résultats des tâches enfants les manquerait. Cela correspond à ma façon de travailler, mais d'autres pourraient ne pas le souhaiter : cette règle n'a donc pas sa place dans l'application.
+
+Le correctif a plutôt rejoint mon propre fichier d'instructions : la session qui a lancé une tâche enfant l'archive une fois son travail intégré et lorsque plus rien n'y attend mon intervention, puis mentionne dans son rapport ce qu'elle a archivé. Les tâches enfants restent disponibles dans les archives si je veux les consulter, et les tâches enfants terminées n'encombrent plus ma liste de non-lues.
+
+Il reste exactement ce que décrivait Karpathy : une session à laquelle je parle, une courte liste de gestes que moi seul peux faire entre ses tours, et un oui explicite là où une erreur aurait un impact sur d'autres personnes. Yardlet est la fenêtre dans laquelle vivent ces sessions, et la session coordinatrice pilote les autres avec les mêmes outils de tâche dont dispose n'importe quel agent dans Yardlet.

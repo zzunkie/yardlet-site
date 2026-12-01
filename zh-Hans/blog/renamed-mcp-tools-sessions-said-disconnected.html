@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>我把 MCP 工具改了个名，20 个恢复的会话里有 8 个以为服务断连了 · Yardlet 博客</title>
+<meta name="description" content="把按账号拆分的 MCP 工具合并成单个工具后，20 个恢复运行的 Claude Code 会话中有 8 个声称服务端已断开并停止调用工具——尽管服务从未中断过。">
+<link rel="canonical" href="https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 博客" href="https://yardlet.app/zh-Hans/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<meta property="og:title" content="我把 MCP 工具改了个名，20 个恢复的会话里有 8 个以为服务断连了">
+<meta property="og:description" content="把按账号拆分的 MCP 工具合并成单个工具后，20 个恢复运行的 Claude Code 会话中有 8 个声称服务端已断开并停止调用工具——尽管服务从未中断过。">
+<meta property="og:image" content="https://yardlet.app/blog/og/renamed-mcp-tools-sessions-said-disconnected.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-16">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="我把 MCP 工具改了个名，20 个恢复的会话里有 8 个以为服务断连了">
+<meta name="twitter:description" content="把按账号拆分的 MCP 工具合并成单个工具后，20 个恢复运行的 Claude Code 会话中有 8 个声称服务端已断开并停止调用工具——尽管服务从未中断过。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/renamed-mcp-tools-sessions-said-disconnected.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hans", "headline": "我把 MCP 工具改了个名，20 个恢复的会话里有 8 个以为服务断连了", "description": "把按账号拆分的 MCP 工具合并成单个工具后，20 个恢复运行的 Claude Code 会话中有 8 个声称服务端已断开并停止调用工具——尽管服务从未中断过。", "datePublished": "2026-11-16", "url": "https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html", "image": "https://yardlet.app/blog/og/renamed-mcp-tools-sessions-said-disconnected.png", "mainEntityOfPage": "https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至正文</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章节导航">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hans/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首页章节">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hans/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 是什么</a></li>
+            <li><a class="task" href="/zh-Hans/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>各账号限额一览</a></li>
+            <li><a class="task" href="/zh-Hans/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>代理协同工作</a></li>
+            <li><a class="task" href="/zh-Hans/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>不同代理，统一操作</a></li>
+            <li><a class="task" href="/zh-Hans/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原话传递审批</a></li>
+            <li><a class="task" href="/zh-Hans/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>审查并合并</a></li>
+            <li><a class="task" href="/zh-Hans/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理专用浏览器</a></li>
+            <li><a class="task" href="/zh-Hans/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>全代理共享连接器</a></li>
+            <li><a class="task" href="/zh-Hans/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>手机远程操控</a></li>
+            <li><a class="task" href="/zh-Hans/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>放心试用</a></li>
+            <li><a class="task" href="/zh-Hans/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安装</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文档">
+          <p class="group">文档</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隐私政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用条款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日志</a></li>
+            <li><a class="task" href="/zh-Hans/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>博客</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免费开源，MIT 许可证</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">博客</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hans/#what">Yardlet 是什么</a></li>
+            <li><a href="/zh-Hans/#accounts">各账号限额一览</a></li>
+            <li><a href="/zh-Hans/#together">代理协同工作</a></li>
+            <li><a href="/zh-Hans/#agents">不同代理，统一操作</a></li>
+            <li><a href="/zh-Hans/#approvals">原话传递审批</a></li>
+            <li><a href="/zh-Hans/#review">审查并合并</a></li>
+            <li><a href="/zh-Hans/#browser">代理专用浏览器</a></li>
+            <li><a href="/zh-Hans/#connectors">全代理共享连接器</a></li>
+            <li><a href="/zh-Hans/#phone">手机远程操控</a></li>
+            <li><a href="/zh-Hans/#trust">放心试用</a></li>
+            <li><a href="/zh-Hans/#install">安装</a></li>
+            <li class="sep"><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/terms.html">使用条款</a></li>
+            <li><a href="/changelog.html">更新日志</a></li>
+            <li><a href="/zh-Hans/blog/">博客</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 源码</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">博客</span></p>
+        <nav class="bar-links" aria-label="站点导航">
+          <details class="lang-switch">
+            <summary aria-label="语言: 简体中文" title="语言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">简体</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/renamed-mcp-tools-sessions-said-disconnected.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/renamed-mcp-tools-sessions-said-disconnected.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/renamed-mcp-tools-sessions-said-disconnected.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/renamed-mcp-tools-sessions-said-disconnected.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/renamed-mcp-tools-sessions-said-disconnected.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/renamed-mcp-tools-sessions-said-disconnected.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/renamed-mcp-tools-sessions-said-disconnected.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/renamed-mcp-tools-sessions-said-disconnected.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hans/">首页</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下载</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">工程实践</span><span><time datetime="2026-11-16">2026年11月16日</time></span><span>阅读约 4 分钟</span></p>
+<h1>我把 MCP 工具改了个名，20 个恢复的会话里有 8 个以为服务断连了</h1>
+<p class="dek">把按账号拆分的 MCP 工具合并成单个工具后，20 个恢复运行的 Claude Code 会话中有 8 个声称服务端已断开并停止调用工具——尽管服务从未中断过。</p>
+</header>
+<div class="post-body">
+<p>11 月 8 日凌晨 02:30，我在自己的 Mac 上装了一个新版 <a href="https://github.com/zzunkie/yardlet">Yardlet</a> 并重启了应用。Yardlet 是我开发的免费开源 Mac 应用，用于在一个窗口中并行运行 Claude Code、Codex 等编程代理。重启之后，我的 Claude Code 会话陆续恢复运行。</p>
+<p>03:10，我用韩语给我的协调会话（一个负责把工作分发给其他会话的代理会话）发消息问：“所有会话都在说断连了，怎么回事？”03:13 我又补了一句：“之前会话恢复时从来没说过这个。”</p>
+<p>协调会话一开始判断是重启后的清理残留，过一会儿会自动恢复。但很快它改口说自己判断错了，并在 Yardlet 0.11.10 即将公开发布前紧急按住了版本，决定先把原因查清楚。</p>
+<h2 id="为什么要改工具名"><a class="anchor" href="#为什么要改工具名" aria-hidden="true">#</a>为什么要改工具名</h2>
+<p>Yardlet 会为启动的代理运行内置 MCP 服务，提供 Gmail、Google Calendar、Google Drive 等连接器。在 11 月 8 日之前，每个连接器账号都会各自拥有一套独立的工具副本，账号名直接拼在工具名里。我连了 6 个 Google 账号，39 个功能乘以 6 个账号，光 Google 工具就有 234 个，占了全部 517 个工具的 45%。</p>
+<p>这么多重复副本严重干扰了代理搜索工具。在 Codex 的一次工具检索里，返回的 8 个槽位全被同一个功能的不同账号副本占满了，把代理真正需要的其他工具挤了出去。</p>
+<p>改动方案很直接：每个功能只暴露一个工具，把账号从工具名挪到一个必填的 <code>account</code> 参数里。改完后，总工具数从 517 个降到 322 个，Claude Code 每次会话加载的工具名清单缩短了 42%。改它的主要动机是准确度而非省钱，代价是之前写了旧工具名的权限清单和技能文件都要跟着切到新名字。11 月 6 日协调会话向我解释这个改动时，我回了一句：“哦，那新方案好太多了。”</p>
+<h2 id="20"><a class="anchor" href="#20" aria-hidden="true">#</a>那 20 个恢复的会话究竟看到了什么</h2>
+<p>0.11.10 按住发布后，我另起了一个排查会话，把全部 20 个恢复的会话逐个查了一遍。结果每一个会话里，322 个工具都完好无损，也没有任何失败或挂起的 MCP 服务（<code>failedMcpServers</code> 和 <code>pendingMcpServers</code> 全是空的）。凡是在看到提示后真正试着调用过工具的会话，调用全都成功了——其中一个会话甚至连续调了 88 次。</p>
+<p>消失的工具一共是 195 个，全是被合并掉的旧按账号工具名。39 个功能乘以删掉的 5 份多余账号副本正好等于 195，也就是 517 减 322。</p>
+<p>那条断连提示，源自 Claude Code 在会话恢复时描述“已消失的延迟加载工具（deferred tools）”的方式。只要恢复的会话里之前记录的延迟工具不再出现在当前工具列表中，不论 MCP 服务实际在线与否，Claude Code 都会把它们描述成“MCP server disconnected”的工具。而且一旦数量超过 30 个，它会把清单折叠成 <code>mcp__yardlet__* (195)</code>。紧挨着“MCP server disconnected”摆在一起，这一行看上去就像整个 Yardlet MCP 服务彻底断线了一样。</p>
+<p>这 20 个恢复的会话里，有 8 个直接宣称工具断连，连试着调一次都没试，转而绕开明明还在正常运转的工具自己想办法。</p>
+<p>其中一个协调会话手头有一项已经获批的部署任务，原本该交给负责那个仓库的会话去跑；它误以为任务通信工具没了，干脆自己动手把部署跑完了——结果没出岔子，只是执行者换了人。我的推广会话则声称浏览器工具不可用，把 Search Console 检查往后推了，直到另一个会话发消息提醒它工具其实好好的。</p>
+<h2 id="对话记录里藏着的第二个问题"><a class="anchor" href="#对话记录里藏着的第二个问题" aria-hidden="true">#</a>对话记录里藏着的第二个问题</h2>
+<p>排查这批会话时，还顺带挖出了改名引发的第二个问题。Claude Code 会把会话加载过的工具定义存进对话记录（<code>deferred_tools_record</code>），恢复会话时直接复用。那些在更新前就加载过 Google 工具的会话，手里拿的还是没有 <code>account</code> 参数的旧定义，因此它们第一次调用就会被服务端拒掉。17 个相关会话里有 3 个撞上了这个情况。</p>
+<p>Yardlet 不会去修改代理自己的对话记录来绕过它，因为那些文件归代理自己所有。替代方案是：当一次调用因缺少或传错 <code>account</code> 被拒绝时，错误响应里直接列出当前所有合法的 <code>account</code> 取值，让代理下一轮一步就能自愈。这个改动合进了 <a href="https://github.com/zzunkie/yardlet/pull/613">pull request #613</a>，Yardlet 0.11.10 也在当晚公开发布。0.11.10 的更新日志里同时注明了：从旧版本续跑的 Claude Code 任务，可能会有一次误报 Yardlet 工具断连。</p>
+<p>回头看那一晚的记录，给工具改名改变的不仅是代理能调什么，还改变了客户端告诉代理的话。那 8 个会话宁愿相信状态行也不去试一次调用；而在真正被拒的调用上，一条写明“该传什么值”的报错信息，就能让代理自己把路走通。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hans/">Yardlet</a></strong> 是一款免费开源的原生 Mac 应用，可并行运行真正的 Claude Code、Codex 及其他编程代理 CLI，各自保留原有的登录态与会话历史。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hans/#install">下载 Mac 版</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">在 GitHub 上查看</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章导航"><a href="./">← 所有文章</a><a href="claude-code-tokens-cache-reads-cost.html">我们 98% 的 Claude Code Token 都是缓存读取，但只占总费用的 52% →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="页脚">
+            <a href="/zh-Hans/">首页</a>
+            <a href="/privacy.html">隐私政策</a>
+            <a href="/terms.html">使用条款</a>
+            <a href="/changelog.html">更新日志</a>
+            <a href="/zh-Hans/blog/">博客</a>
+            <a href="/support.html">支持</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是一个基于 MIT 许可证发布的个人开源项目。本网站不使用 Cookie、统计埋点或任何第三方请求。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

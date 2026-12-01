@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>在同一台 Mac 上实测八款编程代理应用的内存与 CPU 占用 · Yardlet 博客</title>
+<meta name="description" content="11 月 9 日和 10 日，我在同一台 MacBook Pro 上实测了 Yardlet 0.11.10 与另外七款编程代理应用：首次启动静置、十个任务同时流式输出、打开二十个浏览器标签页以及连续运行一小时。这里列出完整数据、Yardlet 表现更差的地方、表格未涵盖之处以及原始数据。">
+<link rel="canonical" href="https://yardlet.app/zh-Hans/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 博客" href="https://yardlet.app/zh-Hans/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/zh-Hans/blog/agent-apps-memory-cpu.html">
+<meta property="og:title" content="在同一台 Mac 上实测八款编程代理应用的内存与 CPU 占用">
+<meta property="og:description" content="11 月 9 日和 10 日，我在同一台 MacBook Pro 上实测了 Yardlet 0.11.10 与另外七款编程代理应用：首次启动静置、十个任务同时流式输出、打开二十个浏览器标签页以及连续运行一小时。这里列出完整数据、Yardlet 表现更差的地方、表格未涵盖之处以及原始数据。">
+<meta property="og:image" content="https://yardlet.app/blog/og/agent-apps-memory-cpu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-11">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="在同一台 Mac 上实测八款编程代理应用的内存与 CPU 占用">
+<meta name="twitter:description" content="11 月 9 日和 10 日，我在同一台 MacBook Pro 上实测了 Yardlet 0.11.10 与另外七款编程代理应用：首次启动静置、十个任务同时流式输出、打开二十个浏览器标签页以及连续运行一小时。这里列出完整数据、Yardlet 表现更差的地方、表格未涵盖之处以及原始数据。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/agent-apps-memory-cpu.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hans", "headline": "在同一台 Mac 上实测八款编程代理应用的内存与 CPU 占用", "description": "11 月 9 日和 10 日，我在同一台 MacBook Pro 上实测了 Yardlet 0.11.10 与另外七款编程代理应用：首次启动静置、十个任务同时流式输出、打开二十个浏览器标签页以及连续运行一小时。这里列出完整数据、Yardlet 表现更差的地方、表格未涵盖之处以及原始数据。", "datePublished": "2026-11-11", "url": "https://yardlet.app/zh-Hans/blog/agent-apps-memory-cpu.html", "image": "https://yardlet.app/blog/og/agent-apps-memory-cpu.png", "mainEntityOfPage": "https://yardlet.app/zh-Hans/blog/agent-apps-memory-cpu.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至正文</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章节导航">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hans/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首页章节">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hans/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 是什么</a></li>
+            <li><a class="task" href="/zh-Hans/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>各账号限额一览</a></li>
+            <li><a class="task" href="/zh-Hans/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>代理协同工作</a></li>
+            <li><a class="task" href="/zh-Hans/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>不同代理，统一操作</a></li>
+            <li><a class="task" href="/zh-Hans/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原话传递审批</a></li>
+            <li><a class="task" href="/zh-Hans/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>审查并合并</a></li>
+            <li><a class="task" href="/zh-Hans/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理专用浏览器</a></li>
+            <li><a class="task" href="/zh-Hans/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>全代理共享连接器</a></li>
+            <li><a class="task" href="/zh-Hans/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>手机远程操控</a></li>
+            <li><a class="task" href="/zh-Hans/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>放心试用</a></li>
+            <li><a class="task" href="/zh-Hans/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安装</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文档">
+          <p class="group">文档</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隐私政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用条款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日志</a></li>
+            <li><a class="task" href="/zh-Hans/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>博客</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免费开源，MIT 许可证</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">博客</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hans/#what">Yardlet 是什么</a></li>
+            <li><a href="/zh-Hans/#accounts">各账号限额一览</a></li>
+            <li><a href="/zh-Hans/#together">代理协同工作</a></li>
+            <li><a href="/zh-Hans/#agents">不同代理，统一操作</a></li>
+            <li><a href="/zh-Hans/#approvals">原话传递审批</a></li>
+            <li><a href="/zh-Hans/#review">审查并合并</a></li>
+            <li><a href="/zh-Hans/#browser">代理专用浏览器</a></li>
+            <li><a href="/zh-Hans/#connectors">全代理共享连接器</a></li>
+            <li><a href="/zh-Hans/#phone">手机远程操控</a></li>
+            <li><a href="/zh-Hans/#trust">放心试用</a></li>
+            <li><a href="/zh-Hans/#install">安装</a></li>
+            <li class="sep"><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/terms.html">使用条款</a></li>
+            <li><a href="/changelog.html">更新日志</a></li>
+            <li><a href="/zh-Hans/blog/">博客</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 源码</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">博客</span></p>
+        <nav class="bar-links" aria-label="站点导航">
+          <details class="lang-switch">
+            <summary aria-label="语言: 简体中文" title="语言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">简体</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/agent-apps-memory-cpu.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/agent-apps-memory-cpu.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/agent-apps-memory-cpu.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/agent-apps-memory-cpu.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/agent-apps-memory-cpu.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/agent-apps-memory-cpu.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/agent-apps-memory-cpu.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/agent-apps-memory-cpu.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/agent-apps-memory-cpu.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hans/">首页</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下载</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">性能实测</span><span><time datetime="2026-11-11">2026年11月11日</time></span><span>阅读约 6 分钟</span></p>
+<h1>在同一台 Mac 上实测八款编程代理应用的内存与 CPU 占用</h1>
+<p class="dek">11 月 9 日和 10 日，我在同一台 MacBook Pro 上实测了 Yardlet 0.11.10 与另外七款编程代理应用：首次启动静置、十个任务同时流式输出、打开二十个浏览器标签页以及连续运行一小时。这里列出完整数据、Yardlet 表现更差的地方、表格未涵盖之处以及原始数据。</p>
+</header>
+<div class="post-body">
+<p>我开发了 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>，一款免费开源的 Mac 应用，可以在同一个窗口中并行运行 Codex、Claude Code 等编程代理。</p>
+<p>当初动手写它，是因为我常用的代理应用一直在吃光我的 Mac。只要同时跑上几个代理，那些 Electron 应用的内存占用就会越涨越高，所以我决定写一个原生的。不过那只是体感，不是实测。11 月 9 日和 10 日，我把 Yardlet 和大家真正在用的几款应用放到同一台 Mac 上，用完全相同的方法测了一遍。这篇文章就是那两天的记录。这些应用都在高频迭代，请把它当成一份带日期的快照，而不是排行榜。</p>
+<h2 id="测试范围与方法"><a class="anchor" href="#测试范围与方法" aria-hidden="true">#</a>测试范围与方法</h2>
+<p>共测试八款应用，均为 11 月 9 日时的最新公开发布版（T3 Code 取的是最新非 nightly 版本），每个安装包都校验过官方公布的 SHA-256 和 Apple 公证：Yardlet 0.11.10、Herdr 0.1.14（连同它的 herdr-core 服务端 0.1.19）、Conductor 0.93.0、cmux 0.65.2、Superset 2.0.6、T3 Code 0.1.7、Paseo 0.15.3 和 Orca 1.4.254。Yardlet 0.11.11 是在测试完成后才发布的，没有放进表格。Codex 官方应用和 Claude 官方应用也没列入，因为它们一启动就停在登录界面，而这次测试不登录任何账号。</p>
+<p>全部测试都在同一台 MacBook Pro（M1 Pro，16 GB，macOS 15.6.1）上完成，机器上照常开着 Docker Desktop。每款应用都在全新的空白主目录里启动，没有任何已有配置或登录态。<code>claude</code> 和 <code>codex</code> 命令用的是替身脚本：行为与真实 CLI 一致，但不请求任何模型，因此没有流量离开本机，每个应用拿到的都是完全相同节奏的流式输出（每秒约 30 个片段）。</p>
+<p>内存口径取 <code>phys_footprint</code>（即“活动监视器”里显示的“内存”一列）之和，涵盖 macOS 计入该应用名下的所有进程：应用主进程、网页渲染进程、GPU 辅助进程、WebView 调用的系统 WebKit 服务，以及它拉起的 shell 和本地服务端。Herdr 通过独立的 herdr-core 服务运行代理，macOS 不会自动把它算进应用里，所以我手动加回了 Herdr 的总计中。各应用的内存合计都不包含替身代理 CLI 本身。CPU 取采样期内的均值，每秒采样一次，100% 代表占满一个完整核心。</p>
+<h2 id="首次启动静置"><a class="anchor" href="#首次启动静置" aria-hidden="true">#</a>首次启动静置</h2>
+<p>每款应用首次打开后静置 60 秒，再采样 120 秒。按轮换顺序各跑三轮，表格里取中位那轮的结果。</p>
+<div class="table" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>应用</th><th class="num">内存</th><th class="num">CPU</th><th>初始界面</th></tr></thead><tbody><tr><td>Yardlet 0.11.10</td><td class="num">53 MiB</td><td class="num">0.5%</td><td>主页</td></tr><tr><td>Herdr 0.1.14</td><td class="num">77 MiB</td><td class="num">0.9%</td><td>主窗口，未登录</td></tr><tr><td>Conductor 0.93.0</td><td class="num">153 MiB</td><td class="num">6.0%</td><td>注册前的空白窗口</td></tr><tr><td>cmux 0.65.2</td><td class="num">193 MiB</td><td class="num">28.9%</td><td>欢迎视频</td></tr><tr><td>Superset 2.0.6</td><td class="num">259 MiB</td><td class="num">0.2%</td><td>登录页</td></tr><tr><td>T3 Code 0.1.7</td><td class="num">532 MiB</td><td class="num">1.2%</td><td>引导页</td></tr><tr><td>Paseo 0.15.3</td><td class="num">537 MiB</td><td class="num">6.1%</td><td>初始化设置</td></tr><tr><td>Orca 1.4.254</td><td class="num">675 MiB</td><td class="num">17.2%</td><td>引导页</td></tr></tbody></table></div>
+<p>这组数据反映的是新用户第一次打开应用时初始界面的开销，而不是已登录并挂着真实项目时的开销。Conductor 和 Superset 不登录账号就无法进入下一步。cmux 首次启动会自动播放一段欢迎视频；第二次启动（不再播放视频）时，cmux 占用为 168 MiB、CPU 2.9%。</p>
+<h2 id="负载场景"><a class="anchor" href="#负载场景" aria-hidden="true">#</a>负载场景</h2>
+<p>负载测试要求应用能在不登录账号的前提下用对话视图接上替身代理，因此只有三款应用参与了这一轮：Yardlet、T3 Code 和 Paseo。所有点击和输入均由脚本驱动，三款应用操作步骤和窗口尺寸完全一致。每个场景跑一轮。</p>
+<ul>
+<li><strong>十个任务同时流式输出：</strong> 十个各自带有长对话历史的任务同时流式输出约六分半钟，采样其中五分钟。</li>
+<li><strong>长任务切换：</strong> 带着上述长历史，每 10 秒切到下一个任务并上下滚动，持续五分钟。</li>
+<li><strong>二十个浏览器标签页：</strong> 在应用内置浏览器里打开二十个真实公开网页（GitHub 仓库、Pull Request 与 Issue；Apple、Python、MDN、React、Tailwind、Next.js、Kubernetes 和 TypeScript 官方文档；两篇维基百科条目、Stack Overflow、Hacker News、Reddit，以及 Vercel、Figma 和 MacBook Pro 产品页）；稳定一分钟后采样两分钟。</li>
+<li><strong>一小时持续会话：</strong> 在上述状态（保持二十个标签页打开）下，每 5 分钟让三个任务各跑一轮两分钟的流式输出，浏览器每 30 秒切到下一个标签页，其间每 10 秒切换并滚动下一个任务。</li>
+</ul>
+<div class="table" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>场景</th><th class="num">Yardlet 0.11.10</th><th class="num">T3 Code 0.1.7</th><th class="num">Paseo 0.15.3</th></tr></thead><tbody><tr><td>十个任务同时流式输出</td><td class="num">214 MiB · 45%</td><td class="num">867 MiB · 47%</td><td class="num">987 MiB · 67%</td></tr><tr><td>长任务切换</td><td class="num">275 MiB · 7%</td><td class="num">774 MiB · 8%</td><td class="num">845 MiB · 10%</td></tr><tr><td>二十个浏览器标签页</td><td class="num">2,474 MiB · 1.6%</td><td class="num">无内置浏览器</td><td class="num">4,227 MiB · 90%</td></tr><tr><td>一小时会话，内存 起始 → 结束</td><td class="num">1,793 → 1,847 MiB</td><td class="num">798 → 908 MiB</td><td class="num">4,361 → 4,362 MiB</td></tr><tr><td>一小时会话，CPU</td><td class="num">16%</td><td class="num">16%</td><td class="num">100%</td></tr></tbody></table></div>
+<p>前三行的内存取采样期中位数；一小时场景列出首分钟与末分钟的内存以及平均 CPU。Yardlet 实际连续跑了两小时，表格展示的是第一小时的数据，第二小时结束时它的内存为 1,904 MiB。前两个场景里 Yardlet 只有 1 个进程，浏览器场景里是 27 个进程；Paseo 在浏览器场景下是 56 个进程。</p>
+<p>T3 Code 没有内置浏览器，因此它的一小时会话里没有任何网页标签，而 Yardlet 和 Paseo 都挂着二十个标签页。它在一小时场景里更低的内存并不能和 Yardlet 直接横向对比；浏览器部分的对照是 Yardlet 对 Paseo。另外，T3 Code 跑的是 Claude Code 替身（因为它的 Codex 路径要求登录 ChatGPT），Yardlet 和 Paseo 跑的则是 Codex 替身。</p>
+<h2 id="yardlet"><a class="anchor" href="#yardlet" aria-hidden="true">#</a>Yardlet 表现更差的地方</h2>
+<ul>
+<li>静置时，Superset 登录页的 CPU 占用比 Yardlet 更低：0.16% 对 0.48%。</li>
+<li>在这批应用里，Yardlet 是唯一一款启动时就会拉起代理 CLI 的——它会启动一个 Codex app-server 读取账号信息。这次测试里跑的是替身脚本且未计入总内存，真实环境下它会增加额外内存开销。</li>
+<li>打开二十个标签页让 Yardlet 吃掉了 2.5 GB 内存，大头都在浏览器的网页渲染进程里。虽然比同页面下 Paseo 的 4.2 GB 少，但已经是 Yardlet 在这篇文章里最高的数字。我这次没测 Yardlet 不开标签页的一小时会话，所以表格无法告诉你如果完全不用浏览器，它跑一小时会占多少内存。</li>
+<li>在两小时会话期间，Yardlet 的主线程出现 264 次耗时达到或超过 0.25 秒的卡顿，其中 122 次发生在第一小时；中位数为 0.28 秒，最长一次 0.44 秒。这些卡顿是 Yardlet 自己记录的，其他应用没有同类日志，所以无法横向对比。</li>
+</ul>
+<h2 id="这份测试无法说明什么"><a class="anchor" href="#这份测试无法说明什么" aria-hidden="true">#</a>这份测试无法说明什么</h2>
+<p>代理 CLI 全是替身。真实模型、真实代理输出以及已登录状态下的应用都没有测，而且无论用哪款应用，真实的代理 CLI 本身都会吃掉不少内存。启动速度和实际交互跟手度也不在这次测量之内。</p>
+<p>全部数据来自同一台 Mac。上面开着的 Docker Desktop 虚拟机占掉了大约 4.8 GB，空闲内存偏紧，负载场景尤为明显，CPU 读数也可能比内存更宽裕的机器偏高。而且每个负载场景只跑了一轮。</p>
+<p>Herdr、cmux 和 Orca 这次只测了静置状态。它们都是在终端里展示代理，这和对话视图属于另一类对比，我这次没来得及跑完。Conductor 和 Superset 则在登录账号前无法进入工作界面。</p>
+<h2 id="自行复现与核验"><a class="anchor" href="#自行复现与核验" aria-hidden="true">#</a>自行复现与核验</h2>
+<p>表格背后的全部材料都附在本文旁边：</p>
+<ul>
+<li><a href="/blog/assets/agent-apps-memory-cpu/runs.csv">runs.csv</a>：每一轮运行的详细数据，含内存的中位数与峰值、CPU 的均值与 P95、进程数以及系统负载均值。其中也保留了第二次启动的数据、当晚晚些时候 Yardlet 与 Herdr 同场复测的数据，以及被剔除的两轮——那两轮卡在了空白主目录触发的 macOS“Keychain Not Found”弹窗上（正常有登录钥匙串的用户不会遇到），于是我重新测了那两款应用。</li>
+<li><a href="/blog/assets/agent-apps-memory-cpu/fake-codex.py">fake-codex.py</a> 与 <a href="/blog/assets/agent-apps-memory-cpu/fake-claude.py">fake-claude.py</a>：测试所用的替身脚本。它们基于 Yardlet 仓库里的 <a href="https://github.com/zzunkie/yardlet/tree/main/scripts/perf-bench">scripts/perf-bench</a> 扩展而来，补了几个被测应用会查询的响应。</li>
+<li><a href="/blog/assets/agent-apps-memory-cpu/sample-group.swift">sample-group.swift</a>：采样器，每秒用 <code>proc_pid_rusage</code> 读取应用包下及被 macOS 计入该应用名下的所有进程的 <code>phys_footprint</code> 和 CPU 时间。</li>
+<li><a href="/blog/assets/agent-apps-memory-cpu/table.png">汇总表格图片版</a>。</li>
+</ul>
+<p>如果你想在自己的 Mac 上复现静置测试：下载对应发布版并校验 SHA-256 与公证，把 <code>HOME</code> 和 <code>CFFIXED_USER_HOME</code> 指向一个空目录并把替身脚本放到 <code>PATH</code> 最前面启动应用，若弹出钥匙串对话框就点取消，静置 60 秒后再运行采样器 120 秒即可。</p>
+<p>如果以后再测，我会另写一篇标明日期的新文章，而不会直接改这篇文章里的数据。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hans/">Yardlet</a></strong> 是一款免费开源的原生 Mac 应用，可并行运行真正的 Claude Code、Codex 及其他编程代理 CLI，各自保留原有的登录态与会话历史。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hans/#install">下载 Mac 版</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">在 GitHub 上查看</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章导航"><a href="./">← 所有文章</a><a href="what-agent-apps-add.html">编程代理桌面应用究竟给 Claude Code 和 Codex 加了些什么 →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="页脚">
+            <a href="/zh-Hans/">首页</a>
+            <a href="/privacy.html">隐私政策</a>
+            <a href="/terms.html">使用条款</a>
+            <a href="/changelog.html">更新日志</a>
+            <a href="/zh-Hans/blog/">博客</a>
+            <a href="/support.html">支持</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是一个基于 MIT 许可证发布的个人开源项目。本网站不使用 Cookie、统计埋点或任何第三方请求。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

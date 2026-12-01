@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Yardletブログ：コーディングエージェント並列運用の記録</title>
+<meta name="description" content="Claude CodeやCodexなどのコーディングエージェントを並べて動かすネイティブMacアプリ「Yardlet」の開発ノート。何が壊れ、何を計測し、どう変えたかを記録しています。">
+<link rel="canonical" href="https://yardlet.app/ja/blog/">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/">
+<link rel="alternate" type="application/atom+xml" title="Yardletブログ" href="https://yardlet.app/ja/blog/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:title" content="Yardletブログ">
+<meta property="og:description" content="Claude CodeやCodexなどのコーディングエージェントを並べて動かすネイティブMacアプリ「Yardlet」の開発ノート。何が壊れ、何を計測し、どう変えたかを記録しています。">
+<meta property="og:url" content="https://yardlet.app/ja/blog/">
+<meta property="og:image" content="https://yardlet.app/screens/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yardletブログ">
+<meta name="twitter:description" content="Claude CodeやCodexなどのコーディングエージェントを並べて動かすネイティブMacアプリ「Yardlet」の開発ノート。何が壊れ、何を計測し、どう変えたかを記録しています。">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="セクション">
+      <div class="side-inner">
+        <a class="brand" href="/ja/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="ホームページのセクション">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/ja/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardletとは</a></li>
+            <li><a class="task" href="/ja/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>全アカウントの上限を一望</a></li>
+            <li><a class="task" href="/ja/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>連携して動くエージェント</a></li>
+            <li><a class="task" href="/ja/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>全エージェント共通の操作</a></li>
+            <li><a class="task" href="/ja/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>あなたの言葉で届く承認</a></li>
+            <li><a class="task" href="/ja/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>レビューしてマージ</a></li>
+            <li><a class="task" href="/ja/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>エージェント用ブラウザ</a></li>
+            <li><a class="task" href="/ja/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>全エージェント共通のコネクタ</a></li>
+            <li><a class="task" href="/ja/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>スマートフォンから操作</a></li>
+            <li><a class="task" href="/ja/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>安心して試せる理由</a></li>
+            <li><a class="task" href="/ja/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>インストール</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="ドキュメント">
+          <p class="group">ドキュメント</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>プライバシーポリシー</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>利用規約</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>変更履歴</a></li>
+            <li><a class="task" href="/ja/blog/" aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>ブログ</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>無料・オープンソース、MITライセンス</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">ブログ</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/ja/#what">Yardletとは</a></li>
+            <li><a href="/ja/#accounts">全アカウントの上限を一望</a></li>
+            <li><a href="/ja/#together">連携して動くエージェント</a></li>
+            <li><a href="/ja/#agents">全エージェント共通の操作</a></li>
+            <li><a href="/ja/#approvals">あなたの言葉で届く承認</a></li>
+            <li><a href="/ja/#review">レビューしてマージ</a></li>
+            <li><a href="/ja/#browser">エージェント用ブラウザ</a></li>
+            <li><a href="/ja/#connectors">全エージェント共通のコネクタ</a></li>
+            <li><a href="/ja/#phone">スマートフォンから操作</a></li>
+            <li><a href="/ja/#trust">安心して試せる理由</a></li>
+            <li><a href="/ja/#install">インストール</a></li>
+            <li class="sep"><a href="/privacy.html">プライバシーポリシー</a></li>
+            <li><a href="/terms.html">利用規約</a></li>
+            <li><a href="/changelog.html">変更履歴</a></li>
+            <li><a href="/ja/blog/">ブログ</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHubのソースコード</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">ブログ</span></p>
+        <nav class="bar-links" aria-label="サイト">
+          <details class="lang-switch">
+            <summary aria-label="言語: 日本語" title="言語"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">日本語</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/" hreflang="ja" lang="ja" aria-current="page">日本語</a></li>
+              <li><a href="/zh-Hans/blog/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/ja/">ホーム</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">ダウンロード</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<header class="blog-head">
+<h1>Yardletブログ</h1>
+<p>コーディングエージェントを並べて動かすアプリ「Yardlet」の開発ノート。何が壊れ、何を計測し、どう変えたかを記録しています。</p>
+<p class="feed"><a href="feed.xml">フィードを購読</a></p>
+</header>
+<ul class="post-list">
+<li><p class="post-meta"><span class="kind">エンジニアリング</span><span><time datetime="2026-12-01">2026年12月1日</time></span><span>読了目安 10分</span></p>
+<h2><a href="harness-multiplexer-ade.html">「Harness」とは何か？コーディングエージェントスタックの4層構造</a></h2>
+<p>「harness」「multiplexer」「orchestrator」「ADE」という言葉が、同じ構成の別々の部分を指して飛び交っている。コーディングエージェントのスタックを4層に分けて整理すると、呼び名が衝突する理由、Layer 3の回避策がすぐ腐る理由、そしてLayer 4が本来担うべき役割が見えてくる。</p></li>
+<li><p class="post-meta"><span class="kind">エンジニアリング</span><span><time datetime="2026-11-23">2026年11月23日</time></span><span>読了目安 4分</span></p>
+<h2><a href="claude-code-tokens-cache-reads-cost.html">Claude Codeのトークンの98%はキャッシュ読み込みだったが、コストに占める割合は52%だった</a></h2>
+<p>手元のMacに残る8日分のClaude Code会話ログを集計したところ、キャッシュ読み込みはトークン数の98%を占めた一方、API換算コストでは52%にとどまり、キャッシュ書き込みが35%、出力が13%だった。</p></li>
+<li><p class="post-meta"><span class="kind">エンジニアリング</span><span><time datetime="2026-11-16">2026年11月16日</time></span><span>読了目安 4分</span></p>
+<h2><a href="renamed-mcp-tools-sessions-said-disconnected.html">MCPツールの名前を変えたら、再開した20セッション中8つがサーバー切断と判断した</a></h2>
+<p>アカウント別のMCPツールを単一ツールへ統合したところ、サーバーは一度も落ちていないのに、再開したClaude Codeセッション20個のうち8個が「サーバー切断」と報告してツール呼び出しをやめてしまった。</p></li>
+<li><p class="post-meta"><span class="kind">解説</span><span><time datetime="2026-11-13">2026年11月13日</time></span><span>読了目安 14分</span></p>
+<h2><a href="what-agent-apps-add.html">コーディングエージェント向けデスクトップアプリはClaude CodeとCodexに何を足しているのか</a></h2>
+<p>複数のエージェントを動かすアプリは、各エージェントが作業中か、確認待ちか、完了したかを把握しなければならない。9つのアプリはグローバルフック、コマンドラッパー、ターミナル信号、あるいはエージェント自身のプロトコルでこれを解決しており、中にはシステムプロンプトへ独自テキストを足すものもある。2026年11月13日時点の各アプリの挙動、Mac上に残るもの、待機時メモリを整理した。</p></li>
+<li><p class="post-meta"><span class="kind">計測</span><span><time datetime="2026-11-11">2026年11月11日</time></span><span>読了目安 8分</span></p>
+<h2><a href="agent-apps-memory-cpu.html">1台のMacで計測したコーディングエージェントアプリ8種のメモリとCPU</a></h2>
+<p>11月9日と10日に、Yardlet 0.11.10と他のコーディングエージェントアプリ7種を1台のMacBook Proで計測した。初回起動時の待機、10タスク同時ストリーミング、ブラウザ20タブ、そして1時間連続運用。実測値、Yardletが劣る点、表に含まれない前提、そして生データを公開する。</p></li>
+<li><p class="post-meta"><span class="kind">エンジニアリング</span><span><time datetime="2026-11-08">2026年11月8日</time></span><span>読了目安 6分</span></p>
+<h2><a href="codex-reviewed-claude-codes-patch.html">Claude CodeのパッチをCodexに3回レビューさせた結果：本物のリグレッション2件と誤指摘1件</a></h2>
+<p>swift-winrtへ5行の修正を送る前、Claude Codeが書いたパッチをCodexに3回レビューさせた。2件は本物のリグレッションだった。3件目は誤りで、それを追ったせいで不要な変更を2つ入れる羽目になった。</p></li>
+<li><p class="post-meta"><span class="kind">エンジニアリング</span><span><time datetime="2026-11-05">2026年11月5日</time></span><span>読了目安 5分</span></p>
+<h2><a href="one-session-runs-the-rest.html">自分が話すのは1つのセッションだけ、残りはそれが動かす</a></h2>
+<p>Andrej Karpathy氏が、今はClaudeと話すだけで手作業は3つしかしていないと書いた。Yardlet自身の開発もここ数週間まったく同じ形になっている。自分が話す長期セッションが1つ、それが起動する子セッション群、そして自分がイエスを出すわずかな箇所。最後に自分へ戻ってくる仕事の大半は承認ではなく、読むことだった。</p></li>
+<li><p class="post-meta"><span class="kind">エンジニアリング</span><span><time datetime="2026-11-05">2026年11月5日</time></span><span>読了目安 6分</span></p>
+<h2><a href="moving-a-task-costs-its-cache.html">Claude Codeのタスクを別アカウントへ移すとかかるコスト</a></h2>
+<p>タスクを別アカウントへ移すとプロンプトキャッシュが引き継がれず、次のリクエストで会話全体を書き直すことになる。自分の会話ログ381,700リクエストを計測した結果を受け、Yardletはコストがかからないときか、上限で止まったときだけタスクを移すようにした。</p></li>
+<li><p class="post-meta"><span class="kind">エンジニアリング</span><span><time datetime="2026-11-04">2026年11月4日</time></span><span>読了目安 3分</span></p>
+<h2><a href="accounts-with-room-left.html">余裕のあるアカウントで各エージェントタスクを開始する</a></h2>
+<p>Claude CodeとCodexそれぞれに仕事用と個人用のアカウントを持っている。Yardletは各CLI自身から上限情報を読み取り、毎回人間へ聞く代わりに余裕のあるアカウントでタスクを始める。</p></li>
+<li><p class="post-meta"><span class="kind">エンジニアリング</span><span><time datetime="2026-11-03">2026年11月3日</time></span><span>読了目安 6分</span></p>
+<h2><a href="mail-for-agents.html">メールをコーディングエージェントに任せ、送信ボタンだけは自分の手元に残す</a></h2>
+<p>Yardlet 0.11.8でGmail、Outlook、IMAPアカウント対応のメールボックスを追加した。エージェントはアカウントのコネクタ経由でスレッドを読んで返信の下書きを作り、送信は必ずエージェントの承認を通る。</p></li>
+<li><p class="post-meta"><span class="kind">エンジニアリング</span><span><time datetime="2026-11-01">2026年11月1日</time></span><span>読了目安 6分</span></p>
+<h2><a href="mcp-server-without-settings.html">エージェントの設定を書き換えずにMCPサーバーを渡す方法</a></h2>
+<p>YardletはCodex、Claude Code、ACPエージェントへ1セッションずつMCPサーバーを渡す。起動引数で渡すものもあれば、リクエストフィールドで渡すものもある。設定ファイルには何も書き込まない。</p></li>
+<li><p class="post-meta"><span class="kind">エンジニアリング</span><span><time datetime="2026-11-01">2026年11月1日</time></span><span>読了目安 3分</span></p>
+<h2><a href="logger-isenabled-macos-15.html">macOS 15に存在しないLoggerシンボルが原因でMacアプリが起動しなかった話</a></h2>
+<p>4日間、YardletはmacOS 15で起動直後に終了していた。SDK上ではLogger.isEnabled(type:)がmacOS 11から利用可能と記されているが、macOS 15.6.1のlibswiftosには存在しなかった。</p></li>
+</ul>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="フッター">
+            <a href="/ja/">ホーム</a>
+            <a href="/privacy.html">プライバシーポリシー</a>
+            <a href="/terms.html">利用規約</a>
+            <a href="/changelog.html">変更履歴</a>
+            <a href="/ja/blog/">ブログ</a>
+            <a href="/support.html">サポート</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>YardletはMITライセンスで公開している個人のオープンソースプロジェクトです。このサイトではCookie、アナリティクス、サードパーティリクエストを一切使用していません。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

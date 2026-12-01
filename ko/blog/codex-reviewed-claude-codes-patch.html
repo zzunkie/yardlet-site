@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Codex가 Claude Code의 패치를 세 번 리뷰했다: 실제 회귀 두 건과 오판 한 건 · Yardlet 블로그</title>
+<meta name="description" content="swift-winrt에 다섯 줄짜리 수정 PR을 올리기 전에 Claude Code가 쓴 패치를 Codex에게 세 번 리뷰시켰다. 두 건은 실제 회귀 버그였지만 세 번째는 틀린 지적이었고, 이를 쫓느라 불필요한 수정을 두 번 했다.">
+<link rel="canonical" href="https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 블로그" href="https://yardlet.app/ko/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html">
+<meta property="og:title" content="Codex가 Claude Code의 패치를 세 번 리뷰했다: 실제 회귀 두 건과 오판 한 건">
+<meta property="og:description" content="swift-winrt에 다섯 줄짜리 수정 PR을 올리기 전에 Claude Code가 쓴 패치를 Codex에게 세 번 리뷰시켰다. 두 건은 실제 회귀 버그였지만 세 번째는 틀린 지적이었고, 이를 쫓느라 불필요한 수정을 두 번 했다.">
+<meta property="og:image" content="https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-08">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Codex가 Claude Code의 패치를 세 번 리뷰했다: 실제 회귀 두 건과 오판 한 건">
+<meta name="twitter:description" content="swift-winrt에 다섯 줄짜리 수정 PR을 올리기 전에 Claude Code가 쓴 패치를 Codex에게 세 번 리뷰시켰다. 두 건은 실제 회귀 버그였지만 세 번째는 틀린 지적이었고, 이를 쫓느라 불필요한 수정을 두 번 했다.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ko", "headline": "Codex가 Claude Code의 패치를 세 번 리뷰했다: 실제 회귀 두 건과 오판 한 건", "description": "swift-winrt에 다섯 줄짜리 수정 PR을 올리기 전에 Claude Code가 쓴 패치를 Codex에게 세 번 리뷰시켰다. 두 건은 실제 회귀 버그였지만 세 번째는 틀린 지적이었고, 이를 쫓느라 불필요한 수정을 두 번 했다.", "datePublished": "2026-11-08", "url": "https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html", "image": "https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png", "mainEntityOfPage": "https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="섹션">
+      <div class="side-inner">
+        <a class="brand" href="/ko/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="홈페이지 섹션">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/ko/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 소개</a></li>
+            <li><a class="task" href="/ko/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>계정별 한도</a></li>
+            <li><a class="task" href="/ko/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>협업하는 에이전트</a></li>
+            <li><a class="task" href="/ko/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>어느 에이전트나 같은 조작</a></li>
+            <li><a class="task" href="/ko/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>직접 쓴 말로 승인 전달</a></li>
+            <li><a class="task" href="/ko/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>리뷰 후 병합</a></li>
+            <li><a class="task" href="/ko/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>에이전트용 브라우저</a></li>
+            <li><a class="task" href="/ko/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>모든 에이전트를 위한 커넥터</a></li>
+            <li><a class="task" href="/ko/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>휴대폰에서</a></li>
+            <li><a class="task" href="/ko/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>부담 없이 시작</a></li>
+            <li><a class="task" href="/ko/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>설치</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="문서">
+          <p class="group">문서</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>개인정보 처리방침</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>이용약관</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>변경 이력</a></li>
+            <li><a class="task" href="/ko/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>블로그</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>무료 오픈 소스, MIT 라이선스</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">블로그</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/ko/#what">Yardlet 소개</a></li>
+            <li><a href="/ko/#accounts">계정별 한도</a></li>
+            <li><a href="/ko/#together">협업하는 에이전트</a></li>
+            <li><a href="/ko/#agents">어느 에이전트나 같은 조작</a></li>
+            <li><a href="/ko/#approvals">직접 쓴 말로 승인 전달</a></li>
+            <li><a href="/ko/#review">리뷰 후 병합</a></li>
+            <li><a href="/ko/#browser">에이전트용 브라우저</a></li>
+            <li><a href="/ko/#connectors">모든 에이전트를 위한 커넥터</a></li>
+            <li><a href="/ko/#phone">휴대폰에서</a></li>
+            <li><a href="/ko/#trust">부담 없이 시작</a></li>
+            <li><a href="/ko/#install">설치</a></li>
+            <li class="sep"><a href="/privacy.html">개인정보 처리방침</a></li>
+            <li><a href="/terms.html">이용약관</a></li>
+            <li><a href="/changelog.html">변경 이력</a></li>
+            <li><a href="/ko/blog/">블로그</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 소스 코드</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">블로그</span></p>
+        <nav class="bar-links" aria-label="사이트">
+          <details class="lang-switch">
+            <summary aria-label="언어: 한국어" title="언어"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">한국어</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/codex-reviewed-claude-codes-patch.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/codex-reviewed-claude-codes-patch.html" hreflang="ko" lang="ko" aria-current="page">한국어</a></li>
+              <li><a href="/ja/blog/codex-reviewed-claude-codes-patch.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/codex-reviewed-claude-codes-patch.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/codex-reviewed-claude-codes-patch.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/codex-reviewed-claude-codes-patch.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/codex-reviewed-claude-codes-patch.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/codex-reviewed-claude-codes-patch.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/codex-reviewed-claude-codes-patch.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/ko/">홈</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">다운로드</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">엔지니어링</span><span><time datetime="2026-11-08">2026년 11월 8일</time></span><span>5분 읽기</span></p>
+<h1>Codex가 Claude Code의 패치를 세 번 리뷰했다: 실제 회귀 두 건과 오판 한 건</h1>
+<p class="dek">swift-winrt에 다섯 줄짜리 수정 PR을 올리기 전에 Claude Code가 쓴 패치를 Codex에게 세 번 리뷰시켰다. 두 건은 실제 회귀 버그였지만 세 번째는 틀린 지적이었고, 이를 쫓느라 불필요한 수정을 두 번 했다.</p>
+</header>
+<div class="post-body">
+<p>나는 Claude Code와 Codex 같은 코딩 에이전트를 하나의 창에서 실행하는 무료 오픈 소스 Mac 앱 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>을 만들고 있다. 그 주에 내가 쓰던 구성을 당시 내 표현 그대로 옮기면 "Claude Code가 쓰고, Codex가 리뷰한다"였다. 두 번째 모델은 첫 번째 모델이 대수롭지 않게 넘긴 부분을 잘 잡아낸다.</p>
+<p>10월 31일, 나는 WinRT용 Swift 프로젝션인 <a href="https://github.com/thebrowsercompany/swift-winrt">swift-winrt</a> 위에서 Swift와 WinUI 3으로 Yardlet의 Windows 버전을 시험 삼아 만들고 있었다.</p>
+<h2 id="navigationview-menuitems"><a class="anchor" href="#navigationview-menuitems" aria-hidden="true">#</a><code>NavigationView.MenuItems</code>의 버그</h2>
+<p>Windows App SDK 1.7.250909003을 쓰는 WinUI 3 앱에서 <code>NavigationView.MenuItems</code>의 <code>IVector&lt;Object&gt;.IndexOf</code>가 프로젝션을 통해 추가한 항목을 찾지 못했다. 심지어 바로 직전 <code>GetAt</code>으로 꺼낸 값조차 찾지 못했다. 반면 <code>UIElementCollection</code>의 <code>IndexOf</code>는 요소를 정상적으로 찾았다.</p>
+<p>원인은 swift-winrt의 지원 코드에 있었다. WinRT API가 <code>Object</code>를 받는 자리에 프로젝션된 런타임 클래스를 넘기면, 실제 객체가 아니라 변환 과정에서 새로 만든 Swift 래퍼가 호출 대상에 전달됐다. 이 래퍼는 <code>IUnknown</code>에 대한 <code>QueryInterface</code>에 자기 자신을 반환하므로 변환할 때마다 서로 다른 COM identity가 생겼고, COM identity로 객체를 비교하는 네이티브 코드에서 일치하지 않았다.</p>
+<p>Claude Code가 작성한 수정은 다섯 줄이었다. <code>AnyWrapper.toABI</code>가 <code>WinRTClass</code>를 <code>_getABI()</code>가 반환하는 <code>IInspectable</code> 포인터 그대로 넘기도록 고친 것이다. 저장소 스타일에 맞춰 테스트도 추가했다. 테스트만 넣었을 때는 111개 중 2개가 실패했고, 수정을 넣으니 전부 통과했다.</p>
+<h2 id="두-번째-리뷰를-돌린-이유"><a class="anchor" href="#두-번째-리뷰를-돌린-이유" aria-hidden="true">#</a>두 번째 리뷰를 돌린 이유</h2>
+<p>다른 사람의 프로젝트에 올릴 패치였다. 그날 저녁 세션에 남긴 내 메모는 이랬다. "외부 작업이니까 올리기 전에 제대로 한 번 더 확인하자."</p>
+<p>리뷰어는 패치를 직접 쓰지 않은 Codex(GPT-6 Astra, extra-high reasoning effort)였다. Claude Code 작업 안에서 Yardlet의 <code>run_agent</code> 도구로 Codex를 서브에이전트로 실행해 같은 대화 안에서 답을 받았다. Codex에는 베이스 커밋, diff, PR 초안 본문, 그리고 테스트만 돌렸을 때와 수정 후의 테스트 결과 두 가지를 넘겼고, 작성자의 결론은 넘기지 않았다. 매번 Codex는 소스를 직접 읽었으며 Windows 테스트를 스스로 재실행하지는 않았다고 밝혔다.</p>
+<h2 id="1-composable-getruntimeclassname"><a class="anchor" href="#1-composable-getruntimeclassname" aria-hidden="true">#</a>1차 리뷰: composable 하위 클래스의 <code>GetRuntimeClassName</code></h2>
+<p>첫 번째 리뷰는 14:05 UTC에 치명적(blocking) 지적과 함께 돌아왔다.</p>
+<p>오버라이드 인터페이스가 없는 composable 클래스의 Swift 하위 클래스(예: 테스트 컴포넌트의 <code>BaseNoOverrides</code>)는 새 경로를 탈 때 <code class="long">WinRTClassWeakReference&lt;BaseNoOverrides&gt;</code>로 전달된다. 공유 <code>IInspectable</code> vtable의 <code>GetRuntimeClassName</code>이 이를 <code>WinRTClass</code>로 캐스팅하려다 실패하면서, 실제 WinRT 클래스 이름 대신 <code class="long">WinRTClassWeakReference&lt;…&gt;</code>을 반환해 버린다. 수정 전에는 기존 래퍼가 실제 하위 클래스를 감싸고 있어 올바른 이름을 돌려주었다. 런타임 클래스 이름으로 타입이나 XAML 메타데이터를 찾는 코드는 엉뚱한 이름을 받게 된다.</p>
+<p>이 경우를 검증하는 테스트는 수정 전 CI에서 실패했고 수정 후 통과했다. 이제 vtable의 <code>GetRuntimeClassName</code>이 약한 참조(weak reference) 안쪽까지 들여다보도록 고쳤다.</p>
+<h2 id="2-resolve-access-violation"><a class="anchor" href="#2-resolve-access-violation" aria-hidden="true">#</a>2차 리뷰: <code>Resolve</code>의 액세스 위반(access violation)</h2>
+<p>14:57 UTC의 두 번째 리뷰에서도 또 다른 치명적 문제가 나왔다.</p>
+<p>지원 코드의 약한 참조 구현에 있는 <code>Resolve</code>가 <code>toABI</code>에서 받은 포인터를 정적 메서드 <code class="long">AnyWrapper.queryInterface</code>에 넘기고 있었는데, 이 메서드는 해당 포인터를 Swift 래퍼로 해석한다. 첫 번째 수정 이후에는 그 포인터가 네이티브 WinRT 객체일 수 있고, 네이티브 객체에는 Swift 래퍼 레이아웃이 없다.</p>
+<p>재현도 됐다. <code>toABI</code>와 <code>GetRuntimeClassName</code> 수정만 넣고 이 부분은 고치지 않은 채 돌리자, <code class="long">testResolveProjectedClass</code>가 시작되자마자 테스트 요약조차 남기지 않고 프로세스가 액세스 위반 코드 <code>0xC0000005</code>로 종료됐다. 이제 <code>Resolve</code>는 <code>toABI</code>가 돌려준 포인터의 vtable을 통해 <code>QueryInterface</code>를 호출하도록 바꿨고, 테스트 컴포넌트에 새 런타임 클래스 <code>ReferenceTarget</code>을 추가해 이 경로를 검증했다.</p>
+<h2 id="3-getweakreference"><a class="anchor" href="#3-getweakreference" aria-hidden="true">#</a>3차 리뷰: <code>GetWeakReference</code>에 대한 오판</h2>
+<p>15:27 UTC의 세 번째 리뷰에서는 세 번째 치명적 지적이 올라왔다. <code>GetWeakReference</code>가 Swift 전용 인터페이스에 대한 <code>QueryInterface</code>로 객체를 언래핑하기 때문에 이제 실패할 것이며, 따라서 "모든 테스트 통과"라는 결과가 이 경로에서는 맞을 수 없다는 주장이었다.</p>
+<p>코드와 CI로 확인해 보니 틀린 주장이었고 기각했다. 하지만 그 주장을 쫓는 사이에 불필요한 수정 두 개가 들어갔고 둘 다 되돌려야 했다.</p>
+<h2 id="현재-상태"><a class="anchor" href="#현재-상태" aria-hidden="true">#</a>현재 상태</h2>
+<p>같은 날 17:33 UTC에 풀 리퀘스트를 올렸다: <a href="https://github.com/thebrowsercompany/swift-winrt/pull/272">"Pass projected runtime classes as themselves where WinRT takes an Object"</a>. 원래 다섯 줄이던 변경은 테스트와 재생성된 테스트 바인딩이 붙어 16개 파일, +179 −6으로 커졌다. GitHub Actions Windows 러너에서 테스트 앱은 디버그 모드 Swift 6.2와 릴리스 모드 Swift 6.4.1 모두에서 112개 테스트 중 1건 건너뜀, 실패 0건으로 통과한다(<code>main</code> 기준 110개).</p>
+<p>PR에는 동작 변화도 함께 명시했다. Swift 하위 클래스가 아닌 프로젝션 객체를 <code>Object</code> 매개변수로 넘기면 이제 WinRT 객체 자체가 전달되므로, 다시 읽어 왔을 때 서로 다른 Swift 인스턴스가 되며(<code>===</code>는 false) <code>==</code>는 COM identity를 비교한다.</p>
+<p>Yardlet 쪽에 적용해 둔 패치도 리뷰를 마친 버전으로 교체했다. 11월 8일 기준으로 PR에는 아직 댓글이나 리뷰가 없고 정적 분석만 돌아간 상태이며, 포크 저장소에는 빌드·테스트 워크플로가 아직 실행되지 않았다.</p>
+<h2 id="이제-내가-일하는-방식"><a class="anchor" href="#이제-내가-일하는-방식" aria-hidden="true">#</a>이제 내가 일하는 방식</h2>
+<p>코드를 쓴 에이전트에게 다시 검토하라고 시키면 자기가 세운 전제를 그대로 다시 확인하는 경향이 있다. 두 번째 에이전트는 코드와 테스트 결과에서 출발해, 작성 세션과 통과한 테스트 스위트가 놓친 실제 버그 두 건(그중 하나는 크래시)을 찾아냈다.</p>
+<p>그래서 이제 리뷰 에이전트에게는 내 결론을 주지 않고 diff와 테스트 결과만 넘긴다. 동시에 리뷰어는 맞을 때와 똑같은 확신으로 틀릴 수도 있다. 치명적 지적은 받아들이든 기각하든 반드시 재현이나 CI 확인을 거친다. 세 번째 라운드의 오판은 확인하는 데 시간도 들었고, 되돌려야 하는 수정 두 개까지 낳았다.</p>
+<h2 id="실행-환경"><a class="anchor" href="#실행-환경" aria-hidden="true">#</a>실행 환경</h2>
+<p>Yardlet에서는 두 에이전트 모두 이미 로그인된 각자의 CLI로 실행된다. Claude Code 작업 안에서 <code>run_agent</code>로 Codex를 서브에이전트로 불러 같은 대화에서 답을 받을 수도 있고, 두 작업을 분할 화면에 나란히 띄울 수도 있다. Git 저장소에서는 각 작업을 독립된 worktree에서 시작할 수 있다. 설정 방법은 <a href="https://github.com/zzunkie/yardlet">README</a>에 있으며 <code class="long">brew install --cask zzunkie/tap/yardlet</code>으로 설치할 수 있다.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/ko/">Yardlet</a></strong>은 Claude Code, Codex 등 코딩 에이전트의 실제 CLI를 각자의 로그인과 기록을 유지한 채 나란히 실행하는 무료 오픈 소스 네이티브 Mac 앱입니다.</p>
+<p class="links"><a class="btn btn-small" href="/ko/#install">Mac용 다운로드</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">GitHub에서 보기</a></p></div>
+</div>
+<nav class="post-nav" aria-label="글 탐색"><a href="./">← 전체 글</a><a href="agent-apps-memory-cpu.html">Mac 한 대에서 측정한 코딩 에이전트 앱 여덟 개의 메모리와 CPU →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="바닥글">
+            <a href="/ko/">홈</a>
+            <a href="/privacy.html">개인정보 처리방침</a>
+            <a href="/terms.html">이용약관</a>
+            <a href="/changelog.html">변경 이력</a>
+            <a href="/ko/blog/">블로그</a>
+            <a href="/support.html">지원</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet은 MIT 라이선스로 배포되는 개인 오픈 소스 프로젝트입니다. 이 사이트는 쿠키, 분석 도구, 서드파티 요청을 사용하지 않습니다.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

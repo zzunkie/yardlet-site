@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>「Harness」到底是什麼？拆解編碼代理技術堆疊的四個層級 · Yardlet 部落格</title>
+<meta name="description" content="大家把 harness、multiplexer、orchestrator 和 ADE 用在同一套架構的不同位置。將編碼代理堆疊拆成四個層級，能看清為什麼名詞不斷撞車、為什麼第 3 層的權宜之計會過期，以及第 4 層真正該做什麼。">
+<link rel="canonical" href="https://yardlet.app/zh-Hant/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/harness-multiplexer-ade.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 部落格" href="https://yardlet.app/zh-Hant/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/zh-Hant/blog/harness-multiplexer-ade.html">
+<meta property="og:title" content="「Harness」到底是什麼？拆解編碼代理技術堆疊的四個層級">
+<meta property="og:description" content="大家把 harness、multiplexer、orchestrator 和 ADE 用在同一套架構的不同位置。將編碼代理堆疊拆成四個層級，能看清為什麼名詞不斷撞車、為什麼第 3 層的權宜之計會過期，以及第 4 層真正該做什麼。">
+<meta property="og:image" content="https://yardlet.app/blog/og/harness-multiplexer-ade.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-01">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="「Harness」到底是什麼？拆解編碼代理技術堆疊的四個層級">
+<meta name="twitter:description" content="大家把 harness、multiplexer、orchestrator 和 ADE 用在同一套架構的不同位置。將編碼代理堆疊拆成四個層級，能看清為什麼名詞不斷撞車、為什麼第 3 層的權宜之計會過期，以及第 4 層真正該做什麼。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/harness-multiplexer-ade.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hant", "headline": "「Harness」到底是什麼？拆解編碼代理技術堆疊的四個層級", "description": "大家把 harness、multiplexer、orchestrator 和 ADE 用在同一套架構的不同位置。將編碼代理堆疊拆成四個層級，能看清為什麼名詞不斷撞車、為什麼第 3 層的權宜之計會過期，以及第 4 層真正該做什麼。", "datePublished": "2026-12-01", "url": "https://yardlet.app/zh-Hant/blog/harness-multiplexer-ade.html", "image": "https://yardlet.app/blog/og/harness-multiplexer-ade.png", "mainEntityOfPage": "https://yardlet.app/zh-Hant/blog/harness-multiplexer-ade.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章節">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hant/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首頁章節">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hant/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>什麼是 Yardlet</a></li>
+            <li><a class="task" href="/zh-Hant/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>掌握各帳號額度</a></li>
+            <li><a class="task" href="/zh-Hant/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>讓代理協同作業</a></li>
+            <li><a class="task" href="/zh-Hant/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>各家代理，統一操作</a></li>
+            <li><a class="task" href="/zh-Hant/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原句傳遞你的核准</a></li>
+            <li><a class="task" href="/zh-Hant/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>審查後直接合併</a></li>
+            <li><a class="task" href="/zh-Hant/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理專用的瀏覽器</a></li>
+            <li><a class="task" href="/zh-Hant/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>所有代理共用的連結器</a></li>
+            <li><a class="task" href="/zh-Hant/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>用手機隨時掌握</a></li>
+            <li><a class="task" href="/zh-Hant/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>安心試用</a></li>
+            <li><a class="task" href="/zh-Hant/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安裝</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文件">
+          <p class="group">文件</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隱私權政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用條款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日誌</a></li>
+            <li><a class="task" href="/zh-Hant/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>部落格</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免費且開源，MIT 授權</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">部落格</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hant/#what">什麼是 Yardlet</a></li>
+            <li><a href="/zh-Hant/#accounts">掌握各帳號額度</a></li>
+            <li><a href="/zh-Hant/#together">讓代理協同作業</a></li>
+            <li><a href="/zh-Hant/#agents">各家代理，統一操作</a></li>
+            <li><a href="/zh-Hant/#approvals">原句傳遞你的核准</a></li>
+            <li><a href="/zh-Hant/#review">審查後直接合併</a></li>
+            <li><a href="/zh-Hant/#browser">代理專用的瀏覽器</a></li>
+            <li><a href="/zh-Hant/#connectors">所有代理共用的連結器</a></li>
+            <li><a href="/zh-Hant/#phone">用手機隨時掌握</a></li>
+            <li><a href="/zh-Hant/#trust">安心試用</a></li>
+            <li><a href="/zh-Hant/#install">安裝</a></li>
+            <li class="sep"><a href="/privacy.html">隱私權政策</a></li>
+            <li><a href="/terms.html">使用條款</a></li>
+            <li><a href="/changelog.html">更新日誌</a></li>
+            <li><a href="/zh-Hant/blog/">部落格</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 原始碼</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">部落格</span></p>
+        <nav class="bar-links" aria-label="網站導覽">
+          <details class="lang-switch">
+            <summary aria-label="語言: 繁體中文" title="語言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">繁體</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/harness-multiplexer-ade.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/harness-multiplexer-ade.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/harness-multiplexer-ade.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/harness-multiplexer-ade.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/harness-multiplexer-ade.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a></li>
+              <li><a href="/es/blog/harness-multiplexer-ade.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/harness-multiplexer-ade.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/harness-multiplexer-ade.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/harness-multiplexer-ade.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hant/">首頁</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下載</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-12-01">2026年12月1日</time></span><span>閱讀約 7 分鐘</span></p>
+<h1>「Harness」到底是什麼？拆解編碼代理技術堆疊的四個層級</h1>
+<p class="dek">大家把 harness、multiplexer、orchestrator 和 ADE 用在同一套架構的不同位置。將編碼代理堆疊拆成四個層級，能看清為什麼名詞不斷撞車、為什麼第 3 層的權宜之計會過期，以及第 4 層真正該做什麼。</p>
+</header>
+<div class="post-body">
+<p>11 月 30 日，Theo Browne <a href="https://x.com/theo/status/2127339634900578580">發文說</a>：「我放棄了，你想把 T3 Code 叫成 harness 就叫吧。」這一句話道盡了編碼代理周邊的名詞已經有多混亂。CLI 執行環境叫 harness；一組 skills、hooks 和提示詞規則叫 harness；一款把 Claude Code 和 Codex 並排跑起來的桌面應用程式，被叫成「harness 的 harness」、orchestrator、agent multiplexer、control surface、workbench，或是 ADE（Agentic Development Environment）。</p>
+<p>同一個詞不斷被拉長套用，是因為現代編碼代理的配置其實包含<strong>四個不同的層級</strong>，而在實務上，這些層級又常常互相跨界。</p>
+<figure class="code"><figcaption><span>輸出</span><button class="copy" type="button" data-label-copy="複製" data-label-copied="已複製" data-label-fallback="選取並複製" hidden>複製</button></figcaption><pre><code>Layer 4  Outer Workspace   PTY multiplexers, protocol workbenches, session bridges
+         -- ACP (emerging Layer 2 &lt;-&gt; Layer 4 protocol) --
+Layer 3  Sub-Harness       Version patches, taste rules, workflow plugins, domain context &amp; hooks
+         -- AGENTS.md / SKILL.md (emerging shared file conventions) --
+Layer 2  Core Harness      Provider-shipped CLIs (Claude Code, Codex) / independent CLIs (OpenCode, Pi)
+Layer 1  Model             Frontier and open-weight LLMs
+
+Cross-cutting tool standard: MCP (connects external tools across Layers 2, 3, and 4)</code></pre></figure>
+<h2 id="四個層級一覽"><a class="anchor" href="#四個層級一覽" aria-hidden="true">#</a>四個層級一覽</h2>
+<div class="table" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>層級</th><th>負責項目</th><th>範例</th></tr></thead><tbody><tr><td><strong>Layer 1：模型（Model）</strong></td><td>權重、推論、原始 token 生成</td><td>Claude、GPT、Gemini、開放權重模型</td></tr><tr><td><strong>Layer 2：核心 Harness（Core Harness）</strong></td><td>代理迴圈本身：工具執行、檔案編輯、shell 指令、上下文壓縮、權限提示、對話紀錄</td><td>供應商自帶：Claude Code、Codex、Antigravity CLI、Kimi Code、Grok Build。獨立專案：OpenCode、Pi、Hermes Agent</td></tr><tr><td><strong>Layer 3：次級 Harness（Sub-Harness / 工作流覆蓋層）</strong></td><td>疊加在核心 harness 之上但不替換其執行檔的一切：規則、skills、hooks、領域上下文與編排流程</td><td><code>AGENTS.md</code>、<code>CLAUDE.md</code>、skill 套件、hooks、<code>superpowers</code>、<code>oh-my-claudecode</code>、<code>oh-my-opencode</code>、<code>gstack</code></td></tr><tr><td><strong>Layer 4：外層工作區（Outer Workspace）</strong></td><td>圍繞第 1 到第 3 層，整理多個工作階段、帳號、差異檢視、瀏覽器、共用 MCP 連結器或遠端裝置</td><td>PTY 多工器（<code>tmux</code>、<code>cmux</code>）、協定直連工作台（<code>Yardlet</code>、<code>T3 Code</code>）、遠端／團隊工作階段橋接工具</td></tr></tbody></table></div>
+<h2 id="1-2-harness"><a class="anchor" href="#1-2-harness" aria-hidden="true">#</a>第 1 層與第 2 層：模型與核心 Harness</h2>
+<p><strong>核心 harness</strong> 就是代理架構本身：這個執行期把語言模型變成編碼代理，負責推動迴圈、呼叫工具、壓縮上下文、落實權限控管，並將工作階段保存至磁碟。</p>
+<p>核心 harness 已經分化成兩種鮮明的型態：</p>
+<ul>
+<li><strong>供應商自帶的 harness</strong>，由實驗室將模型與執行期一併推出（Claude Code、Codex、Antigravity CLI、Kimi Code、Grok Build）。針對該實驗室模型調校的提示詞快取、壓縮策略與工具載入改進，往往最先在這裡上線。</li>
+<li><strong>獨立的 harness</strong>，透過 API 或既有登入串接模型，從零建構代理迴圈（OpenCode、Pi、Hermes Agent）。開發者選用它們，是為了自由切換模型、直接檢視迴圈原始碼，或高度客製化執行環境。</li>
+</ul>
+<p>這兩者都位於第 2 層，因為它們掌握的都是模型迴圈本身。</p>
+<p>近期的基準測試也顯示，跨前沿模型並不存在單一「最強」的 harness。在 Google DeepMind 的 <a href="https://arxiv.org/abs/2611.37957">MultiVerse 基準測試</a>中（涵蓋 12 個模型、35 個模擬服務與 809 個工具，分別在一個裸迴圈與四款終端使用者 harness——OpenCode、OpenClaw、OpenHands 與 Hermes——下評估），沒有任何一款 harness 始終領先。平均而言，終端使用者 harness 的表現與單純的模型加工具迴圈幾乎相同，儘管在特定「模型＋環境」組合上有明顯加分，也在另一些組合上掉分。強大的模型不依賴單一神奇 harness，而幫得到某個模型的 harness，換到另一個模型上反而可能幫倒忙。</p>
+<h2 id="3-harness"><a class="anchor" href="#3-harness" aria-hidden="true">#</a>第 3 層：次級 Harness（以及為什麼四種截然不同的東西混在這裡）</h2>
+<p>第 3 層是整個堆疊裡最擁擠、變動最快的層級。幾乎沒人自己訓練第 1 層模型，維護第 2 層 CLI 執行期的團隊也相對稀少。相較之下，第 3 層大多只是純 Markdown、腳本和 hooks，因此開發者每週都在 GitHub 上釋出新的 skill 套件、審查迴圈與多代理配置，並統稱為「我的 harness」。</p>
+<p>今天大家口中的「harness engineering」，指的大多就是第 3 層。不過，如果只按檔案類型分類第 3 層，反而會掩蓋真正關鍵的差異。更有用的切法，是按<strong>解決什麼問題以及有效期限多長</strong>來區分：</p>
+<div class="table" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>第 3 層類型</th><th>解決的問題</th><th>範例</th><th>有效期限</th></tr></thead><tbody><tr><td><strong>1. 模型或 CLI 版本的權宜補丁</strong></td><td>修補特定世代模型或 CLI 版本的怪癖、錯誤或缺漏功能</td><td>防止模型提早停下的 hooks、為舊版 CLI 補上的第三方記憶或工具搜尋 shim、針對特定 CLI 的提示詞繞道寫法</td><td><strong>最短。</strong> 往往在下一次模型或 CLI 更新就過期，甚至會反過來拖累新模型</td></tr><tr><td><strong>2. 預設慣性與品味校正</strong></td><td>修正即便模型更聰明依然存在的制式 LLM 習慣</td><td>寫作語氣與去套話 skills、UI 設計工藝規範、程式碼風格與測試標準</td><td><strong>長。</strong> 更聰明的模型仍會偏向平均風格，因此你自己的品味必須明確寫出來</td></tr><tr><td><strong>3. 複雜工作流與多步驟編排</strong></td><td>將多步驟任務拆解成規格、計畫、測試、獨立審查與角色交接</td><td><code>superpowers</code>、<code>gstack</code>、<code>oh-my-claudecode</code>、<code>oh-my-opencode</code>、自訂協調者－工作者管線</td><td><strong>中至長，形態會演變。</strong> 通用迴圈會被第 2 層吸收；團隊專屬的審查關卡會留下</td></tr><tr><td><strong>4. 領域脈絡與硬性護欄</strong></td><td>提供模型權重永遠不會內建的在地事實、儲存庫規則與安全邊界</td><td>儲存庫 <code>AGENTS.md</code>、公司背景脈絡、部署檢查表、阻擋破壞性指令的確定性 hooks</td><td><strong>永久。</strong> 再強的未來模型都不會憑空知道你的私有程式碼庫、團隊成員或部署紅線</td></tr></tbody></table></div>
+<p>第 3 層之所以混亂，很大一部分是因為大家把這四類東西全塞進同一個資料夾。純文字指令檔在 Claude Code、Codex 與 OpenCode 之間還算好搬移；但版本專屬補丁、hook 格式與外掛 API 卻緊緊綁死某一款核心 harness，一旦第 1 層或第 2 層往前走，它們就會迅速腐壞。</p>
+<h2 id="4"><a class="anchor" href="#4" aria-hidden="true">#</a>第 4 層：外層工作區</h2>
+<p>當你開始跨多個儲存庫或多個帳號同時跑好幾個工作階段，就需要一個外層來整理它們。第 4 層本身也已經分化出至少三種形態：</p>
+<ul>
+<li><strong>PTY 多工器</strong>（<code>tmux</code>、Ghostty 分割窗格，以及面向代理的終端機如 <code>cmux</code>）。每個 harness 跑在一個終端機窗格裡，外層工具透過監看輸出或 OSC 跳脫序列來判斷等待狀態。好處是零轉接延遲、保有各 CLI 原生 TUI；代價是只能拿到終端機純文字，而不是具備型別的事件。</li>
+<li><strong>協定直連工作台</strong>（透過結構化 CLI 協定連線的桌面應用程式）。應用程式不靠擷取 PTY 畫面，而是直接說各個 harness 的機器協定。在開發 <a href="https://github.com/zzunkie/yardlet">Yardlet</a> 的過程中，我們用 6 種傳輸協定接上了 10 個內建 harness：<code>codex app-server --stdio</code>（Codex）、<code>stream-json</code>（Claude Code、Cursor Agent）、ACP（OpenCode、Antigravity CLI、Kimi Code、Grok Build、Hermes Agent）、MSP（Muse Code）與 RPC（Pi）。結構化事件讓原生核准卡片、手機核准、多帳號額度路由與共用面板成為可能，代價則是得跟著上游 CLI 的演進持續維護轉接層。</li>
+<li><strong>工作階段橋接與遠端介面</strong>，不試圖做成完整的桌面 IDE，而是將執行中的 CLI 工作階段延伸到手機、瀏覽器或團隊聊天串流中。</li>
+</ul>
+<h2 id="正在層級之間成形的協定"><a class="anchor" href="#正在層級之間成形的協定" aria-hidden="true">#</a>正在層級之間成形的協定</h2>
+<p>這些邊界之所以越來越容易說清楚，原因之一是有幾個關鍵元件正陸續從單一 harness 中畢業，變成跨層級的共通協定或慣例：</p>
+<ul>
+<li><strong>MCP（Model Context Protocol）</strong> 橫跨第 2、3、4 層。就像編輯器界的 LSP，它已不再屬於任何單一 harness。第 2 層執行期原生支援它、第 3 層工作流呼叫它的工具，第 4 層工作區則能跨所有 CLI 掛載共用的 MCP 伺服器。</li>
+<li><strong>ACP（Agent Client Protocol）</strong> 瞄準第 2 層與第 4 層的交界。我們接進 Yardlet 的十個 harness 裡，已經有五個（OpenCode、Antigravity CLI、Kimi Code、Grok Build 與 Hermes Agent）支援 ACP，其餘則仍使用各自的傳輸協定（<code>app-server</code>、<code>stream-json</code>、MSP、RPC）。隨著 ACP 日趨成熟，第 4 層支援多個 harness 的轉接成本會持續下降。</li>
+<li>**<code>AGENTS.md</code> 與 <code>SKILL.md</code>** 雖然不是網路傳輸協定，卻在第 3 層扮演了類似角色，讓儲存庫規範與可重用 skills 能跨不同 CLI 共用，而不必為每個工具重寫一份。</li>
+</ul>
+<p>當這些跨層標準站穩腳步，單獨替換其中任何一層、不必整套重來，就會容易得多。</p>
+<h2 id="為什麼這些層級在實務上常模糊並互相干擾"><a class="anchor" href="#為什麼這些層級在實務上常模糊並互相干擾" aria-hidden="true">#</a>為什麼這些層級在實務上常模糊並互相干擾</h2>
+<p>乾淨的分層圖讓整個堆疊看起來井井有條，但真實世界的工具無時無刻不在跨界。正是這種重疊讓名詞始終講不清楚。</p>
+<p><strong>第 2 層與第 3 層持續互相拉扯。</strong> 最初以第 3 層外掛或提示詞繞道出現的模式（記憶檔、skill 載入、子代理委派、工具搜尋、生命週期 hooks），經常被第 2 層吸收成 CLI 內建功能。與此同時，重度第 3 層外掛又會透過 hooks 與注入指令去覆寫第 2 層的預設迴圈，結果 CLI 一個小更新就可能在一夜之間把第 3 層整套弄壞。</p>
+<p><strong>第 4 層工具也常往下伸手到第 2 層與第 3 層。</strong> 為了追蹤工作階段狀態、發送通知或塞進自己的工作流主張，許多外層工作區會把 hooks 寫入 <code>~/.claude/settings.json</code>、把全域 skill 檔案丟進 harness 設定資料夾，或改寫共用的 MCP 設定檔。一旦第 4 層應用程式動了你的第 2 層與第 3 層檔案，它就開始表現得像個次級 harness，不只會跟你自己寫的規則打架，換試其他工具時還會留下一地殘留物。</p>
+<h2 id="4-yardlet"><a class="anchor" href="#4-yardlet" aria-hidden="true">#</a>第 4 層真正該做的事（以及這如何形塑了 Yardlet）</h2>
+<p>無論在個人開發還是公司工作裡，我都不斷更換並實驗第 2 層與第 3 層。不同任務適合不同模型與 harness，過時的補丁會被刪掉，儲存庫規則幾乎每週都在演進。</p>
+<p>正因第 1、2、3 層一直在動，我不認為第 4 層該試圖把所有人鎖進一款厚重、主見強烈的 ADE。第 2 層以上的工作流本來就因人而異：有人在 <code>tmux</code> 裡如魚得水，有人偏好幾個獨立的小工具，而且現在有了編碼代理、打造個人化軟體的成本大幅下降，越來越多人會為自己量身打造外層環境。</p>
+<p>第 4 層真正重要的，是保持為一層<strong>輕量、無侵入的外殼：讓你自由抽換第 1、2、3 層，同時在周圍提供紮實的日常便利</strong>。落到實作上，就是在啟動時以單次進程的方式傳遞暫時設定與 MCP 伺服器（<code>--mcp-config</code>、執行緒 <code>config</code>、ACP <code>mcpServers</code>），絕不寫入 <code>~/.claude</code> 或 <code>~/.codex</code>，並把改善體驗的功能（結構化核准卡片、多帳號額度路由、共用的差異／瀏覽器／模擬器面板、手機遠端存取）乾乾淨淨地留在各 CLI 檔案之外。如果下個月你覺得終端機多工器或另一套工具更順手，移掉第 4 層時，你的第 2 層執行期與第 3 層規則都應該毫髮無傷。</p>
+<p>正是這條原則形塑了 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>——我為了自己每天在 macOS 上工作所打造、以 Swift 與 AppKit 編寫的開源工作台（MIT 授權，介紹見 <a href="https://yardlet.app">yardlet.app</a>）。我不預設單一 ADE 適合所有人。我把它做得輕量且不擋住第 1、2、3 層的路，讓想要協定層便利、又不想從零寫六套 CLI 傳輸轉接層的人可以直接拿來用，並且隨時都能乾脆俐落地離開。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hant/">Yardlet</a></strong> 是一款免費、開源的原生 Mac 應用程式，可並行執行真正的 Claude Code、Codex 與其他編碼代理 CLI，各自保留原有的登入狀態與對話紀錄。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hant/#install">下載 Mac 版</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">在 GitHub 檢視</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章導覽"><a href="./">← 所有文章</a><a href="feed.xml">Feed</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="頁尾">
+            <a href="/zh-Hant/">首頁</a>
+            <a href="/privacy.html">隱私權政策</a>
+            <a href="/terms.html">使用條款</a>
+            <a href="/changelog.html">更新日誌</a>
+            <a href="/zh-Hant/blog/">部落格</a>
+            <a href="/support.html">支援</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是以 MIT 授權釋出的個人開源專案。本網站不使用任何 Cookie、分析追蹤工具或第三方請求。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

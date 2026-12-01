@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Codex 三度審查 Claude Code 的修補：抓出兩個真正的迴歸問題，也有一次誤判 · Yardlet 部落格</title>
+<meta name="description" content="在把一個五行修正送往 swift-winrt 之前，我讓 Codex 三度審查 Claude Code 寫的修補。其中兩項是真正的迴歸缺陷，第三項則是誤判，追查它白白多了兩次不必要的改動。">
+<link rel="canonical" href="https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 部落格" href="https://yardlet.app/zh-Hant/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html">
+<meta property="og:title" content="Codex 三度審查 Claude Code 的修補：抓出兩個真正的迴歸問題，也有一次誤判">
+<meta property="og:description" content="在把一個五行修正送往 swift-winrt 之前，我讓 Codex 三度審查 Claude Code 寫的修補。其中兩項是真正的迴歸缺陷，第三項則是誤判，追查它白白多了兩次不必要的改動。">
+<meta property="og:image" content="https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-08">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Codex 三度審查 Claude Code 的修補：抓出兩個真正的迴歸問題，也有一次誤判">
+<meta name="twitter:description" content="在把一個五行修正送往 swift-winrt 之前，我讓 Codex 三度審查 Claude Code 寫的修補。其中兩項是真正的迴歸缺陷，第三項則是誤判，追查它白白多了兩次不必要的改動。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hant", "headline": "Codex 三度審查 Claude Code 的修補：抓出兩個真正的迴歸問題，也有一次誤判", "description": "在把一個五行修正送往 swift-winrt 之前，我讓 Codex 三度審查 Claude Code 寫的修補。其中兩項是真正的迴歸缺陷，第三項則是誤判，追查它白白多了兩次不必要的改動。", "datePublished": "2026-11-08", "url": "https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html", "image": "https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png", "mainEntityOfPage": "https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章節">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hant/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首頁章節">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hant/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>什麼是 Yardlet</a></li>
+            <li><a class="task" href="/zh-Hant/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>掌握各帳號額度</a></li>
+            <li><a class="task" href="/zh-Hant/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>讓代理協同作業</a></li>
+            <li><a class="task" href="/zh-Hant/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>各家代理，統一操作</a></li>
+            <li><a class="task" href="/zh-Hant/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原句傳遞你的核准</a></li>
+            <li><a class="task" href="/zh-Hant/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>審查後直接合併</a></li>
+            <li><a class="task" href="/zh-Hant/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理專用的瀏覽器</a></li>
+            <li><a class="task" href="/zh-Hant/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>所有代理共用的連結器</a></li>
+            <li><a class="task" href="/zh-Hant/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>用手機隨時掌握</a></li>
+            <li><a class="task" href="/zh-Hant/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>安心試用</a></li>
+            <li><a class="task" href="/zh-Hant/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安裝</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文件">
+          <p class="group">文件</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隱私權政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用條款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日誌</a></li>
+            <li><a class="task" href="/zh-Hant/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>部落格</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免費且開源，MIT 授權</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">部落格</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hant/#what">什麼是 Yardlet</a></li>
+            <li><a href="/zh-Hant/#accounts">掌握各帳號額度</a></li>
+            <li><a href="/zh-Hant/#together">讓代理協同作業</a></li>
+            <li><a href="/zh-Hant/#agents">各家代理，統一操作</a></li>
+            <li><a href="/zh-Hant/#approvals">原句傳遞你的核准</a></li>
+            <li><a href="/zh-Hant/#review">審查後直接合併</a></li>
+            <li><a href="/zh-Hant/#browser">代理專用的瀏覽器</a></li>
+            <li><a href="/zh-Hant/#connectors">所有代理共用的連結器</a></li>
+            <li><a href="/zh-Hant/#phone">用手機隨時掌握</a></li>
+            <li><a href="/zh-Hant/#trust">安心試用</a></li>
+            <li><a href="/zh-Hant/#install">安裝</a></li>
+            <li class="sep"><a href="/privacy.html">隱私權政策</a></li>
+            <li><a href="/terms.html">使用條款</a></li>
+            <li><a href="/changelog.html">更新日誌</a></li>
+            <li><a href="/zh-Hant/blog/">部落格</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 原始碼</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">部落格</span></p>
+        <nav class="bar-links" aria-label="網站導覽">
+          <details class="lang-switch">
+            <summary aria-label="語言: 繁體中文" title="語言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">繁體</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/codex-reviewed-claude-codes-patch.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/codex-reviewed-claude-codes-patch.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/codex-reviewed-claude-codes-patch.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/codex-reviewed-claude-codes-patch.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/codex-reviewed-claude-codes-patch.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a></li>
+              <li><a href="/es/blog/codex-reviewed-claude-codes-patch.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/codex-reviewed-claude-codes-patch.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/codex-reviewed-claude-codes-patch.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/codex-reviewed-claude-codes-patch.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hant/">首頁</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下載</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-11-08">2026年11月8日</time></span><span>閱讀約 4 分鐘</span></p>
+<h1>Codex 三度審查 Claude Code 的修補：抓出兩個真正的迴歸問題，也有一次誤判</h1>
+<p class="dek">在把一個五行修正送往 swift-winrt 之前，我讓 Codex 三度審查 Claude Code 寫的修補。其中兩項是真正的迴歸缺陷，第三項則是誤判，追查它白白多了兩次不必要的改動。</p>
+</header>
+<div class="post-body">
+<p>我開發了 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>，這是一款免費、開源的 Mac 應用程式，可以在單一視窗中並行執行 Claude Code 與 Codex 等編碼代理。我那一週的工作配置，用當時的話說就是「Claude Code 寫、Codex 審」。第二個模型能抓出第一個模型輕易帶過的問題。</p>
+<p>10 月 31 日，我正在嘗試用 Swift 與 WinUI 3 打造 Windows 版 Yardlet，底層採用 WinRT 的 Swift 投影套件 <a href="https://github.com/thebrowsercompany/swift-winrt">swift-winrt</a>。</p>
+<h2 id="navigationview-menuitems"><a class="anchor" href="#navigationview-menuitems" aria-hidden="true">#</a><code>NavigationView.MenuItems</code> 的錯誤</h2>
+<p>在這個採用 Windows App SDK 1.7.250909003 的 WinUI 3 應用程式中，對 <code>NavigationView.MenuItems</code> 呼叫 <code>IVector&lt;Object&gt;.IndexOf</code> 找不到透過投影附加進去的項目，甚至連剛剛用 <code>GetAt</code> 取出的值都找不到。相對地，對 <code>UIElementCollection</code> 呼叫 <code>IndexOf</code> 就能找到元素。</p>
+<p>問題出在 swift-winrt 的支援程式碼。當 WinRT API 接收 <code>Object</code> 型別時，傳入一個投影出的執行期類別，被呼叫端收到的其實是為了這次轉型而產生的 Swift 包裝物件，而不是原物件本身。該包裝物件對 <code>IUnknown</code> 的 <code>QueryInterface</code> 回傳的是自己，於是每次轉型都有各自獨立的 COM 身分（COM identity），透過 COM 身分比對物件的原生程式碼因此判定它們不相符。</p>
+<p>Claude Code 寫出的修補只有五行：<code>AnyWrapper.toABI</code> 直接把 <code>WinRTClass</code> 以 <code>_getABI()</code> 回傳的 <code>IInspectable</code> 指標傳出去。它也按照儲存庫原本的風格補上了測試。只加測試不套用修補時，111 項測試中有 2 項失敗；套用修補後全數通過。</p>
+<h2 id="為什麼要再審一次"><a class="anchor" href="#為什麼要再審一次" aria-hidden="true">#</a>為什麼要再審一次</h2>
+<p>這個修補是要送去別人專案的。那天傍晚我對工作階段留下的指令（從韓文翻譯）是：「這是對外的貢獻，送出前我們再好好檢查一次。」</p>
+<p>擔任審查者的是沒參與撰寫修補的 Codex（GPT-6 Astra，使用 extra-high 推論強度）。在 Claude Code 的任務裡，Yardlet 的 <code>run_agent</code> 工具把它當作子代理啟動，並將回答帶回同一段對話。它拿到的是基底 commit、diff、Pull Request 草稿文字，以及兩組測試結果（僅測試與含修補），但沒有拿到作者的結論。每一輪審查，Codex 都表明自己讀過原始碼，並未親自重跑 Windows 測試。</p>
+<h2 id="getruntimeclassname"><a class="anchor" href="#getruntimeclassname" aria-hidden="true">#</a>第一輪：可組合子類別上的 <code>GetRuntimeClassName</code></h2>
+<p>第一輪審查在 14:05 UTC 回報了一項阻斷性問題。</p>
+<p>對於沒有 overrides 介面的可組合類別的 Swift 子類別（例如測試元件中的 <code>BaseNoOverrides</code>），經過新路徑傳遞的物件會是 <code class="long">WinRTClassWeakReference&lt;BaseNoOverrides&gt;</code>。共用 <code>IInspectable</code> vtable 中的 <code>GetRuntimeClassName</code> 會嘗試將其轉型成 <code>WinRTClass</code>，轉型失敗後，物件回報的會是 <code class="long">WinRTClassWeakReference&lt;…&gt;</code> 而不是原本的 WinRT 類別名稱。修改前，舊的包裝物件持有真正的子類別，因此能回報正確名稱。任何依據執行期類別名稱查詢型別或 XAML 中繼資料的程式碼都會拿到錯誤結果。</p>
+<p>針對這個情境補寫的測試在修正前於 CI 失敗，修正後通過。現在 vtable 的 <code>GetRuntimeClassName</code> 會穿透弱參考查詢真正的物件。</p>
+<h2 id="resolve"><a class="anchor" href="#resolve" aria-hidden="true">#</a>第二輪：<code>Resolve</code> 發生記憶體存取違規</h2>
+<p>14:57 UTC 的第二輪審查又找出另一個阻斷性問題。</p>
+<p>支援程式碼中弱參考的 <code>Resolve</code> 方法，把 <code>toABI</code> 回傳的指標交給了靜態的 <code class="long">AnyWrapper.queryInterface</code>，而後者會將這個指標當作 Swift 包裝物件來讀取。在第一次修改之後，那個指標可能是原生的 WinRT 物件，並不具備那種記憶體配置。</p>
+<p>這個問題成功重現。在套用 <code>toABI</code> 與 <code>GetRuntimeClassName</code> 修正、但尚未修正此處的情況下，測試進程在 <code class="long">testResolveProjectedClass</code> 剛開始執行時就以 <code>0xC0000005</code>（存取違規）崩潰退出，連測試摘要都來不及印出。現在 <code>Resolve</code> 改為透過 <code>toABI</code> 回傳指標的 vtable 呼叫 <code>QueryInterface</code>，並在測試元件裡新增 <code>ReferenceTarget</code> 執行期類別來覆蓋此路徑。</p>
+<h2 id="getweakreference"><a class="anchor" href="#getweakreference" aria-hidden="true">#</a>第三輪：對 <code>GetWeakReference</code> 的誤判</h2>
+<p>15:27 UTC 的第三輪審查提出了第三項阻斷性說法：它認為 <code>GetWeakReference</code> 現在會失敗，因為它透過查詢 Swift 專屬介面的 <code>QueryInterface</code> 來解包物件，因此「所有測試皆通過」的結果在這條路徑上不可能正確。</p>
+<p>核對程式碼與 CI 後確認這項說法是錯的，我們予以駁回。在追查這件事的過程中，有兩處原本不需要的改動被寫了進去，兩者最後都還原了。</p>
+<h2 id="目前進度"><a class="anchor" href="#目前進度" aria-hidden="true">#</a>目前進度</h2>
+<p>這個 Pull Request 在當天 17:33 UTC 送出：<a href="https://github.com/thebrowsercompany/swift-winrt/pull/272">"Pass projected runtime classes as themselves where WinRT takes an Object"</a>。原本的五行改動擴展成 16 個檔案、+179 −6，其中大多是測試與重新產生的測試繫結。在 GitHub Actions 的 Windows runner 上，測試應用程式跑了 112 項測試（1 項略過、0 項失敗），涵蓋 debug 模式的 Swift 6.2 與 release 模式的 Swift 6.4.1；<code>main</code> 原本是 110 項。</p>
+<p>這份 Pull Request 也註明了一項行為改變：對於非 Swift 子類別的投影物件，<code>Object</code> 參數現在會拿到 WinRT 物件本身，因此讀回來時會得到不同的 Swift 實例（<code>===</code> 為 false），而 <code>==</code> 則比較 COM 身分。</p>
+<p>Yardlet 自己使用的那份修補也已換成審查後的版本。截至 11 月 8 日，該 Pull Request 尚無留言或審查，僅跑過靜態掃描；建置與測試工作流程尚未在 fork 上執行。</p>
+<h2 id="我現在的做法"><a class="anchor" href="#我現在的做法" aria-hidden="true">#</a>我現在的做法</h2>
+<p>要求寫出改動的同一個代理再檢查一次，往往只是把原本的假設再驗證一遍。第二個代理直接從程式碼與測試結果出發，找出了兩個真正的錯誤（其中一個會直接當機），而這兩個問題是原本撰寫的工作階段和全數通過的測試套件都漏掉的。</p>
+<p>因此，現在送給審查代理的只有 diff 與測試結果，不包含我的結論。同時，審查者講錯話時的篤定程度跟講對時毫無差別：每一項阻斷性指正都必須經過重現或 CI 驗證，才決定接受或駁回。第三輪的誤判依然花掉不少時間，還多出了兩筆得還原的改動。</p>
+<h2 id="實際運作方式"><a class="anchor" href="#實際運作方式" aria-hidden="true">#</a>實際運作方式</h2>
+<p>在 Yardlet 中，兩個代理都是用各自的 CLI 與既有的登入狀態執行。Claude Code 任務可以用 <code>run_agent</code> 把 Codex 當成子代理呼叫，並在同一段對話中讀回結果；或者兩個任務直接開在分割視窗中並排作業。在 Git 儲存庫裡，每個任務也都能在各自的 worktree 裡啟動。設定方式見 <a href="https://github.com/zzunkie/yardlet">README</a>，或直接以 <code class="long">brew install --cask zzunkie/tap/yardlet</code> 安裝。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hant/">Yardlet</a></strong> 是一款免費、開源的原生 Mac 應用程式，可並行執行真正的 Claude Code、Codex 與其他編碼代理 CLI，各自保留原有的登入狀態與對話紀錄。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hant/#install">下載 Mac 版</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">在 GitHub 檢視</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章導覽"><a href="./">← 所有文章</a><a href="agent-apps-memory-cpu.html">同一台 Mac 上，八款編碼代理應用程式的記憶體與 CPU 實測 →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="頁尾">
+            <a href="/zh-Hant/">首頁</a>
+            <a href="/privacy.html">隱私權政策</a>
+            <a href="/terms.html">使用條款</a>
+            <a href="/changelog.html">更新日誌</a>
+            <a href="/zh-Hant/blog/">部落格</a>
+            <a href="/support.html">支援</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是以 MIT 授權釋出的個人開源專案。本網站不使用任何 Cookie、分析追蹤工具或第三方請求。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

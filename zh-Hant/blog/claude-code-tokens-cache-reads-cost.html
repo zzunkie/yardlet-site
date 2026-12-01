@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>我們的 Claude Code 用量裡，98% 的 token 是快取讀取，卻只佔成本的 52% · Yardlet 部落格</title>
+<meta name="description" content="分析我 Mac 上 8 天的 Claude Code 對話紀錄後發現，快取讀取佔了 98% 的 token，但只佔等值 API 費用的 52%；快取寫入與輸出則分別佔了 35% 與 13%。">
+<link rel="canonical" href="https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 部落格" href="https://yardlet.app/zh-Hant/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html">
+<meta property="og:title" content="我們的 Claude Code 用量裡，98% 的 token 是快取讀取，卻只佔成本的 52%">
+<meta property="og:description" content="分析我 Mac 上 8 天的 Claude Code 對話紀錄後發現，快取讀取佔了 98% 的 token，但只佔等值 API 費用的 52%；快取寫入與輸出則分別佔了 35% 與 13%。">
+<meta property="og:image" content="https://yardlet.app/blog/og/claude-code-tokens-cache-reads-cost.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-23">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="我們的 Claude Code 用量裡，98% 的 token 是快取讀取，卻只佔成本的 52%">
+<meta name="twitter:description" content="分析我 Mac 上 8 天的 Claude Code 對話紀錄後發現，快取讀取佔了 98% 的 token，但只佔等值 API 費用的 52%；快取寫入與輸出則分別佔了 35% 與 13%。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/claude-code-tokens-cache-reads-cost.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hant", "headline": "我們的 Claude Code 用量裡，98% 的 token 是快取讀取，卻只佔成本的 52%", "description": "分析我 Mac 上 8 天的 Claude Code 對話紀錄後發現，快取讀取佔了 98% 的 token，但只佔等值 API 費用的 52%；快取寫入與輸出則分別佔了 35% 與 13%。", "datePublished": "2026-11-23", "url": "https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html", "image": "https://yardlet.app/blog/og/claude-code-tokens-cache-reads-cost.png", "mainEntityOfPage": "https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章節">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hant/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首頁章節">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hant/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>什麼是 Yardlet</a></li>
+            <li><a class="task" href="/zh-Hant/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>掌握各帳號額度</a></li>
+            <li><a class="task" href="/zh-Hant/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>讓代理協同作業</a></li>
+            <li><a class="task" href="/zh-Hant/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>各家代理，統一操作</a></li>
+            <li><a class="task" href="/zh-Hant/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原句傳遞你的核准</a></li>
+            <li><a class="task" href="/zh-Hant/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>審查後直接合併</a></li>
+            <li><a class="task" href="/zh-Hant/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理專用的瀏覽器</a></li>
+            <li><a class="task" href="/zh-Hant/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>所有代理共用的連結器</a></li>
+            <li><a class="task" href="/zh-Hant/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>用手機隨時掌握</a></li>
+            <li><a class="task" href="/zh-Hant/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>安心試用</a></li>
+            <li><a class="task" href="/zh-Hant/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安裝</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文件">
+          <p class="group">文件</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隱私權政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用條款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日誌</a></li>
+            <li><a class="task" href="/zh-Hant/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>部落格</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免費且開源，MIT 授權</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">部落格</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hant/#what">什麼是 Yardlet</a></li>
+            <li><a href="/zh-Hant/#accounts">掌握各帳號額度</a></li>
+            <li><a href="/zh-Hant/#together">讓代理協同作業</a></li>
+            <li><a href="/zh-Hant/#agents">各家代理，統一操作</a></li>
+            <li><a href="/zh-Hant/#approvals">原句傳遞你的核准</a></li>
+            <li><a href="/zh-Hant/#review">審查後直接合併</a></li>
+            <li><a href="/zh-Hant/#browser">代理專用的瀏覽器</a></li>
+            <li><a href="/zh-Hant/#connectors">所有代理共用的連結器</a></li>
+            <li><a href="/zh-Hant/#phone">用手機隨時掌握</a></li>
+            <li><a href="/zh-Hant/#trust">安心試用</a></li>
+            <li><a href="/zh-Hant/#install">安裝</a></li>
+            <li class="sep"><a href="/privacy.html">隱私權政策</a></li>
+            <li><a href="/terms.html">使用條款</a></li>
+            <li><a href="/changelog.html">更新日誌</a></li>
+            <li><a href="/zh-Hant/blog/">部落格</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 原始碼</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">部落格</span></p>
+        <nav class="bar-links" aria-label="網站導覽">
+          <details class="lang-switch">
+            <summary aria-label="語言: 繁體中文" title="語言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">繁體</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/claude-code-tokens-cache-reads-cost.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/claude-code-tokens-cache-reads-cost.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/claude-code-tokens-cache-reads-cost.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/claude-code-tokens-cache-reads-cost.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a></li>
+              <li><a href="/es/blog/claude-code-tokens-cache-reads-cost.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/claude-code-tokens-cache-reads-cost.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/claude-code-tokens-cache-reads-cost.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/claude-code-tokens-cache-reads-cost.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hant/">首頁</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下載</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-11-23">2026年11月23日</time></span><span>閱讀約 3 分鐘</span></p>
+<h1>我們的 Claude Code 用量裡，98% 的 token 是快取讀取，卻只佔成本的 52%</h1>
+<p class="dek">分析我 Mac 上 8 天的 Claude Code 對話紀錄後發現，快取讀取佔了 98% 的 token，但只佔等值 API 費用的 52%；快取寫入與輸出則分別佔了 35% 與 13%。</p>
+</header>
+<div class="post-body">
+<p>11 月 3 日 18:39（韓國時間），我用韓文傳訊息給我的協調工作階段（負責調度其他工作階段的代理）：「大家似乎很喜歡監控 token 用量之類的數據，我們是不是該把它放到主畫面或適合的位置？」18:49 我又補了一句：「先查查看大家喜歡什麼，並做個基準比較。」</p>
+<p><a href="https://github.com/zzunkie/yardlet">Yardlet</a> 是我開發的免費、開源 Mac 應用程式，可以在單一視窗中並行執行 Claude Code 與 Codex 等編碼代理。一個工作階段調研了各代理自家應用程式裡的用量頁面，以及補足缺口的社群工具。代理官方的頁面把方案配額（5 小時與每週視窗的使用百分比）和重置時間擺在最前面，但沒有提供是哪個任務或專案花掉這些 token、照目前速度什麼時候會用完額度，以及等值 API 費用——而這些正是社群工具主打的資訊。</p>
+<p>最後整理出四個決策項目：是否在主畫面放一條用量列、主畫面是否一併顯示等值 API 費用、是否預設開啟統計，以及是否保留一年份的統計紀錄。我把決定權交給協調工作階段，它為每一項都採用了建議方案。</p>
+<h2 id="8"><a class="anchor" href="#8" aria-hidden="true">#</a>8 天的對話紀錄顯示了什麼</h2>
+<p>在動手寫任何程式碼之前，該工作階段先以唯讀方式分析了這台 Mac 上從 10 月 27 日到 11 月 3 日、共 8 天的 Claude Code 對話紀錄。</p>
+<p>在這 8 天內，Claude Code 的 token 有 98% 是快取讀取，但快取讀取只佔等值 API 費用的 52%。快取寫入佔了 2% 的 token 與 35% 的費用，輸出佔了 0.2% 的 token 與 13% 的費用，而新的（未快取）輸入在兩項占比都不到 0.01%。11 月 17 日，有個工作階段改用已上線功能自己的統計資料重算了同樣的 8 天，得出完全一致的比例。接著用同樣方式計算接下來兩週（11 月 4 日到 16 日），快取讀取同樣佔 98% 的 token，並佔 49% 的費用；快取寫入佔 35% 的費用，輸出佔 16% 的費用。</p>
+<div class="table" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>類別</th><th>Token 占比</th><th>等值 API 費用占比</th></tr></thead><tbody><tr><td>快取讀取</td><td>98%</td><td>52%</td></tr><tr><td>快取寫入</td><td>2%</td><td>35%</td></tr><tr><td>輸出</td><td>0.2%</td><td>13%</td></tr><tr><td>新輸入</td><td>低於 0.01%</td><td>低於 0.01%</td></tr></tbody></table></div>
+<p>這些 token 中有 99.6% 來自 Claude Opus 5.5。根據 Anthropic 公開定價頁（11 月 3 日複製進 Yardlet 的價目），它每百萬 token 的費率為：輸入 $4、5 分鐘快取寫入 $5 或 1 小時快取寫入 $8、快取讀取 $0.20、輸出 $20。也就是說，快取讀取的成本只有新輸入的 1/20，快取寫入是快取讀取的 25 到 40 倍，而輸出更是快取讀取的 100 倍。</p>
+<p>這些美元金額是等值 API 費用。訂閱方案不是按這個金額收費，而是消耗方案配額，因此應用程式將這組數字標記為「API equivalent」。在主畫面的用量列與用量頁面中，我們選擇用等值 API 費用（而不是 token 數）來繪製長條圖，並在分類拆解中並列兩條長條——上方是 token、下方是費用——讓你一次看清兩種視角。</p>
+<h2 id="統計過程踩到的坑"><a class="anchor" href="#統計過程踩到的坑" aria-hidden="true">#</a>統計過程踩到的坑</h2>
+<p>Claude Code 會為回應的每一個內容區塊各寫入一行紀錄，而且每一行都會帶上這則回應的用量，其中的輸出數值會一路累加到最終值。因此每則回應（<code>message.id</code>）只能計算一次，並取其最大的輸出量。</p>
+<p>分支（forked 或 branched）後的對話會把先前的回應複製進新檔案。我們最初想靠檔案建立時間來辨識複製內容，結果行不通：在最近 3 天的檔案裡，222 個檔案中有 94 個的第一則回應時間早於檔案建立時間，原因包括帳號資料夾經過整理等。我們最後改用一個小型 SQLite 檔案保存最近 14 天的回應 ID，遇到重複出現的 ID 只補算尚未計入的輸出。在大約 79,000 筆回應中，同一個 ID 出現在兩個檔案裡的情況共發生了 152 次。</p>
+<p>Codex 記錄的是累計總量，所以每次統計取的是與前一筆的差值；此外，Codex 子代理的紀錄檔開頭會先重播父工作階段的歷史，這一段我們會略過。</p>
+<h2 id="讀取方案額度"><a class="anchor" href="#讀取方案額度" aria-hidden="true">#</a>讀取方案額度</h2>
+<p>我們絕不用本機 token 去推算方案額度，只顯示供應商自己回傳的額度讀數。「預計多久用完（runs out in）」則是取最近一小時內、相隔至少 15 分鐘的兩次同視窗官方讀數來推估。原本在主畫面開啟時每 5 分鐘讀取一次額度，結果每小時啟動三個帳號的 CLI 多達 36 次，後來我們改成每 15 分鐘讀取一次。</p>
+<p>用量統計功能已在 Yardlet 0.11.9 預設開啟，關閉它會一併刪除統計資料夾（<code>~/.yardlet/usage/</code>）。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hant/">Yardlet</a></strong> 是一款免費、開源的原生 Mac 應用程式，可並行執行真正的 Claude Code、Codex 與其他編碼代理 CLI，各自保留原有的登入狀態與對話紀錄。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hant/#install">下載 Mac 版</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">在 GitHub 檢視</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章導覽"><a href="./">← 所有文章</a><a href="harness-multiplexer-ade.html">「Harness」到底是什麼？拆解編碼代理技術堆疊的四個層級 →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="頁尾">
+            <a href="/zh-Hant/">首頁</a>
+            <a href="/privacy.html">隱私權政策</a>
+            <a href="/terms.html">使用條款</a>
+            <a href="/changelog.html">更新日誌</a>
+            <a href="/zh-Hant/blog/">部落格</a>
+            <a href="/support.html">支援</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是以 MIT 授權釋出的個人開源專案。本網站不使用任何 Cookie、分析追蹤工具或第三方請求。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

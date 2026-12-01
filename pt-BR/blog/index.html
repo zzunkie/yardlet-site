@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Blog do Yardlet: notas sobre rodar agentes de programação lado a lado</title>
+<meta name="description" content="Notas sobre a construção do Yardlet, um app nativo para Mac que executa Claude Code, Codex e outros agentes de programação lado a lado: o que quebrou, o que medimos e o que mudamos.">
+<link rel="canonical" href="https://yardlet.app/pt-BR/blog/">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/">
+<link rel="alternate" type="application/atom+xml" title="Blog do Yardlet" href="https://yardlet.app/pt-BR/blog/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:title" content="Blog do Yardlet">
+<meta property="og:description" content="Notas sobre a construção do Yardlet, um app nativo para Mac que executa Claude Code, Codex e outros agentes de programação lado a lado: o que quebrou, o que medimos e o que mudamos.">
+<meta property="og:url" content="https://yardlet.app/pt-BR/blog/">
+<meta property="og:image" content="https://yardlet.app/screens/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blog do Yardlet">
+<meta name="twitter:description" content="Notas sobre a construção do Yardlet, um app nativo para Mac que executa Claude Code, Codex e outros agentes de programação lado a lado: o que quebrou, o que medimos e o que mudamos.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Ir para o conteúdo</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Seções">
+      <div class="side-inner">
+        <a class="brand" href="/pt-BR/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Seções da página inicial">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/pt-BR/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>O que é o Yardlet</a></li>
+            <li><a class="task" href="/pt-BR/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Limites de cada conta</a></li>
+            <li><a class="task" href="/pt-BR/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agentes que trabalham juntos</a></li>
+            <li><a class="task" href="/pt-BR/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Qualquer agente, mesmos controles</a></li>
+            <li><a class="task" href="/pt-BR/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Aprovações nas suas palavras</a></li>
+            <li><a class="task" href="/pt-BR/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Revise e faça merge</a></li>
+            <li><a class="task" href="/pt-BR/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>Um navegador para agentes</a></li>
+            <li><a class="task" href="/pt-BR/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Conectores para cada agente</a></li>
+            <li><a class="task" href="/pt-BR/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>Pelo celular</a></li>
+            <li><a class="task" href="/pt-BR/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Seguro para testar</a></li>
+            <li><a class="task" href="/pt-BR/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Instalar</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Documentos">
+          <p class="group">Documentos</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Política de privacidade</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Termos de uso</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Changelog</a></li>
+            <li><a class="task" href="/pt-BR/blog/" aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Gratuito e open source, Licença MIT</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/pt-BR/#what">O que é o Yardlet</a></li>
+            <li><a href="/pt-BR/#accounts">Limites de cada conta</a></li>
+            <li><a href="/pt-BR/#together">Agentes que trabalham juntos</a></li>
+            <li><a href="/pt-BR/#agents">Qualquer agente, mesmos controles</a></li>
+            <li><a href="/pt-BR/#approvals">Aprovações nas suas palavras</a></li>
+            <li><a href="/pt-BR/#review">Revise e faça merge</a></li>
+            <li><a href="/pt-BR/#browser">Um navegador para agentes</a></li>
+            <li><a href="/pt-BR/#connectors">Conectores para cada agente</a></li>
+            <li><a href="/pt-BR/#phone">Pelo celular</a></li>
+            <li><a href="/pt-BR/#trust">Seguro para testar</a></li>
+            <li><a href="/pt-BR/#install">Instalar</a></li>
+            <li class="sep"><a href="/privacy.html">Política de privacidade</a></li>
+            <li><a href="/terms.html">Termos de uso</a></li>
+            <li><a href="/changelog.html">Changelog</a></li>
+            <li><a href="/pt-BR/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Código no GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Site">
+          <details class="lang-switch">
+            <summary aria-label="Idioma: Português" title="Idioma"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">PT</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/" hreflang="pt-BR" lang="pt-BR" aria-current="page">Português</a></li>
+            </ul>
+          </details>
+          <a href="/pt-BR/">Início</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Baixar</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<header class="blog-head">
+<h1>Blog do Yardlet</h1>
+<p>Notas sobre a construção do Yardlet, um app para rodar agentes de programação lado a lado: o que quebrou, o que medimos e o que mudamos.</p>
+<p class="feed"><a href="feed.xml">Assinar o feed</a></p>
+</header>
+<ul class="post-list">
+<li><p class="post-meta"><span class="kind">Engenharia</span><span><time datetime="2026-12-01">1 de dezembro de 2026</time></span><span>9 min de leitura</span></p>
+<h2><a href="harness-multiplexer-ade.html">O que significa "Harness"? As 4 camadas de uma pilha de agentes de programação</a></h2>
+<p>As pessoas usam "harness", "multiplexer", "orquestrador" e "ADE" para partes diferentes do mesmo ambiente. Dividir a pilha de agentes de programação em quatro camadas explica por que os nomes se atropelam, por que soluções paliativas da Camada 3 expiram e o que a Camada 4 realmente deveria fazer.</p></li>
+<li><p class="post-meta"><span class="kind">Engenharia</span><span><time datetime="2026-11-23">23 de novembro de 2026</time></span><span>4 min de leitura</span></p>
+<h2><a href="claude-code-tokens-cache-reads-cost.html">98% dos nossos tokens no Claude Code eram leituras de cache, mas só 52% do custo</a></h2>
+<p>Ao longo de 8 dias de transcritos do Claude Code no meu Mac, leituras de cache representaram 98% dos tokens, mas apenas 52% do custo equivalente de API, enquanto gravações de cache e saída ficaram com 35% e 13%.</p></li>
+<li><p class="post-meta"><span class="kind">Engenharia</span><span><time datetime="2026-11-16">16 de novembro de 2026</time></span><span>4 min de leitura</span></p>
+<h2><a href="renamed-mcp-tools-sessions-said-disconnected.html">Renomeei minhas ferramentas MCP e 8 de 20 sessões retomadas concluíram que o servidor tinha caído</a></h2>
+<p>Depois que unifiquei ferramentas MCP por conta em ferramentas únicas, 8 de 20 sessões retomadas do Claude Code relataram que o servidor estava desconectado e pararam de chamar ferramentas, mesmo com o servidor funcionando o tempo todo.</p></li>
+<li><p class="post-meta"><span class="kind">Explicação</span><span><time datetime="2026-11-13">13 de novembro de 2026</time></span><span>14 min de leitura</span></p>
+<h2><a href="what-agent-apps-add.html">O que apps desktop para agentes de programação adicionam ao Claude Code e ao Codex</a></h2>
+<p>Um app que roda vários agentes precisa saber quando cada um está trabalhando, esperando ou pronto. Nove apps resolvem isso com hooks globais, wrappers de comando, sinal de terminal ou o próprio protocolo do agente, e alguns colocam texto próprio no prompt. O que cada um faz em 13 de novembro, o que deixa no seu Mac e sua memória em repouso.</p></li>
+<li><p class="post-meta"><span class="kind">Medição</span><span><time datetime="2026-11-11">11 de novembro de 2026</time></span><span>8 min de leitura</span></p>
+<h2><a href="agent-apps-memory-cpu.html">Memória e CPU de oito apps para agentes de programação em um mesmo Mac</a></h2>
+<p>Em 9 e 10 de novembro medi o Yardlet 0.11.10 e outros sete apps para agentes de programação em um único MacBook Pro: em repouso na primeira abertura, com dez tarefas transmitindo, com vinte abas no navegador e ao longo de uma hora. Aqui estão os números, onde o Yardlet se sai pior, o que a tabela deixa de fora e os dados brutos.</p></li>
+<li><p class="post-meta"><span class="kind">Engenharia</span><span><time datetime="2026-11-08">8 de novembro de 2026</time></span><span>5 min de leitura</span></p>
+<h2><a href="codex-reviewed-claude-codes-patch.html">O Codex revisou o patch do Claude Code três vezes: duas regressões reais, um alarme falso</a></h2>
+<p>Antes de enviar uma correção de cinco linhas para o swift-winrt, pedi ao Codex que revisasse o patch escrito pelo Claude Code três vezes. Dois apontamentos eram regressões reais. O terceiro estava errado, e ir atrás dele custou duas alterações desnecessárias.</p></li>
+<li><p class="post-meta"><span class="kind">Engenharia</span><span><time datetime="2026-11-05">5 de novembro de 2026</time></span><span>5 min de leitura</span></p>
+<h2><a href="one-session-runs-the-rest.html">Eu converso com uma sessão, e ela toca o resto</a></h2>
+<p>Andrej Karpathy escreveu que hoje só conversa com o Claude e fez três coisas manualmente. O próprio desenvolvimento do Yardlet funciona assim há semanas: uma sessão duradoura com quem eu converso, sessões filhas que ela inicia e poucos pontos em que ainda digo sim. Quase nada do que chega até mim é aprovação. A maior parte é leitura.</p></li>
+<li><p class="post-meta"><span class="kind">Engenharia</span><span><time datetime="2026-11-05">5 de novembro de 2026</time></span><span>6 min de leitura</span></p>
+<h2><a href="moving-a-task-costs-its-cache.html">Quanto custa mover uma tarefa do Claude Code para outra conta</a></h2>
+<p>Uma tarefa que muda para outra conta deixa o cache de prompt para trás, e a próxima requisição grava a conversa inteira novamente. Medi isso em 381,700 requisições dos meus próprios transcritos, e agora o Yardlet só move uma tarefa quando isso não custa nada ou quando um limite já a bloqueou.</p></li>
+<li><p class="post-meta"><span class="kind">Engenharia</span><span><time datetime="2026-11-04">4 de novembro de 2026</time></span><span>3 min de leitura</span></p>
+<h2><a href="accounts-with-room-left.html">Iniciando cada tarefa de agente na conta com folga</a></h2>
+<p>Mantenho contas de trabalho e pessoais para Claude Code e Codex. O Yardlet lê os limites de cada conta direto pela CLI e inicia cada tarefa na que tem mais folga, em vez de me perguntar toda vez.</p></li>
+<li><p class="post-meta"><span class="kind">Engenharia</span><span><time datetime="2026-11-03">3 de novembro de 2026</time></span><span>6 min de leitura</span></p>
+<h2><a href="mail-for-agents.html">Entreguei meu e-mail aos agentes de programação, mas mantive o botão Enviar comigo</a></h2>
+<p>O Yardlet 0.11.8 adiciona uma caixa de entrada para contas Gmail, Outlook e IMAP. Os agentes leem a conversa e salvam a resposta como rascunho pelo conector da conta; todo envio passa pela aprovação do agente.</p></li>
+<li><p class="post-meta"><span class="kind">Engenharia</span><span><time datetime="2026-11-01">1 de novembro de 2026</time></span><span>5 min de leitura</span></p>
+<h2><a href="mcp-server-without-settings.html">Como entregar um servidor MCP para agentes de programação sem gravar nas configurações deles</a></h2>
+<p>O Yardlet passa seu servidor MCP para Codex, Claude Code e agentes ACP uma sessão por vez: por argumento de inicialização em um, por campo de requisição nos outros. Nada é gravado nas configurações deles.</p></li>
+<li><p class="post-meta"><span class="kind">Engenharia</span><span><time datetime="2026-11-01">1 de novembro de 2026</time></span><span>3 min de leitura</span></p>
+<h2><a href="logger-isenabled-macos-15.html">Um símbolo ausente de Logger no macOS 15 impediu meu app para Mac de abrir</a></h2>
+<p>Durante quatro dias o Yardlet fechou ao abrir no macOS 15. O SDK marca Logger.isEnabled(type:) como disponível desde o macOS 11, mas a libswiftos do macOS 15.6.1 não tem esse símbolo.</p></li>
+</ul>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Rodapé">
+            <a href="/pt-BR/">Início</a>
+            <a href="/privacy.html">Política de privacidade</a>
+            <a href="/terms.html">Termos de uso</a>
+            <a href="/changelog.html">Changelog</a>
+            <a href="/pt-BR/blog/">Blog</a>
+            <a href="/support.html">Suporte</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>O Yardlet é um projeto pessoal de código aberto, distribuído sob a Licença MIT. Este site não usa cookies, telemetria nem requisições a terceiros.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

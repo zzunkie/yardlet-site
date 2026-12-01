@@ -45,10 +45,11 @@
     const next = views.find((view) => view.querySelector('.ask').getBoundingClientRect().top > edge) ?? null;
     if (next === waiting) return;
     waiting = next;
-    const words = next ? question(next) : 'Download Yardlet for Mac';
+    const words = next ? question(next) : (dock.dataset.downloadLabel || 'Download Yardlet for Mac');
+    const nextPrefix = dock.dataset.nextPrefix || 'Next question: ';
     draft.textContent = words;
     composer.href = next ? `#${next.id}` : download.href;
-    composer.setAttribute('aria-label', next ? `Next question: ${words}` : words);
+    composer.setAttribute('aria-label', next ? `${nextPrefix}${words}` : words);
   };
 
   // The answer being read is the last one whose top has passed the upper third of the screen, or the last of all at the

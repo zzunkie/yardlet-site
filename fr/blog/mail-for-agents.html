@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Confier mes e-mails aux agents de codage, tout en gardant le bouton Envoyer · Blog Yardlet</title>
+<meta name="description" content="Yardlet 0.11.8 ajoute une boîte mail pour les comptes Gmail, Outlook et IMAP. Les agents lisent un fil et rédigent la réponse en brouillon via le connecteur du compte ; chaque envoi passe par l&#x27;approbation de l&#x27;agent.">
+<link rel="canonical" href="https://yardlet.app/fr/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mail-for-agents.html">
+<link rel="alternate" type="application/atom+xml" title="Blog Yardlet" href="https://yardlet.app/fr/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/fr/blog/mail-for-agents.html">
+<meta property="og:title" content="Confier mes e-mails aux agents de codage, tout en gardant le bouton Envoyer">
+<meta property="og:description" content="Yardlet 0.11.8 ajoute une boîte mail pour les comptes Gmail, Outlook et IMAP. Les agents lisent un fil et rédigent la réponse en brouillon via le connecteur du compte ; chaque envoi passe par l&#x27;approbation de l&#x27;agent.">
+<meta property="og:image" content="https://yardlet.app/blog/og/mail-for-agents.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-03">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Confier mes e-mails aux agents de codage, tout en gardant le bouton Envoyer">
+<meta name="twitter:description" content="Yardlet 0.11.8 ajoute une boîte mail pour les comptes Gmail, Outlook et IMAP. Les agents lisent un fil et rédigent la réponse en brouillon via le connecteur du compte ; chaque envoi passe par l&#x27;approbation de l&#x27;agent.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/mail-for-agents.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "fr", "headline": "Confier mes e-mails aux agents de codage, tout en gardant le bouton Envoyer", "description": "Yardlet 0.11.8 ajoute une boîte mail pour les comptes Gmail, Outlook et IMAP. Les agents lisent un fil et rédigent la réponse en brouillon via le connecteur du compte ; chaque envoi passe par l'approbation de l'agent.", "datePublished": "2026-11-03", "url": "https://yardlet.app/fr/blog/mail-for-agents.html", "image": "https://yardlet.app/blog/og/mail-for-agents.png", "mainEntityOfPage": "https://yardlet.app/fr/blog/mail-for-agents.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Sections">
+      <div class="side-inner">
+        <a class="brand" href="/fr/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Sections de la page d&#x27;accueil">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/fr/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Qu&#x27;est-ce que Yardlet</a></li>
+            <li><a class="task" href="/fr/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Limites de chaque compte</a></li>
+            <li><a class="task" href="/fr/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agents qui collaborent</a></li>
+            <li><a class="task" href="/fr/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Chaque agent, mêmes contrôles</a></li>
+            <li><a class="task" href="/fr/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Approbations dans vos mots</a></li>
+            <li><a class="task" href="/fr/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Relire, puis fusionner</a></li>
+            <li><a class="task" href="/fr/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>Un navigateur pour agents</a></li>
+            <li><a class="task" href="/fr/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Connecteurs pour chaque agent</a></li>
+            <li><a class="task" href="/fr/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>Depuis votre téléphone</a></li>
+            <li><a class="task" href="/fr/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Sans risque à essayer</a></li>
+            <li><a class="task" href="/fr/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Installer</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Documents">
+          <p class="group">Documents</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Politique de confidentialité</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Conditions d&#x27;utilisation</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Journal des modifications</a></li>
+            <li><a class="task" href="/fr/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Gratuit et open source, licence MIT</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/fr/#what">Qu&#x27;est-ce que Yardlet</a></li>
+            <li><a href="/fr/#accounts">Limites de chaque compte</a></li>
+            <li><a href="/fr/#together">Agents qui collaborent</a></li>
+            <li><a href="/fr/#agents">Chaque agent, mêmes contrôles</a></li>
+            <li><a href="/fr/#approvals">Approbations dans vos mots</a></li>
+            <li><a href="/fr/#review">Relire, puis fusionner</a></li>
+            <li><a href="/fr/#browser">Un navigateur pour agents</a></li>
+            <li><a href="/fr/#connectors">Connecteurs pour chaque agent</a></li>
+            <li><a href="/fr/#phone">Depuis votre téléphone</a></li>
+            <li><a href="/fr/#trust">Sans risque à essayer</a></li>
+            <li><a href="/fr/#install">Installer</a></li>
+            <li class="sep"><a href="/privacy.html">Politique de confidentialité</a></li>
+            <li><a href="/terms.html">Conditions d&#x27;utilisation</a></li>
+            <li><a href="/changelog.html">Journal des modifications</a></li>
+            <li><a href="/fr/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Code source sur GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Site">
+          <details class="lang-switch">
+            <summary aria-label="Langue: Français" title="Langue"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">FR</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/mail-for-agents.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/mail-for-agents.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/mail-for-agents.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/mail-for-agents.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/mail-for-agents.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/mail-for-agents.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/mail-for-agents.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/mail-for-agents.html" hreflang="fr" lang="fr" aria-current="page">Français</a></li>
+              <li><a href="/pt-BR/blog/mail-for-agents.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/fr/">Accueil</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Télécharger</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">Ingénierie</span><span><time datetime="2026-11-03">3 novembre 2026</time></span><span>7 min de lecture</span></p>
+<h1>Confier mes e-mails aux agents de codage, tout en gardant le bouton Envoyer</h1>
+<p class="dek">Yardlet 0.11.8 ajoute une boîte mail pour les comptes Gmail, Outlook et IMAP. Les agents lisent un fil et rédigent la réponse en brouillon via le connecteur du compte ; chaque envoi passe par l'approbation de l'agent.</p>
+</header>
+<div class="post-body">
+<p>Je développe <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, une application Mac gratuite et open source qui exécute des agents de codage comme Codex et Claude Code dans une seule fenêtre.</p>
+<p>Avant, je gérais mes e-mails dans Apple Mail. En migrant vers un nouveau Mac cette semaine, mes comptes ne m'ont pas suivi, et en les reconfigurant je me suis rendu compte que cela faisait longtemps que je ne lisais plus mes messages ni ne rédigeais mes réponses dans Mail. Les agents dans Yardlet lisaient déjà les fils via ses connecteurs Gmail et Outlook et préparaient les réponses en brouillon. L'application de messagerie n'était plus l'endroit où je travaillais sur mes e-mails ; la messagerie avait donc sa place dans l'atelier, à côté des agents.</p>
+<p>Yardlet 0.11.8 ajoute une boîte mail. Elle est désactivée par défaut. Réglages › Général › Boîte mail l'active, et la barre latérale affiche alors Mail à côté de Tâches et Agents personnels. Cet article détaille ce qu'elle conserve, comment un fil est transmis à un agent, qui clique sur Envoyer et pourquoi Naver Mail nécessitait IMAP.</p>
+<h2 id="elle-lit-le-service-et-ne-conserve-presque-rien"><a class="anchor" href="#elle-lit-le-service-et-ne-conserve-presque-rien" aria-hidden="true">#</a>Elle lit le service et ne conserve presque rien</h2>
+<p>La boîte mail réutilise la connexion déjà établie par le connecteur. Gmail est lu via l'API Gmail avec la portée <code>gmail.modify</code> demandée par le connecteur, Outlook via Microsoft Graph avec <code>Mail.ReadWrite</code> et <code>Mail.Send</code>. Aucune autorisation supplémentaire n'est demandée, et le connecteur comme la boîte mail partagent un même jeton.</p>
+<p>Les e-mails restent sur le service. La boîte mail charge une liste lorsqu'elle est affichée et la conserve en mémoire : la première page de chaque boîte de réception, les dossiers ouverts par une fenêtre et les 30 derniers fils. Sur disque, elle n'écrit qu'une seule information par compte : jusqu'où l'historique de la boîte a été lu (un history ID Gmail, un delta link Graph ou le prochain UID d'une boîte IMAP), afin que les messages arrivés pendant la fermeture de Yardlet soient tout de même signalés. Aucun objet, aucune adresse ni aucune ligne de message n'est écrit sur disque ou dans les journaux.</p>
+<p>Les nouveaux messages sont vérifiés une fois par minute : <code>users.history.list</code> pour Gmail, ce qui coûte 2 unités de quota, la requête delta de la boîte de réception pour Outlook, et <code>STATUS</code> pour IMAP. Aucun modèle n'intervient. Un message arrivant dans l'onglet Principale de Gmail ou dans la boîte Prioritaire d'Outlook déclenche une notification.</p>
+<p>Les e-mails HTML s'affichent sans scripts, sans cookies ni stockage, et avec une règle de contenu qui bloque tout chargement <code>http</code> et <code>https</code> tant que je ne clique pas sur <strong>Afficher les images</strong> pour ce message, afin qu'un pixel de suivi n'ait rien à signaler. Si la règle ne peut pas être compilée, le message s'affiche en texte brut.</p>
+<h2 id="transmettre-un-fil-un-agent"><a class="anchor" href="#transmettre-un-fil-un-agent" aria-hidden="true">#</a>Transmettre un fil à un agent</h2>
+<p>Le bouton <strong>Demander à un agent</strong> sur un fil ouvre une nouvelle conversation en nommant le fil dans le champ de saisie :</p>
+<figure class="code"><figcaption><span>Composer</span><button class="copy" type="button" data-label-copy="Copier" data-label-copied="Copié" data-label-fallback="Sélectionner et copier" hidden>Copier</button></figcaption><pre><code>Subject: October invoice
+From: Dana Kim &lt;dana@example.com&gt;
+Account: me@example.com · thread 19a3f0c2e1b4d5a6, read with `gmail_get_thread`</code></pre></figure>
+<p>J'écris ensuite ce que je veux faire. Le message lui-même n'est pas collé dans le champ. L'agent le lit grâce à l'outil du connecteur indiqué sur cette ligne, ce qui lui garantit de voir le fil dans son état actuel sur le compte et évite que les mots d'un expéditeur externe se mêlent à mes propres instructions.</p>
+<p>À partir de là, l'agent travaille avec les outils du connecteur comme d'habitude. Il peut faire des recherches dans le compte, lire d'autres fils pour avoir le contexte et rédiger une réponse avec <code>create_draft</code>. Le brouillon est enregistré dans le dossier Brouillons du compte, si bien qu'il apparaît dans le fil de la boîte mail sous une étiquette orange <strong>Brouillon</strong>, ainsi que dans toute autre application connectée au compte.</p>
+<h2 id="qui-clique-sur-envoyer"><a class="anchor" href="#qui-clique-sur-envoyer" aria-hidden="true">#</a>Qui clique sur Envoyer</h2>
+<p>Sur un brouillon dans la boîte mail, je dispose des actions <strong>Envoyer</strong>, <strong>Modifier</strong> et <strong>Supprimer</strong>. Envoyer expédie le brouillon tel qu'il a été enregistré, ce qui permet d'envoyer telle quelle une réponse HTML rédigée par l'agent. Modifier permet de le poursuivre en texte brut avec ses destinataires, copies cachées et pièces jointes. Mon propre envoi attend cinq secondes, délai pendant lequel <strong>Annuler</strong> permet de récupérer le message.</p>
+<p>L'agent peut aussi envoyer, mais jamais de sa propre initiative. Les outils d'envoi (<code>send_draft</code> et <code>send_message</code>) figurent sur la liste des outils qui passent systématiquement par l'approbation de l'agent. Dans Claude Code, la carte de demande ne propose pas « Toujours autoriser ». Pour Gmail et Outlook, elle affiche les destinataires, l'objet et les 1 200 premiers caractères du corps ; lorsque l'agent envoie un brouillon Gmail par son identifiant, Yardlet récupère d'abord le brouillon sur Gmail pour l'afficher au lieu du simple identifiant. Codex tranche selon les paramètres d'approbation de la tâche et les annotations des outils, et les agents ACP appliquent leur propre approbation MCP. Yardlet ne maintient aucune règle d'approbation propre. Une tâche lancée avec le contournement des autorisations ne demande rien, pour ces outils comme pour tous les autres.</p>
+<h2 id="naver-mail-n-a-pas-d-api"><a class="anchor" href="#naver-mail-n-a-pas-d-api" aria-hidden="true">#</a>Naver Mail n'a pas d'API</h2>
+<p>Gmail et Outlook disposent d'API. En Corée, beaucoup d'e-mails se trouvent chez Naver, Daum ou Kakao, et aucun de ces services n'offre d'API permettant à Yardlet de lire les messages. Ce qu'ils proposent tous, en revanche, c'est IMAP et SMTP avec un mot de passe d'application, comme dans Apple Mail et Thunderbird. C'est donc le troisième type de compte : Réglages › Connecteurs › Ajouter un connecteur › <strong>Mail (IMAP)</strong>.</p>
+<p>Je saisis l'adresse, et celle-ci détermine automatiquement le service : ses serveurs IMAP et SMTP, le nom d'utilisateur (pour iCloud, la partie avant le <code>@</code>) ainsi que les étapes préalables à effectuer sur le site du fournisseur, chacune accompagnée d'un lien. Il s'agit généralement d'activer la validation en deux étapes, de créer un mot de passe d'application et, pour Naver, Daum, Kakao et Zoho, d'activer IMAP. NAVER WORKS, iCloud, Yahoo, AOL, Fastmail et Proton Mail Bridge figurent aussi dans la liste, et <strong>Autre serveur IMAP</strong> permet de saisir les serveurs manuellement.</p>
+<p><strong>Connecter</strong> s'authentifie une fois sur le serveur IMAP et une fois sur le serveur SMTP puis se déconnecte aussitôt, sans rien lire ni envoyer. Le compte n'est ajouté que si les deux acceptent le mot de passe. Le mot de passe d'application est stocké dans le trousseau et nulle part ailleurs : ni dans un fichier, ni dans les journaux, ni sur une ligne de commande. Les serveurs et l'adresse n'étant pas secrets, ils figurent dans la fiche du connecteur. Chaque connexion utilise TLS dès le premier octet ou passe en STARTTLS avant l'authentification, avec vérification du certificat par rapport au nom du serveur ; un serveur ne proposant ni l'un ni l'autre est refusé.</p>
+<p>IMAP laisse davantage de travail au client que les API. Il n'y a pas de fils de discussion : chaque message forme sa propre ligne. Les dossiers sont identifiés grâce à leurs indicateurs d'usage spécial ou aux noms utilisés par les services en anglais et en coréen (보낸편지함, 임시보관함, 스팸편지함, 휴지통), et leurs noms arrivent encodés dans l'UTF-7 modifié d'IMAP. Les messages sont lus avec <code>BODY.PEEK</code>, de sorte qu'ouvrir un message ne le marque pas comme lu tant que je ne l'ai pas ouvert dans la boîte mail. Un brouillon est un message ajouté au dossier Brouillons avec ses propres en-têtes <code>From</code>, <code>Date</code> et <code>Message-ID</code>. L'envoi passe par SMTP vers tous les destinataires après retrait de la ligne Bcc, et une copie est placée dans Envoyés sauf si le serveur l'y a déjà déposée, ce qui est détecté via son <code>Message-ID</code>.</p>
+<p>Les agents reçoivent cinq outils pour ce type de compte, nommés sur le modèle d'Outlook : <code>search_messages</code>, <code>get_message</code>, <code>list_folders</code>, <code>create_draft</code> et <code>send_draft</code>. Il n'existe aucun outil de suppression, et <code>send_draft</code> demande confirmation avant chaque appel.</p>
+<h2 id="la-d-sactiver"><a class="anchor" href="#la-d-sactiver" aria-hidden="true">#</a>La désactiver</h2>
+<p>Désactiver la boîte mail arrête la vérification périodique, ferme les vues ouvertes, efface de la mémoire toutes les listes, tous les fils et tout message en cours de rédaction, et supprime les marqueurs d'historique sur disque. Les connecteurs et leurs éléments du trousseau restent en place, car ils dépendent de Réglages › Connecteurs, où la suppression d'un compte IMAP efface également son mot de passe. Le mot de passe d'application lui-même reste actif chez le fournisseur tant que vous ne le révoquez pas sur son site.</p>
+<p>La boîte mail est documentée dans <a href="https://github.com/zzunkie/yardlet/blob/main/docs/MAILBOX.md">docs/MAILBOX.md</a>, et la partie connecteurs dans <a href="https://github.com/zzunkie/yardlet/blob/main/docs/CONNECTORS.md">docs/CONNECTORS.md</a>.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/fr/">Yardlet</a></strong> est une application Mac native, gratuite et open source, qui exécute les véritables CLI de Claude Code, Codex et d'autres agents de codage côte à côte, chacun avec sa propre connexion et son historique.</p>
+<p class="links"><a class="btn btn-small" href="/fr/#install">Télécharger pour Mac</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Voir sur GitHub</a></p></div>
+</div>
+<nav class="post-nav" aria-label="Articles"><a href="./">← Tous les articles</a><a href="accounts-with-room-left.html">Démarrer chaque tâche d&#x27;agent sur le compte qui a de la marge →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Pied de page">
+            <a href="/fr/">Accueil</a>
+            <a href="/privacy.html">Politique de confidentialité</a>
+            <a href="/terms.html">Conditions d&#x27;utilisation</a>
+            <a href="/changelog.html">Journal des modifications</a>
+            <a href="/fr/blog/">Blog</a>
+            <a href="/support.html">Assistance</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet est un projet personnel open source, distribué sous licence MIT. Ce site n&#x27;utilise ni cookies, ni outils d&#x27;analyse, ni requêtes tierces.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

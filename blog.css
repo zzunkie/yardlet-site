@@ -32,6 +32,13 @@
 .post-meta span + span::before { content: "·"; margin-right: var(--s-2); color: var(--text-3); }
 .post h1 { margin-top: var(--s-4); font: 700 46px/1.08 var(--display); letter-spacing: -0.035em; color: var(--text);
   text-wrap: balance; }
+html:lang(ko) .post h1, html:lang(ja) .post h1, html:lang(zh-Hans) .post h1, html:lang(zh-Hant) .post h1,
+html:lang(ko) .blog-head h1, html:lang(ja) .blog-head h1, html:lang(zh-Hans) .blog-head h1, html:lang(zh-Hant) .blog-head h1 {
+  line-height: 1.24; letter-spacing: -0.02em;
+}
+html:lang(ko) .post-body h2, html:lang(ja) .post-body h2, html:lang(zh-Hans) .post-body h2, html:lang(zh-Hant) .post-body h2 {
+  line-height: 1.35; letter-spacing: -0.015em;
+}
 .post .dek { margin-top: var(--s-5); font-size: 21px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
 .post-head { padding-bottom: var(--s-7); border-bottom: 1px solid var(--rule); }
 
@@ -42,6 +49,7 @@
 .post-body a { color: var(--link); }
 .post-body strong { color: var(--text); }
 .post-body ul { padding-left: 1.25em; list-style: disc; }
+.post-body ol:not(.notes) { margin: 0; padding-left: 1.4em; list-style: decimal; }
 .post-body li + li { margin-top: var(--s-2); }
 .post-body p code, .post-body li code { white-space: nowrap; font-size: 0.86em; }
 .post-body p code.long, .post-body li code.long { white-space: normal; overflow-wrap: anywhere; }
@@ -94,7 +102,7 @@
 .about p { color: var(--text-2); font-size: 15.5px; line-height: 1.6; }
 .about p strong { color: var(--text); }
 .about .links { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-3); }
-.post-nav { display: flex; justify-content: space-between; margin-top: var(--s-6); font-size: var(--t-4); }
+.post-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3) var(--s-4); margin-top: var(--s-6); font-size: var(--t-4); }
 .post-nav a { color: var(--text-2); text-decoration: none; }
 .post-nav a:hover { color: var(--text); text-decoration: underline; }
 

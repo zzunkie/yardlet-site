@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>エージェントの設定を書き換えずにMCPサーバーを渡す方法 · Yardletブログ</title>
+<meta name="description" content="YardletはCodex、Claude Code、ACPエージェントへ1セッションずつMCPサーバーを渡す。起動引数で渡すものもあれば、リクエストフィールドで渡すものもある。設定ファイルには何も書き込まない。">
+<link rel="canonical" href="https://yardlet.app/ja/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mcp-server-without-settings.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mcp-server-without-settings.html">
+<link rel="alternate" type="application/atom+xml" title="Yardletブログ" href="https://yardlet.app/ja/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/ja/blog/mcp-server-without-settings.html">
+<meta property="og:title" content="エージェントの設定を書き換えずにMCPサーバーを渡す方法">
+<meta property="og:description" content="YardletはCodex、Claude Code、ACPエージェントへ1セッションずつMCPサーバーを渡す。起動引数で渡すものもあれば、リクエストフィールドで渡すものもある。設定ファイルには何も書き込まない。">
+<meta property="og:image" content="https://yardlet.app/blog/og/mcp-server-without-settings.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-01">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="エージェントの設定を書き換えずにMCPサーバーを渡す方法">
+<meta name="twitter:description" content="YardletはCodex、Claude Code、ACPエージェントへ1セッションずつMCPサーバーを渡す。起動引数で渡すものもあれば、リクエストフィールドで渡すものもある。設定ファイルには何も書き込まない。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/mcp-server-without-settings.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ja", "headline": "エージェントの設定を書き換えずにMCPサーバーを渡す方法", "description": "YardletはCodex、Claude Code、ACPエージェントへ1セッションずつMCPサーバーを渡す。起動引数で渡すものもあれば、リクエストフィールドで渡すものもある。設定ファイルには何も書き込まない。", "datePublished": "2026-11-01", "url": "https://yardlet.app/ja/blog/mcp-server-without-settings.html", "image": "https://yardlet.app/blog/og/mcp-server-without-settings.png", "mainEntityOfPage": "https://yardlet.app/ja/blog/mcp-server-without-settings.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="セクション">
+      <div class="side-inner">
+        <a class="brand" href="/ja/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="ホームページのセクション">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/ja/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardletとは</a></li>
+            <li><a class="task" href="/ja/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>全アカウントの上限を一望</a></li>
+            <li><a class="task" href="/ja/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>連携して動くエージェント</a></li>
+            <li><a class="task" href="/ja/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>全エージェント共通の操作</a></li>
+            <li><a class="task" href="/ja/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>あなたの言葉で届く承認</a></li>
+            <li><a class="task" href="/ja/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>レビューしてマージ</a></li>
+            <li><a class="task" href="/ja/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>エージェント用ブラウザ</a></li>
+            <li><a class="task" href="/ja/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>全エージェント共通のコネクタ</a></li>
+            <li><a class="task" href="/ja/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>スマートフォンから操作</a></li>
+            <li><a class="task" href="/ja/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>安心して試せる理由</a></li>
+            <li><a class="task" href="/ja/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>インストール</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="ドキュメント">
+          <p class="group">ドキュメント</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>プライバシーポリシー</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>利用規約</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>変更履歴</a></li>
+            <li><a class="task" href="/ja/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>ブログ</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>無料・オープンソース、MITライセンス</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">ブログ</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/ja/#what">Yardletとは</a></li>
+            <li><a href="/ja/#accounts">全アカウントの上限を一望</a></li>
+            <li><a href="/ja/#together">連携して動くエージェント</a></li>
+            <li><a href="/ja/#agents">全エージェント共通の操作</a></li>
+            <li><a href="/ja/#approvals">あなたの言葉で届く承認</a></li>
+            <li><a href="/ja/#review">レビューしてマージ</a></li>
+            <li><a href="/ja/#browser">エージェント用ブラウザ</a></li>
+            <li><a href="/ja/#connectors">全エージェント共通のコネクタ</a></li>
+            <li><a href="/ja/#phone">スマートフォンから操作</a></li>
+            <li><a href="/ja/#trust">安心して試せる理由</a></li>
+            <li><a href="/ja/#install">インストール</a></li>
+            <li class="sep"><a href="/privacy.html">プライバシーポリシー</a></li>
+            <li><a href="/terms.html">利用規約</a></li>
+            <li><a href="/changelog.html">変更履歴</a></li>
+            <li><a href="/ja/blog/">ブログ</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHubのソースコード</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">ブログ</span></p>
+        <nav class="bar-links" aria-label="サイト">
+          <details class="lang-switch">
+            <summary aria-label="言語: 日本語" title="言語"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">日本語</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/mcp-server-without-settings.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/mcp-server-without-settings.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/mcp-server-without-settings.html" hreflang="ja" lang="ja" aria-current="page">日本語</a></li>
+              <li><a href="/zh-Hans/blog/mcp-server-without-settings.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/mcp-server-without-settings.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/mcp-server-without-settings.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/mcp-server-without-settings.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/mcp-server-without-settings.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/mcp-server-without-settings.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/ja/">ホーム</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">ダウンロード</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">エンジニアリング</span><span><time datetime="2026-11-01">2026年11月1日</time></span><span>読了目安 6分</span></p>
+<h1>エージェントの設定を書き換えずにMCPサーバーを渡す方法</h1>
+<p class="dek">YardletはCodex、Claude Code、ACPエージェントへ1セッションずつMCPサーバーを渡す。起動引数で渡すものもあれば、リクエストフィールドで渡すものもある。設定ファイルには何も書き込まない。</p>
+</header>
+<div class="post-body">
+<p>CodexやClaude Codeといったコーディングエージェントを1つのウィンドウで動かせる、無料・オープンソースのMacアプリ<a href="https://github.com/zzunkie/yardlet">Yardlet</a>を作っている。Yardlet上で動くエージェントには、いくつかのツールが提供される。人間が見守りながら操作できるブラウザパネル、他のタスクの閲覧、一度サインインすれば使えるコネクタ群だ。これらはすべて、アプリバンドル内に同梱された小さなMCPサーバー<code>yardlet-mcp</code>を通じて提供している。</p>
+<p>エージェントにMCPサーバーを渡す一般的な方法は、エージェント側の設定ファイルに登録することだ。Claude Codeなら<code>claude mcp add</code>、Codexなら<code>config.toml</code>に<code>mcp_servers</code>エントリを書く。しかしYardletはそれをしない。セッションを起動するときに、各エージェントが「1セッション限り」として受け付ける方法でサーバーを渡す。この記事では、なぜそうしたのか、そして各エージェントが何を受け付けるのかをまとめる。</p>
+<h2 id="なぜ設定ファイルに書かないのか"><a class="anchor" href="#なぜ設定ファイルに書かないのか" aria-hidden="true">#</a>なぜ設定ファイルに書かないのか</h2>
+<p>開発の初期には、エージェントとより深く結びつく仕組みも検討した。承認処理を引き受けるフックや、毎ターン性能数値を送る仕掛けなどだ。結局すべてやめた。Yardletは各エージェント自身のCLIをそのまま起動し、セッション向けに変えるものは引数や環境変数だけでそのプロセス内に閉じ込める。守りたかった条件は2つある。</p>
+<ul>
+<li>Yardletが追加する機能はYardletの設定でオン・オフでき、どちらにしてもエージェント側のファイルは変わらないこと。</li>
+<li>Yardletを終了したりゴミ箱に捨てたりしても、エージェント、サインイン、セッション履歴がすべて元のまま残ること。</li>
+</ul>
+<p>エージェントの設定ファイルにサーバーを書いてしまうと、2つ目が崩れる。Yardlet経由かどうかに関係なく、すべてのセッションでそのサーバーが起動してしまう。Yardletが閉じている状態でもブラウザツール一覧だけは提示され、呼ぶたびにエラーになる。アプリを削除しても設定エントリだけ残り、存在しないコマンドを指し続けることになる。</p>
+<h2 id="1"><a class="anchor" href="#1" aria-hidden="true">#</a>各エージェントが1セッション単位で受け付ける指定方法</h2>
+<p><strong>Claude Code</strong>は<code>--mcp-config &lt;file&gt;</code>を受け付ける。Yardletはセッションごとにファイルを1つ作り、サーバー定義とセッション用トークンを環境変数として書き出す。</p>
+<figure class="code"><figcaption><span>claude-&lt;session&gt;.json</span><button class="copy" type="button" data-label-copy="コピー" data-label-copied="コピーしました" data-label-fallback="選択してコピー" hidden>コピー</button></figcaption><pre><code>{
+  "mcpServers": {
+    "yardlet": {
+      "type": "stdio",
+      "command": "/Applications/Yardlet.app/Contents/Helpers/yardlet-mcp",
+      "args": [],
+      "env": {
+        "YARDLET_TOOLS_SOCKET": "…/tools.sock",
+        "YARDLET_TOOLS_TOKEN": "…",
+        "YARDLET_TOOLS_SESSION": "…",
+        "YARDLET_TOOLS_APP_PID": "…"
+      }
+    }
+  }
+}</code></pre></figure>
+<p>JSON文字列を引数で直接渡すこともできるが、それだとプロセス一覧にトークンが見えてしまう。そのため、実行中のYardlet用一時ディレクトリ配下に本人のみ閲覧可能なフォルダを作り、そこにファイルを置いている。Yardlet終了時に消え、クラッシュして残った場合も次回起動時に削除される。<code>--mcp-config</code>は複数の値を受け取るため、後続の引数が取り込まれないようコマンドラインの末尾に置く。また、ユーザーが自前で登録したサーバーまで消してしまう<code>--strict-mcp-config</code>は渡さない。自前サーバーはYardletのものと並んで読み込まれる。例外は1つだけで、Yardletのコネクタと同じアドレスを指すClaude側サーバーがある場合は、<code>--settings</code>経由でそのプロセスに限り該当サーバーを拒否し、同じサービスが二重に出ないようにしている。こちらも起動引数のみで完結する。</p>
+<p><strong>Codex</strong>はApp Serverとして動作し、<code>thread/start</code>、<code>thread/resume</code>、<code>thread/fork</code>がスレッド単位の<code>config</code>オブジェクトを受け取る。</p>
+<figure class="code"><figcaption><span>config in thread/start</span><button class="copy" type="button" data-label-copy="コピー" data-label-copied="コピーしました" data-label-fallback="選択してコピー" hidden>コピー</button></figcaption><pre><code>{
+  "mcp_servers": {
+    "yardlet": {
+      "command": "/Applications/Yardlet.app/Contents/Helpers/yardlet-mcp",
+      "args": [],
+      "env": {
+        "YARDLET_TOOLS_SOCKET": "…/tools.sock",
+        "YARDLET_TOOLS_TOKEN": "…",
+        "YARDLET_TOOLS_SESSION": "…",
+        "YARDLET_TOOLS_APP_PID": "…"
+      },
+      "tool_timeout_sec": 1800
+    }
+  }
+}</code></pre></figure>
+<p>Codexはこれをユーザー設定の上にマージする。一時ホームディレクトリの<code>config.toml</code>に独自サーバーを置いて検証したところ、<code>mcpServerStatus/list</code>で両方とも接続済みとして表示された。タイムアウトを長めに設定しているのは、ブラウザ操作でページ読み込みを待つとCodexの既定値を超えることがあるためだ。</p>
+<p><strong>ACPエージェント</strong>（OpenCode、Kimi Code、Grok Build、Hermes）は、<code>session/new</code>と<code>session/load</code>で<code>mcpServers</code>を受け取る。プロトコル仕様上、stdioサーバーのサポートは必須になっている。一時ホームでOpenCodeを試したところ、このフィールドからサーバーを起動し、ツール一覧を取得した。</p>
+<p><strong>Cursor Agent、Antigravity CLI、Pi、Muse Code</strong>には該当する仕組みがない。Yardletが通信に使うインターフェースにセッション単位のMCPサーバー指定欄がなく、読み込むサーバーは各設定ファイルに依存する。そのためYardlet上のタスクではこれらのツールなしで動く。設定ファイルに書き込むくらいなら、ツールなしで動かす方を選ぶ。</p>
+<h2 id="antigravity"><a class="anchor" href="#antigravity" aria-hidden="true">#</a>Antigravityは読み込めたが、記録が残った</h2>
+<p>Antigravityはもう少しでいけそうだった。CLIに<code>--add-dir</code>で渡したフォルダから<code>.agents/mcp_config.json</code>を読み込むため、Yardlet専用のフォルダを渡せばサーバーが起動した。しかしCLIが何を書き残すか調べたところ、そのフォルダが会話の<code>workspace_uris</code>に記録されていた。ターミナルから同じ会話を再開すると、そのフォルダが復元されて再びサーバーを読み込もうとする。Yardletの外で続けた会話がYardletのサーバーを探しにいってしまうのだ。リリース前に気づき、その日のうちにこの変更を差し戻した。</p>
+<p>それ以降、確認すべき問いは「サーバーが読み込まれるか」ではなく「エージェントがそれについて何を書き残すか」になった。前述の3方式では、どのエージェントの設定ファイルにもサーバーは残らない。会話ログには通常のツール呼び出しと同様に利用履歴が残るだけで、Yardletの外でセッションを再開しても単にそのツールが使えなくなるだけだ。</p>
+<h2 id="トークンを該当セッションに縛り付ける"><a class="anchor" href="#トークンを該当セッションに縛り付ける" aria-hidden="true">#</a>トークンを該当セッションに縛り付ける</h2>
+<p>サーバー自体の処理はごく小さい。起動中のYardlet本体にそのタスク用のツール一覧を問い合わせ、各呼び出しをローカルソケット経由で転送するだけだ。ブラウザやコネクタの実動作はアプリ本体が行う。各セッションにはランダムな256-bitトークンがサーバーの環境変数として渡される。アプリ本体は、トークンとタスクIDが一致し、かつ接続元プロセスがYardletから起動された該当エージェント配下（そのタスクのClaude Codeプロセス、Yardletが起動したCodex App Serverのいずれか、またはACPエージェントならYardlet自身）にある場合にだけ呼び出しを実行する。同じユーザーの別プロセスが環境変数からトークンを覗き見ても、外から呼び出すことはできない。承認はエージェント側（Claudeの権限カードやCodexの承認ポリシー）に任せ、Yardlet側で二重に尋ねることはしない。</p>
+<h2 id="削除後に残るもの"><a class="anchor" href="#削除後に残るもの" aria-hidden="true">#</a>削除後に残るもの</h2>
+<p>エージェントの設定ファイルには何も残らない。Yardlet自身のデータはREADMEに列挙している通り、<code>~/.yardlet</code>（タスクや下書き）、<code class="long">~/Library/Application Support/Yardlet</code>（ブラウザプロファイル）、ログとキャッシュ、そしてコネクタ用のYardletという名前のキーチェーン項目だ。フタを閉じてもタスクを動かし続ける設定を有効にしていた場合は、アプリを削除する前にオフにしておく必要がある。macOSはアプリ削除後もバックグラウンド項目を残すためだ。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/ja/">Yardlet</a></strong>は、本物のClaude Code、Codex、その他のコーディングエージェントCLIを並べて実行できる、無料・オープンソースのネイティブMacアプリです。各エージェント自身のサインインと履歴をそのまま保ちます。</p>
+<p class="links"><a class="btn btn-small" href="/ja/#install">Mac版をダウンロード</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">GitHubで見る</a></p></div>
+</div>
+<nav class="post-nav" aria-label="記事ナビゲーション"><a href="./">← 記事一覧</a><a href="mail-for-agents.html">メールをコーディングエージェントに任せ、送信ボタンだけは自分の手元に残す →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="フッター">
+            <a href="/ja/">ホーム</a>
+            <a href="/privacy.html">プライバシーポリシー</a>
+            <a href="/terms.html">利用規約</a>
+            <a href="/changelog.html">変更履歴</a>
+            <a href="/ja/blog/">ブログ</a>
+            <a href="/support.html">サポート</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>YardletはMITライセンスで公開している個人のオープンソースプロジェクトです。このサイトではCookie、アナリティクス、サードパーティリクエストを一切使用していません。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

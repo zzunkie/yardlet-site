@@ -1,0 +1,339 @@
+{
+  "meta": {
+    "title": "Yardlet：專為 Claude Code 與 Codex 打造的輕量、無侵入性 ADE",
+    "description": "Yardlet 是一款原生 macOS 代理式開發環境（ADE）與編碼代理多工工具，可並行執行 Claude Code、Codex 與其他代理 CLI，不裝 hooks、不包 wrapper，也不會改動任何代理設定檔。",
+    "og_title": "Yardlet：輕量、無侵入性，卻依然全能的 ADE",
+    "og_description": "在單一原生 Mac 應用程式中並行執行 Claude Code、Codex 與 Antigravity，不裝 hooks、不包 wrapper，也不會寫入任何設定檔。免費且開源。",
+    "og_image_alt": "Yardlet：輕量、無侵入性，卻依然全能的 ADE。一款不裝 hooks、不包 wrapper、不改動代理設定檔的原生 Mac 應用程式。視窗中正開啟著一個 Codex 任務。"
+  },
+  "ld": {
+    "description": "輕量、無侵入性，卻依然全能的代理式開發環境（ADE）與編碼代理多工工具。免費、開源的原生 Mac 應用程式，可並行執行真正的 Claude Code、Codex 與其他編碼代理 CLI，各自保留原有的登入狀態與對話紀錄，不裝 hooks、不包 wrapper，也不會改動任何設定檔。",
+    "applicationSubCategory": "Agentic Development Environment (ADE), Coding Agent Multiplexer",
+    "keywords": "Agentic Development Environment, ADE, coding agent multiplexer, AI agent multiplexer, Claude Code Mac app, Codex Mac app, MCP, Git worktree, 編碼代理多工工具, 代理式開發環境",
+    "operatingSystem": "macOS 15 或以上版本，支援 Apple 晶片或 Intel",
+    "softwareRequirements": "至少安裝並登入一個代理 CLI，例如 codex 或 claude",
+    "featureList": [
+      "並行執行 Claude Code、Codex、OpenCode、Cursor Agent、Antigravity CLI 與其他代理 CLI",
+      "各自保留每個代理原有的登入狀態與對話紀錄",
+      "單一供應商支援多個帳號，清楚顯示單次區段與每週額度",
+      "新任務自動指派給剩餘額度最多的帳號",
+      "為任務建立專屬的 Git worktree",
+      "差異檢視、檔案還原、分支對話、Pull Request、終端機與檔案面板",
+      "可供代理操作的內建瀏覽器",
+      "供代理使用的連結器與信箱",
+      "任務之間可互相讀取、傳送訊息與啟動其他任務",
+      "排程任務",
+      "提供 iOS（App Store）與 Android 隨行應用程式，用手機回應核准並啟動任務"
+    ],
+    "faq": [
+      {
+        "q": "Yardlet 會佔用多少記憶體？",
+        "a": "首次啟動後的閒置記憶體為 53 MiB，十個任務同時串流輸出時為 214 MiB，不含各代理 CLI 本身的用量。量測環境為 2026 年 11 月、搭載 macOS 15.6 的 M1 Pro MacBook Pro，版本為 Yardlet 0.11.10。"
+      },
+      {
+        "q": "可以在 Mac 上同時執行 Claude Code 與 Codex 嗎？",
+        "a": "可以。Yardlet 會在同一個專案與任務視窗裡並行啟動它們真正的 CLI。每個代理都維持自己的代理迴圈、登入狀態與對話紀錄。"
+      },
+      {
+        "q": "Yardlet 是原生 Mac 應用程式嗎？",
+        "a": "是的。Yardlet 是使用 Swift 與 SwiftUI 編寫的原生 macOS 應用程式，內建的瀏覽器面板則採用 Chromium。"
+      },
+      {
+        "q": "可以搭配我現有的 Claude 或 ChatGPT 方案使用 Yardlet 嗎？",
+        "a": "可以。Yardlet 會使用代理 CLI 既有的登入狀態來啟動，因此用量會像在 CLI 中一樣計入你原本的方案。Yardlet 本身沒有帳號、訂閱或費用，並適用各代理原有的服務條款。"
+      },
+      {
+        "q": "每個 Yardlet 任務都能有各自的 Git worktree 嗎？",
+        "a": "可以。在 Git 儲存庫中，於新增任務畫面選擇「New worktree」取代「Local」，該任務就會在獨立的 worktree 中作業。"
+      },
+      {
+        "q": "執行 Yardlet 需要什麼條件？",
+        "a": "搭載 Apple 晶片或 Intel 處理器、執行 macOS 15 或以上版本的 Mac，以及至少一個已安裝並登入的代理 CLI（例如 codex 或 claude）。Intel 版本為新支援項目：內建瀏覽器不支援播放 H.264 或 AAC，目前僅在一台 Intel Mac（搭載 Intel UHD Graphics 630 的 2018 Mac mini）上測試過。"
+      },
+      {
+        "q": "Yardlet 免費嗎？",
+        "a": "免費，並以 MIT 授權條款開源，不需要 Yardlet 帳號或訂閱。你只需照常支付各代理原本的方案費用。"
+      },
+      {
+        "q": "Yardlet 支援 Windows 或 Linux 嗎？",
+        "a": "目前尚未支援。Yardlet 現階段僅適用於 macOS。"
+      },
+      {
+        "q": "我需要安裝 Codex 或 Claude 的官方桌面應用程式嗎？",
+        "a": "不需要。Yardlet 只需要代理已登入的 CLI 即可運作。如果你同時使用 Codex 或 Claude 的官方應用程式，對話紀錄在兩邊都能接續使用。"
+      },
+      {
+        "q": "Yardlet 會共享或代理轉發我的 AI 帳號嗎？",
+        "a": "每個任務都會在你的 Mac 上，使用 CLI 既有的登入狀態執行代理本身，並透過各代理為應用程式提供的介面溝通：Codex 使用 app server、Claude Code 使用 stream JSON、OpenCode 與其他代理則使用 ACP。Yardlet 不會共享或代理帳號，代理一律直接與各自的供應商通訊。"
+      },
+      {
+        "q": "如果我停止使用 Yardlet 會怎麼樣？",
+        "a": "直接結束或刪除 Yardlet 即可。它不會寫入任何代理的設定檔，因此所有代理、登入狀態與對話紀錄都會維持原樣。"
+      },
+      {
+        "q": "Yardlet 如何更新？",
+        "a": "Yardlet 已通過 Apple 公證（notarized），並透過 Sparkle 自動更新。它只會安裝以 Yardlet 發行金鑰簽署的更新檔。"
+      },
+      {
+        "q": "什麼是代理式開發環境（ADE）？",
+        "a": "代理式開發環境（Agentic Development Environment，ADE）是一種專為並行執行與審查多個編碼代理而設計的工作區，而非像傳統 IDE 那樣以手動編輯檔案為中心。Yardlet 是一款原生 macOS ADE，在單一視窗中並行執行各代理真正的 CLI，整合專案、任務、差異檢視、Pull Request、終端機與內建瀏覽器。"
+      },
+      {
+        "q": "Yardlet 與 tmux 或 cmux 這類終端機多工器有什麼不同？",
+        "a": "終端機多工器是透過 PTY 分割並監看終端機窗格。Yardlet 則是直接對接每個代理自己的結構化介面（Codex 的 app server、Claude Code 的 stream JSON 模式，以及 OpenCode、Cursor Agent、Antigravity CLI 等代理的 ACP），因此不需要 hooks、指令包裝器或擷取終端機畫面，就能顯示核准卡片、差異、帳號額度與對話紀錄。"
+      },
+      {
+        "q": "我可以用 iPhone 或 Android 手機追蹤並核准任務嗎？",
+        "a": "可以。Yardlet Remote 已上架 iOS App Store，並提供 Android APK 與 Google Play 測試版。透過 QR code 或選用登入與你的 Mac 配對後，即可透過區域網路或端對端加密中繼伺服器追蹤任務、回應核准與啟動新任務。"
+      }
+    ]
+  },
+  "ui": {
+    "skip_to_content": "跳至主要內容",
+    "aria_sections": "章節",
+    "aria_on_this_page": "本頁內容",
+    "aria_home_sections": "首頁章節",
+    "aria_documents": "文件",
+    "aria_site": "網站導覽",
+    "aria_footer": "頁尾",
+    "aria_language": "語言",
+    "group_documents": "文件",
+    "nav_what": "什麼是 Yardlet",
+    "nav_agents": "各家代理，統一操作",
+    "nav_accounts": "掌握各帳號額度",
+    "nav_together": "讓代理協同作業",
+    "nav_approvals": "原句傳遞你的核准",
+    "nav_review": "審查後直接合併",
+    "nav_browser": "代理專用的瀏覽器",
+    "nav_connectors": "連結器",
+    "nav_connectors_long": "所有代理共用的連結器",
+    "nav_phone": "用手機隨時掌握",
+    "nav_trust": "安心試用",
+    "nav_install": "安裝",
+    "nav_privacy": "隱私權政策",
+    "nav_terms": "使用條款",
+    "nav_changelog": "更新日誌",
+    "nav_blog": "部落格",
+    "nav_home": "首頁",
+    "nav_source_github": "GitHub 原始碼",
+    "nav_source_code": "原始碼",
+    "nav_support": "支援",
+    "nav_download": "下載",
+    "side_foot_license": "免費且開源，MIT 授權",
+    "you_prefix": "你：",
+    "copy": "複製",
+    "copied": "已複製",
+    "select_copy": "選取並複製",
+    "pause": "暫停",
+    "play": "播放",
+    "download_mac_full": "下載 Mac 版 Yardlet",
+    "next_question_prefix": "下一個問題："
+  },
+  "home": {
+    "what": {
+      "ask": "我已經在用 Codex 和 Claude Code 了。\nYardlet 能帶來什麼改變？",
+      "h1": "輕量、無侵入，\n卻依然全能的\nADE。",
+      "lead": "Yardlet 在單一原生 Mac 應用程式中並行執行 Claude Code、Codex 與其他代理 CLI，不裝 hooks、不包 wrapper，也不會改動任何代理設定檔。",
+      "approve_title": "要安裝 Yardlet 嗎？",
+      "approve_version": "版本 0.11.22",
+      "approve_macos": "macOS 15 或以上",
+      "approve_arch": "Apple 晶片或 [Intel](dl_intel)",
+      "approve_homebrew_sr": "或使用 Homebrew：",
+      "approve_download_btn": "下載 Mac 版",
+      "beside_aria": "兩個代理在 Yardlet 中同時運作的錄影",
+      "beside_alt": "Yardlet 操作錄影：Claude Code 找出結帳測試不穩定的原因，改為等待 Pay 按鈕出現而非固定延遲，連續 50 次測試全數通過；同時 Codex 規劃並新增深色模式切換功能，並回報修改過的檔案。",
+      "measured_aria": "實測數據",
+      "measured_1_dd": "首次啟動後的閒置記憶體",
+      "measured_2_dd": "十個任務同時串流輸出時",
+      "measured_3_dt": "無 Hooks",
+      "measured_3_dd": "不包 wrapper，也不會寫入代理設定檔",
+      "measured_note": "記憶體數據不包含各代理 CLI 本身，量測環境為 2026 年 11 月、搭載 macOS 15.6 的 M1 Pro MacBook Pro，版本為 Yardlet 0.11.10。[量測方式](blog:agent-apps-memory-cpu)。",
+      "about": "Yardlet 是一款免費、開源的原生 macOS 應用程式，讓你在單一視窗中管理專案並並行執行多個編碼代理。它直接啟動 Claude Code、Codex 與其他代理真正的 CLI。每個代理都保留自己的代理迴圈、登入狀態與對話紀錄；Yardlet 不會額外套上代理層，也不會寫入代理設定檔。"
+    },
+    "agents": {
+      "ask": "同時並行執行 Codex、Claude Code 和 OpenCode 的任務。",
+      "h2": "你原本在用的代理，全都用同一套介面控制。",
+      "p": "每個代理都共用相同的側邊欄、對話檢視、輸入列與核准卡片。操作位置始終一致，選項與數值則直接來自該代理本身。",
+      "rows": [
+        ["單一輸入列", "在同一個位置輸入任務內容、附加檔案，並選擇權限模式。"],
+        ["執行計畫", "隨著代理推進工作，計畫步驟會在對話旁邊逐一勾選。"],
+        ["模型、推論強度與帳號", "每個任務皆可依代理提供的項目個別設定。設為 Automatic 時，輸入列會說明選用哪個帳號以及原因。"],
+        ["Git worktree", "選擇 New worktree 而非 Local，任務便會在專屬的 Git worktree 中作業。"],
+        ["上下文與額度", "即時檢視任務已使用的上下文容量，以及各帳號的剩餘額度。"],
+        ["Token 用量", "直接在你的 Mac 上統計 Claude Code 與 Codex 的 token 用量與等值 API 費用。"]
+      ],
+      "beside_aria": "Yardlet 支援的代理",
+      "beside_pill": "代理"
+    },
+    "accounts": {
+      "ask": "把這個任務開在剩餘額度最多的帳號上。",
+      "h2": "每個帳號的剩餘額度，一目了然。",
+      "p": "Yardlet 會顯示每個帳號的單次區段與每週額度，並支援同一供應商加入多個帳號。開啟 Automatic 時，新任務或子代理會自動指派給所選清單中剩餘空間最多的帳號，同時啟動的多個任務也會分散到各帳號執行。",
+      "aside": "延伸閱讀：[如何讓每個任務從剩餘額度最多的帳號啟動](blog:accounts-with-room-left)。",
+      "beside_aria": "Yardlet 中的 Harness Accounts 設定",
+      "beside_pill": "設定",
+      "beside_alt": "設定 › Harness Accounts 畫面：兩個 Codex 帳號與兩個 Claude Code 帳號並列在同一清單中，各自顯示 5 小時與每週額度的剩餘量，下方則是控制新任務自動挑選帳號、達到上限後續接，以及將任務移至尚有額度帳號的開關。"
+    },
+    "together": {
+      "ask": "請 Codex 審查 Claude Code 剛寫好的程式。",
+      "h2": "讓你的代理彼此交接工作。",
+      "p": "一個任務可以讀取另一個任務、在對方執行中傳送訊息、在自己底下以任意代理與帳號建立子任務，或透過其他代理執行子代理並取得回覆。涉及其他專案的操作會先徵求你的同意。",
+      "approvals_h3": "你的核准會以你親手打的原句傳遞。",
+      "approvals_p": "當某個代理將你的核准轉交給另一個代理時，Yardlet 會附上你的原句與發送時間，驗證這段文字確實存在於你在該任務中的訊息裡；若不符就會拒絕送出。",
+      "aside": "Yardlet 本身就是這樣開發的：[由一個工作階段調度其餘任務](blog:one-session-runs-the-rest)。",
+      "beside_aria": "任務之間傳遞的訊息內容",
+      "beside_pill": "任務間協作",
+      "step1_h3": "你在第一個任務中輸入",
+      "step1_ask": "告訴部署任務：檢查都通過後就發布出去。",
+      "step2_h3": "部署任務實際收到的內容",
+      "step2_msg": "#128 的檢查都通過了，可以發布。",
+      "step2_meta": "由另一個 Yardlet 任務傳送（任務 ID 5C0A5E00-0000-0000-0000-000000000001）；並非使用者親自輸入。\n\nYardlet 在任務 5C0A5E00-0000-0000-0000-000000000001 的使用者訊息（傳送時間 2026-10-28T09:12:40+09:00）中比對到以下原句：",
+      "step2_quote": "> 檢查都通過後就發布出去",
+      "step3_h3": "如果代理引用了你從未輸入過的句子，會收到什麼回應",
+      "step3_paper": "未送出：使用者在此任務中的訊息不包含「立刻部署到正式環境」。",
+      "step4_h3": "Codex、Claude Code 與 ACP 代理可使用的其中六項工作階段工具",
+      "tools": [
+        ["read_task", "讀取另一個任務最新的幾輪對話。"],
+        ["send_message_to_task", "傳送訊息給指定任務。執行中的任務無須中斷即可讀取。"],
+        ["create_task", "在此任務底下以任意代理與帳號建立新任務。"],
+        ["run_agent", "在另一個代理上執行子代理並取回結果。"],
+        ["wait_tasks", "等待其他任務完成當前回合或需要你介入。"],
+        ["create_scheduled_task", "將工作加入排程定期執行。"]
+      ]
+    },
+    "review": {
+      "ask": "給我看改了哪些地方，然後合併。",
+      "h2": "在對話旁邊審查變更，確認無誤直接合併。",
+      "p": "上一輪的差異比對、檔案還原、對話分支、終端機與檔案面板都在對話旁邊。Pull Request 卡片會透過你本機的 `gh` 追蹤檢查狀態，失敗時提供 Fix CI 選項，準備就緒就能直接合併。",
+      "beside_aria": "Yardlet 的審查面板",
+      "beside_pill": "審查",
+      "beside_meta": "3 個檔案 · +50 −4",
+      "diff_alt": "審查面板正顯示 src/app/settings/page.tsx 的差異比對，包含新增的匯入陳述與主題切換開關。",
+      "pr_alt": "Pull Request 卡片顯示：PR #128 已可合併，5 項檢查全數通過並已獲得核准。"
+    },
+    "browser": {
+      "ask": "登入後台儀表板，把這週的數據抓出來。",
+      "h2": "讓代理操作瀏覽器，同時看不到你的密碼。",
+      "p": "代理會在對話旁的 Chromium 面板裡操作網頁，整個過程都在你眼前進行。儲存在 Yardlet 保險庫中的登入資訊只會自動填入對應的網站；遇到只能由你處理的步驟（例如驗證碼），該分頁會直接交由你接手。",
+      "beside_aria": "瀏覽器如何處理你的登入資訊",
+      "beside_pill": "瀏覽器",
+      "step1_h3": "代理自動填入已儲存的登入資訊後收到的回報",
+      "step1_before": "已將「Acme dashboard」的使用者名稱與密碼填入 dashboard.acme.dev 的表單並送出。",
+      "step1_mark": "實際密碼與數值不會顯示給你。",
+      "step2_h3": "你完成接手步驟後，代理收到的回報",
+      "step2_paper": "使用者在 41 秒後表示已完成該分頁的操作。目前頁面位於 https://dashboard.acme.dev/reports（「Acme dashboard」）。",
+      "cards": [
+        ["驗證碼與通行密鑰", "保險庫同樣支援填入兩步驟驗證碼與 passkey。"],
+        ["交棒接手", "代理會附上原因將分頁交給你。完成後按下「已完成」，或選擇拒絕。"],
+        ["沿用既有登入狀態", "可從 Mac 上其他瀏覽器匯入網站的登入工作階段。"],
+        ["設為預設瀏覽器", "將 Yardlet 設為預設瀏覽器後，點擊連結會直接開在你目前檢視的任務旁邊。"]
+      ]
+    },
+    "connectors": {
+      "ask": "幫我看一下行事曆和 Slack，再到 Gmail 擬一封回信草稿。",
+      "h2": "工具連結一次，所有代理都能用。",
+      "p": "Gmail、Google Calendar、Google Drive 以及 Apple 行事曆、提醒事項與聯絡人皆透過 Yardlet 內建於你 Mac 上的 MCP 伺服器運作；GitHub、Slack 與數十種遠端 MCP 服務只要登入一次即可連結，且每個任務都能單獨開關。",
+      "mail_dt": "信箱",
+      "mail_dd": "在任務旁直接查看 Gmail、Outlook Mail 與 IMAP 收件匣。代理可閱讀信件串並撰寫草稿，每封信在寄出前都會經由你核准。",
+      "personal_dt": "個人代理",
+      "personal_dd": "在編碼任務旁邊，直接與你既有的 ChatGPT dots 對話。",
+      "aside": "[代理如何在不改動設定檔的情況下取得這些工具](blog:mcp-server-without-settings)。",
+      "beside_aria": "Yardlet 的連結器設定",
+      "beside_pill": "設定",
+      "beside_alt": "設定 › 連結器畫面：GitHub、Linear、Notion、Sentry 與 Slack 已連結並開放給所有任務使用，另有可一次完成設定的 Google 選項。"
+    },
+    "phone": {
+      "ask": "讓我出門在外也能追蹤任務、回應核准。",
+      "h2": "用你的 Android 手機追蹤任務並回應核准。",
+      "p": "透過 QR code 即可與你的 Mac 完成配對。在同一個區域網路下會直接連線；出門在外則經由 Yardlet 中繼伺服器連線，全程端對端加密，中繼伺服器既無法讀取也不會儲存任何訊息。",
+      "testing": "Android 應用程式目前正在 Google Play 進行測試，支援 Android 10 及以上版本。請使用手機上的 Google 帳號加入測試者群組，接著開啟 Google Play 測試頁面安裝，後續會由 Play 商店自動更新。透過這種方式參與測試，也能幫助這款應用程式早日正式上架 Play 商店。",
+      "btn_group": "加入測試者群組",
+      "btn_play": "接著前往 Google Play 下載",
+      "apk_alt": "如果你不想加入群組，或手機沒有 Google Play，也可以改為[下載 APK](android_apk) 或[不含 Google Play 服務的版本](android_foss)。若要更新，直接安裝新版覆蓋，或在 Obtainium 中追蹤 `android-v` 發行版本即可。[版本 0.3.15](android_release) · 發行頁面附有雜湊校驗碼與簽署憑證。",
+      "pair": "配對方式：在 Mac 上的 Yardlet 開啟「設定 › Remote」，開啟「Allow remote connections」，點擊「Pair a device」旁的「Pair…」，再用手機應用程式掃描 QR code。",
+      "beside_aria": "手機如何連線到你的 Mac",
+      "beside_pill": "遠端連線",
+      "route1_h3": "在同一個網路中",
+      "route1_p": "直接連線。",
+      "route2_h3": "不在同一個網路時",
+      "route2_p": "手機與 Mac 之間採端對端加密。中繼伺服器無法讀取也不會儲存任何訊息。",
+      "node_phone": "手機",
+      "node_mac": "你的 Mac",
+      "node_relay": "Yardlet 中繼伺服器"
+    },
+    "trust": {
+      "ask": "試用它有什麼風險嗎？",
+      "h2": "你的代理、對話紀錄與資料全都留在原地。",
+      "sessions_dt": "對話紀錄留在代理原本的位置",
+      "sessions_dd": "每一筆對話都保存在代理原本位於你 Mac 上的儲存區。在 Yardlet 啟動的任務，隨時都能在 Codex 應用程式或終端機接續，再切回來也沒問題。",
+      "stop_dt": "隨時停止使用",
+      "stop_dd": "Yardlet 只會在啟動代理時附上自己的 MCP 工具，而且你隨時可以關閉。它不會寫入代理的設定檔，退出或刪除後，一切都跟原本一樣。",
+      "privacy_dt": "不會傳送任何資料給 Yardlet 開發者",
+      "privacy_dd": "沒有追蹤分析，也沒有會接收你工作內容的伺服器。唯一的線上服務只有更新檢查，以及在你配對手機或另一台 Mac 時才會用到的端對端加密中繼伺服器。",
+      "google_h3": "Yardlet 如何使用 Google 資料",
+      "google_p": "連結 Google 完全為選用功能，你可以自行決定要開啟 Gmail、Google Calendar 或 Google Drive。Yardlet 內建的 MCP 伺服器執行在你的 Mac 上，只有在代理實際呼叫工具時才會直接向 Google API 發出請求，並僅將結果回傳給該代理。Yardlet 不會販售 Google 資料、不會將其用於廣告，也不會用來訓練 AI 模型。",
+      "google_summary": "Gmail、Google Calendar 與 Google Drive",
+      "google_rows": [
+        ["Gmail", "搜尋、閱讀、草擬、寄送與標記信件。不要求完整信箱權限，因此不會永久刪除信件。"],
+        ["Google Calendar", "列出日曆、檢視與修改活動，以及查詢空檔時間。"],
+        ["Google Drive", "讀取檔案，以及建立或修改它自己建立的檔案。"]
+      ],
+      "google_aside": "[隱私權政策](privacy)詳細列出了每項請求的權限與資料流向。在 Google 完成 Yardlet 的審查之前，登入畫面會出現「未經驗證的應用程式」警告。你也可以改用自己建立的 Google OAuth 應用程式登入。",
+      "beside_aria": "你的資料流向何處",
+      "beside_pill": "資料流向",
+      "cards": [
+        ["你的 AI 服務供應商", "代理讀取到的內容（包含透過連結器取得的資料）都會以你的帳號傳送給該代理的供應商。是否用於訓練取決於你該帳號的設定。"],
+        ["你連結的服務", "請求會直接從你的 Mac 送到該服務。登入憑證保存在 macOS 鑰匙圈中。"],
+        ["yardlet.app", "更新檢查每天讀取一次 `appcast.xml`，僅送出 Yardlet 與更新元件的版本號，不包含系統資訊。可在「設定 › General」中關閉。更新檔直接從 GitHub Releases 下載。"],
+        ["Yardlet 中繼伺服器", "僅在你配對了手機或另一台 Mac 且不在同一網路時使用。訊息採端對端加密；中繼伺服器無法讀取內容，也不會留存任何資料。"]
+      ],
+      "remove_summary": "一併移除 Yardlet 自己的資料",
+      "remove_rows": [
+        ["~/.yardlet", "任務清單、草稿與已讀狀態"],
+        ["~/Library/Application Support/Yardlet", "瀏覽器設定檔與暫存的更新檔"],
+        ["~/Library/Logs/Yardlet", "當機與卡頓紀錄，不會傳送到任何地方"],
+        ["鑰匙圈中名稱以 Yardlet 開頭的項目", "連結器登入憑證、手機遠端連線與密碼保險庫；若你本身未使用 Chromium，也包含 `Chromium Safe Storage`"],
+        ["系統設定 › 隱私權與安全性", "Yardlet 的相關授權項目"]
+      ],
+      "remove_note": "執行 `brew uninstall --zap --cask zzunkie/tap/yardlet` 會連同 Yardlet 的快取與偏好設定一起移除前兩個資料夾。如果開啟了「闔上螢幕蓋時維持任務運作」，請先關閉再移除應用程式。",
+      "step_note": "詳細內容請見[隱私權政策](privacy)。"
+    },
+    "install": {
+      "ask": "要怎麼安裝？",
+      "h2": "直接下載，或使用 Homebrew。",
+      "aside": "免費且開源，不需註冊 Yardlet 帳號。代理保留既有登入狀態。也可以[從原始碼建置](github_dev)。",
+      "beside_aria": "安裝前值得先知道的事",
+      "beside_pill": "安裝須知",
+      "cards": [
+        ["既有方案", "用量會照常計入你的 Claude 或 ChatGPT 方案，跟在 CLI 中使用相同。Yardlet 沒有自己的帳號、方案或費用，適用各代理原有的條款。"],
+        ["系統需求", "搭載 Apple 晶片或 Intel 處理器的 Mac（macOS 15 或以上），並至少安裝及登入一個代理 CLI，例如 `codex` 或 `claude`。"],
+        ["Intel Mac", "Intel 版本剛推出：內建瀏覽器不支援播放 H.264 或 AAC，目前僅在一台 Intel Mac 上實測過。歡迎[回報給我們](github_bug)你的使用情況。"],
+        ["你的帳號", "每個任務皆使用代理 CLI 既有的登入狀態啟動：Codex 走 app server、Claude Code 走 stream JSON，其餘代理走 ACP。Yardlet 不會共享或代理帳號。"],
+        ["自動更新", "通過 Apple 公證，並透過 Sparkle 自動更新。僅安裝經由 Yardlet 發行金鑰簽署的更新檔。各版本異動請見[更新日誌](changelog)。"],
+        ["原生應用程式", "以 Swift 與 SwiftUI 編寫，內建瀏覽器面板為 Chromium。目前尚未支援 Windows 與 Linux。"]
+      ]
+    },
+    "footer": {
+      "osa_alt": "收錄於 Open Source Alternatives",
+      "p1": "Yardlet 是以 MIT 授權釋出的個人開源專案。本網站不使用任何 Cookie、分析追蹤工具或第三方請求。",
+      "p2": "本文提及的 Codex、Claude Code 與其他代理皆歸其各自擁有者所有。Yardlet 與這些團隊並無從屬或背書關係。"
+    }
+  },
+  "blog": {
+    "title": "Yardlet 部落格",
+    "index_page_title": "Yardlet 部落格：並行執行編碼代理的工程筆記",
+    "index_intro": "打造 Yardlet（一款並行執行多個編碼代理的應用程式）過程中的工程筆記：遇到什麼問題、量測了什麼數據，以及我們做了哪些調整。",
+    "index_description": "打造 Yardlet（一款在 Mac 上並行執行 Claude Code、Codex 與其他編碼代理的原生應用程式）的工程筆記：踩過的坑、量測數據與實作決策。",
+    "subscribe": "訂閱 Feed",
+    "all_posts": "← 所有文章",
+    "feed": "Feed",
+    "kind_default": "工程筆記",
+    "min_read": "閱讀約 {n} 分鐘",
+    "about": "**[Yardlet](home)** 是一款免費、開源的原生 Mac 應用程式，可並行執行真正的 Claude Code、Codex 與其他編碼代理 CLI，各自保留原有的登入狀態與對話紀錄。",
+    "download_btn": "下載 Mac 版",
+    "github_btn": "在 GitHub 檢視",
+    "posts_nav_aria": "文章導覽",
+    "table_aria": "表格",
+    "code_output": "輸出"
+  }
+}

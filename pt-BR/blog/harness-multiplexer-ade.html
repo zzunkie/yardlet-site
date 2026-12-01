@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>O que significa &quot;Harness&quot;? As 4 camadas de uma pilha de agentes de programação · Blog do Yardlet</title>
+<meta name="description" content="As pessoas usam &quot;harness&quot;, &quot;multiplexer&quot;, &quot;orquestrador&quot; e &quot;ADE&quot; para partes diferentes do mesmo ambiente. Dividir a pilha de agentes de programação em quatro camadas explica por que os nomes se atropelam, por que soluções paliativas da Camada 3 expiram e o que a Camada 4 realmente deveria fazer.">
+<link rel="canonical" href="https://yardlet.app/pt-BR/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/harness-multiplexer-ade.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/harness-multiplexer-ade.html">
+<link rel="alternate" type="application/atom+xml" title="Blog do Yardlet" href="https://yardlet.app/pt-BR/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/pt-BR/blog/harness-multiplexer-ade.html">
+<meta property="og:title" content="O que significa &quot;Harness&quot;? As 4 camadas de uma pilha de agentes de programação">
+<meta property="og:description" content="As pessoas usam &quot;harness&quot;, &quot;multiplexer&quot;, &quot;orquestrador&quot; e &quot;ADE&quot; para partes diferentes do mesmo ambiente. Dividir a pilha de agentes de programação em quatro camadas explica por que os nomes se atropelam, por que soluções paliativas da Camada 3 expiram e o que a Camada 4 realmente deveria fazer.">
+<meta property="og:image" content="https://yardlet.app/blog/og/harness-multiplexer-ade.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-01">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="O que significa &quot;Harness&quot;? As 4 camadas de uma pilha de agentes de programação">
+<meta name="twitter:description" content="As pessoas usam &quot;harness&quot;, &quot;multiplexer&quot;, &quot;orquestrador&quot; e &quot;ADE&quot; para partes diferentes do mesmo ambiente. Dividir a pilha de agentes de programação em quatro camadas explica por que os nomes se atropelam, por que soluções paliativas da Camada 3 expiram e o que a Camada 4 realmente deveria fazer.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/harness-multiplexer-ade.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "pt-BR", "headline": "O que significa \"Harness\"? As 4 camadas de uma pilha de agentes de programação", "description": "As pessoas usam \"harness\", \"multiplexer\", \"orquestrador\" e \"ADE\" para partes diferentes do mesmo ambiente. Dividir a pilha de agentes de programação em quatro camadas explica por que os nomes se atropelam, por que soluções paliativas da Camada 3 expiram e o que a Camada 4 realmente deveria fazer.", "datePublished": "2026-12-01", "url": "https://yardlet.app/pt-BR/blog/harness-multiplexer-ade.html", "image": "https://yardlet.app/blog/og/harness-multiplexer-ade.png", "mainEntityOfPage": "https://yardlet.app/pt-BR/blog/harness-multiplexer-ade.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Ir para o conteúdo</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Seções">
+      <div class="side-inner">
+        <a class="brand" href="/pt-BR/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Seções da página inicial">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/pt-BR/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>O que é o Yardlet</a></li>
+            <li><a class="task" href="/pt-BR/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Limites de cada conta</a></li>
+            <li><a class="task" href="/pt-BR/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agentes que trabalham juntos</a></li>
+            <li><a class="task" href="/pt-BR/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Qualquer agente, mesmos controles</a></li>
+            <li><a class="task" href="/pt-BR/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Aprovações nas suas palavras</a></li>
+            <li><a class="task" href="/pt-BR/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Revise e faça merge</a></li>
+            <li><a class="task" href="/pt-BR/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>Um navegador para agentes</a></li>
+            <li><a class="task" href="/pt-BR/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Conectores para cada agente</a></li>
+            <li><a class="task" href="/pt-BR/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>Pelo celular</a></li>
+            <li><a class="task" href="/pt-BR/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Seguro para testar</a></li>
+            <li><a class="task" href="/pt-BR/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Instalar</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Documentos">
+          <p class="group">Documentos</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Política de privacidade</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Termos de uso</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Changelog</a></li>
+            <li><a class="task" href="/pt-BR/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Gratuito e open source, Licença MIT</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/pt-BR/#what">O que é o Yardlet</a></li>
+            <li><a href="/pt-BR/#accounts">Limites de cada conta</a></li>
+            <li><a href="/pt-BR/#together">Agentes que trabalham juntos</a></li>
+            <li><a href="/pt-BR/#agents">Qualquer agente, mesmos controles</a></li>
+            <li><a href="/pt-BR/#approvals">Aprovações nas suas palavras</a></li>
+            <li><a href="/pt-BR/#review">Revise e faça merge</a></li>
+            <li><a href="/pt-BR/#browser">Um navegador para agentes</a></li>
+            <li><a href="/pt-BR/#connectors">Conectores para cada agente</a></li>
+            <li><a href="/pt-BR/#phone">Pelo celular</a></li>
+            <li><a href="/pt-BR/#trust">Seguro para testar</a></li>
+            <li><a href="/pt-BR/#install">Instalar</a></li>
+            <li class="sep"><a href="/privacy.html">Política de privacidade</a></li>
+            <li><a href="/terms.html">Termos de uso</a></li>
+            <li><a href="/changelog.html">Changelog</a></li>
+            <li><a href="/pt-BR/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Código no GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Site">
+          <details class="lang-switch">
+            <summary aria-label="Idioma: Português" title="Idioma"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">PT</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/harness-multiplexer-ade.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/harness-multiplexer-ade.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/harness-multiplexer-ade.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/harness-multiplexer-ade.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/harness-multiplexer-ade.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/harness-multiplexer-ade.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/harness-multiplexer-ade.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/harness-multiplexer-ade.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/harness-multiplexer-ade.html" hreflang="pt-BR" lang="pt-BR" aria-current="page">Português</a></li>
+            </ul>
+          </details>
+          <a href="/pt-BR/">Início</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Baixar</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">Engenharia</span><span><time datetime="2026-12-01">1 de dezembro de 2026</time></span><span>9 min de leitura</span></p>
+<h1>O que significa "Harness"? As 4 camadas de uma pilha de agentes de programação</h1>
+<p class="dek">As pessoas usam "harness", "multiplexer", "orquestrador" e "ADE" para partes diferentes do mesmo ambiente. Dividir a pilha de agentes de programação em quatro camadas explica por que os nomes se atropelam, por que soluções paliativas da Camada 3 expiram e o que a Camada 4 realmente deveria fazer.</p>
+</header>
+<div class="post-body">
+<p>Em 30 de novembro, Theo Browne <a href="https://x.com/theo/status/2127339634900578580">publicou</a>: "I give up. You can call T3 Code a harness." Essa frase curta resume bem o quanto o vocabulário em torno de agentes de programação ficou confuso. Um runtime de CLI é chamado de harness. Um conjunto de skills, hooks e regras de prompt é chamado de harness. Um app desktop que executa Claude Code e Codex lado a lado é chamado de "um harness para seus harnesses", orquestrador, multiplexador de agentes, superfície de controle, workbench ou ADE (Agentic Development Environment).</p>
+<p>Uma mesma palavra continua sendo esticada porque existem, na prática, <strong>quatro camadas diferentes</strong> em uma configuração moderna de agentes de programação — e, no dia a dia, essas camadas invadem umas às outras com frequência.</p>
+<figure class="code"><figcaption><span>Saída</span><button class="copy" type="button" data-label-copy="Copiar" data-label-copied="Copiado" data-label-fallback="Selecionar e copiar" hidden>Copiar</button></figcaption><pre><code>Layer 4  Outer Workspace   PTY multiplexers, protocol workbenches, session bridges
+         -- ACP (emerging Layer 2 &lt;-&gt; Layer 4 protocol) --
+Layer 3  Sub-Harness       Version patches, taste rules, workflow plugins, domain context &amp; hooks
+         -- AGENTS.md / SKILL.md (emerging shared file conventions) --
+Layer 2  Core Harness      Provider-shipped CLIs (Claude Code, Codex) / independent CLIs (OpenCode, Pi)
+Layer 1  Model             Frontier and open-weight LLMs
+
+Cross-cutting tool standard: MCP (connects external tools across Layers 2, 3, and 4)</code></pre></figure>
+<h2 id="as-4-camadas-em-resumo"><a class="anchor" href="#as-4-camadas-em-resumo" aria-hidden="true">#</a>As 4 camadas em resumo</h2>
+<div class="table" role="region" aria-label="Tabela" tabindex="0"><table><thead><tr><th>Camada</th><th>O que ela controla</th><th>Exemplos</th></tr></thead><tbody><tr><td><strong>Camada 1: Modelo</strong></td><td>Pesos, raciocínio, geração bruta de tokens</td><td>Claude, GPT, Gemini, modelos de pesos abertos</td></tr><tr><td><strong>Camada 2: Core Harness</strong></td><td>O loop do agente: execução de ferramentas, edição de arquivos, comandos de shell, compactação de contexto, pedidos de permissão, histórico de sessões</td><td>Do próprio provedor: Claude Code, Codex, Antigravity CLI, Kimi Code, Grok Build. Independentes: OpenCode, Pi, Hermes Agent</td></tr><tr><td><strong>Camada 3: Sub-Harness (Camada de fluxo de trabalho)</strong></td><td>Tudo o que se empilha sobre um core harness sem substituir seu binário: regras, skills, hooks, contexto de domínio e fluxos de orquestração</td><td><code>AGENTS.md</code>, <code>CLAUDE.md</code>, pacotes de skills, hooks, <code>superpowers</code>, <code>oh-my-claudecode</code>, <code>oh-my-opencode</code>, <code>gstack</code></td></tr><tr><td><strong>Camada 4: Workspace externo</strong></td><td>Organizar várias sessões, contas, diffs, navegadores, conectores MCP compartilhados ou dispositivos remotos ao redor das Camadas 1 a 3</td><td>Multiplexadores PTY (<code>tmux</code>, <code>cmux</code>), workbenches via protocolo (<code>Yardlet</code>, <code>T3 Code</code>), pontes de sessão remotas ou de equipe</td></tr></tbody></table></div>
+<h2 id="camada-1-e-camada-2-modelos-e-core-harnesses"><a class="anchor" href="#camada-1-e-camada-2-modelos-e-core-harnesses" aria-hidden="true">#</a>Camada 1 e Camada 2: Modelos e core harnesses</h2>
+<p>Um <strong>core harness</strong> é a própria arquitetura do agente: o runtime que transforma um modelo de linguagem em um agente de programação ao conduzir o loop, chamar ferramentas, compactar o contexto, aplicar permissões e persistir sessões em disco.</p>
+<p>Os core harnesses já se dividem em dois padrões bem distintos:</p>
+<ul>
+<li><strong>Harnesses fornecidos pelo provedor</strong>, nos quais um laboratório entrega o modelo e o runtime juntos (Claude Code, Codex, Antigravity CLI, Kimi Code, Grok Build). Ajustes de cache de prompt, compactação e carregamento de ferramentas afinados para os modelos daquele laboratório costumam chegar primeiro aqui.</li>
+<li><strong>Harnesses independentes</strong>, que consomem modelos via APIs ou logins existentes e constroem o loop do harness do zero (OpenCode, Pi, Hermes Agent). Desenvolvedores optam por eles quando querem trocar de modelo livremente, ler o código do loop diretamente ou personalizar o runtime.</li>
+</ul>
+<p>Os dois tipos ficam na Camada 2 porque ambos controlam o loop do modelo.</p>
+<p>Benchmarks recentes também deixam claro que não existe um único "melhor" harness para todos os modelos de fronteira. No <a href="https://arxiv.org/abs/2611.37957">benchmark MultiVerse</a> do Google DeepMind (12 modelos avaliados em 35 serviços simulados e 809 ferramentas sob um loop mínimo e quatro harnesses de usuário final: OpenCode, OpenClaw, OpenHands e Hermes), nenhum harness venceu de forma consistente. Na média, os harnesses de usuário final tiveram desempenho quase idêntico a um loop simples de modelo com ferramentas, mesmo produzindo ganhos grandes em alguns pares de modelo e cenário e perdas em outros. Modelos fortes não dependem de um harness mágico, e um harness que ajuda um modelo pode atrapalhar outro.</p>
+<h2 id="camada-3-o-sub-harness-e-por-que-quatro-coisas-bem-diferentes-se-misturam-aqui"><a class="anchor" href="#camada-3-o-sub-harness-e-por-que-quatro-coisas-bem-diferentes-se-misturam-aqui" aria-hidden="true">#</a>Camada 3: O sub-harness (e por que quatro coisas bem diferentes se misturam aqui)</h2>
+<p>A Camada 3 é a mais movimentada e a que muda mais rápido em toda a pilha. Quase ninguém treina um modelo da Camada 1, e relativamente poucas equipes mantêm um runtime de CLI da Camada 2. Já a Camada 3 é feita majoritariamente de Markdown, scripts e hooks, então desenvolvedores publicam novos pacotes de skills, loops de revisão e configurações multiagente no GitHub toda semana e chamam isso de "meu harness".</p>
+<p>Quando as pessoas falam hoje em "engenharia de harness", geralmente estão falando da Camada 3. Ainda assim, classificar a Camada 3 por tipo de arquivo esconde o que realmente importa. É muito mais útil dividi-la por <strong>qual problema resolve e quanto tempo dura</strong>:</p>
+<div class="table" role="region" aria-label="Tabela" tabindex="0"><table><thead><tr><th>Tipo na Camada 3</th><th>Que problema resolve</th><th>Exemplos</th><th>Vida útil</th></tr></thead><tbody><tr><td><strong>1. Contornos para versões de modelo ou CLI</strong></td><td>Corrige peculiaridades, bugs ou recursos ausentes de uma geração específica de modelo ou versão de CLI</td><td>Hooks que impedem um modelo de parar cedo demais, shims de memória ou busca de ferramentas para CLIs antigas, gambiarras de prompt específicas de uma CLI</td><td><strong>Mais curta.</strong> Costuma expirar na próxima atualização do modelo ou da CLI e pode prejudicar ativamente modelos mais novos</td></tr><tr><td><strong>2. Direcionamento de estilo e contra vieses padrão</strong></td><td>Combate hábitos genéricos de LLMs que continuam aparecendo mesmo quando os modelos ficam mais capazes</td><td>Skills de tom de escrita e anti-clichê, regras de cuidado visual de UI, padrões de estilo de código e testes</td><td><strong>Longa.</strong> Modelos mais inteligentes ainda tendem a um estilo mediano, então o seu critério precisa continuar explícito</td></tr><tr><td><strong>3. Fluxos complexos e orquestração</strong></td><td>Divide trabalho em várias etapas com especificações, planos, testes, revisões independentes e passagens entre papéis</td><td><code>superpowers</code>, <code>gstack</code>, <code>oh-my-claudecode</code>, <code>oh-my-opencode</code>, pipelines próprios de coordenador e executores</td><td><strong>Média a longa, mudando de forma.</strong> Loops genéricos acabam absorvidos pela Camada 2; portões de revisão específicos da equipe permanecem</td></tr><tr><td><strong>4. Contexto de domínio e barreiras rígidas</strong></td><td>Fornece fatos locais, regras do repositório e limites de segurança que os pesos de nenhum modelo jamais conterão</td><td><code>AGENTS.md</code> do repositório, contexto da empresa, checklists de deploy, hooks determinísticos bloqueando comandos destrutivos</td><td><strong>Permanente.</strong> Nenhum modelo futuro conhece seu código privado, sua equipe ou seus limites de deploy sem isso</td></tr></tbody></table></div>
+<p>Boa parte do retrabalho na Camada 3 vem de jogar esses quatro tipos na mesma pasta. Arquivos simples de instrução viajam razoavelmente bem entre Claude Code, Codex e OpenCode. Contornos presos a uma versão, formatos de hook e APIs de plugin ficam fortemente acoplados a um core harness e apodrecem rápido quando a Camada 1 ou a Camada 2 avança.</p>
+<h2 id="camada-4-o-workspace-externo"><a class="anchor" href="#camada-4-o-workspace-externo" aria-hidden="true">#</a>Camada 4: O workspace externo</h2>
+<p>A partir do momento em que você roda várias sessões entre repositórios ou contas diferentes, precisa de uma camada externa para organizá-las. A própria Camada 4 já se dividiu em pelo menos três formatos:</p>
+<ul>
+<li><strong>Multiplexadores PTY</strong> (<code>tmux</code>, divisões do Ghostty, terminais voltados para agentes como o <code>cmux</code>). Cada harness roda em um painel de terminal, e a ferramenta externa observa a saída ou sequências de escape OSC para detectar estados de espera. Você ganha atraso zero de adaptador e a TUI nativa de cada CLI, ao custo de ter apenas texto de terminal em vez de eventos tipados.</li>
+<li><strong>Workbenches ligados por protocolo</strong> (apps desktop que se conectam aos protocolos estruturados das CLIs). Em vez de ler a tela de um PTY, o app fala o protocolo de máquina de cada harness. Ao construir o <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, conectamos 10 harnesses integrados sobre 6 transportes: <code>codex app-server --stdio</code> (Codex), <code>stream-json</code> (Claude Code, Cursor Agent), ACP (OpenCode, Antigravity CLI, Kimi Code, Grok Build, Hermes Agent), MSP (Muse Code) e RPC (Pi). Eventos estruturados habilitam cartões nativos de aprovação, aprovações pelo celular, roteamento por cota entre várias contas e painéis compartilhados, ao custo de manter os adaptadores acompanhando a evolução das CLIs.</li>
+<li><strong>Pontes de sessão e superfícies remotas</strong>, que expõem sessões de CLI em execução para o celular, navegador ou chat de equipe em vez de tentar virar uma IDE desktop completa.</li>
+</ul>
+<h2 id="protocolos-crescendo-entre-as-camadas"><a class="anchor" href="#protocolos-crescendo-entre-as-camadas" aria-hidden="true">#</a>Protocolos crescendo entre as camadas</h2>
+<p>Um motivo pelo qual essas fronteiras estão ficando mais fáceis de discutir é que várias peças estão amadurecendo fora de harnesses individuais e virando protocolos ou convenções compartilhadas entre camadas:</p>
+<ul>
+<li><strong>MCP (Model Context Protocol)</strong> cruza lateralmente as Camadas 2, 3 e 4. Como o LSP para editores, deixou de pertencer a um único harness. Runtimes da Camada 2 o falam nativamente, fluxos da Camada 3 chamam suas ferramentas e workspaces da Camada 4 podem anexar servidores MCP compartilhados a qualquer CLI.</li>
+<li><strong>ACP (Agent Client Protocol)</strong> mira a fronteira entre a Camada 2 e a Camada 4. Cinco dos dez harnesses que ligamos no Yardlet (OpenCode, Antigravity CLI, Kimi Code, Grok Build e Hermes Agent) já falam ACP, enquanto outros ainda usam transportes próprios (<code>app-server</code>, <code>stream-json</code>, MSP, RPC). À medida que o ACP amadurece, cai o custo de manter adaptadores para múltiplos harnesses na Camada 4.</li>
+<li>**<code>AGENTS.md</code> e <code>SKILL.md</code>** não são protocolos de rede, mas cumprem um papel parecido dentro da Camada 3 ao permitir que instruções de repositório e skills reutilizáveis circulem entre CLIs sem precisar reescrevê-las para cada uma.</li>
+</ul>
+<p>Conforme esses padrões entre camadas se estabilizam, trocar qualquer camada sem substituir o resto fica muito mais simples.</p>
+<h2 id="por-que-as-camadas-se-misturam-e-interferem-na-pr-tica"><a class="anchor" href="#por-que-as-camadas-se-misturam-e-interferem-na-pr-tica" aria-hidden="true">#</a>Por que as camadas se misturam e interferem na prática</h2>
+<p>Um diagrama limpo faz a pilha parecer arrumada, mas ferramentas reais cruzam essas fronteiras o tempo todo. Essa sobreposição é o principal motivo de o vocabulário continuar nebuloso.</p>
+<p><strong>A Camada 2 e a Camada 3 vivem puxando uma à outra.</strong> Padrões que começam como plugins ou gambiarras de prompt na Camada 3 (arquivos de memória, carregamento de skills, delegação de subagentes, busca de ferramentas, hooks de ciclo de vida) são absorvidos regularmente pela Camada 2 como recursos nativos da CLI. Ao mesmo tempo, plugins pesados da Camada 3 usam hooks e instruções injetadas para sobrescrever o loop padrão da Camada 2, fazendo uma pequena atualização da CLI quebrar toda uma configuração da Camada 3 da noite para o dia.</p>
+<p><strong>Ferramentas da Camada 4 frequentemente invadem a Camada 2 e a Camada 3.</strong> Para rastrear o estado das sessões, disparar notificações ou embutir opiniões no fluxo de trabalho, muitos workspaces externos gravam hooks em <code>~/.claude/settings.json</code>, colocam arquivos globais de skills na pasta de configuração de um harness ou editam arquivos compartilhados de configuração MCP. Assim que um app da Camada 4 altera seus arquivos das Camadas 2 e 3, ele passa a se comportar como um sub-harness, colide com regras que você já escreveu e deixa resíduos caso você resolva testar outra ferramenta.</p>
+<h2 id="para-que-a-camada-4-realmente-serve-e-como-isso-moldou-o-yardlet"><a class="anchor" href="#para-que-a-camada-4-realmente-serve-e-como-isso-moldou-o-yardlet" aria-hidden="true">#</a>Para que a Camada 4 realmente serve (e como isso moldou o Yardlet)</h2>
+<p>No meu trabalho pessoal e na empresa, eu troco e experimento a Camada 2 e a Camada 3 o tempo todo. Tarefas diferentes pedem modelos e harnesses diferentes, contornos de versões antigas são apagados e as regras de repositório evoluem toda semana.</p>
+<p>Como as Camadas 1, 2 e 3 não param de mudar, não acho que a Camada 4 deva tentar prender todo mundo em um único ADE pesado e opinativo. Os fluxos acima da Camada 2 divergem muito de pessoa para pessoa de qualquer jeito: alguns desenvolvedores vivem felizes no <code>tmux</code>, outros preferem algumas ferramentas pequenas e independentes e, com agentes de programação tornando software pessoal barato de construir, muita gente vai montar seu próprio ambiente externo sob medida.</p>
+<p>O que realmente importa na Camada 4 é continuar sendo uma <strong>camada leve e não intrusiva que deixa você trocar as Camadas 1, 2 e 3 livremente, oferecendo conveniência real no dia a dia ao redor delas</strong>. Na prática, isso significa passar configurações e servidores MCP efêmeros por processo (<code>--mcp-config</code>, <code>config</code> de thread, <code>mcpServers</code> do ACP) na inicialização, nunca gravar em <code>~/.claude</code> ou <code>~/.codex</code> e manter os recursos de conveniência (cartões estruturados de aprovação, roteamento por cota entre contas, painéis compartilhados de diff, navegador e simulador, acesso remoto pelo celular) limpos e fora dos arquivos de cada CLI. Se no mês que vem um multiplexador de terminal ou outra ferramenta fizer mais sentido para você, remover a Camada 4 deve deixar seus runtimes da Camada 2 e suas regras da Camada 3 intactos.</p>
+<p>Esse princípio exato moldou o <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, o workbench open source em Swift e AppKit que construí para o meu uso diário no macOS (licença MIT, visão geral em <a href="https://yardlet.app">yardlet.app</a>). Não parto do pressuposto de que um único ADE serve para todo mundo. Eu o construí para ficar leve e fora do caminho das Camadas 1, 2 e 3, de modo que quem quiser conveniência em nível de protocolo sem escrever adaptadores para seis transportes de CLI do zero possa começar por ali e ainda ir embora sem deixar rastro quando quiser.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/pt-BR/">Yardlet</a></strong> é um app nativo gratuito e de código aberto para Mac que executa as CLIs reais do Claude Code, Codex e outros agentes de programação lado a lado, cada um com seu próprio login e histórico.</p>
+<p class="links"><a class="btn btn-small" href="/pt-BR/#install">Baixar para Mac</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Ver no GitHub</a></p></div>
+</div>
+<nav class="post-nav" aria-label="Posts"><a href="./">← Todos os posts</a><a href="feed.xml">Feed</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Rodapé">
+            <a href="/pt-BR/">Início</a>
+            <a href="/privacy.html">Política de privacidade</a>
+            <a href="/terms.html">Termos de uso</a>
+            <a href="/changelog.html">Changelog</a>
+            <a href="/pt-BR/blog/">Blog</a>
+            <a href="/support.html">Suporte</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>O Yardlet é um projeto pessoal de código aberto, distribuído sob a Licença MIT. Este site não usa cookies, telemetria nem requisições a terceiros.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

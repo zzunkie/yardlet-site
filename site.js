@@ -32,6 +32,16 @@ if (turns.length) {
 
 if (jump) jump.addEventListener('click', (event) => { if (event.target.closest('a')) jump.open = false; });
 
+const langSwitch = document.querySelector('.lang-switch');
+if (langSwitch) {
+  document.addEventListener('click', (event) => {
+    if (langSwitch.open && !langSwitch.contains(event.target)) langSwitch.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && langSwitch.open) langSwitch.open = false;
+  });
+}
+
 const videos = [...document.querySelectorAll('.shot video')];
 const button = document.querySelector('.pause');
 const onScreen = new Map();
@@ -55,10 +65,12 @@ if ('IntersectionObserver' in window) {
 
 if (button && videos.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   button.hidden = false;
+  const playLabel = button.dataset.labelPlay || 'Play';
+  const pauseLabel = button.dataset.labelPause || 'Pause';
   button.addEventListener('click', () => {
     paused = !paused;
     button.setAttribute('aria-pressed', String(paused));
-    button.querySelector('.label').textContent = paused ? 'Play' : 'Pause';
+    button.querySelector('.label').textContent = paused ? playLabel : pauseLabel;
     sync();
   });
 }
@@ -67,14 +79,17 @@ if (button && videos.length && !matchMedia('(prefers-reduced-motion: reduce)').m
 if (navigator.clipboard) {
   for (const copy of document.querySelectorAll('button.copy[data-copy]')) {
     copy.hidden = false;
+    const copyLabel = copy.dataset.labelCopy || 'Copy';
+    const copiedLabel = copy.dataset.labelCopied || 'Copied';
+    const fallbackLabel = copy.dataset.labelFallback || 'Select and copy';
     copy.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(copy.dataset.copy);
-        copy.textContent = 'Copied';
+        copy.textContent = copiedLabel;
       } catch {
-        copy.textContent = 'Select and copy';
+        copy.textContent = fallbackLabel;
       }
-      setTimeout(() => { copy.textContent = 'Copy'; }, 1600);
+      setTimeout(() => { copy.textContent = copyLabel; }, 1600);
     });
   }
 }
@@ -83,15 +98,18 @@ if (navigator.clipboard) {
 if (navigator.clipboard) {
   for (const copy of document.querySelectorAll('.code .copy')) {
     copy.hidden = false;
+    const copyLabel = copy.dataset.labelCopy || 'Copy';
+    const copiedLabel = copy.dataset.labelCopied || 'Copied';
+    const fallbackLabel = copy.dataset.labelFallback || 'Select and copy';
     copy.addEventListener('click', async () => {
       const code = copy.closest('.code').querySelector('pre code');
       try {
         await navigator.clipboard.writeText(code.innerText);
-        copy.textContent = 'Copied';
+        copy.textContent = copiedLabel;
       } catch {
-        copy.textContent = 'Select and copy';
+        copy.textContent = fallbackLabel;
       }
-      setTimeout(() => { copy.textContent = 'Copy'; }, 1600);
+      setTimeout(() => { copy.textContent = copyLabel; }, 1600);
     });
   }
 }

@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; media-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Yardlet：适用于 Claude Code 和 Codex 的轻量、无侵入 ADE</title>
+<meta name="description" content="Yardlet 是一款原生 macOS 代理式开发环境（ADE）与编程代理多路复用器，可并行运行 Claude Code、Codex 及其他代理 CLI，无需 Hook、无需命令包装器，也不写入它们的任何配置文件。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191a1c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/zh-Hans/">
+<meta property="og:title" content="Yardlet：轻量、无侵入，却功能完备的 ADE">
+<meta property="og:description" content="在一个原生 Mac 应用中并行运行 Claude Code、Codex 与 Antigravity，无需 Hook、无需命令包装器，不改写代理设置。免费且开源。">
+<meta property="og:image" content="https://yardlet.app/screens/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yardlet：轻量、无侵入，却功能完备的 ADE。一款无需 Hook、无需命令包装器、也不写入代理配置的原生 Mac 应用。窗口中正打开着一个 Codex 任务。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yardlet：轻量、无侵入，却功能完备的 ADE">
+<meta name="twitter:description" content="在一个原生 Mac 应用中并行运行 Claude Code、Codex 与 Antigravity，无需 Hook、无需命令包装器，不改写代理设置。免费且开源。">
+<meta name="twitter:image" content="https://yardlet.app/screens/og.jpg">
+<link rel="canonical" href="https://yardlet.app/zh-Hans/">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Yardlet",
+  "inLanguage": "zh-Hans",
+  "url": "https://yardlet.app/zh-Hans/",
+  "description": "轻量、无侵入、功能完备的代理式开发环境（ADE）与编程代理多路复用器。这款免费开源的原生 Mac 应用可以并行运行真正的 Claude Code、Codex 及其他编程代理 CLI，各自保留原有的登录态与会话历史，无需 Hook、无需命令包装器，也不改动它们的配置文件。",
+  "applicationCategory": "DeveloperApplication",
+  "applicationSubCategory": "代理式开发环境（ADE）、编程代理多路复用器",
+  "keywords": "代理式开发环境, ADE, 编程代理多路复用器, AI 代理多路复用器, Claude Code Mac 应用, Codex Mac 应用, MCP, Git worktree",
+  "operatingSystem": "macOS 15 或更高版本，支持 Apple 芯片或 Intel 处理器",
+  "softwareVersion": "0.11.22",
+  "softwareRequirements": "至少已安装并登录一个代理 CLI，例如 codex 或 claude",
+  "releaseNotes": "https://yardlet.app/changelog.html",
+  "image": "https://yardlet.app/screens/og.jpg",
+  "screenshot": "https://yardlet.app/screens/hero-split-light.jpg",
+  "downloadUrl": "https://dl.yardlet.app/site/arm64",
+  "featureList": [
+    "并行运行 Claude Code、Codex、OpenCode、Cursor Agent、Antigravity CLI 及其他代理 CLI",
+    "各自保留每个代理原有的登录态和会话历史",
+    "支持同一服务商下的多个账号，并显示会话限额与周限额",
+    "自动在剩余额度最充足的账号上启动新任务",
+    "为单个任务创建独立的 Git worktree",
+    "集成 Diff 对比、文件恢复、会话分叉、Pull Request、终端与文件面板",
+    "内置可由代理操控的浏览器",
+    "为代理提供连接器与邮箱集成",
+    "任务之间可互相读取、发消息并启动其他任务",
+    "支持定时任务",
+    "提供 iOS（App Store）与 Android 配套应用，可在手机上处理审批并启动任务"
+  ],
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "sameAs": [
+    "https://github.com/zzunkie/yardlet",
+    "https://apps.apple.com/app/id6830269853",
+    "https://x.com/zzunkiedev",
+    "https://dev.to/zzunkie",
+    "https://www.producthunt.com/products/yardlet-2"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Yardlet",
+  "inLanguage": "zh-Hans",
+  "url": "https://yardlet.app/zh-Hans/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "zh-Hans",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Yardlet 占用多少内存？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "首次启动静置时为 53 MiB，十个任务同时流式输出时为 214 MiB，不包含各代理 CLI 自身占用。该数据于 2026 年 11 月在运行 macOS 15.6 的 M1 Pro MacBook Pro 上使用 Yardlet 0.11.10 测得。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以在 Mac 上同时运行 Claude Code 和 Codex 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。Yardlet 会在同一个项目与任务窗口中并行启动它们各自的真实 CLI。每个代理都保留自己的代理循环、登录态和会话历史。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Yardlet 是原生 Mac 应用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "是的。Yardlet 是使用 Swift 和 SwiftUI 编写的原生 macOS 应用，其内置浏览器面板基于 Chromium。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以使用现有的 Claude 或 ChatGPT 订阅套餐运行 Yardlet 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。Yardlet 直接调用代理自身的 CLI 及其现有登录态，用量照常计入对应订阅套餐，与在命令行中使用无异。Yardlet 本身没有账号、套餐或收费，并遵循各代理原有的服务条款。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "每个 Yardlet 任务都可以有自己的 Git worktree 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。在 Git 仓库中新建任务时，将“本地”切换为“新建 worktree”，该任务就会在独立的 Git worktree 中运行。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "运行 Yardlet 需要什么条件？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "需要运行 macOS 15 或更高版本的 Apple 芯片或 Intel 处理器 Mac，并至少安装且登录了一个代理 CLI（如 codex 或 claude）。Intel 版本为新增支持：其内置浏览器不支持播放 H.264 或 AAC，目前仅在一台配备 Intel UHD Graphics 630 的 2018 款 Mac mini 上实测过。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Yardlet 免费吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "免费且基于 MIT 许可证开源，无需注册 Yardlet 账号或购买订阅。你只需像现在一样支付各代理自身的套餐费用。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Yardlet 支持 Windows 或 Linux 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "暂不支持。目前 Yardlet 仅运行在 macOS 上。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "需要同时安装 Codex 或 Claude 官方桌面应用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不需要。Yardlet 只需要已登录的代理 CLI。如果你同时也使用 Codex 或 Claude 应用，同一会话可以在两边无缝继续。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Yardlet 会共享或代理我的 AI 账号吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "每个任务都在你的 Mac 本地直接运行代理自己的 CLI 及现有登录态，通过各代理面向应用提供的官方接口通信：Codex 使用 app-server，Claude Code 使用 stream-json，OpenCode 等代理使用 ACP。Yardlet 不共享也不代理账号，代理直接与其服务商通信。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如果不再使用 Yardlet 会怎样？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "直接退出或卸载 Yardlet 即可。它不会向各代理的配置文件写入任何内容，因此你的代理、登录态与会话都会保持原样。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Yardlet 如何更新？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yardlet 已通过 Apple 公证，并使用 Sparkle 自动更新，且仅安装经过 Yardlet 发布密钥签名的更新包。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "什么是代理式开发环境（ADE）？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "代理式开发环境（ADE）是专为并行运行与审查多个编程代理而构建的工作空间，而不是像传统 IDE 那样以手动编辑文件为主。Yardlet 是一款原生 macOS ADE，将各代理的真实 CLI 并排整合在同一个窗口中，提供项目、任务、Diff、Pull Request、终端和内置浏览器。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Yardlet 与 tmux 或 cmux 这类终端多路复用器有什么区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "终端多路复用器通过 PTY 拆分和监视终端窗格。Yardlet 则直接与每个代理自身的结构化协议对话（Codex 的 app-server、Claude Code 的 stream-json 模式，以及 OpenCode、Cursor Agent、Antigravity CLI 等使用的 ACP），因此无需 Hook、命令包装器或终端文本抓取，就能原生呈现审批卡片、Diff、账号限额和会话历史。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以通过 iPhone 或 Android 手机跟进任务并处理审批吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。Yardlet Remote 已上架 iOS App Store，并提供 Android APK 及 Google Play 测试版。通过扫码或可选登录与 Mac 配对后，即可在局域网内直连，或在外出时通过端到端加密中继实时查看任务、响应审批并发起新任务。"
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/home.css">
+<script src="/site.js" defer></script>
+<script src="/home.js" defer></script>
+</head>
+<body class="home">
+<a class="skip-link" href="#main">跳至正文</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章节导航">
+      <div class="side-inner">
+        <a class="brand" href="./"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="本页内容">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 是什么</a></li>
+            <li><a class="task" href="#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>不同代理，统一操作</a></li>
+            <li><a class="task" href="#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>各账号限额一览</a></li>
+            <li><a class="task" href="#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>代理协同工作</a></li>
+            <li><a class="task" href="#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>审查并合并</a></li>
+            <li><a class="task" href="#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理专用浏览器</a></li>
+            <li><a class="task" href="#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>连接器</a></li>
+            <li><a class="task" href="#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>手机远程操控</a></li>
+            <li><a class="task" href="#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>放心试用</a></li>
+            <li><a class="task" href="#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安装</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文档">
+          <p class="group">文档</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隐私政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用条款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日志</a></li>
+            <li><a class="task" href="/zh-Hans/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>博客</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免费开源，MIT 许可证</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Yardlet 是什么</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="#what">Yardlet 是什么</a></li>
+            <li><a href="#agents">不同代理，统一操作</a></li>
+            <li><a href="#accounts">各账号限额一览</a></li>
+            <li><a href="#together">代理协同工作</a></li>
+            <li><a href="#review">审查并合并</a></li>
+            <li><a href="#browser">代理专用浏览器</a></li>
+            <li><a href="#connectors">连接器</a></li>
+            <li><a href="#phone">手机远程操控</a></li>
+            <li><a href="#trust">放心试用</a></li>
+            <li><a href="#install">安装</a></li>
+            <li class="sep"><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/terms.html">使用条款</a></li>
+            <li><a href="/changelog.html">更新日志</a></li>
+            <li><a href="/zh-Hans/blog/">博客</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 源码</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Yardlet 是什么</span></p>
+        <p class="version"><a href="/changelog.html">Yardlet 0.11.22</a></p>
+        <nav class="bar-links" aria-label="站点导航">
+          <details class="lang-switch">
+            <summary aria-label="语言: 简体中文" title="语言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">简体</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a></li>
+              <li><a href="/zh-Hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下载</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+      <main id="main" class="views">
+
+        <article class="view first" id="what" aria-labelledby="what-title">
+          <div class="talk">
+            <p class="ask"><span class="sr-only">你：</span>我已经在用 Codex 和 Claude Code 了。<br> Yardlet 能带来什么改变？</p>
+            <div class="reply">
+            <h1 id="what-title">轻量、无侵入，<br> 却功能完备的<br> ADE。</h1>
+            <p class="lead">Yardlet 在一个原生 Mac 应用中并行运行 Claude Code、Codex 及其他代理 CLI，无需 Hook、无需命令包装器，也不会向它们的配置文件写入任何内容。</p>
+            <div class="approve-box">
+            <section class="approve" aria-labelledby="get-title">
+              <div class="approve-head">
+                <svg class="approve-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>
+                <div>
+                  <h2 id="get-title">安装 Yardlet？</h2>
+                  <p><a class="nw" href="/changelog.html">0.11.22 版本</a> · <span class="nw">macOS 15 或更高版本</span><br><span class="nw">Apple 芯片或 <a href="https://dl.yardlet.app/site/x86_64">Intel</a></span></p>
+                </div>
+              </div>
+              <p class="approve-cmd"><span class="sr-only">或通过 Homebrew 安装：</span><code>brew install --cask zzunkie/tap/yardlet</code><button class="copy" type="button" data-copy="brew install --cask zzunkie/tap/yardlet" data-label-copy="复制" data-label-copied="已复制" data-label-fallback="选中并复制" hidden>复制</button></p>
+              <div class="approve-actions">
+                <a class="btn" href="https://dl.yardlet.app/site/arm64">下载 Mac 版</a>
+              </div>
+            </section>
+            </div>
+            </div>
+          </div>
+          <section class="beside" aria-label="Yardlet 中两个代理协同工作的录屏"><div class="beside-in">
+            <div class="beside-bar tabs">
+              <button class="tab" type="button" aria-pressed="false" data-done="4.4"><img src="/assets/agents/claude-code.png" alt="" width="18" height="18"><span>Claude Code</span><i class="state"></i></button>
+              <button class="tab" type="button" aria-pressed="true" data-done="6.45"><img src="/assets/agents/codex.png" alt="" width="18" height="18"><span>Codex</span><i class="state"></i></button>
+              <button class="pause" type="button" aria-pressed="false" data-label-pause="暂停" data-label-play="播放" hidden>
+                <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h2v10H5zM9 3h2v10H9z"/></svg>
+                <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z"/></svg>
+                <span class="label">暂停</span>
+              </button>
+            </div>
+            <div class="shot strip-box">
+              <div class="strip" data-show="1" data-again="9.34">
+                <picture>
+                  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="/screens/agents-end-dark.jpg">
+                  <source media="(prefers-reduced-motion: reduce)" srcset="/screens/agents-end-light.jpg">
+                  <source media="(prefers-color-scheme: dark)" srcset="/screens/agents-dark.jpg">
+                  <img src="/screens/agents-light.jpg" width="2236" height="1584" fetchpriority="high" alt="Yardlet 运行录屏：Claude Code 定位到结账测试偶发失败的原因，将固定等待改为等待 Pay 按钮出现并连续 50 次通过测试；与此同时，Codex 规划并实现了深色模式开关，并汇报了修改的文件。">
+                </picture>
+                <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
+                  <source src="/screens/agents-dark.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L150.90"' media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)">
+                  <source src="/screens/agents-dark.mp4" type='video/mp4; codecs="avc1.640033"' media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)">
+                  <source src="/screens/agents-dark.webm" type='video/webm; codecs="vp8"' media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)">
+                  <source src="/screens/agents-light.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L150.90"' media="(prefers-reduced-motion: no-preference)">
+                  <source src="/screens/agents-light.mp4" type='video/mp4; codecs="avc1.640033"' media="(prefers-reduced-motion: no-preference)">
+                  <source src="/screens/agents-light.webm" type='video/webm; codecs="vp8"' media="(prefers-reduced-motion: no-preference)">
+                </video>
+              </div>
+            </div>
+          </div></section>
+          <div class="more">
+            <section class="measured" aria-label="实测数据">
+              <dl>
+                <div><dt>53<small>MiB</small></dt><dd>首次启动静置时的内存占用</dd></div>
+                <div><dt>214<small>MiB</small></dt><dd>十个任务同时流式输出时</dd></div>
+                <div><dt>无需 Hook</dt><dd>无需包装器，也不写入代理配置</dd></div>
+              </dl>
+              <p class="note">内存数据不含各代理 CLI 本身，于 2026 年 11 月在运行 macOS 15.6 的 M1 Pro MacBook Pro 上使用 Yardlet 0.11.10 测得。<a href="/zh-Hans/blog/agent-apps-memory-cpu.html">测试方法</a>。</p>
+            </section>
+            <p class="about">Yardlet 是一款免费开源的原生 macOS 应用，用于在同一个项目与任务窗口中并行运行编程代理。它直接启动 Claude Code、Codex 及其他代理的真实 CLI。每个代理都保留自己的代理循环、登录态与会话历史；Yardlet 不额外叠加代理层，也不向代理的配置文件写入任何内容。</p>
+          </div>
+        </article>
+
+        <article class="view" id="agents" aria-labelledby="agents-title">
+          <div class="talk">
+            <p class="ask"><span class="sr-only">你：</span>把 Codex、Claude Code 和 OpenCode 任务并排跑起来。</p>
+            <div class="reply">
+            <h2 id="agents-title">还是你熟悉的工具，统一的操作体验。</h2>
+            <p>每个代理共用同一套侧边栏、对话视图、输入框和审批卡片。控件位置始终一致，而具体选项与数值完全来自对应代理本身。</p>
+            <dl class="rows apart">
+              <div><dt>统一输入框</dt><dd>在同一处输入任务、添加附件并选择权限模式。</dd></div>
+              <div><dt>执行计划</dt><dd>代理推进工作时，计划步骤会在对话旁逐项勾选。</dd></div>
+              <div><dt>模型、推理强度与账号</dt><dd>按任务单独选择，选项取自该代理实际提供的能力。选择“自动”时，输入框会说明选中了哪个账号及原因。</dd></div>
+              <div><dt>Git worktree</dt><dd>将“本地”改为“新建 worktree”，任务便会在独立的 Git worktree 中运行。</dd></div>
+              <div><dt>上下文与限额</dt><dd>随时查看任务已消耗的上下文以及各账号的剩余额度。</dd></div>
+              <div><dt>Token 用量</dt><dd>在你的 Mac 本地统计 Claude Code 和 Codex 的 Token 消耗及按 API 折算的费用。</dd></div>
+            </dl>
+            </div>
+          </div>
+          <section class="beside" aria-label="Yardlet 支持的代理"><div class="beside-in">
+            <div class="beside-bar"><p class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>代理</p></div>
+            <div class="beside-body">
+              <ul class="shelf" aria-label="Yardlet 支持的代理">
+                <li><img src="/assets/agents/codex.png" alt="" width="32" height="32">Codex</li>
+                <li><img src="/assets/agents/claude-code.png" alt="" width="32" height="32">Claude Code</li>
+                <li><img src="/assets/agents/opencode.png" alt="" width="32" height="32">OpenCode</li>
+                <li><img src="/assets/agents/cursor-agent.png" alt="" width="32" height="32">Cursor Agent</li>
+                <li><img src="/assets/agents/antigravity-cli.png" alt="" width="32" height="32">Antigravity CLI</li>
+                <li><img src="/assets/agents/kimi-code.png" alt="" width="32" height="32">Kimi Code</li>
+                <li><img src="/assets/agents/grok-build.png" alt="" width="32" height="32">Grok Build</li>
+                <li><img src="/assets/agents/hermes-agent.png" alt="" width="32" height="32">Hermes Agent</li>
+                <li><img src="/assets/agents/muse-code.png" alt="" width="32" height="32">Muse Code</li>
+                <li><img src="/assets/agents/pi.png" alt="" width="32" height="32">Pi</li>
+              </ul>
+            </div>
+          </div></section>
+        </article>
+
+        <article class="view" id="accounts" aria-labelledby="accounts-title">
+          <div class="talk">
+            <p class="ask"><span class="sr-only">你：</span>挑一个剩余额度最多的账号来跑这个任务。</p>
+            <div class="reply">
+            <h2 id="accounts-title">每个账号的剩余限额，一目了然。</h2>
+            <p>Yardlet 展示每个账号的会话限额与周限额，并支持同一服务商下登录多个账号。选择“自动”时，新任务或子代理会从你勾选参与分配的账号中挑出余量最充足的一个；同时启动的多个任务会自动分散到不同账号。</p>
+            <p class="aside-line">博客文章：<a href="/zh-Hans/blog/accounts-with-room-left.html">将每个代理任务分配给余量最充足的账号</a>。</p>
+            </div>
+          </div>
+          <section class="beside" aria-label="Yardlet 中的 Harness 账号设置"><div class="beside-in">
+            <div class="beside-bar"><p class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.1"/><path d="M8 1.75v1.9M8 12.35v1.9M1.75 8h1.9M12.35 8h1.9M3.58 3.58l1.35 1.35M11.07 11.07l1.35 1.35M12.42 3.58l-1.35 1.35M4.93 11.07l-1.35 1.35"/></svg>设置</p></div>
+            <div class="beside-body page">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="/screens/panel-accounts-dark.png">
+                <img src="/screens/panel-accounts-light.png" width="1192" height="1142" loading="lazy" alt="设置中的 Harness 账号页面：两个 Codex 账号与两个 Claude Code 账号列在同一列表中，分别显示 5 小时限额与周限额的余量；下方为新任务自动选号、触及限额后自动继续以及迁移任务至有余量账号的开关。">
+              </picture>
+            </div>
+          </div></section>
+        </article>
+
+        <article class="view" id="together" aria-labelledby="together-title">
+          <div class="talk">
+            <p class="ask"><span class="sr-only">你：</span>让 Codex 审查一下 Claude Code 刚才写的代码。</p>
+            <div class="reply">
+            <h2 id="together-title">让你的代理彼此交接工作。</h2>
+            <p>一个任务可以读取另一个任务的进展、在对方运行期间发去消息、在自己名下用任意代理和账号启动子任务，或者调用其他代理作为子代理并取回结果。涉及跨项目操作时，会先征得你的确认。</p>
+            <section id="approvals" aria-labelledby="approvals-title">
+              <h3 class="sub" id="approvals-title">你的审批，用你的原话传递。</h3>
+              <p>当一个代理把你的审批转达给另一个代理时，Yardlet 会附上你的原话及发送时间，并核验这些词句确实出自你在这个任务里的发言；如果查无此句，就会直接拒绝发送。</p>
+            </section>
+            <p class="aside-line">Yardlet 自身也是这样开发出来的：<a href="/zh-Hans/blog/one-session-runs-the-rest.html">我只和一个会话对话，其余交给它调度</a>。</p>
+            </div>
+          </div>
+          <section class="beside" aria-label="任务之间发送的内容示例"><div class="beside-in">
+            <div class="beside-bar"><p class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>任务协同</p></div>
+            <div class="beside-body rail">
+              <div class="step">
+                <h3>你在第一个任务中说</h3>
+                <p class="ask">告诉部署任务：检查通过后就发布。</p>
+              </div>
+              <div class="step">
+                <h3>部署任务实际收到的内容</h3>
+                <pre class="paper"><code>#128 的检查已全部通过，可以发布了。
+
+<span class="t">由另一个 Yardlet 任务发送（任务 ID：5C0A5E00-0000-0000-0000-000000000001）；并非用户本人直接输入。
+
+Yardlet 在任务 5C0A5E00-0000-0000-0000-000000000001 中找到了用户本人的原话，发送时间为 2026-10-28T09:12:40+09:00：</span>
+<span class="q">&gt; 检查通过后就发布</span></code></pre>
+              </div>
+              <div class="step">
+                <h3>如果代理引用了你从未说过的话，它会收到</h3>
+                <pre class="paper"><code>未发送：用户在本任务的消息中不包含“deploy to production now”。</code></pre>
+              </div>
+              <div class="step">
+                <h3>Codex、Claude Code 与 ACP 代理可用的六项会话工具</h3>
+                <dl class="card tools">
+                  <div><dt><code>read_task</code></dt><dd>读取另一个任务最近的对话轮次。</dd></div>
+                  <div><dt><code>send_message_to_task</code></dt><dd>向某个任务发送消息。正在运行的任务无需中断即可读到。</dd></div>
+                  <div><dt><code>create_task</code></dt><dd>在当前任务下启动一个新任务，可指定任意代理与账号。</dd></div>
+                  <div><dt><code>run_agent</code></dt><dd>在另一个代理上运行子代理并获取其返回结果。</dd></div>
+                  <div><dt><code>wait_tasks</code></dt><dd>等待其他任务完成当前轮次或需要你介入。</dd></div>
+                  <div><dt><code>create_scheduled_task</code></dt><dd>将任务安排为定时执行。</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div></section>
+        </article>
+
+        <article class="view" id="review" aria-labelledby="review-title">
+          <div class="talk">
+            <p class="ask"><span class="sr-only">你：</span>让我看看改了什么，没问题就合并。</p>
+            <div class="reply">
+            <h2 id="review-title">就在对话旁边审查代码，然后直接合并。</h2>
+            <p>上一轮的 Diff、文件恢复与会话分叉、终端以及文件面板，都紧邻对话窗口展开。Pull Request 卡片通过你本地的 <code>gh</code> 跟踪检查状态，检查失败时提供“修复 CI”入口，全部通过后即可直接合并。</p>
+            </div>
+          </div>
+          <section class="beside" aria-label="Yardlet 中的审查面板"><div class="beside-in">
+            <div class="beside-bar"><p class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>审查</p><span class="beside-meta">3 个文件 · +50 −4</span></div>
+            <div class="beside-body diff">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="/screens/panel-review-dark.png">
+                <img src="/screens/panel-review-light.png" width="1106" height="936" loading="lazy" alt="审查面板正展示 src/app/settings/page.tsx 的 Diff，新增了导入语句和主题切换开关。">
+              </picture>
+              <div class="pr"><picture>
+                <source media="(prefers-color-scheme: dark)" srcset="/screens/panel-pr-dark.png">
+                <img src="/screens/panel-pr-light.png" width="526" height="536" loading="lazy" alt="Pull Request 卡片显示 PR #128 已就绪可合并，5 项检查全部通过且已获批准。">
+              </picture></div>
+            </div>
+          </div></section>
+        </article>
+
+        <article class="view" id="browser" aria-labelledby="browser-title">
+          <div class="talk">
+            <p class="ask"><span class="sr-only">你：</span>登录数据看板，把本周的数据拉出来。</p>
+            <div class="reply">
+            <h2 id="browser-title">代理操控浏览器，但看不到你的密码。</h2>
+            <p>代理在你眼前的对话旁操控内置 Chromium 面板。保存在 Yardlet 密码库中的登录凭据，只会在对应的网站上自动填充；遇到只能由你本人完成的步骤（例如验证码），标签页会直接移交给你处理。</p>
+            </div>
+          </div>
+          <section class="beside" aria-label="浏览器如何处理你的登录凭据"><div class="beside-in">
+            <div class="beside-bar"><p class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>浏览器</p></div>
+            <div class="beside-body rail">
+              <div class="step">
+                <h3>代理填充已保存的登录凭据后，实际得到的返回结果</h3>
+                <pre class="paper"><code>已将“Acme dashboard”的用户名和密码填入 dashboard.acme.dev 的表单并提交。<mark>具体凭据值不会向你展示。</mark></code></pre>
+              </div>
+              <div class="step">
+                <h3>当你完成移交的步骤后，代理会收到</h3>
+                <pre class="paper"><code>用户在 41 秒后表示已完成该标签页中的操作。当前页面位于 https://dashboard.acme.dev/reports（“Acme dashboard”）。</code></pre>
+              </div>
+              <dl class="card">
+                <div><dt>验证码与通行密钥</dt><dd>密码库同样支持自动填充两步验证码和通行密钥（Passkey）。</dd></div>
+                <div><dt>随时移交给你</dt><dd>代理会说明原因并将标签页交给你。你完成操作后点击“我已完成”，也可以选择拒绝。</dd></div>
+                <div><dt>复用现有登录态</dt><dd>可从 Mac 上的其他浏览器导入特定网站的登录状态。</dd></div>
+                <div><dt>设为默认浏览器</dt><dd>将 Yardlet 设为系统默认浏览器后，点击链接会直接打开在当前任务旁边。</dd></div>
+              </dl>
+            </div>
+          </div></section>
+        </article>
+
+        <article class="view" id="connectors" aria-labelledby="connectors-title">
+          <div class="talk">
+            <p class="ask"><span class="sr-only">你：</span>帮我看看日历和 Slack，然后在 Gmail 里起草一封回复。</p>
+            <div class="reply">
+            <h2 id="connectors-title">工具只需连接一次，所有代理都能用。</h2>
+            <p>Gmail、Google Calendar、Google Drive 以及 Apple 日历、提醒事项和通讯录，均通过你 Mac 本地的 Yardlet 内置 MCP 服务运行；GitHub、Slack 及数十项远程 MCP 服务只需登录一次即可接入。每项连接器都可以按任务单独关闭。</p>
+            <dl class="rows apart">
+              <div id="mail"><dt>邮箱</dt><dd>Gmail、Outlook Mail 与 IMAP 收件箱就在任务旁边。代理可以阅读邮件往来并起草回复，每次发送都必须经过你的审批。</dd></div>
+              <div id="personal-agents"><dt>个人代理</dt><dd>在编程任务旁直接与你现有的 ChatGPT 个人代理对话。</dd></div>
+            </dl>
+            <p class="aside-line"><a href="/zh-Hans/blog/mcp-server-without-settings.html">不改代理配置，也能为它们接入 MCP 服务</a>。</p>
+            </div>
+          </div>
+          <section class="beside" aria-label="Yardlet 中的连接器设置"><div class="beside-in">
+            <div class="beside-bar"><p class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.1"/><path d="M8 1.75v1.9M8 12.35v1.9M1.75 8h1.9M12.35 8h1.9M3.58 3.58l1.35 1.35M11.07 11.07l1.35 1.35M12.42 3.58l-1.35 1.35M4.93 11.07l-1.35 1.35"/></svg>设置</p></div>
+            <div class="beside-body page fades">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="/screens/panel-connectors-dark.png">
+                <img src="/screens/panel-connectors-light.png" width="1192" height="1142" loading="lazy" alt="设置中的连接器页面：GitHub、Linear、Notion、Sentry 和 Slack 已为所有任务启用，下方提供一键配置 Google 的入口。">
+              </picture>
+            </div>
+          </div></section>
+        </article>
+
+        <article class="view" id="phone" aria-labelledby="phone-title">
+          <div class="talk">
+            <p class="ask"><span class="sr-only">你：</span>出门在外时，也想跟进任务并处理审批。</p>
+            <div class="reply">
+            <h2 id="phone-title">在 Android 手机上随时跟进任务、响应审批。</h2>
+            <p>扫描二维码即可将手机应用与 Mac 配对。处于同一局域网时直接连接；离开局域网后，通过 Yardlet 的端到端加密中继通信，中继服务器既无法读取、也不会存储任何消息。</p>
+            <p>Android 应用目前在 Google Play 进行测试，支持 Android 10 及以上版本。请先使用手机上的 Google 账号加入测试组，再前往 Google Play 打开测试页安装；Google Play 会自动保持更新。通过这种方式参与测试，也能帮助应用早日正式上架 Play Store。</p>
+            <p class="phone-get">
+              <a class="btn" href="https://groups.google.com/g/yardlet-testers">加入测试组</a>
+              <a class="btn btn-quiet" href="https://play.google.com/apps/testing/com.zzunkie.yardlet.remote">前往 Google Play 获取</a>
+            </p>
+            <p class="approve-alt">如果你不愿加入测试组，或手机没有 Google Play，也可以直接<a href="https://github.com/zzunkie/yardlet/releases/download/android-v0.3.15/yardlet-remote-0.3.15.apk">下载 APK</a> 或<a href="https://github.com/zzunkie/yardlet/releases/download/android-v0.3.15/yardlet-remote-0.3.15-foss.apk">不含 Google Play 服务的版本</a>。更新时直接覆盖安装新版，或在 Obtainium 中订阅 <code>android-v</code> 发布标签即可。<a href="https://github.com/zzunkie/yardlet/releases/tag/android-v0.3.15">0.3.15 版本</a> · 校验和与签名证书见发布页。</p>
+            <p>配对方法：在 Mac 版 Yardlet 中打开“设置 › 远程”，开启“允许远程连接”，点击“配对设备”旁的“配对…”，然后用手机应用扫描二维码即可。</p>
+            </div>
+          </div>
+          <section class="beside" aria-label="手机如何连接到你的 Mac"><div class="beside-in">
+            <div class="beside-bar"><p class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>远程</p></div>
+            <div class="beside-body routes">
+              <div class="route">
+                <h3>在同一局域网内</h3>
+                <div class="hops">
+                  <span class="node"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg><b>手机</b></span><span class="wire"></span><span class="node"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.25" y="2.75" width="11.5" height="7.75" rx="1.25"/><path d="M1.25 13.25h13.5"/></svg><b>你的 Mac</b></span>
+                </div>
+                <p>直接建立连接。</p>
+              </div>
+              <div class="route">
+                <h3>离开局域网后</h3>
+                <div class="hops">
+                  <span class="node"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg><b>手机</b></span><span class="wire"></span><span class="node blind"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.75 12.25a3 3 0 0 1-.3-5.98 3.75 3.75 0 0 1 7.2.78 2.6 2.6 0 0 1-.15 5.2z"/></svg><b>Yardlet 中继</b></span><span class="wire"></span><span class="node"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.25" y="2.75" width="11.5" height="7.75" rx="1.25"/><path d="M1.25 13.25h13.5"/></svg><b>你的 Mac</b></span>
+                </div>
+                <p>手机与 Mac 之间全程端到端加密。中继服务器既无法读取，也不会存储任何消息。</p>
+              </div>
+            </div>
+          </div></section>
+        </article>
+
+        <article class="view" id="trust" aria-labelledby="trust-title">
+          <div class="talk">
+            <p class="ask"><span class="sr-only">你：</span>试用它有什么风险？</p>
+            <div class="reply">
+            <h2 id="trust-title">你的代理、会话和数据，全都留在原地。</h2>
+            <dl class="rows apart">
+              <div id="sessions"><dt>会话留在代理自身目录</dt><dd>每条会话都保存在各代理自己在你 Mac 上的存储目录里。在 Yardlet 里开启任务，之后在 Codex 应用或终端里继续，随时自由切换。</dd></div>
+              <div id="stop"><dt>随时停用，不留痕迹</dt><dd>Yardlet 只在启动代理时把自身的 MCP 工具传给该会话，且你可以随时关闭。它不会向各代理的配置文件写入任何内容，退出或卸载后一切如初。</dd></div>
+              <div id="privacy"><dt>不会向 Yardlet 开发者上传数据</dt><dd>没有任何统计埋点，也没有接收你工作内容的服务器。唯一的联网行为只有每日更新检查，以及在你配对手机或另一台 Mac 时使用的端到端加密中继。</dd></div>
+            </dl>
+            <section class="google" id="google" aria-labelledby="google-title">
+              <h3 class="sub" id="google-title">Yardlet 如何使用 Google 数据</h3>
+              <p>连接 Google 完全可选，你可以自行决定启用 Gmail、Google Calendar 或 Google Drive 中的哪几项。Yardlet 内置的 MCP 服务运行在你的 Mac 本地，仅在代理调用对应工具时直接请求 Google API，且只把结果返回给该代理。Yardlet 绝不出售 Google 数据，不将其用于广告，也不用于训练 AI 模型。</p>
+              <details class="work">
+              <summary><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4h8.25M5.5 8h8.25M5.5 12h8.25M2.5 4h.01M2.5 8h.01M2.5 12h.01"/></svg><span>Gmail、Google Calendar 与 Google Drive</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m6.25 4.5 3.5 3.5-3.5 3.5"/></svg></summary>
+              <div class="work-body">
+                <dl class="rows">
+                  <div><dt>Gmail</dt><dd>搜索、阅读、起草、发送邮件及管理标签。不申请完全邮件控制权限，因此不会永久删除邮件。</dd></div>
+                  <div><dt>Google Calendar</dt><dd>列出日历、读取和修改日程，以及查询空闲时段。</dd></div>
+                  <div><dt>Google Drive</dt><dd>读取文件，以及创建或修改由其自身创建的文件。</dd></div>
+                </dl>
+              </div>
+            </details>
+              <p class="aside-line"><a href="/privacy.html">隐私政策</a>详细列出了每项请求的权限及数据流向。在 Google 完成对 Yardlet 的审核前，登录界面会显示“未经验证的应用”提示；你也可以改用自己创建的 Google OAuth 应用进行登录。</p>
+            </section>
+            </div>
+          </div>
+          <section class="beside" aria-label="你的数据流向何处"><div class="beside-in">
+            <div class="beside-bar"><p class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>数据流向</p></div>
+            <div class="beside-body rail">
+              <dl class="card">
+                <div><dt>你的 AI 服务商</dt><dd>代理读取的所有内容（包括通过连接器读取的数据），都会按你的账号发送给对应的 AI 服务商，是否用于训练遵循该账号自身的设置。</dd></div>
+                <div><dt>你连接的第三方服务</dt><dd>所有请求都从你的 Mac 直接发往目标服务，登录凭据保存在 macOS 钥匙串中。</dd></div>
+                <div><dt>yardlet.app</dt><dd>每天一次的更新检查只会读取 <code>appcast.xml</code>，仅附带 Yardlet 与更新器的版本号，不上报系统信息。可在“设置 › 通用”中关闭。更新包从 GitHub Releases 下载。</dd></div>
+                <div><dt>Yardlet 中继</dt><dd>仅在你配对了手机或另一台 Mac 且设备不在同一局域网时启用。传输内容全程端到端加密，中继服务器无法读取，也不做任何留存。</dd></div>
+              </dl>
+              <details class="work">
+              <summary><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4h8.25M5.5 8h8.25M5.5 12h8.25M2.5 4h.01M2.5 8h.01M2.5 12h.01"/></svg><span>同时清除 Yardlet 自身的数据</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m6.25 4.5 3.5 3.5-3.5 3.5"/></svg></summary>
+              <div class="work-body">
+                <ul class="rows">
+                  <li><code class="key">~/.yardlet</code><span class="val">任务列表、草稿与阅读状态</span></li>
+                  <li><code class="key">~/Library/Application Support/Yardlet</code><span class="val">浏览器配置文件与暂存的更新包</span></li>
+                  <li><code class="key">~/Library/Logs/Yardlet</code><span class="val">卡顿日志，不会发送到任何地方</span></li>
+                  <li><span class="key">名称以 Yardlet 开头的钥匙串项目</span><span class="val">连接器登录凭据、手机远程配对信息与密码库；如果你本身不使用 Chromium，还可一并移除 <code>Chromium Safe Storage</code></span></li>
+                  <li><span class="key">系统设置 › 隐私与安全性</span><span class="val">Yardlet 的相关权限条目</span></li>
+                </ul>
+                <p class="fold-note">运行 <code>brew uninstall --zap --cask zzunkie/tap/yardlet</code> 会一并删除前两个文件夹及 Yardlet 的缓存和偏好设置。如果之前开启过“合盖时保持任务运行”，请在删除应用前先将其关闭。</p>
+              </div>
+            </details>
+              <p class="step-note">完整细节见<a href="/privacy.html">隐私政策</a>。</p>
+            </div>
+          </div></section>
+        </article>
+
+        <article class="view" id="install" aria-labelledby="install-title">
+          <div class="talk">
+            <p class="ask"><span class="sr-only">你：</span>怎么安装？</p>
+            <div class="reply">
+            <h2 id="install-title">直接下载，或用 Homebrew 安装。</h2>
+            <div class="approve-box">
+            <section class="approve" aria-labelledby="get-again-title">
+              <div class="approve-head">
+                <svg class="approve-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>
+                <div>
+                  <h3 id="get-again-title">安装 Yardlet？</h3>
+                  <p><a class="nw" href="/changelog.html">0.11.22 版本</a> · <span class="nw">macOS 15 或更高版本</span><br><span class="nw">Apple 芯片或 <a href="https://dl.yardlet.app/site/x86_64">Intel</a></span></p>
+                </div>
+              </div>
+              <p class="approve-cmd"><span class="sr-only">或通过 Homebrew 安装：</span><code>brew install --cask zzunkie/tap/yardlet</code><button class="copy" type="button" data-copy="brew install --cask zzunkie/tap/yardlet" data-label-copy="复制" data-label-copied="已复制" data-label-fallback="选中并复制" hidden>复制</button></p>
+              <div class="approve-actions">
+                <a class="btn" href="https://dl.yardlet.app/site/arm64">下载 Mac 版</a>
+              </div>
+            </section>
+            </div>
+            <p class="aside-line">免费且开源，无需注册 Yardlet 账号，各代理继续沿用原有登录态。也可以<a href="https://github.com/zzunkie/yardlet#development">从源码构建</a>。</p>
+            </div>
+          </div>
+          <section class="beside" aria-label="安装前须知"><div class="beside-in">
+            <div class="beside-bar"><p class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安装须知</p></div>
+            <div class="beside-body rail">
+              <dl class="card">
+                <div><dt>关于你的订阅套餐</dt><dd>用量照常计入你的 Claude 或 ChatGPT 套餐，与在 CLI 中使用无异。Yardlet 没有自己的账号、套餐或费用，各代理自身的条款依然适用。</dd></div>
+                <div><dt>系统要求</dt><dd>搭载 Apple 芯片或 Intel 处理器、运行 macOS 15 或更高版本的 Mac，并至少已安装且登录了一个代理 CLI（如 <code>codex</code> 或 <code>claude</code>）。</dd></div>
+                <div><dt>Intel 芯片 Mac</dt><dd>Intel 版本为新增支持：其内置浏览器暂不支持播放 H.264 或 AAC，目前仅在一台 Intel Mac 上测试过。欢迎<a href="https://github.com/zzunkie/yardlet/issues/new?template=bug_report.yml">告诉我们</a>你的使用体验。</dd></div>
+                <div><dt>关于你的账号</dt><dd>每个任务都直接运行代理自身的 CLI 及现有登录态：Codex 走 app-server，Claude Code 走 stream-json，其他代理走 ACP。Yardlet 不共享也不代理账号。</dd></div>
+                <div><dt>关于更新</dt><dd>经过 Apple 公证，并通过 Sparkle 自动更新，仅安装经 Yardlet 发布密钥签名的版本。各版本变动详见<a href="/changelog.html">更新日志</a>。</dd></div>
+                <div><dt>原生应用</dt><dd>使用 Swift 和 SwiftUI 编写，内置浏览器面板基于 Chromium。Windows 与 Linux 版本暂未推出。</dd></div>
+              </dl>
+            </div>
+          </div></section>
+        </article>
+
+        <footer class="foot">
+          <nav class="foot-links" aria-label="页脚">
+            <a href="/privacy.html">隐私政策</a>
+            <a href="/terms.html">使用条款</a>
+            <a href="https://github.com/zzunkie/yardlet">源代码</a>
+            <a href="/changelog.html">更新日志</a>
+            <a href="/zh-Hans/blog/">博客</a>
+            <a href="/support.html">支持</a>
+          </nav>
+          <p class="foot-badge"><a href="https://www.opensourcealternatives.to"><img src="/assets/badge-osa.svg" alt="已收录于 Open Source Alternatives" width="270" height="20"></a></p>
+          <p>Yardlet 是一个基于 MIT 许可证发布的个人开源项目。本网站不使用 Cookie、统计埋点或任何第三方请求。</p>
+          <p>本页提及的 Codex、Claude Code 及其他代理均归其各自所有者所有。Yardlet 与它们无隶属或背书关系。</p>
+        </footer>
+      </main>
+
+      <div class="dock" data-download-label="下载 Mac 版 Yardlet" data-next-prefix="下一个问题：" hidden>
+        <a class="composer" href="#agents">
+          <span class="draft">把 Codex、Claude Code 和 OpenCode 任务并排跑起来。</span>
+          <span class="send" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 13V3.25M8 3.25 3.75 7.5M8 3.25l4.25 4.25"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

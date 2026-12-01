@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Codex prüfte Claude Codes Patch dreimal: zwei echte Regressionen, eine Fehleinschätzung · Yardlet-Blog</title>
+<meta name="description" content="Bevor ich einen Fünf-Zeilen-Fix an swift-winrt schickte, ließ ich Codex dreimal den Patch prüfen, den Claude Code geschrieben hatte. Zwei Funde waren echte Regressionen. Der dritte war falsch – und ihm nachzugehen kostete zwei unnötige Änderungen.">
+<link rel="canonical" href="https://yardlet.app/de/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet-Blog" href="https://yardlet.app/de/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/de/blog/codex-reviewed-claude-codes-patch.html">
+<meta property="og:title" content="Codex prüfte Claude Codes Patch dreimal: zwei echte Regressionen, eine Fehleinschätzung">
+<meta property="og:description" content="Bevor ich einen Fünf-Zeilen-Fix an swift-winrt schickte, ließ ich Codex dreimal den Patch prüfen, den Claude Code geschrieben hatte. Zwei Funde waren echte Regressionen. Der dritte war falsch – und ihm nachzugehen kostete zwei unnötige Änderungen.">
+<meta property="og:image" content="https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-08">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Codex prüfte Claude Codes Patch dreimal: zwei echte Regressionen, eine Fehleinschätzung">
+<meta name="twitter:description" content="Bevor ich einen Fünf-Zeilen-Fix an swift-winrt schickte, ließ ich Codex dreimal den Patch prüfen, den Claude Code geschrieben hatte. Zwei Funde waren echte Regressionen. Der dritte war falsch – und ihm nachzugehen kostete zwei unnötige Änderungen.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "de", "headline": "Codex prüfte Claude Codes Patch dreimal: zwei echte Regressionen, eine Fehleinschätzung", "description": "Bevor ich einen Fünf-Zeilen-Fix an swift-winrt schickte, ließ ich Codex dreimal den Patch prüfen, den Claude Code geschrieben hatte. Zwei Funde waren echte Regressionen. Der dritte war falsch – und ihm nachzugehen kostete zwei unnötige Änderungen.", "datePublished": "2026-11-08", "url": "https://yardlet.app/de/blog/codex-reviewed-claude-codes-patch.html", "image": "https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png", "mainEntityOfPage": "https://yardlet.app/de/blog/codex-reviewed-claude-codes-patch.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Abschnitte">
+      <div class="side-inner">
+        <a class="brand" href="/de/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Abschnitte der Startseite">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/de/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Was Yardlet ist</a></li>
+            <li><a class="task" href="/de/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Limits pro Konto</a></li>
+            <li><a class="task" href="/de/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agents im Zusammenspiel</a></li>
+            <li><a class="task" href="/de/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Alle Agents, ein Interface</a></li>
+            <li><a class="task" href="/de/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Freigaben im Wortlaut</a></li>
+            <li><a class="task" href="/de/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Prüfen, dann mergen</a></li>
+            <li><a class="task" href="/de/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>Browser für Agents</a></li>
+            <li><a class="task" href="/de/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Konnektoren für alle Agents</a></li>
+            <li><a class="task" href="/de/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>Vom Smartphone</a></li>
+            <li><a class="task" href="/de/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Sicher ausprobieren</a></li>
+            <li><a class="task" href="/de/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Installieren</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Dokumente">
+          <p class="group">Dokumente</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Datenschutz</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Nutzungsbedingungen</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Änderungsprotokoll</a></li>
+            <li><a class="task" href="/de/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Kostenlos &amp; Open Source, MIT-Lizenz</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/de/#what">Was Yardlet ist</a></li>
+            <li><a href="/de/#accounts">Limits pro Konto</a></li>
+            <li><a href="/de/#together">Agents im Zusammenspiel</a></li>
+            <li><a href="/de/#agents">Alle Agents, ein Interface</a></li>
+            <li><a href="/de/#approvals">Freigaben im Wortlaut</a></li>
+            <li><a href="/de/#review">Prüfen, dann mergen</a></li>
+            <li><a href="/de/#browser">Browser für Agents</a></li>
+            <li><a href="/de/#connectors">Konnektoren für alle Agents</a></li>
+            <li><a href="/de/#phone">Vom Smartphone</a></li>
+            <li><a href="/de/#trust">Sicher ausprobieren</a></li>
+            <li><a href="/de/#install">Installieren</a></li>
+            <li class="sep"><a href="/privacy.html">Datenschutz</a></li>
+            <li><a href="/terms.html">Nutzungsbedingungen</a></li>
+            <li><a href="/changelog.html">Änderungsprotokoll</a></li>
+            <li><a href="/de/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Quellcode auf GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Website">
+          <details class="lang-switch">
+            <summary aria-label="Sprache: Deutsch" title="Sprache"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">DE</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/codex-reviewed-claude-codes-patch.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/codex-reviewed-claude-codes-patch.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/codex-reviewed-claude-codes-patch.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/codex-reviewed-claude-codes-patch.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/codex-reviewed-claude-codes-patch.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/codex-reviewed-claude-codes-patch.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/codex-reviewed-claude-codes-patch.html" hreflang="de" lang="de" aria-current="page">Deutsch</a></li>
+              <li><a href="/fr/blog/codex-reviewed-claude-codes-patch.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/codex-reviewed-claude-codes-patch.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/de/">Startseite</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Download</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">Engineering</span><span><time datetime="2026-11-08">8. November 2026</time></span><span>5 Min. Lesezeit</span></p>
+<h1>Codex prüfte Claude Codes Patch dreimal: zwei echte Regressionen, eine Fehleinschätzung</h1>
+<p class="dek">Bevor ich einen Fünf-Zeilen-Fix an swift-winrt schickte, ließ ich Codex dreimal den Patch prüfen, den Claude Code geschrieben hatte. Zwei Funde waren echte Regressionen. Der dritte war falsch – und ihm nachzugehen kostete zwei unnötige Änderungen.</p>
+</header>
+<div class="post-body">
+<p>Ich entwickle <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, eine kostenlose, quelloffene Mac-App, die Coding-Agents wie Claude Code und Codex in einem Fenster ausführt. Mein Setup in jener Woche, in den Worten, die ich damals benutzte: „claude code writes, codex reviews“. Ein zweites Modell fängt Dinge ab, über die das erste hinweggeht.</p>
+<p>Am 31. Oktober probierte ich eine Windows-Version von Yardlet aus, gebaut mit Swift und WinUI 3 auf Basis von <a href="https://github.com/thebrowsercompany/swift-winrt">swift-winrt</a>, der Swift-Projektion für WinRT.</p>
+<h2 id="der-bug-in-navigationview-menuitems"><a class="anchor" href="#der-bug-in-navigationview-menuitems" aria-hidden="true">#</a>Der Bug in <code>NavigationView.MenuItems</code></h2>
+<p>In der WinUI-3-App unter Windows App SDK 1.7.250909003 fand <code>IVector&lt;Object&gt;.IndexOf</code> auf <code>NavigationView.MenuItems</code> kein Element, das über die Projektion angehängt worden war. Es fand nicht einmal den Wert, den <code>GetAt</code> gerade zurückgeliefert hatte. <code>IndexOf</code> auf einer <code>UIElementCollection</code> fand sein Element hingegen schon.</p>
+<p>Die Ursache steckte im Support-Code von swift-winrt. Übergab man eine projizierte Runtime-Klasse dort, wo eine WinRT-API <code>Object</code> erwartet, erhielt der Aufgerufene einen in Swift implementierten Wrapper, der eigens für diese Konvertierung erzeugt wurde – nicht das Objekt selbst. Der Wrapper beantwortet <code>QueryInterface</code> für <code>IUnknown</code> mit sich selbst; jede Konvertierung bekam also eine eigene COM-Identität, und nativer Code, der Objekte anhand ihrer COM-Identität vergleicht, erkannte sie nicht wieder.</p>
+<p>Der Fix, den Claude Code schrieb, umfasste fünf Zeilen: <code>AnyWrapper.toABI</code> übergibt eine <code>WinRTClass</code> als den <code>IInspectable</code>-Zeiger, den <code>_getABI()</code> liefert. Es schrieb außerdem Tests im Stil des Repositories. Mit den Tests allein schlugen 2 von 111 fehl; mit dem Fix keiner mehr.</p>
+<h2 id="warum-ein-zweites-review"><a class="anchor" href="#warum-ein-zweites-review" aria-hidden="true">#</a>Warum ein zweites Review</h2>
+<p>Der Patch sollte an ein fremdes Projekt gehen. Meine Notiz an die Sitzung an jenem Abend, aus dem Koreanischen übersetzt: „Das geht nach außen, also prüfen wir es vorher noch einmal gründlich.“</p>
+<p>Reviewer war Codex (GPT-6 Astra mit extra-hohem Reasoning-Aufwand), das den Fix nicht geschrieben hatte. Aus der Claude-Code-Aufgabe heraus startete Yardlets Tool <code>run_agent</code> es als Subagent und gab die Antwort in derselben Unterhaltung zurück. Es erhielt den Basis-Commit, den Diff, den Entwurf des Pull-Request-Texts und beide Testergebnisse – Tests allein und Tests mit Fix –, aber nicht das Fazit des Autors. Jedes Mal gab Codex an, den Quellcode gelesen, die Windows-Tests aber nicht selbst erneut ausgeführt zu haben.</p>
+<h2 id="runde-1-getruntimeclassname-bei-einer-komponierbaren-unterklasse"><a class="anchor" href="#runde-1-getruntimeclassname-bei-einer-komponierbaren-unterklasse" aria-hidden="true">#</a>Runde 1: <code>GetRuntimeClassName</code> bei einer komponierbaren Unterklasse</h2>
+<p>Das erste Review kam um 14:05 UTC mit einem blockierenden Befund zurück.</p>
+<p>Bei einer Swift-Unterklasse einer komponierbaren Klasse ohne Overrides-Interface – wie <code>BaseNoOverrides</code> in der Testkomponente – läuft über den neuen Pfad ein <code class="long">WinRTClassWeakReference&lt;BaseNoOverrides&gt;</code>. Das <code>GetRuntimeClassName</code> der gemeinsamen <code>IInspectable</code>-Vtable castet es zu <code>WinRTClass</code>, der Cast schlägt fehl, und das Objekt meldet <code class="long">WinRTClassWeakReference&lt;…&gt;</code> statt seines WinRT-Klassennamens. Vor der Änderung hielt der alte Wrapper die eigentliche Unterklasse und meldete den korrekten Namen. Code, der Typen oder XAML-Metadaten über den Runtime-Klassennamen nachschlägt, bekäme den falschen.</p>
+<p>Ein Test für diesen Fall schlug in der CI vor dem Fix fehl und bestand danach. <code>GetRuntimeClassName</code> in der Vtable schaut jetzt durch die schwache Referenz hindurch.</p>
+<h2 id="runde-2-eine-zugriffsverletzung-in-resolve"><a class="anchor" href="#runde-2-eine-zugriffsverletzung-in-resolve" aria-hidden="true">#</a>Runde 2: eine Zugriffsverletzung in <code>Resolve</code></h2>
+<p>Das zweite Review um 14:57 UTC entdeckte ein weiteres blockierendes Problem.</p>
+<p><code>Resolve</code> in der Weak-Reference des Support-Codes reichte den Zeiger aus <code>toABI</code> an das statische <code class="long">AnyWrapper.queryInterface</code> weiter, das diesen Zeiger als Swift-Wrapper interpretiert. Nach der ersten Änderung kann der Zeiger jedoch das native WinRT-Objekt sein, das dieses Speicherlayout nicht besitzt.</p>
+<p>Das ließ sich reproduzieren. Mit den Änderungen an <code>toABI</code> und <code>GetRuntimeClassName</code>, aber ohne diese Korrektur, beendet sich der Testprozess direkt nach dem Start von <code class="long">testResolveProjectedClass</code> ohne Zusammenfassung mit <code>0xC0000005</code> – einer Zugriffsverletzung. <code>Resolve</code> ruft <code>QueryInterface</code> jetzt über die Vtable des Zeigers auf, den <code>toABI</code> zurückgibt, und eine neue Runtime-Klasse <code>ReferenceTarget</code> in der Testkomponente deckt den Fall ab.</p>
+<h2 id="runde-3-eine-fehleinsch-tzung-zu-getweakreference"><a class="anchor" href="#runde-3-eine-fehleinsch-tzung-zu-getweakreference" aria-hidden="true">#</a>Runde 3: eine Fehleinschätzung zu <code>GetWeakReference</code></h2>
+<p>Das dritte Review um 15:27 UTC erhob einen dritten blockierenden Einwand: <code>GetWeakReference</code> würde jetzt fehlschlagen, weil es das Objekt per <code>QueryInterface</code> auf Swifts eigenes Interface entpacke, weshalb „alle Tests bestanden“ für diesen Pfad nicht stimmen könne.</p>
+<p>Code und CI zeigten, dass die Behauptung falsch war, und sie wurde verworfen. Bei der Verfolgung des Hinweises waren allerdings zwei unnötige Änderungen entstanden. Beide wurden zurückgenommen.</p>
+<h2 id="aktueller-stand"><a class="anchor" href="#aktueller-stand" aria-hidden="true">#</a>Aktueller Stand</h2>
+<p>Der Pull Request ging noch am selben Tag um 17:33 UTC online: <a href="https://github.com/thebrowsercompany/swift-winrt/pull/272">„Pass projected runtime classes as themselves where WinRT takes an Object“</a>. Aus den fünf Zeilen wurden 16 Dateien, +179 −6, größtenteils Tests und neu generierte Test-Bindings. Auf einem Windows-Runner in GitHub Actions führt die Test-App 112 Tests aus – 1 übersprungen, kein Fehlschlag –, unter Swift 6.2 im Debug-Build und Swift 6.4.1 im Release-Build; <code>main</code> hat 110.</p>
+<p>Der Pull Request benennt auch eine Verhaltensänderung. Bei einem projizierten Objekt, das keine Swift-Unterklasse ist, erhält ein <code>Object</code>-Parameter jetzt das WinRT-Objekt selbst; beim Zurücklesen entsteht also eine andere Swift-Instanz (<code>===</code> ist false), und <code>==</code> vergleicht die COM-Identität.</p>
+<p>Yardlets eigene Kopie des Patches wurde durch die geprüfte Version ersetzt. Stand 8. November hat der Pull Request noch keine Kommentare oder Reviews, und bisher lief nur ein statischer Scan; die Build- und Test-Workflows wurden auf dem Fork noch nicht ausgeführt.</p>
+<h2 id="wie-ich-jetzt-vorgehe"><a class="anchor" href="#wie-ich-jetzt-vorgehe" aria-hidden="true">#</a>Wie ich jetzt vorgehe</h2>
+<p>Den Agent, der eine Änderung geschrieben hat, sie noch einmal prüfen zu lassen, prüft meist nur seine eigenen Annahmen noch einmal. Der zweite Agent setzte am Code und den Ergebnissen an und fand zwei echte Bugs – darunter einen Absturz –, die sowohl der schreibenden Sitzung als auch einer grünen Test-Suite entgangen waren.</p>
+<p>Ein prüfender Agent bekommt deshalb den Diff und die Testergebnisse, nicht mein Fazit. Und ein Reviewer kann mit derselben Überzeugung danebenliegen wie richtig liegen: Jeder blockierende Befund wird erst reproduziert oder in der CI geprüft, bevor er akzeptiert oder verworfen wird. Die Fehleinschätzung in Runde drei kostete dennoch Zeit und zwei Änderungen, die wieder rückgängig gemacht werden mussten.</p>
+<h2 id="wie-das-abl-uft"><a class="anchor" href="#wie-das-abl-uft" aria-hidden="true">#</a>Wie das abläuft</h2>
+<p>In Yardlet laufen beide Agents über ihre eigenen CLIs mit ihren vorhandenen Logins. Eine Claude-Code-Aufgabe kann Codex per <code>run_agent</code> als Subagent aufrufen und die Antwort in derselben Unterhaltung lesen, oder beide Aufgaben liegen im Split-View nebeneinander. In einem Git-Repository kann jede Aufgabe in ihrem eigenen Worktree starten. Die Einrichtung steht in der <a href="https://github.com/zzunkie/yardlet">README</a>, oder du installierst Yardlet per <code class="long">brew install --cask zzunkie/tap/yardlet</code>.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/de/">Yardlet</a></strong> ist eine kostenlose, quelloffene native Mac-App, die die echten CLIs von Claude Code, Codex und anderen Coding-Agents parallel ausführt – jeweils mit eigenem Login und eigenem Verlauf.</p>
+<p class="links"><a class="btn btn-small" href="/de/#install">Für Mac laden</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Auf GitHub ansehen</a></p></div>
+</div>
+<nav class="post-nav" aria-label="Beiträge"><a href="./">← Alle Beiträge</a><a href="agent-apps-memory-cpu.html">Arbeitsspeicher und CPU von acht Coding-Agent-Apps auf einem Mac →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Fußzeile">
+            <a href="/de/">Startseite</a>
+            <a href="/privacy.html">Datenschutz</a>
+            <a href="/terms.html">Nutzungsbedingungen</a>
+            <a href="/changelog.html">Änderungsprotokoll</a>
+            <a href="/de/blog/">Blog</a>
+            <a href="/support.html">Support</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet ist ein persönliches Open-Source-Projekt unter der MIT-Lizenz. Diese Website verwendet weder Cookies noch Analyse-Tools oder Drittanbieter-Anfragen.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

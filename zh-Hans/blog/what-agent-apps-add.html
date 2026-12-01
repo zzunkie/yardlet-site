@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>编程代理桌面应用究竟给 Claude Code 和 Codex 加了些什么 · Yardlet 博客</title>
+<meta name="description" content="同时运行多个代理的应用，必须知道每个代理当前是在干活、等你确认还是已经完成。九款应用分别采用全局 Hook、命令包装器、终端信号或代理原生协议来解决，有的还会往系统提示词里塞入自己的文本。本文整理截至 11 月 13 日各款应用的做法、留在 Mac 上的痕迹，以及静置内存占用。">
+<link rel="canonical" href="https://yardlet.app/zh-Hans/blog/what-agent-apps-add.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/what-agent-apps-add.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/what-agent-apps-add.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/what-agent-apps-add.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/what-agent-apps-add.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/what-agent-apps-add.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/what-agent-apps-add.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/what-agent-apps-add.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/what-agent-apps-add.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/what-agent-apps-add.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/what-agent-apps-add.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 博客" href="https://yardlet.app/zh-Hans/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/zh-Hans/blog/what-agent-apps-add.html">
+<meta property="og:title" content="编程代理桌面应用究竟给 Claude Code 和 Codex 加了些什么">
+<meta property="og:description" content="同时运行多个代理的应用，必须知道每个代理当前是在干活、等你确认还是已经完成。九款应用分别采用全局 Hook、命令包装器、终端信号或代理原生协议来解决，有的还会往系统提示词里塞入自己的文本。本文整理截至 11 月 13 日各款应用的做法、留在 Mac 上的痕迹，以及静置内存占用。">
+<meta property="og:image" content="https://yardlet.app/blog/og/what-agent-apps-add.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-13">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="编程代理桌面应用究竟给 Claude Code 和 Codex 加了些什么">
+<meta name="twitter:description" content="同时运行多个代理的应用，必须知道每个代理当前是在干活、等你确认还是已经完成。九款应用分别采用全局 Hook、命令包装器、终端信号或代理原生协议来解决，有的还会往系统提示词里塞入自己的文本。本文整理截至 11 月 13 日各款应用的做法、留在 Mac 上的痕迹，以及静置内存占用。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/what-agent-apps-add.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hans", "headline": "编程代理桌面应用究竟给 Claude Code 和 Codex 加了些什么", "description": "同时运行多个代理的应用，必须知道每个代理当前是在干活、等你确认还是已经完成。九款应用分别采用全局 Hook、命令包装器、终端信号或代理原生协议来解决，有的还会往系统提示词里塞入自己的文本。本文整理截至 11 月 13 日各款应用的做法、留在 Mac 上的痕迹，以及静置内存占用。", "datePublished": "2026-11-13", "url": "https://yardlet.app/zh-Hans/blog/what-agent-apps-add.html", "image": "https://yardlet.app/blog/og/what-agent-apps-add.png", "mainEntityOfPage": "https://yardlet.app/zh-Hans/blog/what-agent-apps-add.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至正文</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章节导航">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hans/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首页章节">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hans/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 是什么</a></li>
+            <li><a class="task" href="/zh-Hans/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>各账号限额一览</a></li>
+            <li><a class="task" href="/zh-Hans/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>代理协同工作</a></li>
+            <li><a class="task" href="/zh-Hans/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>不同代理，统一操作</a></li>
+            <li><a class="task" href="/zh-Hans/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原话传递审批</a></li>
+            <li><a class="task" href="/zh-Hans/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>审查并合并</a></li>
+            <li><a class="task" href="/zh-Hans/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理专用浏览器</a></li>
+            <li><a class="task" href="/zh-Hans/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>全代理共享连接器</a></li>
+            <li><a class="task" href="/zh-Hans/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>手机远程操控</a></li>
+            <li><a class="task" href="/zh-Hans/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>放心试用</a></li>
+            <li><a class="task" href="/zh-Hans/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安装</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文档">
+          <p class="group">文档</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隐私政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用条款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日志</a></li>
+            <li><a class="task" href="/zh-Hans/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>博客</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免费开源，MIT 许可证</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">博客</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hans/#what">Yardlet 是什么</a></li>
+            <li><a href="/zh-Hans/#accounts">各账号限额一览</a></li>
+            <li><a href="/zh-Hans/#together">代理协同工作</a></li>
+            <li><a href="/zh-Hans/#agents">不同代理，统一操作</a></li>
+            <li><a href="/zh-Hans/#approvals">原话传递审批</a></li>
+            <li><a href="/zh-Hans/#review">审查并合并</a></li>
+            <li><a href="/zh-Hans/#browser">代理专用浏览器</a></li>
+            <li><a href="/zh-Hans/#connectors">全代理共享连接器</a></li>
+            <li><a href="/zh-Hans/#phone">手机远程操控</a></li>
+            <li><a href="/zh-Hans/#trust">放心试用</a></li>
+            <li><a href="/zh-Hans/#install">安装</a></li>
+            <li class="sep"><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/terms.html">使用条款</a></li>
+            <li><a href="/changelog.html">更新日志</a></li>
+            <li><a href="/zh-Hans/blog/">博客</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 源码</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">博客</span></p>
+        <nav class="bar-links" aria-label="站点导航">
+          <details class="lang-switch">
+            <summary aria-label="语言: 简体中文" title="语言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">简体</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/what-agent-apps-add.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/what-agent-apps-add.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/what-agent-apps-add.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/what-agent-apps-add.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/what-agent-apps-add.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/what-agent-apps-add.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/what-agent-apps-add.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/what-agent-apps-add.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/what-agent-apps-add.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hans/">首页</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下载</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">原理解析</span><span><time datetime="2026-11-13">2026年11月13日</time></span><span>阅读约 11 分钟</span></p>
+<h1>编程代理桌面应用究竟给 Claude Code 和 Codex 加了些什么</h1>
+<p class="dek">同时运行多个代理的应用，必须知道每个代理当前是在干活、等你确认还是已经完成。九款应用分别采用全局 Hook、命令包装器、终端信号或代理原生协议来解决，有的还会往系统提示词里塞入自己的文本。本文整理截至 11 月 13 日各款应用的做法、留在 Mac 上的痕迹，以及静置内存占用。</p>
+</header>
+<div class="post-body">
+<p>我开发了 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>，一款免费开源的 Mac 应用，可以在同一个窗口中并行运行 Claude Code、Codex 等编程代理。也就是说，本文评测的应用里有一款是我自己写的，阅读时请把这一点纳入考量。文中的每一项事实陈述，我都附上了对应应用在固定 commit 下的源码链接或官方文档链接（截至 2026 年 11 月 13 日）；查不到的地方也会直接写明。</p>
+<p>只要一个应用同时跑着多个代理，就必须搞清楚每个代理此刻的状态：正在执行、等待你的输入，还是已经做完。Claude Code 和 Codex 原本都是为直接使用而设计的，于是各家桌面应用各自挑了不同的探测手段。而这个选择，直接决定了应用往代理里塞了什么，以及当你不再使用这款应用之后，Mac 上还会留下些什么。</p>
+<p>除 Yardlet 之外，本文收录的每一款应用，要么是商业产品，要么隶属于 GitHub 星标超过 10,000 的开源项目。</p>
+<h2 id="应用如何获知代理的当前状态"><a class="anchor" href="#应用如何获知代理的当前状态" aria-hidden="true">#</a>应用如何获知代理的当前状态</h2>
+<p><strong>写入代理自身配置的全局 Hook。</strong> Claude Code 和 Codex 都支持在会话关键节点触发注册好的命令：比如轮次结束、代理请求权限或发出通知时。两者都把这作为官方扩展点写入了文档。Claude Code 会从全局 <code>~/.claude/settings.json</code>、项目内的 <code>.claude/settings.json</code> 以及其他几处读取 Hook（<a href="https://code.claude.com/docs/en/hooks">文档</a>）；Codex 则从 <code>~/.codex/hooks.json</code> 或 <code>~/.codex/config.toml</code> 的 <code>[hooks]</code> 段读取，并会在运行前请你审查并信任该 Hook（<a href="https://learn.chatgpt.com/docs/hooks">文档</a>）。注册在这里的 Hook 能精确告知应用轮次何时结束、权限提示何时弹出——即便代理以原生终端界面运行也不受影响，且适用于任何支持 Hook 的代理。代价在于它落盘的位置：写进全局配置的 Hook 会在该代理的每一次会话里执行，包括你关掉桌面应用、自己在 Terminal 里新开的会话；而且把应用拖进废纸篓后，除非有人专门清理，否则它依然会留在那里。Orca 和 Paradev（10 月之前叫 Superset）采用的就是这种方式，两者都在 Hook 里加了判断，确保在自家终端之外立即退出。</p>
+<p><strong>仅限单进程的 Hook。</strong> 终端类应用可以在自己打开的 shell 里，用 shell 函数或排在 <code>PATH</code> 最前面的脚本，把自己的 <code>claude</code> 和 <code>codex</code> 垫在真正的命令前面。包装脚本再把 Hook 只传给这一个进程：Claude Code 通过 <code>--settings &lt;file&gt;</code> 接收附加配置（<a href="https://code.claude.com/docs/en/cli-reference">CLI 参考</a>），Codex 通过 <code>-c</code> 传入配置覆盖。cmux 采用的就是这种方案，不会碰你的配置文件。它的代价在于，你敲下去的命令并不是最终原样执行的命令。今年 5 月，cmux 有个版本给每次 <code>claude</code> 启动都加上了 <code class="long">--allow-dangerously-skip-permissions</code>，好让界面上的按钮能随时切到跳过审批模式。这个参数本身并不会开启跳过审批（Yardlet 也会传它，见下文），但在终端 UI 里它把普通的 <code>claude</code> 启动带进了 Claude Code 的危险模式分支，正如<a href="https://github.com/manaflow-ai/cmux/pull/3564">修复 PR</a> 所描述的那样。发布约一小时后就有用户<a href="https://github.com/manaflow-ai/cmux/issues/3547">提了 issue</a>，维护者当天就把它移除了。</p>
+<p><strong>来自终端的状态信号。</strong> Claude Code 2.1.295 <a href="https://github.com/anthropics/claude-code/blob/6e1e44f6433bfa17d198e932bff53373aa229eea/CHANGELOG.md#L1547-L1550">新增了</a> Program Status Protocol，通过一条转义序列（OSC 7501）告诉终端自己正在运行、等待输入还是已经结束；Codex 自 10 月合并的一项改动起也<a href="https://github.com/openai/codex/pull/52725">开始发送这一信号</a>。读取该信号的终端应用不需要在任何地方安装任何东西。Herdr 应用完全只靠它，cmux 和 Orca 则在 Hook 之外也一并监听它（<a href="https://github.com/manaflow-ai/cmux/blob/12023d89feb5425c766ba05e8d8e4cfc176e3991/Sources/Workspace+ProgramStatus.swift#L8-L25">cmux</a>、<a href="https://github.com/stablyai/orca/blob/b0570d90fc9af8c9e7e3566c0fb841d0884e2462/src/main/agent-hooks/README.md#L1-L14">Orca</a>）。它的局限是只支持较新版本的代理，且携带的信息比 Hook 少：Claude Code 会发状态加一行简短说明（例如待审批的内容），Codex 目前只发状态本身（<a href="https://github.com/stablyai/orca/blob/b0570d90fc9af8c9e7e3566c0fb841d0884e2462/src/main/agent-hooks/README.md#L40-L50">Orca 的说明</a>）。</p>
+<p><strong>代理自身的协议。</strong> Claude Code 支持以读写 JSON 事件的进程模式运行（<code class="long">-p --input-format stream-json --output-format stream-json</code>），Claude Agent SDK 也是这么驱动它的。Codex 提供讲 JSON-RPC 的 <a href="https://learn.chatgpt.com/docs/app-server">App Server</a>，也是其 VS Code 扩展所用的接口。其他许多代理则支持 <a href="https://agentclientprotocol.com">Agent Client Protocol</a>（ACP）。用协议驱动代理的应用直接以结构化数据拿到轮次、工具调用和审批请求，既不需要 Hook 也不需要包装器。T3 Code、Paseo、Vibe Kanban 和 Yardlet 都走这条路，Orca 和 Paradev 的对话视图同样如此。代价落在应用这边：应用得自己绘制对话界面而不是直接套用代理的终端 UI，只能支持具备此类协议的代理，而且协议还没暴露出来的能力就只能等上游补上。</p>
+<h2 id="除了状态探测-还顺带加了什么"><a class="anchor" href="#除了状态探测-还顺带加了什么" aria-hidden="true">#</a>除了状态探测，还顺带加了什么</h2>
+<p>知道代理在干什么只是第一步。部分应用还会往系统提示词里拼接自己的文本，好让代理知道自己正跑在这款应用里——比如怎么关联 Pull Request、怎么把任务转交给另一个代理。这确实管用，但也意味着你对话的代理已经不完全是官方应用里的那个代理了。还有的应用会往代理的全局 skills 目录里装技能文件，或者在代理配置里把自己的工作目录标成受信任路径。</p>
+<h2 id="11-13"><a class="anchor" href="#11-13" aria-hidden="true">#</a>截至 11 月 13 日的九款应用</h2>
+<p>下表聚焦 Claude Code 和 Codex，不过其中大多数应用也支持其他代理。</p>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>应用</th><th>如何获知代理状态</th><th>会写入代理自身配置吗</th><th>会往系统提示词加自家文本吗</th><th class="num">静置内存<sup class="fn"><a href="#note-1">1</a></sup></th></tr></thead><tbody><tr><td data-label="应用"><span>cmux 0.65.2.2</span></td><td data-label="如何获知代理状态"><span>包装器按进程传入 Hook<sup class="fn"><a href="#note-2">2</a></sup>，以及 OSC 7501</span></td><td data-label="会写入代理自身配置吗"><span>默认不写入<sup class="fn"><a href="#note-3">3</a></sup></span></td><td data-label="会往系统提示词加自家文本吗"><span>否<sup class="fn"><a href="#note-4">4</a></sup></span></td><td class="num" data-label="静置内存"><span>193 MiB</span></td></tr><tr><td data-label="应用"><span>Conductor</span></td><td data-label="如何获知代理状态"><span>未公开文档</span></td><td data-label="会写入代理自身配置吗"><span>未公开文档<sup class="fn"><a href="#note-5">5</a></sup></span></td><td data-label="会往系统提示词加自家文本吗"><span>是<sup class="fn"><a href="#note-6">6</a></sup></span></td><td class="num" data-label="静置内存"><span>153 MiB</span></td></tr><tr><td data-label="应用"><span>Herdr app 0.1.15</span></td><td data-label="如何获知代理状态"><span>OSC 7501</span></td><td data-label="会写入代理自身配置吗"><span>不写入<sup class="fn"><a href="#note-7">7</a></sup></span></td><td data-label="会往系统提示词加自家文本吗"><span>否</span></td><td class="num" data-label="静置内存"><span>77 MiB</span></td></tr><tr><td data-label="应用"><span>Orca 1.4.257</span></td><td data-label="如何获知代理状态"><span>全局配置中的 Hook，以及 OSC 7501</span></td><td data-label="会写入代理自身配置吗"><span>写入 Hook、状态栏和信任条目<sup class="fn"><a href="#note-8">8</a></sup></span></td><td data-label="会往系统提示词加自家文本吗"><span>否<sup class="fn"><a href="#note-9">9</a></sup></span></td><td class="num" data-label="静置内存"><span>675 MiB</span></td></tr><tr><td data-label="应用"><span>Paradev 2.0.8（原 Superset）</span></td><td data-label="如何获知代理状态"><span>全局配置中的 Hook</span></td><td data-label="会写入代理自身配置吗"><span>写入 Hook 和技能<sup class="fn"><a href="#note-10">10</a></sup></span></td><td data-label="会往系统提示词加自家文本吗"><span>否<sup class="fn"><a href="#note-11">11</a></sup></span></td><td class="num" data-label="静置内存"><span>259 MiB</span></td></tr><tr><td data-label="应用"><span>Paseo 0.15.4</span></td><td data-label="如何获知代理状态"><span>Agent SDK 与 App Server 事件</span></td><td data-label="会写入代理自身配置吗"><span>若保留引导默认项则写入技能<sup class="fn"><a href="#note-12">12</a></sup></span></td><td data-label="会往系统提示词加自家文本吗"><span>否<sup class="fn"><a href="#note-13">13</a></sup></span></td><td class="num" data-label="静置内存"><span>537 MiB</span></td></tr><tr><td data-label="应用"><span>T3 Code 0.1.9</span></td><td data-label="如何获知代理状态"><span>Agent SDK 与 App Server 事件</span></td><td data-label="会写入代理自身配置吗"><span>不写入<sup class="fn"><a href="#note-14">14</a></sup></span></td><td data-label="会往系统提示词加自家文本吗"><span>是，每次会话都加<sup class="fn"><a href="#note-15">15</a></sup></span></td><td class="num" data-label="静置内存"><span>532 MiB</span></td></tr><tr><td data-label="应用"><span>Vibe Kanban 0.1.44</span></td><td data-label="如何获知代理状态"><span>stream-json 与 App Server 事件</span></td><td data-label="会写入代理自身配置吗"><span>默认不写入<sup class="fn"><a href="#note-16">16</a></sup></span></td><td data-label="会往系统提示词加自家文本吗"><span>否<sup class="fn"><a href="#note-17">17</a></sup></span></td><td class="num" data-label="静置内存"><span>未测试</span></td></tr><tr><td data-label="应用"><span>Yardlet 0.11.11</span></td><td data-label="如何获知代理状态"><span>stream-json 与 App Server 事件</span></td><td data-label="会写入代理自身配置吗"><span>不写入</span></td><td data-label="会往系统提示词加自家文本吗"><span>附带其 MCP 服务说明<sup class="fn"><a href="#note-18">18</a></sup></span></td><td class="num" data-label="静置内存"><span>53 MiB</span></td></tr></tbody></table></div>
+<ol class="notes">
+<li id="note-1" value="1">首次启动静置内存，取自<a href="/zh-Hans/blog/agent-apps-memory-cpu.html">我 11 月 9 日和 10 日的实测</a>，在同一台 MacBook Pro（M1 Pro，16 GB）上使用当时最新版本测得：cmux 0.65.2、Herdr 0.1.14、Orca 1.4.254、Superset 2.0.6、Paseo 0.15.3、T3 Code 0.1.7 与 Yardlet 0.11.10。Conductor 与 Superset 停在登录界面。详见下文。</li>
+<li id="note-2" value="2">在 cmux 的终端里，<code>claude</code> 是一个 shell 函数，<code>codex</code> 是排在 <code>PATH</code> 最前面的 shim（<a href="https://github.com/manaflow-ai/cmux/blob/12023d89feb5425c766ba05e8d8e4cfc176e3991/Resources/shell-integration/cmux-zsh-integration.zsh#L558-L596">函数</a>、<a href="https://github.com/manaflow-ai/cmux/blob/12023d89feb5425c766ba05e8d8e4cfc176e3991/Packages/macOS/CmuxTerminal/Sources/CmuxTerminal/Spawn/TerminalSurfaceAgentCommandShimDefinition.swift#L20-L29">shim</a>）。Claude 包装器会在 <code class="long">~/.cmuxterm/claude-settings/</code> 下生成配置文件并通过 <code>--settings</code> 传入（<a href="https://github.com/manaflow-ai/cmux/blob/12023d89feb5425c766ba05e8d8e4cfc176e3991/Resources/bin/cmux-claude-wrapper#L1218-L1234">目录</a>、<a href="https://github.com/manaflow-ai/cmux/blob/12023d89feb5425c766ba05e8d8e4cfc176e3991/Resources/bin/cmux-claude-wrapper#L2434-L2448">启动</a>）；Codex 包装器通过 <code>-c</code> 传入每个 Hook，并附带 <code class="long">--dangerously-bypass-hook-trust</code>，它跳过的是 Codex 对这些 Hook 的信任确认，而非命令审批（<a href="https://github.com/manaflow-ai/cmux/blob/12023d89feb5425c766ba05e8d8e4cfc176e3991/CLI/CMUXCLI+CodexFireAndForgetHooks.swift#L169-L220">源码</a>）。在 cmux 外部，这些包装器会直接透传原命令。</li>
+<li id="note-3" value="3">只有当你手动执行 <code>cmux hooks codex install</code> 时，才会写入 <code>~/.codex/hooks.json</code> 并在 <code>config.toml</code> 里开启 Hook（<a href="https://github.com/manaflow-ai/cmux/blob/12023d89feb5425c766ba05e8d8e4cfc176e3991/CLI/CMUXCLI+AgentHookCatalog.swift#L7-L27">源码</a>）。除非设置了 <code class="long">CMUX_COMPUTER_USE_MCP_DISABLED=1</code>，否则 Claude 和 Codex 启动时还会带上 cmux 的 Computer Use MCP 服务（<a href="https://github.com/manaflow-ai/cmux/blob/12023d89feb5425c766ba05e8d8e4cfc176e3991/Resources/bin/cmux-claude-wrapper#L2394-L2411">Claude</a>、<a href="https://github.com/manaflow-ai/cmux/blob/12023d89feb5425c766ba05e8d8e4cfc176e3991/Resources/bin/cmux-codex-wrapper#L360-L382">Codex</a>）。在“设置 › Automation”里可以关掉 Claude 和 Codex 集成。</li>
+<li id="note-4" value="4">只有 <code>cmux claude-teams</code> 命令会追加一段简短说明（<a href="https://github.com/manaflow-ai/cmux/blob/12023d89feb5425c766ba05e8d8e4cfc176e3991/CLI/CMUXCLI+ExecutableResolution.swift#L287-L318">源码</a>）。</li>
+<li id="note-5" value="5">Conductor 闭源。其文档未说明是否会写入 <code>~/.claude</code> 或 <code>~/.codex</code>，它自身的配置位于 <code>~/.conductor/</code>（<a href="https://www.conductor.build/docs/reference/settings/reference">配置参考</a>）。它内置了自己打包的 Claude Code 和 Codex，也支持改用你本机安装的版本（<a href="https://www.conductor.build/docs/reference/harnesses">harnesses</a>）。</li>
+<li id="note-6" value="6">“Conductor 会注入系统提示词，向代理说明自己正运行在 Conductor 内部”（<a href="https://www.conductor.build/docs/faq">FAQ</a>）。仓库还可以通过 <code>prompts.general</code> 追加自定义提示词。</li>
+<li id="note-7" value="7">其核心“不从屏幕文本猜测状态，也不识别代理品牌；不上报状态的程序就没有状态”（<a href="https://github.com/herdrdev/herdr-core/blob/de97ea5ba5d6877a5e082316b4a1a5b4918e861f/README.md#L136-L142">herdr-core</a>），因此需要 Claude Code 2.1.295 及以上版本。它会在每个终端里设置几个自有环境变量（<a href="https://github.com/herdrdev/herdr-core/blob/de97ea5ba5d6877a5e082316b4a1a5b4918e861f/crates/herdr-core/src/api/run.rs#L211-L249">源码</a>）。独立的 Herdr TUI 提供了一项可选集成，会添加一个 <code>SessionStart</code> Hook，并附带卸载命令（<a href="https://herdr.dev/docs/integrations/">文档</a>）。</li>
+<li id="note-8" value="8">往 <code>~/.claude/settings.json</code> 和 <code>~/.codex/hooks.json</code> 写入 Hook（<a href="https://github.com/stablyai/orca/blob/b0570d90fc9af8c9e7e3566c0fb841d0884e2462/src/main/claude/hook-service.ts#L186-L228">Claude</a>、<a href="https://github.com/stablyai/orca/blob/b0570d90fc9af8c9e7e3566c0fb841d0884e2462/src/main/codex/hooks/reconciliation/codex-real-home-hook-install.ts#L129-L190">Codex</a>）；若用户未配置，则向 Claude 写入 <code>statusLine</code>（<a href="https://github.com/stablyai/orca/blob/b0570d90fc9af8c9e7e3566c0fb841d0884e2462/src/main/claude/statusline-install.ts#L15-L39">源码</a>）；在 <code>~/.codex/config.toml</code> 里为自家 Hook 写入信任条目以免 Codex 询问审查（<a href="https://github.com/stablyai/orca/blob/b0570d90fc9af8c9e7e3566c0fb841d0884e2462/src/main/codex/hooks/installation/codex-hook-local-install.ts#L120-L134">源码</a>）；并在 <code>~/.claude.json</code> 与 Codex 配置中为其工作区写入目录信任（<a href="https://github.com/stablyai/orca/blob/b0570d90fc9af8c9e7e3566c0fb841d0884e2462/src/main/claude/claude-folder-trust-file.ts#L86-L98">Claude</a>、<a href="https://github.com/stablyai/orca/blob/b0570d90fc9af8c9e7e3566c0fb841d0884e2462/src/main/codex/trust/toml/config-toml-project-trust.ts#L17-L30">Codex</a>）。这些 Hook 在 Orca 外部也会被触发，但会立刻退出（<a href="https://github.com/stablyai/orca/blob/b0570d90fc9af8c9e7e3566c0fb841d0884e2462/src/main/claude/hook-script.ts#L97-L105">脚本</a>）。关闭“Settings › Agents › Agent status hooks”即可将其移除（<a href="https://orca.dev/docs/agents/hooks-memory">文档</a>）。</li>
+<li id="note-9" value="9">其对话视图保留 Claude Code 原本的系统提示词，也不向 Codex 发送 developer instructions（<a href="https://github.com/stablyai/orca/blob/b0570d90fc9af8c9e7e3566c0fb841d0884e2462/src/main/claude/structured/launch/claude-structured-launch-resolution.ts#L79-L87">Claude</a>、<a href="https://github.com/stablyai/orca/blob/b0570d90fc9af8c9e7e3566c0fb841d0884e2462/src/main/codex/structured/turns/codex-structured-turn-start.ts#L121-L130">Codex</a>）。</li>
+<li id="note-10" value="10">每次启动都会向 <code>~/.claude/settings.json</code>、<code>~/.codex/hooks.json</code> 以及它支持的其他代理配置文件写入 Hook（<a href="https://github.com/ParadevAI/Paradev/blob/1282cb770925461f0d1b9ae86dc2a50690f6a6f8/apps/desktop/src/main/index.ts#L665-L680">初始化</a>、<a href="https://github.com/ParadevAI/Paradev/blob/1282cb770925461f0d1b9ae86dc2a50690f6a6f8/packages/agent-setup/src/agent-wrappers-claude-codex-opencode.ts#L85-L100">Hook</a>），并将技能写入 <code class="long">~/.claude/skills/superset/</code> 与 <code>~/.agents/</code>（<a href="https://github.com/ParadevAI/Paradev/blob/1282cb770925461f0d1b9ae86dc2a50690f6a6f8/packages/agent-setup/src/managed-skills.ts#L9-L35">源码</a>）。每个 Hook 都会检查 <code>SUPERSET_HOME_DIR</code> 环境变量（仅在自家终端内设置），未设置则直接跳过（<a href="https://github.com/ParadevAI/Paradev/blob/1282cb770925461f0d1b9ae86dc2a50690f6a6f8/packages/agent-setup/src/agent-wrappers-common.ts#L37-L43">保护逻辑</a>）；“Settings › Agents”里按代理提供的“Paradev hooks”开关可移除它们（<a href="https://github.com/ParadevAI/Paradev/blob/1282cb770925461f0d1b9ae86dc2a50690f6a6f8/apps/desktop/src/lib/trpc/routers/settings/index.ts#L1296-L1325">开关</a>）。Claude 的 Hook 原本就有这道保护，但开关以及其他代理缺少的保护是在 8 月补上的，起因是<a href="https://github.com/ParadevAI/Paradev/blob/1282cb770925461f0d1b9ae86dc2a50690f6a6f8/apps/desktop/plans/done/20260729-1500-agent-hooks-guard-and-per-agent-setting.md#L5-L16">有用户在普通终端里看到这些 Hook 被触发</a>。技能在 Plugins 视图中有独立开关。它的 <code>claude</code> 和 <code>codex</code> 包装器位于 <code>~/.paradev/bin</code>，仅在自家 shell 里排在 <code>PATH</code> 最前（<a href="https://github.com/ParadevAI/Paradev/blob/1282cb770925461f0d1b9ae86dc2a50690f6a6f8/packages/agent-setup/src/shell-wrappers.ts#L135-L322">源码</a>）。</li>
+<li id="note-11" value="11">未发现追加系统提示词的代码。在 Paradev 的终端里，有一条 Claude Hook 会拦截会话中的首次 Artifact 发布，并建议改用 Paradev Page（<a href="https://github.com/ParadevAI/Paradev/blob/1282cb770925461f0d1b9ae86dc2a50690f6a6f8/packages/agent-setup/templates/artifact-guard.template.sh#L6-L38">源码</a>）。</li>
+<li id="note-12" value="12">首次引导界面默认全部勾选，点“Continue”会把 Paseo 的技能复制到 <code>~/.claude/skills</code> 和 <code>~/.agents/skills</code>（<a href="https://github.com/getpaseo/paseo/blob/065c487a908171d83ce6ff48c623aea2107b9cad/packages/app/src/onboarding/internal/orchestration-setup.ts#L33-L43">引导</a>、<a href="https://github.com/getpaseo/paseo/blob/065c487a908171d83ce6ff48c623aea2107b9cad/packages/server/src/server/orchestration-skills/internal/paths.ts#L17-L24">路径</a>）。终端代理 Hook 默认关闭，在 Paseo 外部不起作用，关闭开关时会被移除（<a href="https://github.com/getpaseo/paseo/blob/065c487a908171d83ce6ff48c623aea2107b9cad/packages/server/src/server/config.ts#L681">默认值</a>、<a href="https://github.com/getpaseo/paseo/blob/065c487a908171d83ce6ff48c623aea2107b9cad/packages/server/src/terminal/agent-hooks/agent-hook-installer.ts#L136-L142">保护逻辑</a>、<a href="https://github.com/getpaseo/paseo/blob/065c487a908171d83ce6ff48c623aea2107b9cad/packages/server/src/terminal/agent-hooks/terminal-agent-hook-setting.ts#L15-L41">移除</a>）。</li>
+<li id="note-13" value="13">其自定义提示词默认为空（<a href="https://github.com/getpaseo/paseo/blob/065c487a908171d83ce6ff48c623aea2107b9cad/packages/server/src/server/config.ts#L522-L524">源码</a>）；开启语音模式时会附加一段说明。保留引导默认选项时，还会给每个会话挂载 Paseo 自己的 MCP 服务（<a href="https://github.com/getpaseo/paseo/blob/065c487a908171d83ce6ff48c623aea2107b9cad/packages/server/src/server/agent/runtime-mcp-config.ts#L29-L58">源码</a>）。</li>
+<li id="note-14" value="14">全部按会话传入：Claude 走 SDK 选项，Codex 走线程配置（<a href="https://github.com/pingdotgg/t3code/blob/4fd40e1a16e3800418b8f6a32932b68179098c8d/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts#L2043-L2111">Claude</a>、<a href="https://github.com/pingdotgg/t3code/blob/4fd40e1a16e3800418b8f6a32932b68179098c8d/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts#L1416-L1474">Codex</a>）。</li>
+<li id="note-15" value="15">Claude 会话会收到运行时说明与 Pull Request 规则，常规使用下挂载了 T3 的 MCP 服务时还会带上委派规则（<a href="https://github.com/pingdotgg/t3code/blob/4fd40e1a16e3800418b8f6a32932b68179098c8d/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts#L2092-L2106">源码</a>、<a href="https://github.com/pingdotgg/t3code/blob/4fd40e1a16e3800418b8f6a32932b68179098c8d/packages/provider-core/src/server/runtimeInstructions.ts#L2-L4">文本</a>）。Codex 每轮会以附加上下文收到同样内容，ACP 代理的提示词则会被包在 <code>&lt;t3_code_instructions&gt;</code> 标签里（<a href="https://github.com/pingdotgg/t3code/blob/4fd40e1a16e3800418b8f6a32932b68179098c8d/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts#L813-L826">Codex</a>、<a href="https://github.com/pingdotgg/t3code/blob/4fd40e1a16e3800418b8f6a32932b68179098c8d/packages/provider-core/src/server/orchestrationInstructions.ts#L76-L105">ACP</a>）。我没有找到能关闭它的设置项。</li>
+<li id="note-16" value="16">它的 Hook 是进程内回调（<a href="https://github.com/BloopAI/vibe-kanban/blob/5f06193ef687556461589a0df89e76b111437768/crates/executors/src/executors/claude.rs#L209-L259">源码</a>）。不过在它的 MCP 设置页点击保存时，会改写 <code>~/.claude.json</code> 或 <code>~/.codex/config.toml</code>（<a href="https://github.com/BloopAI/vibe-kanban/blob/5f06193ef687556461589a0df89e76b111437768/crates/server/src/routes/config.rs#L327-L398">源码</a>）。另外它通过 <code>npx</code> 运行锁死版本的 CLI，而不是你本机安装好的 CLI（<a href="https://github.com/BloopAI/vibe-kanban/blob/5f06193ef687556461589a0df89e76b111437768/crates/executors/src/executors/claude.rs#L149-L197">Claude</a>、<a href="https://github.com/BloopAI/vibe-kanban/blob/5f06193ef687556461589a0df89e76b111437768/crates/executors/src/executors/codex.rs#L446-L459">Codex</a>）。背后的公司已于<a href="https://www.vibekanban.com/blog/shutdown">今年 4 月停运</a>，目前由社区维护。</li>
+<li id="note-17" value="17">默认开启的一项设置会在轮次留下未提交改动时提醒代理去 commit，另一项则在你新建 Pull Request 时要求它撰写 PR 描述（<a href="https://github.com/BloopAI/vibe-kanban/blob/5f06193ef687556461589a0df89e76b111437768/crates/services/src/services/config/mod.rs#L9-L23">文本</a>、<a href="https://github.com/BloopAI/vibe-kanban/blob/5f06193ef687556461589a0df89e76b111437768/crates/services/src/services/config/versions/v8.rs#L56-L63">默认值</a>）。</li>
+<li id="note-18" value="18">约 900 个字符的服务说明（Claude Code 和 Codex 会展示给模型）以及工具描述，加上你在 Yardlet 自定义指令里自己写的内容（默认为空）。见下一节。</li>
+</ol>
+<p>应用挂载的 MCP 服务本身也会向代理注入文本——包括工具描述以及有时附带的服务说明：cmux 的 Computer Use 服务、T3 Code 的服务、Paseo（保留引导默认设置时）的服务，以及 Yardlet 自己的服务，都会这样做。</p>
+<p>文中的源码链接均指向表格所列发布版；T3 Code、Paseo 和 Vibe Kanban 指向 11 月 12 日时的 <code>main</code> 分支，但我已核对所引用的默认值、启动参数和提示词文本与表中发布版一致。</p>
+<p>整理下来有几点很明显。凡是往全局配置写 Hook 的应用，也都各自补上了撤销办法：Paradev 在收到用户反馈后加上了开关以及之前缺失的环境变量保护；Orca 关闭开关就会清理 Hook；Paseo 的终端 Hook 则干脆默认不开启。而 cmux 证明了，哪怕要用 Hook，其实也完全不必写进用户的全局配置文件。</p>
+<h2 id="yardlet"><a class="anchor" href="#yardlet" aria-hidden="true">#</a>Yardlet 自身也是同样的标准</h2>
+<p>Yardlet 以 <code class="long">--print --input-format stream-json --output-format stream-json</code> 启动 Claude Code，以 <code>app-server --stdio</code> 启动 Codex；OpenCode、Antigravity、Kimi Code、Grok Build 和 Hermes 走 ACP（<a href="https://github.com/zzunkie/yardlet/blob/e4c1fbee798bba778bbdcf86fa27fc106993348b/Sources/NativeHarnessClient/Adapters/Claude/ClaudeProcessTransport.swift#L165-L177">Claude</a>、<a href="https://github.com/zzunkie/yardlet/blob/e4c1fbee798bba778bbdcf86fa27fc106993348b/Sources/NativeHarnessClient/Adapters/Codex/CodexProcessTransport.swift#L86">Codex</a>）。它不注册任何 Hook，也不往 <code>~/.claude</code>、<code>~/.claude.json</code> 或 <code>~/.codex</code> 写任何东西。内置终端面板启动的是你的登录 shell，只设置四个环境变量（<code>TERM</code>、<code>COLORTERM</code>，以及将 <code>PAGER</code> 和 <code>GIT_PAGER</code> 设为 <code>cat</code>），不会在代理命令前面垫任何包装层（<a href="https://github.com/zzunkie/yardlet/blob/e4c1fbee798bba778bbdcf86fa27fc106993348b/Sources/NativeHarnessClient/Runtime/ShellLaunchEnvironment.swift#L20-L28">源码</a>）。</p>
+<p>以下是 Yardlet 确实会附加的内容：</p>
+<ul>
+<li><strong>内置 MCP 服务。</strong> Yardlet 启动的每个 Codex、Claude Code 和 ACP 会话，都会通过该会话各自的单次选项带上 <code>yardlet-mcp</code>，我在<a href="/zh-Hans/blog/mcp-server-without-settings.html">之前的文章</a>里详细介绍过。代理因此会看到约 900 字符的服务说明（讲解如何使用浏览器与任务工具，<a href="https://github.com/zzunkie/yardlet/blob/e4c1fbee798bba778bbdcf86fa27fc106993348b/Sources/YardletAgentTools/AgentToolCatalog.swift#L84-L100">原文</a>）、最多 46 个自带工具的描述（其中 21 个属于浏览器，<a href="https://github.com/zzunkie/yardlet/blob/e4c1fbee798bba778bbdcf86fa27fc106993348b/Sources/NativeHarnessClient/AgentTools/AgentToolBroker.swift#L319-L334">列表</a>），以及你登录过的连接器所提供的工具。</li>
+<li><strong>关闭工具。</strong> 在“设置 › 通用 › 代理浏览器工具”里关闭后，之后启动的会话不再带有这 20 个浏览器工具（若保存了密码则是 21 个，<a href="https://github.com/zzunkie/yardlet/blob/e4c1fbee798bba778bbdcf86fa27fc106993348b/Sources/NativeHarnessClient/Domain/YardletSettings.swift#L316-L319">设置</a>）；关闭“与代理共享终端”还能再去掉 1 个；连接器则可以按任务单独关闭。其余 24 个工具和那段服务说明目前仍会保留：暂时还没有一个总开关能彻底不挂 <code>yardlet-mcp</code> 启动会话（<a href="https://github.com/zzunkie/yardlet/blob/e4c1fbee798bba778bbdcf86fa27fc106993348b/Sources/NativeHarnessClient/AgentTools/AgentToolBroker.swift#L151-L152">源码</a>）。</li>
+<li><strong>Claude Code 的启动参数。</strong> Yardlet 通过 <code>--allowedTools</code> 预先放行自家的任务、会话和设置类工具，避免 Claude Code 每次调用前都弹窗确认（<a href="https://github.com/zzunkie/yardlet/blob/e4c1fbee798bba778bbdcf86fa27fc106993348b/Sources/NativeHarnessClient/AgentTools/AgentToolInjection.swift#L35-L39">源码</a>）。除非你在设置里主动打开，否则 claude.ai 账号自带的连接器默认关闭，因为 Yardlet 的连接器是跨账号共享的（<a href="https://github.com/zzunkie/yardlet/blob/e4c1fbee798bba778bbdcf86fa27fc106993348b/Sources/NativeHarnessClient/AgentTools/AgentToolInjection.swift#L172-L178">源码</a>）。当某个 Yardlet 连接器与你自己的某个 MCP 服务指向同一地址时，会通过 <code>--settings</code> 在该进程内排除重复项（<a href="https://github.com/zzunkie/yardlet/blob/e4c1fbee798bba778bbdcf86fa27fc106993348b/Sources/NativeHarnessClient/AgentTools/AgentToolInjection.swift#L58-L62">源码</a>）。</li>
+<li><strong>权限模式。</strong> Yardlet 会为每个 Codex 线程显式指定权限模式（除非你改选，否则默认为“Ask for approval”），因此你 <code>config.toml</code> 里的默认值只有在选择“Custom”时才生效（<a href="https://github.com/zzunkie/yardlet/blob/e4c1fbee798bba778bbdcf86fa27fc106993348b/Sources/NativeHarnessClient/Adapters/Codex/CodexProtocol.swift#L74-L89">线程</a>、<a href="https://github.com/zzunkie/yardlet/blob/e4c1fbee798bba778bbdcf86fa27fc106993348b/Sources/NativeHarnessClient/Domain/CodexCapabilities.swift#L108-L150">取值</a>）。传给 Claude Code 的参数里包含 <code class="long">--allow-dangerously-skip-permissions</code>，以便你中途把会话切到跳过审批模式，但会话启动时仍处于 Claude Code 默认模式（<a href="https://github.com/zzunkie/yardlet/blob/e4c1fbee798bba778bbdcf86fa27fc106993348b/Sources/NativeHarnessClient/Adapters/Claude/ClaudeProcessTransport.swift#L165-L177">源码</a>）。</li>
+<li><strong>Yardlet 自定义指令。</strong> 你在设置里填写的文本会按单次会话传给支持的代理（Claude Code、Codex、Grok Build、Pi 和 Antigravity），分别追加到 Claude Code 系统提示词末尾或作为 Codex 的 developer instructions。只要你不写，这里就是空的，Yardlet 不会私自塞入任何话术（<a href="https://github.com/zzunkie/yardlet/blob/e4c1fbee798bba778bbdcf86fa27fc106993348b/Sources/NativeHarnessClient/AgentTools/YardletInstructions.swift#L181-L184">源码</a>）。唯一的例外是默认关闭的“每日路由评估”功能：当你主动打开它时，才会附带一小段关于哪类工作适合用哪个代理和模型的说明（<a href="https://github.com/zzunkie/yardlet/blob/e4c1fbee798bba778bbdcf86fa27fc106993348b/Sources/NativeHarnessClient/Domain/RoutingEvaluation.swift#L120">默认值</a>）。</li>
+</ul>
+<p>走协议路线同样有代价。Cursor Agent、Pi 和 Muse Code 目前没有按会话接收 MCP 服务的机制，因此它们在 Yardlet 里的任务不带 Yardlet 工具；而且 Yardlet 展示的是自己渲染的对话界面，而不是 Claude Code 或 Codex 原生的终端 UI。</p>
+<h2 id="静置内存"><a class="anchor" href="#静置内存" aria-hidden="true">#</a>静置内存</h2>
+<p>表格最后一列引自<a href="/zh-Hans/blog/agent-apps-memory-cpu.html">我 11 月 11 日发布的实测文章</a>，于 11 月 9 日和 10 日在同一台 MacBook Pro（M1 Pro，16 GB，macOS 15.6.1）上测得。每款应用在空白主目录里首次启动，静置一分钟后采样两分钟；内存取 macOS 计入该应用名下的全部进程的 <code>phys_footprint</code> 之和，也就是活动监视器显示的数值。测试使用的是替身代理 CLI 且未计入总量，因此不含 Yardlet 启动时拉起的 Codex App Server。Conductor 和 Superset（现 Paradev）是在登录界面测得的，cmux 当时正在播放欢迎视频（第二次启动时为 168 MiB）。Vibe Kanban 未纳入那次实测。</p>
+<p>在十个任务同时流式输出的场景下，Yardlet 为 214 MiB，T3 Code 为 867 MiB，Paseo 为 987 MiB；其余应用未跑负载场景。那篇文章里提供了逐轮原始数据、Yardlet 表现更差的环节，以及这些数字未覆盖的部分。</p>
+<h2 id="mac"><a class="anchor" href="#mac" aria-hidden="true">#</a>检查你自己的 Mac</h2>
+<p>如果你试用过其中几款应用，可以用下面几条命令看看它们留下了什么：</p>
+<figure class="code"><figcaption><span>Shell</span><button class="copy" type="button" data-label-copy="复制" data-label-copied="已复制" data-label-fallback="选中并复制" hidden>复制</button></figcaption><pre><code># Hooks every session runs
+grep -n '"command"' ~/.claude/settings.json
+cat ~/.codex/hooks.json
+grep -n -A3 '^\[hooks' ~/.codex/config.toml
+
+# Skills every session loads
+ls ~/.claude/skills ~/.agents/skills
+
+# Run in an app's terminal
+type claude codex
+
+# A running agent's flags
+ps -o args= -p "$(pgrep -nx claude)"</code></pre></figure>
+<p>应用注册的 Hook 通常会先检查只有自家终端才会设置的环境变量，所以看到残留并不代表它在你的其他会话里真的干了什么。如果想清掉，优先使用对应应用自带的开关会更稳妥。</p>
+<h2 id="本文未涵盖的范围"><a class="anchor" href="#本文未涵盖的范围" aria-hidden="true">#</a>本文未涵盖的范围</h2>
+<p>本文依据的是源码与官方文档，除了内存实测附带的实机记录外，我并没有把每款应用都装起来逐一监控它的文件写入。Conductor 闭源，我看不到代码；各款应用在卸载后究竟会怎么处理这些文件，我在公开资料里也都没查到，所以没有写进表格。这些应用每隔几天就会发新版本。如果文中某处有误或已经过时，欢迎<a href="https://github.com/zzunkie/yardlet/issues">提一个 issue</a>，我会标明日期在文中更正。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hans/">Yardlet</a></strong> 是一款免费开源的原生 Mac 应用，可并行运行真正的 Claude Code、Codex 及其他编程代理 CLI，各自保留原有的登录态与会话历史。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hans/#install">下载 Mac 版</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">在 GitHub 上查看</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章导航"><a href="./">← 所有文章</a><a href="renamed-mcp-tools-sessions-said-disconnected.html">我把 MCP 工具改了个名，20 个恢复的会话里有 8 个以为服务断连了 →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="页脚">
+            <a href="/zh-Hans/">首页</a>
+            <a href="/privacy.html">隐私政策</a>
+            <a href="/terms.html">使用条款</a>
+            <a href="/changelog.html">更新日志</a>
+            <a href="/zh-Hans/blog/">博客</a>
+            <a href="/support.html">支持</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是一个基于 MIT 许可证发布的个人开源项目。本网站不使用 Cookie、统计埋点或任何第三方请求。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Um símbolo ausente de Logger no macOS 15 impediu meu app para Mac de abrir · Blog do Yardlet</title>
+<meta name="description" content="Durante quatro dias o Yardlet fechou ao abrir no macOS 15. O SDK marca Logger.isEnabled(type:) como disponível desde o macOS 11, mas a libswiftos do macOS 15.6.1 não tem esse símbolo.">
+<link rel="canonical" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" type="application/atom+xml" title="Blog do Yardlet" href="https://yardlet.app/pt-BR/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html">
+<meta property="og:title" content="Um símbolo ausente de Logger no macOS 15 impediu meu app para Mac de abrir">
+<meta property="og:description" content="Durante quatro dias o Yardlet fechou ao abrir no macOS 15. O SDK marca Logger.isEnabled(type:) como disponível desde o macOS 11, mas a libswiftos do macOS 15.6.1 não tem esse símbolo.">
+<meta property="og:image" content="https://yardlet.app/blog/og/logger-isenabled-macos-15.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-01">
+<meta property="article:modified_time" content="2026-11-05">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Um símbolo ausente de Logger no macOS 15 impediu meu app para Mac de abrir">
+<meta name="twitter:description" content="Durante quatro dias o Yardlet fechou ao abrir no macOS 15. O SDK marca Logger.isEnabled(type:) como disponível desde o macOS 11, mas a libswiftos do macOS 15.6.1 não tem esse símbolo.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/logger-isenabled-macos-15.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "pt-BR", "headline": "Um símbolo ausente de Logger no macOS 15 impediu meu app para Mac de abrir", "description": "Durante quatro dias o Yardlet fechou ao abrir no macOS 15. O SDK marca Logger.isEnabled(type:) como disponível desde o macOS 11, mas a libswiftos do macOS 15.6.1 não tem esse símbolo.", "datePublished": "2026-11-01", "url": "https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html", "image": "https://yardlet.app/blog/og/logger-isenabled-macos-15.png", "mainEntityOfPage": "https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "dateModified": "2026-11-05"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Ir para o conteúdo</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Seções">
+      <div class="side-inner">
+        <a class="brand" href="/pt-BR/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Seções da página inicial">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/pt-BR/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>O que é o Yardlet</a></li>
+            <li><a class="task" href="/pt-BR/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Limites de cada conta</a></li>
+            <li><a class="task" href="/pt-BR/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agentes que trabalham juntos</a></li>
+            <li><a class="task" href="/pt-BR/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Qualquer agente, mesmos controles</a></li>
+            <li><a class="task" href="/pt-BR/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Aprovações nas suas palavras</a></li>
+            <li><a class="task" href="/pt-BR/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Revise e faça merge</a></li>
+            <li><a class="task" href="/pt-BR/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>Um navegador para agentes</a></li>
+            <li><a class="task" href="/pt-BR/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Conectores para cada agente</a></li>
+            <li><a class="task" href="/pt-BR/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>Pelo celular</a></li>
+            <li><a class="task" href="/pt-BR/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Seguro para testar</a></li>
+            <li><a class="task" href="/pt-BR/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Instalar</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Documentos">
+          <p class="group">Documentos</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Política de privacidade</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Termos de uso</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Changelog</a></li>
+            <li><a class="task" href="/pt-BR/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Gratuito e open source, Licença MIT</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/pt-BR/#what">O que é o Yardlet</a></li>
+            <li><a href="/pt-BR/#accounts">Limites de cada conta</a></li>
+            <li><a href="/pt-BR/#together">Agentes que trabalham juntos</a></li>
+            <li><a href="/pt-BR/#agents">Qualquer agente, mesmos controles</a></li>
+            <li><a href="/pt-BR/#approvals">Aprovações nas suas palavras</a></li>
+            <li><a href="/pt-BR/#review">Revise e faça merge</a></li>
+            <li><a href="/pt-BR/#browser">Um navegador para agentes</a></li>
+            <li><a href="/pt-BR/#connectors">Conectores para cada agente</a></li>
+            <li><a href="/pt-BR/#phone">Pelo celular</a></li>
+            <li><a href="/pt-BR/#trust">Seguro para testar</a></li>
+            <li><a href="/pt-BR/#install">Instalar</a></li>
+            <li class="sep"><a href="/privacy.html">Política de privacidade</a></li>
+            <li><a href="/terms.html">Termos de uso</a></li>
+            <li><a href="/changelog.html">Changelog</a></li>
+            <li><a href="/pt-BR/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Código no GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Site">
+          <details class="lang-switch">
+            <summary aria-label="Idioma: Português" title="Idioma"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">PT</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/logger-isenabled-macos-15.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/logger-isenabled-macos-15.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/logger-isenabled-macos-15.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/logger-isenabled-macos-15.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/logger-isenabled-macos-15.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/logger-isenabled-macos-15.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/logger-isenabled-macos-15.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/logger-isenabled-macos-15.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/logger-isenabled-macos-15.html" hreflang="pt-BR" lang="pt-BR" aria-current="page">Português</a></li>
+            </ul>
+          </details>
+          <a href="/pt-BR/">Início</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Baixar</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">Engenharia</span><span><time datetime="2026-11-01">1 de novembro de 2026</time></span><span>3 min de leitura</span></p>
+<h1>Um símbolo ausente de Logger no macOS 15 impediu meu app para Mac de abrir</h1>
+<p class="dek">Durante quatro dias o Yardlet fechou ao abrir no macOS 15. O SDK marca Logger.isEnabled(type:) como disponível desde o macOS 11, mas a libswiftos do macOS 15.6.1 não tem esse símbolo.</p>
+</header>
+<div class="post-body">
+<p>Eu desenvolvo o <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, um app gratuito e de código aberto para Mac que executa agentes de programação como Codex e Claude Code em uma única janela. A especificação diz que ele precisa do macOS 15 ou posterior. Durante quatro dias ele fechou imediatamente ao abrir no macOS 15, e eu não fazia ideia.</p>
+<h2 id="como-descobri"><a class="anchor" href="#como-descobri" aria-hidden="true">#</a>Como descobri</h2>
+<p>Em 31 de outubro eu estava preparando o MacBook da empresa para um comparativo de desempenho. Esse Mac ainda roda macOS 15.6.1. O Yardlet fechou no instante em que abriu. Nenhuma janela, apenas um relatório de falha. Meu primeiro pensamento foi que o Mac da empresa era antigo demais.</p>
+<figure class="code"><figcaption><span>Crash report</span><button class="copy" type="button" data-label-copy="Copiar" data-label-copied="Copiado" data-label-fallback="Selecionar e copiar" hidden>Copiar</button></figcaption><pre><code>Termination Reason: DYLD, Symbol missing
+Symbol not found: _$s2os6LoggerV9isEnabled4typeSbSo0a5_log_E2_ta_tF
+Expected in: /usr/lib/swift/libswiftos.dylib</code></pre></figure>
+<p>Esse símbolo é <code>Logger.isEnabled(type:)</code>, do módulo <code>os</code>. Eu o usei em um único lugar, para evitar montar mensagens de depuração sobre seleção de texto quando ninguém está lendo logs de debug.</p>
+<p>Baixei as imagens de disco públicas das versões 0.11.0, 0.11.4 e 0.11.5 e verifiquei com <code>nm -u</code>. Todas as três importam o símbolo. A 0.11.0, primeiro lançamento público, saiu em 27 de outubro. Meu próprio Mac roda macOS 27, então eu nunca tinha visto o problema.</p>
+<h2 id="por-que-compilou"><a class="anchor" href="#por-que-compilou" aria-hidden="true">#</a>Por que compilou</h2>
+<p>O deployment target é macOS 15, então eu esperava um erro de disponibilidade se chamasse algo mais recente. No SDK do Xcode 27.1, <code>Logger</code> está marcado como disponível desde o macOS 11, e <code>isEnabled(type:)</code> não tem marcação própria de disponibilidade (trecho resumido):</p>
+<figure class="code"><figcaption><span>Swift</span><button class="copy" type="button" data-label-copy="Copiar" data-label-copied="Copiado" data-label-fallback="Selecionar e copiar" hidden>Copiar</button></figcaption><pre><code><span class="hl-a">@available</span>(macOS <span class="hl-n">11.0</span>, iOS <span class="hl-n">14.0</span>, watchOS <span class="hl-n">7.0</span>, tvOS <span class="hl-n">14.0</span>, *)
+<span class="hl-k">public</span> <span class="hl-k">struct</span> <span class="hl-t">Logger</span> : <span class="hl-a">@unchecked</span> <span class="hl-t">Sendable</span> {
+  <span class="hl-c">// ...</span>
+  <span class="hl-k">public</span> <span class="hl-k">func</span> isEnabled(type: <span class="hl-t">OSLogType</span>) -&gt; <span class="hl-t">Bool</span></code></pre></figure>
+<p>Por isso, o compilador trata o método como presente desde o macOS 11. Mas o SDK do macOS 15.5 que acompanha as Command Line Tools não tem esse símbolo em <code>libswiftos.tbd</code>, o SDK 27 tem, e a <code>libswiftos.dylib</code> no macOS 15.6.1 não o exporta. Não cheguei a testar no macOS 26.</p>
+<aside class="note"><p><strong>Atualização, 5 de novembro:</strong> Quinn, do Apple Developer Technical Support, verificou o macOS 26 depois disso. O símbolo está ausente na 26.2 e presente na 26.7.1, e os registros de bugs da Apple indicam que ele chegou na 26.4. Ele também abriu um bug sobre a divergência de disponibilidade. <a href="https://developer.apple.com/forums/thread/855301?answerId=914801022#914801022">Veja a resposta dele no Apple Developer Forums</a>.</p></aside>
+<h2 id="a-corre-o"><a class="anchor" href="#a-corre-o" aria-hidden="true">#</a>A correção</h2>
+<p><code>OSLog</code> tem o próprio <code>isEnabled(type:)</code>, que chama a função C <code>os_log_type_enabled</code>, disponível desde o macOS 10.12. Então passei a guardar um handle de <code>OSLog</code>, criar o <code>Logger</code> a partir dele e consultar o handle:</p>
+<figure class="code"><figcaption><span>Swift</span><button class="copy" type="button" data-label-copy="Copiar" data-label-copied="Copiado" data-label-fallback="Selecionar e copiar" hidden>Copiar</button></figcaption><pre><code><span class="hl-k">static</span> <span class="hl-k">let</span> logHandle = <span class="hl-t">OSLog</span>(subsystem: bundleID, category: <span class="hl-s">"conversation-selection"</span>)
+<span class="hl-k">static</span> <span class="hl-k">let</span> log = <span class="hl-t">Logger</span>(logHandle)
+
+<span class="hl-k">guard</span> logHandle.isEnabled(type: .debug) <span class="hl-k">else</span> { <span class="hl-k">return</span> }</code></pre></figure>
+<h2 id="verificando-as-outras-importa-es"><a class="anchor" href="#verificando-as-outras-importa-es" aria-hidden="true">#</a>Verificando as outras importações</h2>
+<p>Não queria descobrir o próximo símbolo ausente do mesmo jeito. No Mac com macOS 15.6.1, listei os símbolos que o executável importa sem weak linking e conferi cada um contra o que a biblioteca do sistema exporta ali. Uma versão simplificada do script (sem checar códigos de saída):</p>
+<figure class="code"><figcaption><span>check-imports.py</span><button class="copy" type="button" data-label-copy="Copiar" data-label-copied="Copiado" data-label-fallback="Selecionar e copiar" hidden>Copiar</button></figcaption><pre><code><span class="hl-k">import</span> re, subprocess, sys
+
+<span class="hl-k">def</span> run(*args):
+    <span class="hl-k">return</span> subprocess.run(args, capture_output=<span class="hl-k">True</span>, text=<span class="hl-k">True</span>).stdout
+
+<span class="hl-k">def</span> short(path):
+    name = re.sub(<span class="hl-s">r"\.dylib$"</span>, <span class="hl-s">""</span>, path.split(<span class="hl-s">"/"</span>)[-<span class="hl-n">1</span>])
+    <span class="hl-k">return</span> re.sub(<span class="hl-s">r"(\.[A-Z0-9]+)+$"</span>, <span class="hl-s">""</span>, name)
+
+binary = sys.argv[<span class="hl-n">1</span>]
+wanted = {}
+<span class="hl-k">for</span> line <span class="hl-k">in</span> run(<span class="hl-s">"dyld_info"</span>, <span class="hl-s">"-imports"</span>, binary).splitlines():
+    m = re.match(<span class="hl-s">r"\s+0x[0-9A-F]+\s+(_\S+)\s+(\[weak-import\]\s+)?\(from (\S+)\)"</span>, line)
+    <span class="hl-k">if</span> m <span class="hl-k">and</span> <span class="hl-k">not</span> m.group(<span class="hl-n">2</span>):
+        wanted.setdefault(m.group(<span class="hl-n">3</span>), set()).add(m.group(<span class="hl-n">1</span>))
+
+<span class="hl-k">for</span> line <span class="hl-k">in</span> run(<span class="hl-s">"dyld_info"</span>, <span class="hl-s">"-dependents"</span>, binary).splitlines():
+    path = line.strip().split()[-<span class="hl-n">1</span>] <span class="hl-k">if</span> line.strip() <span class="hl-k">else</span> <span class="hl-s">""</span>
+    <span class="hl-k">if</span> <span class="hl-k">not</span> path.startswith((<span class="hl-s">"/usr/lib"</span>, <span class="hl-s">"/System"</span>)) <span class="hl-k">or</span> short(path) <span class="hl-k">not</span> <span class="hl-k">in</span> wanted:
+        <span class="hl-k">continue</span>
+    libraries = [path] + [l.split()[-<span class="hl-n">1</span>] <span class="hl-k">for</span> l <span class="hl-k">in</span> run(<span class="hl-s">"dyld_info"</span>, <span class="hl-s">"-dependents"</span>, path).splitlines() <span class="hl-k">if</span> <span class="hl-s">"re-export"</span> <span class="hl-k">in</span> l]
+    exported = set()
+    <span class="hl-k">for</span> library <span class="hl-k">in</span> libraries:
+        exported |= set(re.findall(<span class="hl-s">r"(_\S+)"</span>, run(<span class="hl-s">"dyld_info"</span>, <span class="hl-s">"-exports"</span>, library)))
+    <span class="hl-k">for</span> symbol <span class="hl-k">in</span> sorted(wanted[short(path)] - exported):
+        print(short(path), run(<span class="hl-s">"xcrun"</span>, <span class="hl-s">"swift-demangle"</span>, <span class="hl-s">"--compact"</span>, symbol).strip())</code></pre></figure>
+<p>O script segue reexportações diretas, já que o SwiftUI reexporta o SwiftUICore no macOS 15. Na versão 0.11.5, entre 4,261 importações fortes, ele imprimiu uma única linha: <code class="long">libswiftos os.Logger.isEnabled(type: __C.os_log_type_t) -&gt; Swift.Bool</code>.</p>
+<p>A versão 0.11.6 saiu na mesma noite. Antes de publicar, copiei a imagem de disco notarizada para o Mac com macOS 15.6.1. O script não imprimiu nada para suas 4,291 importações, e o app permaneceu aberto quando o iniciei com uma pasta pessoal vazia.</p>
+<h2 id="o-que-mudou"><a class="anchor" href="#o-que-mudou" aria-hidden="true">#</a>O que mudou</h2>
+<p>Agora cada release passa por essa checagem e por uma abertura real nesse Mac com macOS 15 antes de ir ao ar. Um job de CI que abra o app na versão mais antiga suportada do macOS está nos planos, mas ainda não foi montado.</p>
+<p>Eu encarava o deployment target como algo que o compilador garantiria por mim. Na prática, ele só garante o que o SDK declara, e aqui o SDK declarava macOS 11.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/pt-BR/">Yardlet</a></strong> é um app nativo gratuito e de código aberto para Mac que executa as CLIs reais do Claude Code, Codex e outros agentes de programação lado a lado, cada um com seu próprio login e histórico.</p>
+<p class="links"><a class="btn btn-small" href="/pt-BR/#install">Baixar para Mac</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Ver no GitHub</a></p></div>
+</div>
+<nav class="post-nav" aria-label="Posts"><a href="./">← Todos os posts</a><a href="mcp-server-without-settings.html">Como entregar um servidor MCP para agentes de programação sem gravar nas configurações deles →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Rodapé">
+            <a href="/pt-BR/">Início</a>
+            <a href="/privacy.html">Política de privacidade</a>
+            <a href="/terms.html">Termos de uso</a>
+            <a href="/changelog.html">Changelog</a>
+            <a href="/pt-BR/blog/">Blog</a>
+            <a href="/support.html">Suporte</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>O Yardlet é um projeto pessoal de código aberto, distribuído sob a Licença MIT. Este site não usa cookies, telemetria nem requisições a terceiros.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

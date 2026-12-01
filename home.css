@@ -113,7 +113,7 @@ html { scroll-padding-top: calc(var(--py) + var(--bar-h) + 16px); }
 
 /* Title bar, over the answer's column */
 .home .bar { top: var(--py); margin-right: var(--beside); border-bottom: 0; padding-left: var(--gutter); }
-.home .bar-links { gap: 20px; }
+.home .bar-links { gap: 14px; }
 .home .version a {
   display: inline-flex; align-items: center; gap: 7px; height: 24px; padding: 0 10px 0 9px; border-radius: 99px;
   background: var(--ok-fill); color: var(--ok); text-decoration: none; font: 600 13px/1 var(--font);
@@ -140,7 +140,14 @@ html { scroll-padding-top: calc(var(--py) + var(--bar-h) + 16px); }
 @container (max-width: 545px) { .home .ask br { display: inline; } }
 .home .reply { margin-top: 22px; }
 .home .reply h1 { font: 700 clamp(36px, 9.5cqw, 58px)/1.02 var(--display); letter-spacing: -0.042em; max-width: none; text-wrap: nowrap; }
+html:not(:lang(en)) .home .reply h1 { font-size: clamp(30px, 7.6cqw, 48px); line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+html:lang(ko) .home .reply h1, html:lang(ja) .home .reply h1, html:lang(zh-Hans) .home .reply h1, html:lang(zh-Hant) .home .reply h1 {
+  font-size: clamp(28px, 7.2cqw, 44px); line-height: 1.22; letter-spacing: -0.02em;
+}
 .home .reply h2 { font: 700 clamp(28px, 6.6cqw, 36px)/1.1 var(--display); letter-spacing: -0.032em; }
+html:lang(ko) .home .reply h2, html:lang(ja) .home .reply h2, html:lang(zh-Hans) .home .reply h2, html:lang(zh-Hant) .home .reply h2 {
+  line-height: 1.25; letter-spacing: -0.02em;
+}
 .home .reply > p { margin-top: 14px; max-width: none; font-size: 16px; line-height: 1.6; }
 .home .reply > .lead { margin-top: 16px; font-size: 17px; line-height: 1.5; }
 .home .reply > .aside-line { margin-top: 18px; font-size: 14px; }
@@ -257,6 +264,7 @@ html { scroll-padding-top: calc(var(--py) + var(--bar-h) + 16px); }
 .measured dl > div { padding: 16px 16px 14px; }
 .measured dl > div + div { border-left: 1px solid var(--line); }
 .measured dt { font: 700 26px/1 var(--display); letter-spacing: -0.03em; color: var(--text); white-space: nowrap; }
+html:not(:lang(en)) .measured dt { font-size: clamp(20px, 4.4cqw, 25px); }
 .measured dt small { margin-left: 4px; font: 600 13px/1 var(--display); letter-spacing: 0; color: var(--text-3); }
 .measured dd { margin-top: 8px; font-size: 13px; line-height: 1.4; color: var(--text-2); }
 .measured .note { padding: 10px 16px 11px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.5; color: var(--text-3); }
@@ -322,11 +330,12 @@ html { scroll-padding-top: calc(var(--py) + var(--bar-h) + 16px); }
   .home .win { grid-template-columns: minmax(0, 1fr); }
   .home .side { display: none; }
   .home .bar-title { display: none; }
-  .home .jump { display: block; }
-  .jump summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; font: 600 var(--t-4)/1 var(--font); padding: var(--s-2) 0; }
+  .home .jump { display: block; min-width: 0; flex: 0 1 auto; }
+  .jump summary { display: flex; align-items: center; gap: 6px; min-width: 0; cursor: pointer; list-style: none; font: 600 var(--t-4)/1 var(--font); padding: var(--s-2) 0; }
   .jump summary::-webkit-details-marker { display: none; }
-  .jump-mark { margin-right: 4px; border-radius: 6px; }
-  .chev { width: 14px; height: 14px; color: var(--text-3); stroke-width: 1.6; }
+  .jump-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .jump-mark { flex: none; margin-right: 4px; border-radius: 6px; }
+  .chev { flex: none; width: 14px; height: 14px; color: var(--text-3); stroke-width: 1.6; }
   .jump ul { position: absolute; left: -8px; top: calc(100% + 6px); min-width: 260px; max-height: calc(100vh - var(--bar-h) - 24px);
     overflow-y: auto; padding: 6px; background: var(--card); border-radius: 12px; box-shadow: 0 0 0 1px var(--card-ring), 0 12px 32px rgb(0 0 0 / 0.18); }
   .jump li.sep { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
@@ -365,7 +374,8 @@ html { scroll-padding-top: calc(var(--py) + var(--bar-h) + 16px); }
   .home { background: var(--win); }
   .home .desk::before, .home .desk::after { display: none; }
   .home .desk { padding: 0; }
-  .home .bar { top: 0; padding-inline: var(--gutter); }
+  .home .bar { top: 0; padding-inline: var(--gutter); gap: 8px; }
+  .home .bar-links { gap: 8px; }
   .talk { padding-top: 18px; }
   .home .approve { grid-template-columns: minmax(0, 1fr); padding: 14px; }
   .home .approve-cmd { display: none; }

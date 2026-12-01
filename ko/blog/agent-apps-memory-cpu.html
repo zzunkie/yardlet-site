@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Mac 한 대에서 측정한 코딩 에이전트 앱 여덟 개의 메모리와 CPU · Yardlet 블로그</title>
+<meta name="description" content="11월 9일과 10일, MacBook Pro 한 대에서 Yardlet 0.11.10과 다른 코딩 에이전트 앱 일곱 개를 측정했다. 첫 실행 대기 상태, 10개 작업 동시 스트리밍, 브라우저 탭 20개, 그리고 1시간 연속 사용 수치와 Yardlet이 뒤처진 부분, 표에 담기지 않은 맥락, 원본 데이터를 함께 공개한다.">
+<link rel="canonical" href="https://yardlet.app/ko/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 블로그" href="https://yardlet.app/ko/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/ko/blog/agent-apps-memory-cpu.html">
+<meta property="og:title" content="Mac 한 대에서 측정한 코딩 에이전트 앱 여덟 개의 메모리와 CPU">
+<meta property="og:description" content="11월 9일과 10일, MacBook Pro 한 대에서 Yardlet 0.11.10과 다른 코딩 에이전트 앱 일곱 개를 측정했다. 첫 실행 대기 상태, 10개 작업 동시 스트리밍, 브라우저 탭 20개, 그리고 1시간 연속 사용 수치와 Yardlet이 뒤처진 부분, 표에 담기지 않은 맥락, 원본 데이터를 함께 공개한다.">
+<meta property="og:image" content="https://yardlet.app/blog/og/agent-apps-memory-cpu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-11">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac 한 대에서 측정한 코딩 에이전트 앱 여덟 개의 메모리와 CPU">
+<meta name="twitter:description" content="11월 9일과 10일, MacBook Pro 한 대에서 Yardlet 0.11.10과 다른 코딩 에이전트 앱 일곱 개를 측정했다. 첫 실행 대기 상태, 10개 작업 동시 스트리밍, 브라우저 탭 20개, 그리고 1시간 연속 사용 수치와 Yardlet이 뒤처진 부분, 표에 담기지 않은 맥락, 원본 데이터를 함께 공개한다.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/agent-apps-memory-cpu.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ko", "headline": "Mac 한 대에서 측정한 코딩 에이전트 앱 여덟 개의 메모리와 CPU", "description": "11월 9일과 10일, MacBook Pro 한 대에서 Yardlet 0.11.10과 다른 코딩 에이전트 앱 일곱 개를 측정했다. 첫 실행 대기 상태, 10개 작업 동시 스트리밍, 브라우저 탭 20개, 그리고 1시간 연속 사용 수치와 Yardlet이 뒤처진 부분, 표에 담기지 않은 맥락, 원본 데이터를 함께 공개한다.", "datePublished": "2026-11-11", "url": "https://yardlet.app/ko/blog/agent-apps-memory-cpu.html", "image": "https://yardlet.app/blog/og/agent-apps-memory-cpu.png", "mainEntityOfPage": "https://yardlet.app/ko/blog/agent-apps-memory-cpu.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="섹션">
+      <div class="side-inner">
+        <a class="brand" href="/ko/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="홈페이지 섹션">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/ko/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 소개</a></li>
+            <li><a class="task" href="/ko/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>계정별 한도</a></li>
+            <li><a class="task" href="/ko/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>협업하는 에이전트</a></li>
+            <li><a class="task" href="/ko/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>어느 에이전트나 같은 조작</a></li>
+            <li><a class="task" href="/ko/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>직접 쓴 말로 승인 전달</a></li>
+            <li><a class="task" href="/ko/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>리뷰 후 병합</a></li>
+            <li><a class="task" href="/ko/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>에이전트용 브라우저</a></li>
+            <li><a class="task" href="/ko/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>모든 에이전트를 위한 커넥터</a></li>
+            <li><a class="task" href="/ko/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>휴대폰에서</a></li>
+            <li><a class="task" href="/ko/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>부담 없이 시작</a></li>
+            <li><a class="task" href="/ko/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>설치</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="문서">
+          <p class="group">문서</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>개인정보 처리방침</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>이용약관</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>변경 이력</a></li>
+            <li><a class="task" href="/ko/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>블로그</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>무료 오픈 소스, MIT 라이선스</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">블로그</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/ko/#what">Yardlet 소개</a></li>
+            <li><a href="/ko/#accounts">계정별 한도</a></li>
+            <li><a href="/ko/#together">협업하는 에이전트</a></li>
+            <li><a href="/ko/#agents">어느 에이전트나 같은 조작</a></li>
+            <li><a href="/ko/#approvals">직접 쓴 말로 승인 전달</a></li>
+            <li><a href="/ko/#review">리뷰 후 병합</a></li>
+            <li><a href="/ko/#browser">에이전트용 브라우저</a></li>
+            <li><a href="/ko/#connectors">모든 에이전트를 위한 커넥터</a></li>
+            <li><a href="/ko/#phone">휴대폰에서</a></li>
+            <li><a href="/ko/#trust">부담 없이 시작</a></li>
+            <li><a href="/ko/#install">설치</a></li>
+            <li class="sep"><a href="/privacy.html">개인정보 처리방침</a></li>
+            <li><a href="/terms.html">이용약관</a></li>
+            <li><a href="/changelog.html">변경 이력</a></li>
+            <li><a href="/ko/blog/">블로그</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 소스 코드</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">블로그</span></p>
+        <nav class="bar-links" aria-label="사이트">
+          <details class="lang-switch">
+            <summary aria-label="언어: 한국어" title="언어"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">한국어</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/agent-apps-memory-cpu.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/agent-apps-memory-cpu.html" hreflang="ko" lang="ko" aria-current="page">한국어</a></li>
+              <li><a href="/ja/blog/agent-apps-memory-cpu.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/agent-apps-memory-cpu.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/agent-apps-memory-cpu.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/agent-apps-memory-cpu.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/agent-apps-memory-cpu.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/agent-apps-memory-cpu.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/agent-apps-memory-cpu.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/ko/">홈</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">다운로드</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">측정</span><span><time datetime="2026-11-11">2026년 11월 11일</time></span><span>7분 읽기</span></p>
+<h1>Mac 한 대에서 측정한 코딩 에이전트 앱 여덟 개의 메모리와 CPU</h1>
+<p class="dek">11월 9일과 10일, MacBook Pro 한 대에서 Yardlet 0.11.10과 다른 코딩 에이전트 앱 일곱 개를 측정했다. 첫 실행 대기 상태, 10개 작업 동시 스트리밍, 브라우저 탭 20개, 그리고 1시간 연속 사용 수치와 Yardlet이 뒤처진 부분, 표에 담기지 않은 맥락, 원본 데이터를 함께 공개한다.</p>
+</header>
+<div class="post-body">
+<p>나는 Codex와 Claude Code 같은 코딩 에이전트를 하나의 창에서 실행하는 무료 오픈 소스 Mac 앱 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>을 만들고 있다.</p>
+<p>Yardlet을 만들기 시작한 계기는 기존 에이전트 앱들이 내 Mac 자원을 계속 잡아먹었기 때문이다. 에이전트 몇 개를 동시에 돌리면 Electron 앱들이 메모리를 점점 더 차지해서 네이티브 앱을 직접 만들었다. 하지만 그건 체감일 뿐 측정은 아니었다. 11월 9일과 10일, 실제로 많이 쓰이는 앱들과 Yardlet을 같은 Mac 한 대에서 똑같은 방식으로 측정했다. 이 글은 그 이틀간의 기록이다. 이 앱들은 모두 업데이트가 잦으므로 순위표가 아니라 특정 날짜의 스냅샷으로 읽어 주길 바란다.</p>
+<h2 id="측정-대상과-방법"><a class="anchor" href="#측정-대상과-방법" aria-hidden="true">#</a>측정 대상과 방법</h2>
+<p>11월 9일 기준 최신 공개 릴리스 여덟 개를 사용했다(T3 Code는 nightly가 아닌 최신 버전). 모든 다운로드 파일은 공개된 SHA-256과 Apple 공증 여부를 확인했다. 대상은 Yardlet 0.11.10, Herdr 0.1.14(herdr-core 서버 0.1.19 포함), Conductor 0.93.0, cmux 0.65.2, Superset 2.0.6, T3 Code 0.1.7, Paseo 0.15.3, Orca 1.4.254다. Yardlet 0.11.11은 측정 이후에 나와 표에 없다. Codex 앱과 Claude 앱도 제외했다. 둘 다 로그인 화면에서 시작하는데 이번 측정은 계정을 쓰지 않았기 때문이다.</p>
+<p>모든 측정은 macOS 15.6.1이 설치된 MacBook Pro(M1 Pro, 16 GB) 한 대에서 진행했고, 평소처럼 Docker Desktop이 켜져 있는 상태를 유지했다. 각 앱은 저장된 설정도 로그인도 없는 완전히 빈 홈 폴더에서 시작했다. <code>claude</code>와 <code>codex</code> 명령은 대역 스크립트로 대체했다. 실제 CLI처럼 응답하되 모델은 호출하지 않는 작은 스크립트여서 외부 트래픽이 전혀 발생하지 않고, 모든 앱이 초당 약 30개 조각이라는 같은 속도와 형태로 스트리밍 출력을 받는다.</p>
+<p>메모리는 활성 상태 보기(Activity Monitor)가 메모리로 표시하는 <code>phys_footprint</code>의 합계다. macOS가 해당 앱에 귀속시키는 모든 프로세스(앱 자체 프로세스, 웹 렌더러, GPU 헬퍼, 웹뷰가 쓰는 시스템 WebKit 서비스, 앱이 띄운 셸과 서버)를 합산했다. Herdr는 별도 서버인 herdr-core를 통해 에이전트를 실행하는데 macOS가 이를 앱에 자동 귀속하지 않아 Herdr 합계에 직접 더했다. 대역 에이전트 CLI 프로세스는 모든 앱 합계에서 제외했다. CPU는 1초마다 표본을 뽑은 평균값이며, 100%가 코어 1개 전체를 뜻한다.</p>
+<h2 id="첫-실행-대기-상태"><a class="anchor" href="#첫-실행-대기-상태" aria-hidden="true">#</a>첫 실행, 대기 상태</h2>
+<p>각 앱을 처음 열고 60초간 그대로 둔 뒤 120초 동안 측정했다. 순서를 돌려 가며 세 번 실행해 중앙값 회차를 적었다.</p>
+<div class="table" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>앱</th><th class="num">메모리</th><th class="num">CPU</th><th>첫 화면</th></tr></thead><tbody><tr><td>Yardlet 0.11.10</td><td class="num">53 MiB</td><td class="num">0.5%</td><td>홈 화면</td></tr><tr><td>Herdr 0.1.14</td><td class="num">77 MiB</td><td class="num">0.9%</td><td>메인 창(미로그인)</td></tr><tr><td>Conductor 0.93.0</td><td class="num">153 MiB</td><td class="num">6.0%</td><td>가입 전 빈 창</td></tr><tr><td>cmux 0.65.2</td><td class="num">193 MiB</td><td class="num">28.9%</td><td>환영 영상</td></tr><tr><td>Superset 2.0.6</td><td class="num">259 MiB</td><td class="num">0.2%</td><td>로그인 화면</td></tr><tr><td>T3 Code 0.1.7</td><td class="num">532 MiB</td><td class="num">1.2%</td><td>온보딩</td></tr><tr><td>Paseo 0.15.3</td><td class="num">537 MiB</td><td class="num">6.1%</td><td>초기 설정</td></tr><tr><td>Orca 1.4.254</td><td class="num">675 MiB</td><td class="num">17.2%</td><td>온보딩</td></tr></tbody></table></div>
+<p>이 수치는 로그인해서 실제 프로젝트를 열어 둔 상태가 아니라 새 사용자가 처음 마주하는 첫 화면의 비용이다. Conductor와 Superset은 계정이 있어야 다음 화면으로 넘어갈 수 있다. cmux는 첫 실행 시 환영 영상을 재생하며, 영상이 없는 두 번째 실행에서는 168 MiB와 2.9%를 기록했다.</p>
+<h2 id="부하-시나리오"><a class="anchor" href="#부하-시나리오" aria-hidden="true">#</a>부하 시나리오</h2>
+<p>부하 시나리오는 계정 없이 대역 에이전트를 받아들이는 채팅 화면이 필요하므로 Yardlet, T3 Code, Paseo 세 앱만 실행했다. 클릭과 입력은 스크립트로 자동화해 모든 앱에 같은 창 크기와 같은 동작을 적용했다. 시나리오당 1회 측정했다.</p>
+<ul>
+<li><strong>10개 작업 동시 스트리밍:</strong> 긴 대화 기록을 가진 작업 10개가 약 6분 30초 동안 동시에 스트리밍하며 그중 5분을 측정했다.</li>
+<li><strong>긴 작업 전환:</strong> 같은 기록을 열어 둔 상태에서 5분 동안 10초마다 다음 작업으로 전환하고 위아래로 스크롤했다.</li>
+<li><strong>브라우저 탭 20개:</strong> 앱 내장 브라우저에 실제 공개 웹페이지 20개(GitHub 저장소·PR·이슈, Apple·Python·MDN·React·Tailwind·Next.js·Kubernetes·TypeScript 문서, 위키백과 문서 2개, Stack Overflow, Hacker News, Reddit, 그리고 Vercel·Figma·MacBook Pro 페이지)를 열고 1분 안정화 후 2분을 측정했다.</li>
+<li><strong>1시간 세션:</strong> 위 20개 탭을 열어 둔 상태에서 5분마다 작업 3개에 2분짜리 스트리밍 턴을 새로 주고, 30초마다 다음 브라우저 탭으로 이동하며, 그사이 10초마다 다음 작업으로 전환해 스크롤했다.</li>
+</ul>
+<div class="table" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>시나리오</th><th class="num">Yardlet 0.11.10</th><th class="num">T3 Code 0.1.7</th><th class="num">Paseo 0.15.3</th></tr></thead><tbody><tr><td>10개 작업 동시 스트리밍</td><td class="num">214 MiB · 45%</td><td class="num">867 MiB · 47%</td><td class="num">987 MiB · 67%</td></tr><tr><td>긴 작업 전환</td><td class="num">275 MiB · 7%</td><td class="num">774 MiB · 8%</td><td class="num">845 MiB · 10%</td></tr><tr><td>브라우저 탭 20개</td><td class="num">2,474 MiB · 1.6%</td><td class="num">브라우저 없음</td><td class="num">4,227 MiB · 90%</td></tr><tr><td>1시간, 메모리 시작 → 종료</td><td class="num">1,793 → 1,847 MiB</td><td class="num">798 → 908 MiB</td><td class="num">4,361 → 4,362 MiB</td></tr><tr><td>1시간, CPU</td><td class="num">16%</td><td class="num">16%</td><td class="num">100%</td></tr></tbody></table></div>
+<p>앞의 세 행 메모리는 측정 구간 중앙값이다. 1시간 행은 첫 1분과 마지막 1분의 메모리, 그리고 평균 CPU를 보여 준다. Yardlet은 총 2시간을 돌렸으며 표에는 첫 1시간을 적었고, 두 번째 시간 종료 시점 메모리는 1,904 MiB였다. 프로세스 수는 앞선 두 시나리오에서 Yardlet이 1개였고 브라우저 시나리오에서는 Yardlet이 27개, Paseo가 56개였다.</p>
+<p>T3 Code에는 내장 브라우저가 없어서 1시간 세션에 탭이 하나도 없는 반면, Yardlet과 Paseo는 탭 20개를 띄운 채 달렸다. 따라서 1시간 메모리가 T3 Code 쪽이 낮은 것은 동일 조건 비교가 아니며, 브라우저가 포함된 비교는 Yardlet과 Paseo 사이에서 봐야 한다. 또한 T3 Code는 Codex 경로에 ChatGPT 로그인이 필요해 Claude Code 대역 스크립트를 썼고, Yardlet과 Paseo는 Codex 대역을 썼다.</p>
+<h2 id="yardlet"><a class="anchor" href="#yardlet" aria-hidden="true">#</a>Yardlet이 뒤처진 부분</h2>
+<ul>
+<li>대기 상태에서 Superset의 로그인 화면이 Yardlet보다 CPU를 덜 썼다(0.16% 대 0.48%).</li>
+<li>이 앱들 중 실행과 동시에 에이전트 CLI를 띄우는 앱은 Yardlet뿐이다. 계정 정보를 읽기 위해 Codex app-server를 시작하는데, 이번 측정에서는 대역 스크립트여서 합계에서 뺐다. 실제 CLI는 자체 메모리를 추가로 사용한다.</li>
+<li>탭 20개를 열었을 때 Yardlet은 2.5 GB를 썼고 대부분이 브라우저 웹 렌더러 몫이었다. 같은 페이지에서 4.2 GB를 쓴 Paseo보다는 적지만, 이 글에서 Yardlet이 기록한 가장 큰 수치다. 탭 없이 Yardlet의 1시간 세션을 따로 돌리지는 않았으므로 브라우저를 전혀 열지 않았을 때의 1시간 수치는 표에서 알 수 없다.</li>
+<li>2시간 세션 동안 Yardlet의 메인 스레드가 0.25초 이상 막힌 횟수가 264회(첫 1시간에 122회) 있었다. 중앙값은 0.28초, 최장은 0.44초였다. Yardlet은 이런 멈춤을 자체 기록하지만 다른 앱은 기록하지 않아 비교할 수 없었다.</li>
+</ul>
+<h2 id="이-측정으로-알-수-없는-것"><a class="anchor" href="#이-측정으로-알-수-없는-것" aria-hidden="true">#</a>이 측정으로 알 수 없는 것</h2>
+<p>에이전트 CLI는 모두 대역 스크립트였다. 실제 모델, 실제 에이전트 출력, 로그인된 앱 상태는 측정하지 않았고, 실제 에이전트 CLI는 어떤 앱에서든 자체 메모리를 추가로 소비한다. 앱 실행 속도나 체감 반응성도 측정하지 않았다.</p>
+<p>Mac 한 대의 결과다. Docker Desktop VM이 약 4.8 GB를 차지하고 있어 특히 부하 시나리오에서 여유 메모리가 적었고, 메모리가 더 넉넉한 Mac보다 CPU 사용률이 높게 나왔을 수 있다. 부하 시나리오는 각각 1회씩만 실행했다.</p>
+<p>Herdr, cmux, Orca는 이번에 대기 상태만 측정했다. 이 앱들은 에이전트를 터미널 화면으로 보여 주므로 채팅 화면 중심 앱과는 별도 비교가 필요했고, 거기까지 돌릴 시간이 부족했다. Conductor와 Superset은 계정이 없으면 첫 화면 너머를 보여 주지 않는다.</p>
+<h2 id="직접-검증하기"><a class="anchor" href="#직접-검증하기" aria-hidden="true">#</a>직접 검증하기</h2>
+<p>표의 바탕이 된 자료를 모두 이 글 옆에 올려 두었다.</p>
+<ul>
+<li><a href="/blog/assets/agent-apps-memory-cpu/runs.csv">runs.csv</a>: 모든 회차의 중앙값·최대 메모리, 평균·95백분위수 CPU, 프로세스 수, 로드 애버리지. 두 번째 실행 결과, 그날 저녁 Herdr 옆에서 다시 측정한 Yardlet 결과, 그리고 제외된 두 회차도 들어 있다. 제외된 두 회차는 빈 홈 폴더에서만 뜨고 로그인 키체인이 있는 일반 사용자에게는 뜨지 않는 macOS "Keychain Not Found" 대화상자에서 멈춰서 해당 앱을 다시 측정했다.</li>
+<li><a href="/blog/assets/agent-apps-memory-cpu/fake-codex.py">fake-codex.py</a>와 <a href="/blog/assets/agent-apps-memory-cpu/fake-claude.py">fake-claude.py</a>: 측정에 쓴 대역 스크립트. Yardlet 저장소의 <a href="https://github.com/zzunkie/yardlet/tree/main/scripts/perf-bench">scripts/perf-bench</a>에서 출발해 다른 앱들이 요구하는 응답 몇 가지를 추가했다.</li>
+<li><a href="/blog/assets/agent-apps-memory-cpu/sample-group.swift">sample-group.swift</a>: 측정기. 1초마다 <code>proc_pid_rusage</code>로 앱 번들 아래 있거나 macOS가 해당 앱에 귀속시킨 모든 프로세스의 <code>phys_footprint</code>와 CPU 시간을 읽는다.</li>
+<li><a href="/blog/assets/agent-apps-memory-cpu/table.png">표 전체 이미지</a>.</li>
+</ul>
+<p>자기 Mac에서 대기 측정을 재현하려면 각 릴리스를 내려받아 SHA-256과 공증을 확인하고, <code>HOME</code>과 <code>CFFIXED_USER_HOME</code>을 빈 폴더로 지정한 뒤 대역 스크립트를 <code>PATH</code> 맨 앞에 두고 앱을 실행한다. 키체인 대화상자가 뜨면 취소하고 60초 기다린 뒤 측정기를 120초 동안 돌리면 된다.</p>
+<p>나중에 다시 측정하게 되면 이 글을 고치지 않고 날짜가 찍힌 새 글로 올릴 예정이다.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/ko/">Yardlet</a></strong>은 Claude Code, Codex 등 코딩 에이전트의 실제 CLI를 각자의 로그인과 기록을 유지한 채 나란히 실행하는 무료 오픈 소스 네이티브 Mac 앱입니다.</p>
+<p class="links"><a class="btn btn-small" href="/ko/#install">Mac용 다운로드</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">GitHub에서 보기</a></p></div>
+</div>
+<nav class="post-nav" aria-label="글 탐색"><a href="./">← 전체 글</a><a href="what-agent-apps-add.html">코딩 에이전트 데스크톱 앱은 Claude Code와 Codex에 무엇을 덧붙이는가 →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="바닥글">
+            <a href="/ko/">홈</a>
+            <a href="/privacy.html">개인정보 처리방침</a>
+            <a href="/terms.html">이용약관</a>
+            <a href="/changelog.html">변경 이력</a>
+            <a href="/ko/blog/">블로그</a>
+            <a href="/support.html">지원</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet은 MIT 라이선스로 배포되는 개인 오픈 소스 프로젝트입니다. 이 사이트는 쿠키, 분석 도구, 서드파티 요청을 사용하지 않습니다.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

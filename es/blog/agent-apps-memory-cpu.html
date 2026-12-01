@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Memoria y CPU de ocho apps de agentes de programación en un mismo Mac · Blog de Yardlet</title>
+<meta name="description" content="El 9 y el 10 de noviembre medí Yardlet 0.11.10 y otras siete apps de agentes de programación en un mismo MacBook Pro: en reposo en el primer arranque, con diez tareas transmitiendo, con veinte pestañas de navegador y durante una hora. Aquí están los números, dónde sale peor parado Yardlet, qué deja fuera la tabla y los datos en bruto.">
+<link rel="canonical" href="https://yardlet.app/es/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" type="application/atom+xml" title="Blog de Yardlet" href="https://yardlet.app/es/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/es/blog/agent-apps-memory-cpu.html">
+<meta property="og:title" content="Memoria y CPU de ocho apps de agentes de programación en un mismo Mac">
+<meta property="og:description" content="El 9 y el 10 de noviembre medí Yardlet 0.11.10 y otras siete apps de agentes de programación en un mismo MacBook Pro: en reposo en el primer arranque, con diez tareas transmitiendo, con veinte pestañas de navegador y durante una hora. Aquí están los números, dónde sale peor parado Yardlet, qué deja fuera la tabla y los datos en bruto.">
+<meta property="og:image" content="https://yardlet.app/blog/og/agent-apps-memory-cpu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-11">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Memoria y CPU de ocho apps de agentes de programación en un mismo Mac">
+<meta name="twitter:description" content="El 9 y el 10 de noviembre medí Yardlet 0.11.10 y otras siete apps de agentes de programación en un mismo MacBook Pro: en reposo en el primer arranque, con diez tareas transmitiendo, con veinte pestañas de navegador y durante una hora. Aquí están los números, dónde sale peor parado Yardlet, qué deja fuera la tabla y los datos en bruto.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/agent-apps-memory-cpu.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "es", "headline": "Memoria y CPU de ocho apps de agentes de programación en un mismo Mac", "description": "El 9 y el 10 de noviembre medí Yardlet 0.11.10 y otras siete apps de agentes de programación en un mismo MacBook Pro: en reposo en el primer arranque, con diez tareas transmitiendo, con veinte pestañas de navegador y durante una hora. Aquí están los números, dónde sale peor parado Yardlet, qué deja fuera la tabla y los datos en bruto.", "datePublished": "2026-11-11", "url": "https://yardlet.app/es/blog/agent-apps-memory-cpu.html", "image": "https://yardlet.app/blog/og/agent-apps-memory-cpu.png", "mainEntityOfPage": "https://yardlet.app/es/blog/agent-apps-memory-cpu.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Ir al contenido</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Secciones">
+      <div class="side-inner">
+        <a class="brand" href="/es/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Secciones de la página principal">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/es/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Qué es Yardlet</a></li>
+            <li><a class="task" href="/es/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Límites de cada cuenta</a></li>
+            <li><a class="task" href="/es/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agentes que trabajan juntos</a></li>
+            <li><a class="task" href="/es/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Cualquier agente, los mismos controles</a></li>
+            <li><a class="task" href="/es/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Aprobaciones con tus palabras</a></li>
+            <li><a class="task" href="/es/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Revisa y fusiona</a></li>
+            <li><a class="task" href="/es/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>Un navegador para agentes</a></li>
+            <li><a class="task" href="/es/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Conectores para cada agente</a></li>
+            <li><a class="task" href="/es/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>Desde tu teléfono</a></li>
+            <li><a class="task" href="/es/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Seguro de probar</a></li>
+            <li><a class="task" href="/es/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Instalar</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Documentos">
+          <p class="group">Documentos</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Política de privacidad</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Términos de uso</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Registro de cambios</a></li>
+            <li><a class="task" href="/es/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Gratis y de código abierto, licencia MIT</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/es/#what">Qué es Yardlet</a></li>
+            <li><a href="/es/#accounts">Límites de cada cuenta</a></li>
+            <li><a href="/es/#together">Agentes que trabajan juntos</a></li>
+            <li><a href="/es/#agents">Cualquier agente, los mismos controles</a></li>
+            <li><a href="/es/#approvals">Aprobaciones con tus palabras</a></li>
+            <li><a href="/es/#review">Revisa y fusiona</a></li>
+            <li><a href="/es/#browser">Un navegador para agentes</a></li>
+            <li><a href="/es/#connectors">Conectores para cada agente</a></li>
+            <li><a href="/es/#phone">Desde tu teléfono</a></li>
+            <li><a href="/es/#trust">Seguro de probar</a></li>
+            <li><a href="/es/#install">Instalar</a></li>
+            <li class="sep"><a href="/privacy.html">Política de privacidad</a></li>
+            <li><a href="/terms.html">Términos de uso</a></li>
+            <li><a href="/changelog.html">Registro de cambios</a></li>
+            <li><a href="/es/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Código en GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Sitio">
+          <details class="lang-switch">
+            <summary aria-label="Idioma: Español" title="Idioma"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">ES</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/agent-apps-memory-cpu.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/agent-apps-memory-cpu.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/agent-apps-memory-cpu.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/agent-apps-memory-cpu.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/agent-apps-memory-cpu.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/agent-apps-memory-cpu.html" hreflang="es" lang="es" aria-current="page">Español</a></li>
+              <li><a href="/de/blog/agent-apps-memory-cpu.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/agent-apps-memory-cpu.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/agent-apps-memory-cpu.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/es/">Inicio</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Descargar</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">Medición</span><span><time datetime="2026-11-11">11 de noviembre de 2026</time></span><span>8 min de lectura</span></p>
+<h1>Memoria y CPU de ocho apps de agentes de programación en un mismo Mac</h1>
+<p class="dek">El 9 y el 10 de noviembre medí Yardlet 0.11.10 y otras siete apps de agentes de programación en un mismo MacBook Pro: en reposo en el primer arranque, con diez tareas transmitiendo, con veinte pestañas de navegador y durante una hora. Aquí están los números, dónde sale peor parado Yardlet, qué deja fuera la tabla y los datos en bruto.</p>
+</header>
+<div class="post-body">
+<p>Creo <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, una app para Mac gratuita y de código abierto que ejecuta agentes de programación como Codex y Claude Code en una sola ventana.</p>
+<p>La empecé porque las apps de agentes que usaba se comían mi Mac. Con unos pocos agentes activos a la vez, las apps de Electron consumían cada vez más memoria, así que escribí una nativa. Aquello era una impresión, no una medición. El 9 y el 10 de noviembre medí Yardlet frente a las apps que la gente usa de verdad para esto, en un mismo Mac y todas de la misma manera. Esta entrada es el registro de esos dos días. Todas estas apps publican versiones con frecuencia, así que léela como una fotografía fechada, no como una clasificación.</p>
+<h2 id="qu-med"><a class="anchor" href="#qu-med" aria-hidden="true">#</a>Qué medí</h2>
+<p>Ocho apps, cada una en su último lanzamiento público del 9 de noviembre (en el caso de T3 Code, la última que no es nightly), cada descarga verificada con su SHA-256 publicado y la notarización de Apple: Yardlet 0.11.10, Herdr 0.1.14 (con su servidor herdr-core 0.1.19), Conductor 0.93.0, cmux 0.65.2, Superset 2.0.6, T3 Code 0.1.7, Paseo 0.15.3 y Orca 1.4.254. Yardlet 0.11.11 salió después de estas pruebas y no está en la tabla. Tampoco están las apps de Codex ni de Claude: ambas arrancan en una pantalla de inicio de sesión, y esta medición se hizo sin cuentas.</p>
+<p>Todo se ejecutó en un mismo MacBook Pro (M1 Pro, 16 GB) con macOS 15.6.1, con Docker Desktop en ejecución como suele estar en ese Mac. Cada app arrancó en una carpeta personal nueva y vacía, sin ajustes guardados ni inicio de sesión. Los comandos <code>claude</code> y <code>codex</code> fueron sustitutos: pequeños scripts que responden como las CLI reales pero sin llamar a ningún modelo, de modo que nada salía de la máquina y cada app recibía el mismo tipo de salida en streaming al mismo ritmo, unos 30 fragmentos por segundo.</p>
+<p>La memoria es la suma de <code>phys_footprint</code>, el valor que el Monitor de Actividad muestra como Memoria, para todos los procesos que macOS imputa a la app: sus propios procesos, renderizadores web, procesos auxiliares de GPU, los servicios del sistema de WebKit que usan sus vistas web y los shells y servidores que inicia. Herdr ejecuta sus agentes mediante un servidor separado, herdr-core, que macOS no imputa a la app, así que se lo sumé a Herdr. Las CLI sustitutas quedan fuera de todos los totales. La CPU es el promedio de la muestra, tomada una vez por segundo; un 100% equivale a un núcleo completo.</p>
+<h2 id="en-reposo-en-el-primer-arranque"><a class="anchor" href="#en-reposo-en-el-primer-arranque" aria-hidden="true">#</a>En reposo, en el primer arranque</h2>
+<p>Cada app se abrió por primera vez, se dejó sin tocar durante 60 segundos y luego se muestreó durante 120 segundos. Tres ejecuciones en orden rotatorio; se muestra la ejecución mediana.</p>
+<div class="table" role="region" aria-label="Tabla" tabindex="0"><table><thead><tr><th>App</th><th class="num">Memoria</th><th class="num">CPU</th><th>Primera pantalla</th></tr></thead><tbody><tr><td>Yardlet 0.11.10</td><td class="num">53 MiB</td><td class="num">0.5%</td><td>Pantalla de inicio</td></tr><tr><td>Herdr 0.1.14</td><td class="num">77 MiB</td><td class="num">0.9%</td><td>Ventana principal, sin inicio de sesión</td></tr><tr><td>Conductor 0.93.0</td><td class="num">153 MiB</td><td class="num">6.0%</td><td>Ventana vacía antes de registrarse</td></tr><tr><td>cmux 0.65.2</td><td class="num">193 MiB</td><td class="num">28.9%</td><td>Vídeo de bienvenida</td></tr><tr><td>Superset 2.0.6</td><td class="num">259 MiB</td><td class="num">0.2%</td><td>Inicio de sesión</td></tr><tr><td>T3 Code 0.1.7</td><td class="num">532 MiB</td><td class="num">1.2%</td><td>Bienvenida inicial</td></tr><tr><td>Paseo 0.15.3</td><td class="num">537 MiB</td><td class="num">6.1%</td><td>Configuración inicial</td></tr><tr><td>Orca 1.4.254</td><td class="num">675 MiB</td><td class="num">17.2%</td><td>Bienvenida inicial</td></tr></tbody></table></div>
+<p>Este es el coste de la primera pantalla de cada app, que es lo que ve un usuario nuevo, no el de una app con sesión iniciada y proyectos reales. Conductor y Superset piden una cuenta para seguir adelante. cmux reproduce un vídeo de bienvenida en el primer arranque; en un segundo arranque, sin él, cmux usó 168 MiB y un 2.9%.</p>
+<h2 id="bajo-carga"><a class="anchor" href="#bajo-carga" aria-hidden="true">#</a>Bajo carga</h2>
+<p>Los escenarios con carga necesitan una vista de chat que acepte al agente sustituto sin cuenta, así que solo tres apps los ejecutaron: Yardlet, T3 Code y Paseo. Los clics y el teclado estuvieron automatizados, iguales para cada app y con el mismo tamaño de ventana. Una ejecución por escenario.</p>
+<ul>
+<li><strong>Diez tareas transmitiendo:</strong> diez tareas, cada una arrancando con un historial largo, transmiten a la vez durante unos seis minutos y medio; cinco minutos muestreados.</li>
+<li><strong>Cambio entre tareas largas:</strong> con ese historial, se abre la siguiente tarea cada 10 segundos y se desplaza arriba y abajo durante cinco minutos.</li>
+<li><strong>Veinte pestañas de navegador:</strong> veinte páginas públicas reales (repositorios, pull requests e issues de GitHub; documentación de Apple, Python, MDN, React, Tailwind, Next.js, Kubernetes y TypeScript; dos artículos de Wikipedia, Stack Overflow, Hacker News, Reddit y las páginas de Vercel, Figma y MacBook Pro) en el navegador integrado de la app; un minuto para estabilizarse y luego dos minutos muestreados.</li>
+<li><strong>Sesión de una hora:</strong> en ese estado, con las veinte pestañas todavía abiertas, tres tareas reciben un nuevo turno de streaming de dos minutos cada 5 minutos, el navegador pasa a la siguiente pestaña cada 30 segundos y, entretanto, se abre la siguiente tarea y se desplaza cada 10 segundos.</li>
+</ul>
+<div class="table" role="region" aria-label="Tabla" tabindex="0"><table><thead><tr><th>Escenario</th><th class="num">Yardlet 0.11.10</th><th class="num">T3 Code 0.1.7</th><th class="num">Paseo 0.15.3</th></tr></thead><tbody><tr><td>Diez tareas transmitiendo</td><td class="num">214 MiB · 45%</td><td class="num">867 MiB · 47%</td><td class="num">987 MiB · 67%</td></tr><tr><td>Cambio entre tareas largas</td><td class="num">275 MiB · 7%</td><td class="num">774 MiB · 8%</td><td class="num">845 MiB · 10%</td></tr><tr><td>Veinte pestañas de navegador</td><td class="num">2,474 MiB · 1.6%</td><td class="num">sin navegador</td><td class="num">4,227 MiB · 90%</td></tr><tr><td>Una hora, memoria inicio → fin</td><td class="num">1,793 → 1,847 MiB</td><td class="num">798 → 908 MiB</td><td class="num">4,361 → 4,362 MiB</td></tr><tr><td>Una hora, CPU</td><td class="num">16%</td><td class="num">16%</td><td class="num">100%</td></tr></tbody></table></div>
+<p>La memoria en las tres primeras filas es la mediana de la muestra. Las filas de una hora muestran la memoria del primer y del último minuto y la CPU media. Yardlet se ejecutó durante dos horas; se muestra su primera hora, y terminó la segunda en 1,904 MiB. Yardlet contó un proceso en los dos primeros escenarios y 27 en el del navegador; Paseo contó 56 allí.</p>
+<p>T3 Code no tiene navegador integrado, así que su sesión de una hora no lleva pestañas, mientras que las de Yardlet y Paseo llevan veinte. Su menor memoria ahí no es una comparación en igualdad de condiciones con Yardlet; la comparación con navegador es Yardlet frente a Paseo. T3 Code también usó el sustituto de Claude Code, porque su ruta de Codex exige iniciar sesión en ChatGPT; Yardlet y Paseo usaron el de Codex.</p>
+<h2 id="d-nde-sale-peor-parado-yardlet"><a class="anchor" href="#d-nde-sale-peor-parado-yardlet" aria-hidden="true">#</a>Dónde sale peor parado Yardlet</h2>
+<ul>
+<li>En reposo, la pantalla de inicio de sesión de Superset usó menos CPU que Yardlet: 0.16% frente a 0.48%.</li>
+<li>Yardlet es la única de estas apps que arranca una CLI de agente al abrirse, un Codex app-server que lee la cuenta. Aquí era el sustituto y quedó fuera del total. El real añade su propia memoria.</li>
+<li>Veinte pestañas le costaron a Yardlet 2.5 GB, la mayor parte en los renderizadores web de su navegador. Es menos que los 4.2 GB de Paseo con las mismas páginas, pero es la cifra más alta de Yardlet en esta entrada. No ejecuté la sesión de una hora de Yardlet sin pestañas, así que la tabla no puede decirte cuánto consume en una hora si nunca abres el navegador.</li>
+<li>En la sesión de dos horas, el hilo principal de Yardlet estuvo ocupado un cuarto de segundo o más 264 veces, 122 de ellas en la primera hora. La mediana fue de 0.28 segundos y la más larga de 0.44 segundos. Yardlet registra estas pausas por sí mismo; las demás apps no, así que no pude compararlas.</li>
+</ul>
+<h2 id="lo-que-esto-no-te-dice"><a class="anchor" href="#lo-que-esto-no-te-dice" aria-hidden="true">#</a>Lo que esto no te dice</h2>
+<p>Las CLI de los agentes eran sustitutos. No se midieron modelos reales, salidas reales de agentes ni apps con sesión iniciada, y una CLI real añade su propia memoria en todas las apps. Tampoco se midieron el tiempo de arranque ni cuán fluida se siente cada app.</p>
+<p>Es un solo Mac. La máquina virtual de Docker Desktop ocupaba unos 4.8 GB en él, así que había poca memoria libre, sobre todo en los escenarios bajo carga, y la CPU puede marcar algo más que en un Mac más holgado. Cada escenario bajo carga se ejecutó una sola vez.</p>
+<p>Herdr, cmux y Orca solo se midieron en reposo esta vez. Muestran los agentes en una terminal, lo cual sería una comparativa distinta a la de una vista de chat, y me quedé sin tiempo para hacerla. Conductor y Superset exigen una cuenta antes de mostrar nada más.</p>
+<h2 id="comprobarlo-t-mismo"><a class="anchor" href="#comprobarlo-t-mismo" aria-hidden="true">#</a>Comprobarlo tú mismo</h2>
+<p>Todo lo que respalda las tablas está junto a esta entrada:</p>
+<ul>
+<li><a href="/blog/assets/agent-apps-memory-cpu/runs.csv">runs.csv</a>: cada ejecución, con la memoria mediana y máxima, la CPU media y del percentil 95, el número de procesos y la carga media. Incluye los segundos arranques, Yardlet medido de nuevo junto a Herdr más tarde esa noche, y dos ejecuciones que excluí. Esas dos se detuvieron en un diálogo de macOS «No se encontró el llavero» que aparece con una carpeta personal vacía y que un usuario con llavero de inicio de sesión nunca ve, así que volví a medir esas apps.</li>
+<li><a href="/blog/assets/agent-apps-memory-cpu/fake-codex.py">fake-codex.py</a> y <a href="/blog/assets/agent-apps-memory-cpu/fake-claude.py">fake-claude.py</a>: los sustitutos tal como los usé. Partieron de los que están en <a href="https://github.com/zzunkie/yardlet/tree/main/scripts/perf-bench">scripts/perf-bench</a> del repositorio de Yardlet, con unas pocas respuestas adicionales que piden las apps.</li>
+<li><a href="/blog/assets/agent-apps-memory-cpu/sample-group.swift">sample-group.swift</a>: el muestreador. Una vez por segundo lee <code>phys_footprint</code> y el tiempo de CPU con <code>proc_pid_rusage</code> para todos los procesos bajo el paquete de la app o imputados a ella por macOS.</li>
+<li><a href="/blog/assets/agent-apps-memory-cpu/table.png">La tabla como una sola imagen</a>.</li>
+</ul>
+<p>Para repetir las pruebas en reposo en tu propio Mac, descarga cada versión y comprueba su SHA-256 y notarización, arráncala con <code>HOME</code> y <code>CFFIXED_USER_HOME</code> apuntando a una carpeta vacía y con los sustitutos primero en <code>PATH</code>, cancela el diálogo del llavero si aparece, espera 60 segundos y ejecuta el muestreador durante 120.</p>
+<p>Si vuelvo a medir esto, será una entrada nueva con su fecha en lugar de editar esta.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/es/">Yardlet</a></strong> es una app nativa para Mac, gratuita y de código abierto, que ejecuta las CLI reales de Claude Code, Codex y otros agentes de programación en paralelo, cada uno con su propio inicio de sesión e historial.</p>
+<p class="links"><a class="btn btn-small" href="/es/#install">Descargar para Mac</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Ver en GitHub</a></p></div>
+</div>
+<nav class="post-nav" aria-label="Entradas"><a href="./">← Todas las entradas</a><a href="what-agent-apps-add.html">Qué añaden a Claude Code y Codex las apps de escritorio para agentes de programación →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Pie de página">
+            <a href="/es/">Inicio</a>
+            <a href="/privacy.html">Política de privacidad</a>
+            <a href="/terms.html">Términos de uso</a>
+            <a href="/changelog.html">Registro de cambios</a>
+            <a href="/es/blog/">Blog</a>
+            <a href="/support.html">Soporte</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet es un proyecto personal de código abierto, publicado bajo la licencia MIT. Este sitio no usa cookies, analíticas ni peticiones a terceros.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

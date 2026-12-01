@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Ce que coûte le déplacement d&#x27;une tâche Claude Code vers un autre compte · Blog Yardlet</title>
+<meta name="description" content="Une tâche déplacée vers un autre compte laisse son cache de prompt derrière elle, et la requête suivante réécrit toute la conversation. Je l&#x27;ai mesuré sur 381 700 requêtes issues de mes propres transcriptions, et Yardlet ne déplace désormais une tâche que lorsque cela ne coûte rien ou qu&#x27;une limite l&#x27;a de toute façon arrêtée.">
+<link rel="canonical" href="https://yardlet.app/fr/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" type="application/atom+xml" title="Blog Yardlet" href="https://yardlet.app/fr/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/fr/blog/moving-a-task-costs-its-cache.html">
+<meta property="og:title" content="Ce que coûte le déplacement d&#x27;une tâche Claude Code vers un autre compte">
+<meta property="og:description" content="Une tâche déplacée vers un autre compte laisse son cache de prompt derrière elle, et la requête suivante réécrit toute la conversation. Je l&#x27;ai mesuré sur 381 700 requêtes issues de mes propres transcriptions, et Yardlet ne déplace désormais une tâche que lorsque cela ne coûte rien ou qu&#x27;une limite l&#x27;a de toute façon arrêtée.">
+<meta property="og:image" content="https://yardlet.app/blog/og/moving-a-task-costs-its-cache.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-05">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ce que coûte le déplacement d&#x27;une tâche Claude Code vers un autre compte">
+<meta name="twitter:description" content="Une tâche déplacée vers un autre compte laisse son cache de prompt derrière elle, et la requête suivante réécrit toute la conversation. Je l&#x27;ai mesuré sur 381 700 requêtes issues de mes propres transcriptions, et Yardlet ne déplace désormais une tâche que lorsque cela ne coûte rien ou qu&#x27;une limite l&#x27;a de toute façon arrêtée.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/moving-a-task-costs-its-cache.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "fr", "headline": "Ce que coûte le déplacement d'une tâche Claude Code vers un autre compte", "description": "Une tâche déplacée vers un autre compte laisse son cache de prompt derrière elle, et la requête suivante réécrit toute la conversation. Je l'ai mesuré sur 381 700 requêtes issues de mes propres transcriptions, et Yardlet ne déplace désormais une tâche que lorsque cela ne coûte rien ou qu'une limite l'a de toute façon arrêtée.", "datePublished": "2026-11-05", "url": "https://yardlet.app/fr/blog/moving-a-task-costs-its-cache.html", "image": "https://yardlet.app/blog/og/moving-a-task-costs-its-cache.png", "mainEntityOfPage": "https://yardlet.app/fr/blog/moving-a-task-costs-its-cache.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Sections">
+      <div class="side-inner">
+        <a class="brand" href="/fr/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Sections de la page d&#x27;accueil">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/fr/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Qu&#x27;est-ce que Yardlet</a></li>
+            <li><a class="task" href="/fr/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Limites de chaque compte</a></li>
+            <li><a class="task" href="/fr/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agents qui collaborent</a></li>
+            <li><a class="task" href="/fr/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Chaque agent, mêmes contrôles</a></li>
+            <li><a class="task" href="/fr/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Approbations dans vos mots</a></li>
+            <li><a class="task" href="/fr/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Relire, puis fusionner</a></li>
+            <li><a class="task" href="/fr/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>Un navigateur pour agents</a></li>
+            <li><a class="task" href="/fr/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Connecteurs pour chaque agent</a></li>
+            <li><a class="task" href="/fr/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>Depuis votre téléphone</a></li>
+            <li><a class="task" href="/fr/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Sans risque à essayer</a></li>
+            <li><a class="task" href="/fr/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Installer</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Documents">
+          <p class="group">Documents</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Politique de confidentialité</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Conditions d&#x27;utilisation</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Journal des modifications</a></li>
+            <li><a class="task" href="/fr/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Gratuit et open source, licence MIT</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/fr/#what">Qu&#x27;est-ce que Yardlet</a></li>
+            <li><a href="/fr/#accounts">Limites de chaque compte</a></li>
+            <li><a href="/fr/#together">Agents qui collaborent</a></li>
+            <li><a href="/fr/#agents">Chaque agent, mêmes contrôles</a></li>
+            <li><a href="/fr/#approvals">Approbations dans vos mots</a></li>
+            <li><a href="/fr/#review">Relire, puis fusionner</a></li>
+            <li><a href="/fr/#browser">Un navigateur pour agents</a></li>
+            <li><a href="/fr/#connectors">Connecteurs pour chaque agent</a></li>
+            <li><a href="/fr/#phone">Depuis votre téléphone</a></li>
+            <li><a href="/fr/#trust">Sans risque à essayer</a></li>
+            <li><a href="/fr/#install">Installer</a></li>
+            <li class="sep"><a href="/privacy.html">Politique de confidentialité</a></li>
+            <li><a href="/terms.html">Conditions d&#x27;utilisation</a></li>
+            <li><a href="/changelog.html">Journal des modifications</a></li>
+            <li><a href="/fr/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Code source sur GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Site">
+          <details class="lang-switch">
+            <summary aria-label="Langue: Français" title="Langue"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">FR</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/moving-a-task-costs-its-cache.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/moving-a-task-costs-its-cache.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/moving-a-task-costs-its-cache.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/moving-a-task-costs-its-cache.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/moving-a-task-costs-its-cache.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/moving-a-task-costs-its-cache.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/moving-a-task-costs-its-cache.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/moving-a-task-costs-its-cache.html" hreflang="fr" lang="fr" aria-current="page">Français</a></li>
+              <li><a href="/pt-BR/blog/moving-a-task-costs-its-cache.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/fr/">Accueil</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Télécharger</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">Ingénierie</span><span><time datetime="2026-11-05">5 novembre 2026</time></span><span>7 min de lecture</span></p>
+<h1>Ce que coûte le déplacement d'une tâche Claude Code vers un autre compte</h1>
+<p class="dek">Une tâche déplacée vers un autre compte laisse son cache de prompt derrière elle, et la requête suivante réécrit toute la conversation. Je l'ai mesuré sur 381 700 requêtes issues de mes propres transcriptions, et Yardlet ne déplace désormais une tâche que lorsque cela ne coûte rien ou qu'une limite l'a de toute façon arrêtée.</p>
+</header>
+<div class="post-body">
+<p>Je développe <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, une application Mac gratuite et open source qui exécute des agents de codage comme Codex et Claude Code dans une seule fenêtre.</p>
+<p>Dans l'<a href="/fr/blog/accounts-with-room-left.html">article précédent</a>, j'expliquais que Yardlet démarre chaque nouvelle tâche sur le compte disposant de marge. Je n'avais pas précisé ce que cela impliquait pour une exécution planifiée qui poursuit une tâche Claude Code existante : si le compte de la tâche était presque épuisé, avec 10 % ou moins restant sur une fenêtre, l'exécution déplaçait d'abord la tâche vers un autre compte. La tâche conserve sa conversation dans tous les cas, puisque les dossiers de compte de Yardlet partagent l'historique de Claude Code. J'avais supposé que ce déplacement était gratuit. Il ne l'est pas, et j'ai voulu mesurer son coût réel avant de conserver cette règle.</p>
+<h2 id="le-cache-reste-derri-re"><a class="anchor" href="#le-cache-reste-derri-re" aria-hidden="true">#</a>Le cache reste derrière</h2>
+<p>Claude Code envoie ses requêtes avec un cache de prompt. Dans mes transcriptions, la conversation principale utilise la durée de vie d'une heure depuis la mi-octobre, tandis que les sous-agents utilisent celle de cinq minutes. Ce cache appartient à l'espace de travail qui l'a écrit : un compte ne peut donc pas lire ce qu'un autre compte a mis en cache. Lorsqu'une tâche change de compte, sa première requête sur le nouveau compte réécrit toute la conversation dans le cache.</p>
+<p>Sur Opus 5.5, l'entrée coûte 4 $ par million de jetons, une écriture en cache d'une heure coûte le double, et une lecture de cache un vingtième, soit 0,20 $. Les mêmes jetons coûtent donc environ quarante fois plus cher à écrire qu'à lire. Une partie survit tout de même au déplacement : Claude Code marque le premier bloc de son prompt système avec une portée de cache globale, et ce bloc continue d'être lu depuis le cache sur le nouveau compte. Dans les déplacements que j'ai examinés, cela représentait de 26 000 à 41 000 jetons ; j'utilise 30 000 dans le calcul ci-dessous. Tout ce qui suit est réécrit.</p>
+<p>Déplacer une tâche une fois coûte donc environ <code class="long">(contexte - 30 000) × 7,80 $ par million de jetons</code> :</p>
+<ul>
+<li>100 000 jetons de contexte : environ 0,55 $</li>
+<li>300 000 : environ 2,10 $</li>
+<li>500 000 : environ 3,70 $</li>
+<li>900 000 : environ 6,80 $</li>
+</ul>
+<p>Pour les tâches que j'ai analysées, cette seule requête coûte autant qu'une trentaine de requêtes ordinaires de la même tâche.</p>
+<h2 id="ce-que-montrent-381-700-requ-tes"><a class="anchor" href="#ce-que-montrent-381-700-requ-tes" aria-hidden="true">#</a>Ce que montrent 381 700 requêtes</h2>
+<p>Claude Code stocke chaque conversation au format JSONL sous <code>~/.claude/projects</code>, et chaque ligne d'assistant comporte <code>message.usage</code> avec les jetons d'entrée, les écritures en cache par durée de vie, les lectures de cache et la sortie. Depuis début octobre, la plupart des lignes incluent aussi <code>cache_miss_reason</code>, le motif indiqué par l'API lorsqu'une requête n'a pas lu le cache. <code class="long">previous_message_not_found</code> dans l'heure est le signal que j'interprète comme un changement de compte. J'ai lu tous les fichiers de conversation modifiés depuis le 1er octobre : 3 472 fichiers et 381 700 requêtes après déduplication. Aucun tour de modèle, aucune connexion sollicitée.</p>
+<p>Voici comment j'ai compté une perte de cache, dans les conversations principales uniquement : la requête précédente disposait d'au moins 30 000 jetons de contexte, la nouvelle en a lu moins de la moitié, le modèle était identique et le contexte n'avait pas diminué. Les jetons perdus correspondent au minimum entre ce que cette requête a écrit et ce que la précédente avait en cache, et le surcoût correspond à ces jetons facturés au prix d'écriture moins le prix de lecture.</p>
+<ul>
+<li>Déplacements entre comptes : 44 occurrences, soit 164 $ en équivalent API, 0,4 % des 41 099 $ cumulés sur ces cinq semaines.</li>
+<li>Caches ayant simplement expiré parce que la tâche est restée inactive plus d'une heure : 5 632 $, soit 13,7 %.</li>
+<li>Redémarrer le CLI sur le même compte préserve le cache. Sur 460 redémarrages intervenus moins d'une heure après la requête précédente, 374 ont lu le cache comme si de rien n'était ; 18 étaient des changements de compte, et 67 l'ont perdu parce que le prompt système, les messages ou les outils avaient changé.</li>
+</ul>
+<p>Yardlet lui-même n'avait journalisé que six déplacements, effectués par ses exécutions planifiées, et trois d'entre eux concernaient des tâches inactives depuis cinq à neuf heures dont le cache avait déjà expiré avant le déplacement. Les 41 autres ont été repérés grâce aux diagnostics. L'un des déplacements journalisés illustre exactement le cas que je redoutais : le 2 novembre à 23 h 25, une exécution planifiée a repris une tâche 2,4 minutes après sa dernière requête, l'a déplacée, et la requête suivante a écrit 390 000 jetons, soit 3,02 $ — 33 fois le coût d'une requête habituelle de cette tâche.</p>
+<p>Sur les 15 déplacements ayant suivi une limite, 8 avaient une réinitialisation prévue dans 15 à 50 minutes. Attendre aurait gardé le cache actif. Les 7 autres faisaient face à une réinitialisation éloignée de plusieurs heures ou à une limite hebdomadaire. Le nouveau compte a bien payé l'écriture, mais attendre sur l'ancien aurait laissé passer l'heure et expirer le cache ; le déplacement n'a donc rien fait perdre qu'une attente aurait pu préserver.</p>
+<p>La compaction automatique de Claude Code s'est déclenchée 167 fois au cours de ces semaines, ramenant une médiane de 970 000 jetons de contexte à 90 000, et la première requête qui suit réécrit le cache à neuf sur n'importe quel compte. Une tâche tout juste compactée pourrait donc changer de compte sans surcoût, même si Yardlet n'exploite pas encore ce cas : la compaction se produit au milieu d'un tour, et un déplacement n'interrompt jamais un tour. Attendre la fin du tour n'aide pas davantage : le délai du cache court à partir de la dernière requête, pas de la fin du tour.</p>
+<h2 id="ce-que-fait-yardlet-d-sormais"><a class="anchor" href="#ce-que-fait-yardlet-d-sormais" aria-hidden="true">#</a>Ce que fait Yardlet désormais</h2>
+<p>Réglages › Comptes dispose d'un interrupteur, « Déplacer les tâches vers un compte ayant de la marge », activé par défaut, qui ne déplace une tâche Claude Code que lorsque le déplacement ne coûte rien ou que la tâche ne peut plus avancer sur son compte actuel :</p>
+<ul>
+<li>Une tâche inactive sur un compte presque épuisé est déplacée une fois son cache expiré, une heure après sa dernière requête, sans démarrer son CLI.</li>
+<li>Une tâche bloquée par une limite est déplacée et poursuit son exécution sur un compte ayant de la marge, sauf si la limite se réinitialise dans la journée et avant l'expiration du cache. Dans ce cas, la tâche reste sur place et reprend à la réinitialisation. Une carte que j'ai moi-même armée maintient aussi la tâche sur son compte.</li>
+<li>Une tâche dont le cache est encore actif reste où elle est jusqu'à ce qu'une limite l'arrête ou que l'heure soit écoulée. Une exécution planifiée qui poursuit cette tâche la laisse sur son compte.</li>
+</ul>
+<p>Un déplacement n'interrompt jamais un tour en cours. Un second interrupteur juste à côté, « Reprendre automatiquement à la réinitialisation de la limite », est également activé par défaut : une tâche Claude Code stoppée par une limite qui se réinitialise dans la journée reprend d'elle-même au moment de la réinitialisation, comme le CLI dans un terminal, sans attendre que j'active un bouton sur la carte. Les deux options se complètent : une tâche dont la limite se réinitialise après l'expiration du cache passe tout de suite sur un compte ayant de la marge, et celle dont la limite se lève plus tôt attend.</p>
+<p>Ce comportement est sur <code>main</code> et sera inclus dans la prochaine version.</p>
+<h2 id="ce-que-ces-chiffres-ne-permettent-pas-d-affirmer"><a class="anchor" href="#ce-que-ces-chiffres-ne-permettent-pas-d-affirmer" aria-hidden="true">#</a>Ce que ces chiffres ne permettent pas d'affirmer</h2>
+<p>Les montants en dollars sont en équivalent API. Avec un abonnement, rien n'est facturé au jeton ; un déplacement consomme plutôt une fraction de fenêtre de limite et, selon mon estimation approximative, un déplacement de 500 000 jetons représente moins de 1 % d'une fenêtre de cinq heures et bien moins encore d'une fenêtre hebdomadaire.</p>
+<p>Les 41 déplacements non journalisés sont déduits des diagnostics : un cache évincé prématurément par le serveur produirait le même signal. Enfin, Yardlet ne déplace pas les tâches Codex entre comptes, je n'ai donc effectué aucune mesure de ce côté.</p>
+<p>La règle est documentée dans <a href="https://github.com/zzunkie/yardlet/blob/main/docs/PROVIDER_CONNECTIONS.md">docs/PROVIDER_CONNECTIONS.md</a> (« Moving tasks to an account with room »).</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/fr/">Yardlet</a></strong> est une application Mac native, gratuite et open source, qui exécute les véritables CLI de Claude Code, Codex et d'autres agents de codage côte à côte, chacun avec sa propre connexion et son historique.</p>
+<p class="links"><a class="btn btn-small" href="/fr/#install">Télécharger pour Mac</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Voir sur GitHub</a></p></div>
+</div>
+<nav class="post-nav" aria-label="Articles"><a href="./">← Tous les articles</a><a href="one-session-runs-the-rest.html">Je parle à une seule session, et elle pilote toutes les autres →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Pied de page">
+            <a href="/fr/">Accueil</a>
+            <a href="/privacy.html">Politique de confidentialité</a>
+            <a href="/terms.html">Conditions d&#x27;utilisation</a>
+            <a href="/changelog.html">Journal des modifications</a>
+            <a href="/fr/blog/">Blog</a>
+            <a href="/support.html">Assistance</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet est un projet personnel open source, distribué sous licence MIT. Ce site n&#x27;utilise ni cookies, ni outils d&#x27;analyse, ni requêtes tierces.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

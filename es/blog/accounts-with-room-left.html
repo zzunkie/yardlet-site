@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Iniciar cada tarea de agente en la cuenta con margen disponible · Blog de Yardlet</title>
+<meta name="description" content="Tengo cuentas de trabajo y personales para Claude Code y Codex. Yardlet lee los límites de cada cuenta desde la propia CLI e inicia cada tarea en la que tiene margen disponible, en lugar de preguntarme cada vez.">
+<link rel="canonical" href="https://yardlet.app/es/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/accounts-with-room-left.html">
+<link rel="alternate" type="application/atom+xml" title="Blog de Yardlet" href="https://yardlet.app/es/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/es/blog/accounts-with-room-left.html">
+<meta property="og:title" content="Iniciar cada tarea de agente en la cuenta con margen disponible">
+<meta property="og:description" content="Tengo cuentas de trabajo y personales para Claude Code y Codex. Yardlet lee los límites de cada cuenta desde la propia CLI e inicia cada tarea en la que tiene margen disponible, en lugar de preguntarme cada vez.">
+<meta property="og:image" content="https://yardlet.app/blog/og/accounts-with-room-left.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-04">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Iniciar cada tarea de agente en la cuenta con margen disponible">
+<meta name="twitter:description" content="Tengo cuentas de trabajo y personales para Claude Code y Codex. Yardlet lee los límites de cada cuenta desde la propia CLI e inicia cada tarea en la que tiene margen disponible, en lugar de preguntarme cada vez.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/accounts-with-room-left.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "es", "headline": "Iniciar cada tarea de agente en la cuenta con margen disponible", "description": "Tengo cuentas de trabajo y personales para Claude Code y Codex. Yardlet lee los límites de cada cuenta desde la propia CLI e inicia cada tarea en la que tiene margen disponible, en lugar de preguntarme cada vez.", "datePublished": "2026-11-04", "url": "https://yardlet.app/es/blog/accounts-with-room-left.html", "image": "https://yardlet.app/blog/og/accounts-with-room-left.png", "mainEntityOfPage": "https://yardlet.app/es/blog/accounts-with-room-left.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Ir al contenido</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Secciones">
+      <div class="side-inner">
+        <a class="brand" href="/es/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Secciones de la página principal">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/es/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Qué es Yardlet</a></li>
+            <li><a class="task" href="/es/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Límites de cada cuenta</a></li>
+            <li><a class="task" href="/es/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agentes que trabajan juntos</a></li>
+            <li><a class="task" href="/es/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Cualquier agente, los mismos controles</a></li>
+            <li><a class="task" href="/es/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Aprobaciones con tus palabras</a></li>
+            <li><a class="task" href="/es/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Revisa y fusiona</a></li>
+            <li><a class="task" href="/es/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>Un navegador para agentes</a></li>
+            <li><a class="task" href="/es/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Conectores para cada agente</a></li>
+            <li><a class="task" href="/es/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>Desde tu teléfono</a></li>
+            <li><a class="task" href="/es/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Seguro de probar</a></li>
+            <li><a class="task" href="/es/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Instalar</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Documentos">
+          <p class="group">Documentos</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Política de privacidad</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Términos de uso</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Registro de cambios</a></li>
+            <li><a class="task" href="/es/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Gratis y de código abierto, licencia MIT</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/es/#what">Qué es Yardlet</a></li>
+            <li><a href="/es/#accounts">Límites de cada cuenta</a></li>
+            <li><a href="/es/#together">Agentes que trabajan juntos</a></li>
+            <li><a href="/es/#agents">Cualquier agente, los mismos controles</a></li>
+            <li><a href="/es/#approvals">Aprobaciones con tus palabras</a></li>
+            <li><a href="/es/#review">Revisa y fusiona</a></li>
+            <li><a href="/es/#browser">Un navegador para agentes</a></li>
+            <li><a href="/es/#connectors">Conectores para cada agente</a></li>
+            <li><a href="/es/#phone">Desde tu teléfono</a></li>
+            <li><a href="/es/#trust">Seguro de probar</a></li>
+            <li><a href="/es/#install">Instalar</a></li>
+            <li class="sep"><a href="/privacy.html">Política de privacidad</a></li>
+            <li><a href="/terms.html">Términos de uso</a></li>
+            <li><a href="/changelog.html">Registro de cambios</a></li>
+            <li><a href="/es/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Código en GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Sitio">
+          <details class="lang-switch">
+            <summary aria-label="Idioma: Español" title="Idioma"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">ES</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/accounts-with-room-left.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/accounts-with-room-left.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/accounts-with-room-left.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/accounts-with-room-left.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/accounts-with-room-left.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/accounts-with-room-left.html" hreflang="es" lang="es" aria-current="page">Español</a></li>
+              <li><a href="/de/blog/accounts-with-room-left.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/accounts-with-room-left.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/accounts-with-room-left.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/es/">Inicio</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Descargar</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">Ingeniería</span><span><time datetime="2026-11-04">4 de noviembre de 2026</time></span><span>3 min de lectura</span></p>
+<h1>Iniciar cada tarea de agente en la cuenta con margen disponible</h1>
+<p class="dek">Tengo cuentas de trabajo y personales para Claude Code y Codex. Yardlet lee los límites de cada cuenta desde la propia CLI e inicia cada tarea en la que tiene margen disponible, en lugar de preguntarme cada vez.</p>
+</header>
+<div class="post-body">
+<p>Creo <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, una app para Mac gratuita y de código abierto que ejecuta agentes de programación como Codex y Claude Code en una sola ventana.</p>
+<p>Tengo más de una cuenta para ambos agentes, de trabajo y personal, y normalmente llevo unas diez sesiones abiertas a la vez. El 1 de noviembre mis sesiones tocaron límite tres veces: un límite de cinco horas a las 5:21 de la mañana, «You've hit your weekly limit · resets 3am» a las 9:27 de la noche y otro límite de cinco horas a las 10:57. Cada vez la pregunta era la misma: ¿qué cuenta tiene todavía margen?</p>
+<h2 id="los-l-mites-de-cada-cuenta-le-dos-desde-la-cli"><a class="anchor" href="#los-l-mites-de-cada-cuenta-le-dos-desde-la-cli" aria-hidden="true">#</a>Los límites de cada cuenta, leídos desde la CLI</h2>
+<p>Ajustes › Cuentas lista cada inicio de sesión con sus ventanas de cinco horas y semanal, y cuándo se restablece cada una. Yardlet no llama a los proveedores con un token propio. Pregunta a cada CLI con la sesión que esa CLI ya tiene iniciada: a Claude Code mediante su petición de control <code>get_usage</code>, que no ejecuta ningún turno de modelo; a Codex mediante la lectura de límites de su App Server; y a Antigravity CLI mediante <code>agy --print /usage</code>. Un límite que una CLI no comunica se muestra como no disponible, nunca como cero.</p>
+<h2 id="la-tarea-elige-la-cuenta"><a class="anchor" href="#la-tarea-elige-la-cuenta" aria-hidden="true">#</a>La tarea elige la cuenta</h2>
+<p>El menú de cuenta de una tarea nueva dice Automático salvo que yo elija una. Una tarea iniciada por un agente (una tarea hija o un subagente), una sugerencia que acepto o una tarea nueva que empiezo en Automático va a la cuenta con más margen disponible, y las tareas que se inician a la vez se reparten entre las cuentas. La tarjeta de la tarea indica qué se eligió y por qué:</p>
+<figure class="code"><figcaption><span>Task card</span><button class="copy" type="button" data-label-copy="Copiar" data-label-copied="Copiado" data-label-fallback="Seleccionar y copiar" hidden>Copiar</button></figcaption><pre><code>work@example.com · Chosen automatically · 5 hour limit 12% used · Resets 3:00 PM</code></pre></figure>
+<p>La cuenta se guarda con la tarea cuando empieza, así que retomarla más tarde usa la misma.</p>
+<p>Las ejecuciones programadas lo comprueban antes de arrancar. Si a la cuenta que iba a usar una ejecución le queda un 10% o menos en alguna ventana, la ejecución arranca en la cuenta con más margen; y si todas están casi agotadas, en la que se libere antes. La línea de esa ejecución en el historial del calendario nombra la cuenta a la que fue y la que sustituyó.</p>
+<p>Dos detalles más pequeños salieron de toparme con límites yo mismo. Desde 0.11.7, una tarjeta de límite de Claude ofrece Reanudar una vez que el límite se restablece, para que no tenga que escribir «continue» cuando vuelvo. Desde 0.11.8, elegir otra cuenta en una tarea que está trabajando surte efecto al terminar su turno, y lo que envíe mientras tanto va a la cuenta nueva. Antes esa selección se ignoraba en silencio mientras había un turno en curso.</p>
+<h2 id="qu-agentes-admiten-m-s-de-una-cuenta"><a class="anchor" href="#qu-agentes-admiten-m-s-de-una-cuenta" aria-hidden="true">#</a>Qué agentes admiten más de una cuenta</h2>
+<ul>
+<li><strong>Claude Code:</strong> sí, una carpeta <code>CLAUDE_CONFIG_DIR</code> por cuenta. Las carpetas que crea Yardlet comparten el historial de conversaciones de la carpeta predeterminada, así que una tarea puede moverse a otra cuenta y conservar su conversación.</li>
+<li><strong>Codex:</strong> sí, un <code>CODEX_HOME</code> por cuenta. Cada uno guarda su propio historial, así que una cuenta adicional entra en la asignación automática solo cuando yo la incluyo.</li>
+<li><strong>Kimi Code y Grok Build:</strong> sí, con <code>KIMI_CODE_HOME</code> y <code>GROK_HOME</code>, igual que Codex.</li>
+<li><strong>Cursor Agent y Antigravity CLI:</strong> no. Cada uno guarda su inicio de sesión en un único elemento fijo del Llavero.</li>
+</ul>
+<h2 id="lo-que-no-hace"><a class="anchor" href="#lo-que-no-hace" aria-hidden="true">#</a>Lo que no hace</h2>
+<p>Cada cuenta es una en la que yo mismo inicié sesión en la propia CLI de ese agente. Yardlet no crea cuentas, no copia inicios de sesión de una carpeta a otra ni mueve un turno que ya está en curso. Decide dónde empieza la siguiente tarea.</p>
+<p>Las reglas están en <a href="https://github.com/zzunkie/yardlet/blob/main/docs/NATIVE_SESSION_STORAGE.md">docs/NATIVE_SESSION_STORAGE.md</a> («Automatic account assignment») y <a href="https://github.com/zzunkie/yardlet/blob/main/docs/PROVIDER_CONNECTIONS.md">docs/PROVIDER_CONNECTIONS.md</a>.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/es/">Yardlet</a></strong> es una app nativa para Mac, gratuita y de código abierto, que ejecuta las CLI reales de Claude Code, Codex y otros agentes de programación en paralelo, cada uno con su propio inicio de sesión e historial.</p>
+<p class="links"><a class="btn btn-small" href="/es/#install">Descargar para Mac</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Ver en GitHub</a></p></div>
+</div>
+<nav class="post-nav" aria-label="Entradas"><a href="./">← Todas las entradas</a><a href="moving-a-task-costs-its-cache.html">Lo que cuesta mover una tarea de Claude Code a otra cuenta →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Pie de página">
+            <a href="/es/">Inicio</a>
+            <a href="/privacy.html">Política de privacidad</a>
+            <a href="/terms.html">Términos de uso</a>
+            <a href="/changelog.html">Registro de cambios</a>
+            <a href="/es/blog/">Blog</a>
+            <a href="/support.html">Soporte</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet es un proyecto personal de código abierto, publicado bajo la licencia MIT. Este sitio no usa cookies, analíticas ni peticiones a terceros.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

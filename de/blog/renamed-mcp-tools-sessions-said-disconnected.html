@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Ich habe meine MCP-Tools umbenannt – und 8 von 20 fortgesetzten Sitzungen hielten den Server für tot · Yardlet-Blog</title>
+<meta name="description" content="Nachdem ich kontobezogene MCP-Tools zu einzelnen Tools zusammengelegt hatte, meldeten 8 von 20 fortgesetzten Claude-Code-Sitzungen, der Server sei getrennt, und riefen keine Tools mehr auf – obwohl der Server nie ausgefallen war.">
+<link rel="canonical" href="https://yardlet.app/de/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet-Blog" href="https://yardlet.app/de/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/de/blog/renamed-mcp-tools-sessions-said-disconnected.html">
+<meta property="og:title" content="Ich habe meine MCP-Tools umbenannt – und 8 von 20 fortgesetzten Sitzungen hielten den Server für tot">
+<meta property="og:description" content="Nachdem ich kontobezogene MCP-Tools zu einzelnen Tools zusammengelegt hatte, meldeten 8 von 20 fortgesetzten Claude-Code-Sitzungen, der Server sei getrennt, und riefen keine Tools mehr auf – obwohl der Server nie ausgefallen war.">
+<meta property="og:image" content="https://yardlet.app/blog/og/renamed-mcp-tools-sessions-said-disconnected.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-16">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ich habe meine MCP-Tools umbenannt – und 8 von 20 fortgesetzten Sitzungen hielten den Server für tot">
+<meta name="twitter:description" content="Nachdem ich kontobezogene MCP-Tools zu einzelnen Tools zusammengelegt hatte, meldeten 8 von 20 fortgesetzten Claude-Code-Sitzungen, der Server sei getrennt, und riefen keine Tools mehr auf – obwohl der Server nie ausgefallen war.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/renamed-mcp-tools-sessions-said-disconnected.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "de", "headline": "Ich habe meine MCP-Tools umbenannt – und 8 von 20 fortgesetzten Sitzungen hielten den Server für tot", "description": "Nachdem ich kontobezogene MCP-Tools zu einzelnen Tools zusammengelegt hatte, meldeten 8 von 20 fortgesetzten Claude-Code-Sitzungen, der Server sei getrennt, und riefen keine Tools mehr auf – obwohl der Server nie ausgefallen war.", "datePublished": "2026-11-16", "url": "https://yardlet.app/de/blog/renamed-mcp-tools-sessions-said-disconnected.html", "image": "https://yardlet.app/blog/og/renamed-mcp-tools-sessions-said-disconnected.png", "mainEntityOfPage": "https://yardlet.app/de/blog/renamed-mcp-tools-sessions-said-disconnected.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Abschnitte">
+      <div class="side-inner">
+        <a class="brand" href="/de/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Abschnitte der Startseite">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/de/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Was Yardlet ist</a></li>
+            <li><a class="task" href="/de/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Limits pro Konto</a></li>
+            <li><a class="task" href="/de/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agents im Zusammenspiel</a></li>
+            <li><a class="task" href="/de/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Alle Agents, ein Interface</a></li>
+            <li><a class="task" href="/de/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Freigaben im Wortlaut</a></li>
+            <li><a class="task" href="/de/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Prüfen, dann mergen</a></li>
+            <li><a class="task" href="/de/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>Browser für Agents</a></li>
+            <li><a class="task" href="/de/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Konnektoren für alle Agents</a></li>
+            <li><a class="task" href="/de/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>Vom Smartphone</a></li>
+            <li><a class="task" href="/de/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Sicher ausprobieren</a></li>
+            <li><a class="task" href="/de/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Installieren</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Dokumente">
+          <p class="group">Dokumente</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Datenschutz</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Nutzungsbedingungen</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Änderungsprotokoll</a></li>
+            <li><a class="task" href="/de/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Kostenlos &amp; Open Source, MIT-Lizenz</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/de/#what">Was Yardlet ist</a></li>
+            <li><a href="/de/#accounts">Limits pro Konto</a></li>
+            <li><a href="/de/#together">Agents im Zusammenspiel</a></li>
+            <li><a href="/de/#agents">Alle Agents, ein Interface</a></li>
+            <li><a href="/de/#approvals">Freigaben im Wortlaut</a></li>
+            <li><a href="/de/#review">Prüfen, dann mergen</a></li>
+            <li><a href="/de/#browser">Browser für Agents</a></li>
+            <li><a href="/de/#connectors">Konnektoren für alle Agents</a></li>
+            <li><a href="/de/#phone">Vom Smartphone</a></li>
+            <li><a href="/de/#trust">Sicher ausprobieren</a></li>
+            <li><a href="/de/#install">Installieren</a></li>
+            <li class="sep"><a href="/privacy.html">Datenschutz</a></li>
+            <li><a href="/terms.html">Nutzungsbedingungen</a></li>
+            <li><a href="/changelog.html">Änderungsprotokoll</a></li>
+            <li><a href="/de/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Quellcode auf GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Website">
+          <details class="lang-switch">
+            <summary aria-label="Sprache: Deutsch" title="Sprache"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">DE</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/renamed-mcp-tools-sessions-said-disconnected.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/renamed-mcp-tools-sessions-said-disconnected.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/renamed-mcp-tools-sessions-said-disconnected.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/renamed-mcp-tools-sessions-said-disconnected.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/renamed-mcp-tools-sessions-said-disconnected.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/renamed-mcp-tools-sessions-said-disconnected.html" hreflang="de" lang="de" aria-current="page">Deutsch</a></li>
+              <li><a href="/fr/blog/renamed-mcp-tools-sessions-said-disconnected.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/renamed-mcp-tools-sessions-said-disconnected.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/de/">Startseite</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Download</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">Engineering</span><span><time datetime="2026-11-16">16. November 2026</time></span><span>4 Min. Lesezeit</span></p>
+<h1>Ich habe meine MCP-Tools umbenannt – und 8 von 20 fortgesetzten Sitzungen hielten den Server für tot</h1>
+<p class="dek">Nachdem ich kontobezogene MCP-Tools zu einzelnen Tools zusammengelegt hatte, meldeten 8 von 20 fortgesetzten Claude-Code-Sitzungen, der Server sei getrennt, und riefen keine Tools mehr auf – obwohl der Server nie ausgefallen war.</p>
+</header>
+<div class="post-body">
+<p>Am 8. November um 02:30 Uhr installierte ich einen neuen Build von <a href="https://github.com/zzunkie/yardlet">Yardlet</a> auf meinem Mac und startete die App neu. Yardlet ist eine kostenlose, quelloffene Mac-App, die ich entwickle und die Coding-Agents wie Claude Code und Codex nebeneinander in einem Fenster ausführt. Nach dem Neustart setzten meine Claude-Code-Sitzungen ihre Arbeit fort.</p>
+<p>Um 03:10 Uhr schrieb ich meiner Koordinations-Sitzung (einer Agent-Sitzung, die Arbeit an die anderen Sitzungen verteilt) auf Koreanisch: „Die Sitzungen melden alle, sie seien getrennt worden. Was ist da los?“ Um 03:13 Uhr schrieb ich noch einmal: „Es ist das erste Mal, dass Sitzungen so etwas beim Fortsetzen melden.“</p>
+<p>Der Koordinator hielt es zunächst für Aufräumarbeiten nach dem Neustart, die sich von selbst erledigen würden. Kurz darauf korrigierte er sich und hielt das Release von Yardlet 0.11.10 unmittelbar vor der Veröffentlichung an, bis die Ursache geklärt war.</p>
+<h2 id="warum-sich-die-tool-namen-nderten"><a class="anchor" href="#warum-sich-die-tool-namen-nderten" aria-hidden="true">#</a>Warum sich die Tool-Namen änderten</h2>
+<p>Yardlet betreibt einen eigenen MCP-Server für die gestarteten Agents, mit Konnektoren wie Gmail, Google Calendar und Google Drive. Bis zum 8. November bekam jedes Konnektor-Konto eine eigene Kopie jedes Tools, mit dem Konto im Tool-Namen. Bei mir sind 6 Google-Konten verbunden. 39 Funktionen über 6 Konten ergaben allein 234 Google-Tools – 45 % der insgesamt 517 Tools.</p>
+<p>All diese Kopien standen im Weg, sobald ein Agent nach Tools suchte. Bei einer Tool-Suche in Codex waren 8 Trefferplätze mit kontospezifischen Kopien derselben Funktion belegt und verdrängten andere Tools, die der Agent brauchte.</p>
+<p>Die Änderung bestand darin, pro Funktion nur noch ein einziges Tool anzubieten, mit einem Pflichtparameter <code>account</code>, statt das Konto in den Namen zu packen. Dadurch wurden aus 517 Tools 322, und die Liste der Tool-Namen, die Claude Code in jede Sitzung lädt, schrumpfte um 42 %. Der Hauptgrund war Treffsicherheit, nicht Kosten – auch wenn Berechtigungslisten und Skills mit den alten Namen angepasst werden mussten. Als meine Koordinations-Sitzung am 6. November den Umbau erklärte, antwortete ich: „Oh, der neue Weg ist viel besser.“</p>
+<h2 id="was-die-20-fortgesetzten-sitzungen-wirklich-sahen"><a class="anchor" href="#was-die-20-fortgesetzten-sitzungen-wirklich-sahen" aria-hidden="true">#</a>Was die 20 fortgesetzten Sitzungen wirklich sahen</h2>
+<p>Nachdem das Release 0.11.10 angehalten war, ging eine separate Analyse-Sitzung alle 20 fortgesetzten Sitzungen durch. In jeder einzelnen waren alle 322 Tools vorhanden, und es gab weder fehlgeschlagene noch ausstehende MCP-Server (<code>failedMcpServers</code> und <code>pendingMcpServers</code> waren leer). Jede Sitzung, die nach der Meldung tatsächlich ein Tool aufrief, hatte Erfolg – eine Sitzung machte 88 Aufrufe.</p>
+<p>Die verschwundenen Tools zählten genau 195 Stück, und es handelte sich ausschließlich um die alten kontospezifischen Namen, die zusammengelegt worden waren. 39 Funktionen mal 5 entfernte Kontokopien ergibt 195 – genauso wie 517 minus 322.</p>
+<p>Die Trennungsmeldung stammte daher, wie Claude Code fehlende verzögerte Tools beim Fortsetzen beschreibt. Wenn verzögerte Tools einer fortgesetzten Sitzung nicht mehr in der Tool-Liste auftauchen, beschreibt Claude Code sie als Tools, deren „MCP server disconnected“ sei – unabhängig vom tatsächlichen Zustand des Servers. Sind es mehr als 30, verkürzt es die Liste auf <code>mcp__yardlet__* (195)</code>. Direkt neben „MCP server disconnected“ liest sich diese Zeile, als sei der gesamte Server abgestürzt.</p>
+<p>Von den 20 fortgesetzten Sitzungen erklärten 8, sie seien getrennt, und versuchten gar keinen Aufruf. Stattdessen arbeiteten sie um Tools herum, die die ganze Zeit liefen.</p>
+<p>Eine Koordinations-Sitzung sollte ein freigegebenes Deployment an die zuständige Sitzung übergeben. In dem Glauben, die Tools seien weg, führte sie das Deployment kurzerhand selbst aus. Das Ergebnis stimmte, nur der Ausführende hatte sich geändert. Meine Promotion-Sitzung behauptete, die Browser-Tools seien weg, und schob eine Search-Console-Prüfung auf, bis ihr eine andere Sitzung schrieb, dass die Tools weiterhin funktionierten.</p>
+<h2 id="ein-zweites-problem-in-den-gespr-chsprotokollen"><a class="anchor" href="#ein-zweites-problem-in-den-gespr-chsprotokollen" aria-hidden="true">#</a>Ein zweites Problem in den Gesprächsprotokollen</h2>
+<p>Die Prüfung der Sitzungen legte noch ein zweites Problem durch die Umbenennung offen. Claude Code speichert die geladenen Tool-Definitionen einer Sitzung im Gesprächsprotokoll (<code>deferred_tools_record</code>) und verwendet sie beim Fortsetzen weiter. Sitzungen, die vor dem Update ein Google-Tool geladen hatten, besaßen noch die alte Definition ohne <code>account</code>-Parameter, weshalb ihr erster Aufruf abgewiesen wurde. Das passierte in 3 von 17 Sitzungen.</p>
+<p>Yardlet bearbeitet die eigenen Gesprächsprotokolle der Agents nicht, um das zu beheben, weil diese Dateien dem Agent gehören. Stattdessen nennt ein abgewiesener Aufruf in seiner Fehlermeldung jetzt die gültigen <code>account</code>-Werte, sodass der nächste Versuch in einem Schritt klappt. Diese Änderung ging in <a href="https://github.com/zzunkie/yardlet/pull/613">Pull Request #613</a>, und Yardlet 0.11.10 erschien noch am selben Abend öffentlich. Die Release-Notes zu 0.11.10 weisen außerdem darauf hin, dass vor dem Update begonnene Claude-Code-Aufgaben einmalig melden können, Yardlets Tools seien getrennt.</p>
+<p>Im Rückblick auf diese Nacht hat das Umbenennen eines Tools nicht nur verändert, was der Agent aufrufen konnte, sondern auch, was der Client dem Agent erzählte. Diese 8 Sitzungen vertrauten der Statuszeile statt einen einzigen Aufruf zu probieren – während bei den abgewiesenen Aufrufen eine klare Fehlermeldung mit den erwarteten Werten dafür sorgte, dass sich der Agent selbst half.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/de/">Yardlet</a></strong> ist eine kostenlose, quelloffene native Mac-App, die die echten CLIs von Claude Code, Codex und anderen Coding-Agents parallel ausführt – jeweils mit eigenem Login und eigenem Verlauf.</p>
+<p class="links"><a class="btn btn-small" href="/de/#install">Für Mac laden</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Auf GitHub ansehen</a></p></div>
+</div>
+<nav class="post-nav" aria-label="Beiträge"><a href="./">← Alle Beiträge</a><a href="claude-code-tokens-cache-reads-cost.html">98 % unserer Claude-Code-Tokens waren Cache-Reads – aber nur 52 % der Kosten →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Fußzeile">
+            <a href="/de/">Startseite</a>
+            <a href="/privacy.html">Datenschutz</a>
+            <a href="/terms.html">Nutzungsbedingungen</a>
+            <a href="/changelog.html">Änderungsprotokoll</a>
+            <a href="/de/blog/">Blog</a>
+            <a href="/support.html">Support</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet ist ein persönliches Open-Source-Projekt unter der MIT-Lizenz. Diese Website verwendet weder Cookies noch Analyse-Tools oder Drittanbieter-Anfragen.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

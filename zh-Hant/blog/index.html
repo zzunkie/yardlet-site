@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Yardlet 部落格：並行執行編碼代理的工程筆記</title>
+<meta name="description" content="打造 Yardlet（一款在 Mac 上並行執行 Claude Code、Codex 與其他編碼代理的原生應用程式）的工程筆記：踩過的坑、量測數據與實作決策。">
+<link rel="canonical" href="https://yardlet.app/zh-Hant/blog/">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 部落格" href="https://yardlet.app/zh-Hant/blog/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:title" content="Yardlet 部落格">
+<meta property="og:description" content="打造 Yardlet（一款在 Mac 上並行執行 Claude Code、Codex 與其他編碼代理的原生應用程式）的工程筆記：踩過的坑、量測數據與實作決策。">
+<meta property="og:url" content="https://yardlet.app/zh-Hant/blog/">
+<meta property="og:image" content="https://yardlet.app/screens/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yardlet 部落格">
+<meta name="twitter:description" content="打造 Yardlet（一款在 Mac 上並行執行 Claude Code、Codex 與其他編碼代理的原生應用程式）的工程筆記：踩過的坑、量測數據與實作決策。">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章節">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hant/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首頁章節">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hant/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>什麼是 Yardlet</a></li>
+            <li><a class="task" href="/zh-Hant/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>掌握各帳號額度</a></li>
+            <li><a class="task" href="/zh-Hant/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>讓代理協同作業</a></li>
+            <li><a class="task" href="/zh-Hant/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>各家代理，統一操作</a></li>
+            <li><a class="task" href="/zh-Hant/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原句傳遞你的核准</a></li>
+            <li><a class="task" href="/zh-Hant/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>審查後直接合併</a></li>
+            <li><a class="task" href="/zh-Hant/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理專用的瀏覽器</a></li>
+            <li><a class="task" href="/zh-Hant/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>所有代理共用的連結器</a></li>
+            <li><a class="task" href="/zh-Hant/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>用手機隨時掌握</a></li>
+            <li><a class="task" href="/zh-Hant/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>安心試用</a></li>
+            <li><a class="task" href="/zh-Hant/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安裝</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文件">
+          <p class="group">文件</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隱私權政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用條款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日誌</a></li>
+            <li><a class="task" href="/zh-Hant/blog/" aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>部落格</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免費且開源，MIT 授權</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">部落格</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hant/#what">什麼是 Yardlet</a></li>
+            <li><a href="/zh-Hant/#accounts">掌握各帳號額度</a></li>
+            <li><a href="/zh-Hant/#together">讓代理協同作業</a></li>
+            <li><a href="/zh-Hant/#agents">各家代理，統一操作</a></li>
+            <li><a href="/zh-Hant/#approvals">原句傳遞你的核准</a></li>
+            <li><a href="/zh-Hant/#review">審查後直接合併</a></li>
+            <li><a href="/zh-Hant/#browser">代理專用的瀏覽器</a></li>
+            <li><a href="/zh-Hant/#connectors">所有代理共用的連結器</a></li>
+            <li><a href="/zh-Hant/#phone">用手機隨時掌握</a></li>
+            <li><a href="/zh-Hant/#trust">安心試用</a></li>
+            <li><a href="/zh-Hant/#install">安裝</a></li>
+            <li class="sep"><a href="/privacy.html">隱私權政策</a></li>
+            <li><a href="/terms.html">使用條款</a></li>
+            <li><a href="/changelog.html">更新日誌</a></li>
+            <li><a href="/zh-Hant/blog/">部落格</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 原始碼</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">部落格</span></p>
+        <nav class="bar-links" aria-label="網站導覽">
+          <details class="lang-switch">
+            <summary aria-label="語言: 繁體中文" title="語言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">繁體</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a></li>
+              <li><a href="/es/blog/" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hant/">首頁</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下載</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<header class="blog-head">
+<h1>Yardlet 部落格</h1>
+<p>打造 Yardlet（一款並行執行多個編碼代理的應用程式）過程中的工程筆記：遇到什麼問題、量測了什麼數據，以及我們做了哪些調整。</p>
+<p class="feed"><a href="feed.xml">訂閱 Feed</a></p>
+</header>
+<ul class="post-list">
+<li><p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-12-01">2026年12月1日</time></span><span>閱讀約 7 分鐘</span></p>
+<h2><a href="harness-multiplexer-ade.html">「Harness」到底是什麼？拆解編碼代理技術堆疊的四個層級</a></h2>
+<p>大家把 harness、multiplexer、orchestrator 和 ADE 用在同一套架構的不同位置。將編碼代理堆疊拆成四個層級，能看清為什麼名詞不斷撞車、為什麼第 3 層的權宜之計會過期，以及第 4 層真正該做什麼。</p></li>
+<li><p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-11-23">2026年11月23日</time></span><span>閱讀約 3 分鐘</span></p>
+<h2><a href="claude-code-tokens-cache-reads-cost.html">我們的 Claude Code 用量裡，98% 的 token 是快取讀取，卻只佔成本的 52%</a></h2>
+<p>分析我 Mac 上 8 天的 Claude Code 對話紀錄後發現，快取讀取佔了 98% 的 token，但只佔等值 API 費用的 52%；快取寫入與輸出則分別佔了 35% 與 13%。</p></li>
+<li><p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-11-16">2026年11月16日</time></span><span>閱讀約 4 分鐘</span></p>
+<h2><a href="renamed-mcp-tools-sessions-said-disconnected.html">我把 MCP 工具改名後，20 個恢復的工作階段裡有 8 個認定伺服器斷線了</a></h2>
+<p>在我將按帳號拆分的多組 MCP 工具合併為單一工具後，20 個恢復執行的 Claude Code 工作階段中有 8 個回報伺服器已斷線並停止呼叫工具，儘管伺服器從頭到尾都沒斷過。</p></li>
+<li><p class="post-meta"><span class="kind">解析</span><span><time datetime="2026-11-13">2026年11月13日</time></span><span>閱讀約 11 分鐘</span></p>
+<h2><a href="what-agent-apps-add.html">編碼代理桌面應用程式，實際上替 Claude Code 與 Codex 加了什麼</a></h2>
+<p>同時執行多個代理的應用程式，必須知道每個代理正在工作、等待你，還是已經完成。九款應用程式分別用全域 hooks、指令包裝器、終端機訊號或代理自身的協定來解決，有些還會在系統提示詞中加入自己的文字。截至 11 月 13 日，各款工具做了什麼、在你的 Mac 留下什麼，以及閒置記憶體用量。</p></li>
+<li><p class="post-meta"><span class="kind">量測</span><span><time datetime="2026-11-11">2026年11月11日</time></span><span>閱讀約 6 分鐘</span></p>
+<h2><a href="agent-apps-memory-cpu.html">同一台 Mac 上，八款編碼代理應用程式的記憶體與 CPU 實測</a></h2>
+<p>11 月 9 日與 10 日，我在同一台 MacBook Pro 上量測了 Yardlet 0.11.10 與另外七款編碼代理應用程式：首次啟動閒置、十個任務同時串流、開啟二十個瀏覽器分頁，以及連續執行一小時。以下是實測數據、Yardlet 表現較差的地方、表格沒涵蓋的項目，以及原始資料。</p></li>
+<li><p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-11-08">2026年11月8日</time></span><span>閱讀約 4 分鐘</span></p>
+<h2><a href="codex-reviewed-claude-codes-patch.html">Codex 三度審查 Claude Code 的修補：抓出兩個真正的迴歸問題，也有一次誤判</a></h2>
+<p>在把一個五行修正送往 swift-winrt 之前，我讓 Codex 三度審查 Claude Code 寫的修補。其中兩項是真正的迴歸缺陷，第三項則是誤判，追查它白白多了兩次不必要的改動。</p></li>
+<li><p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-11-05">2026年11月5日</time></span><span>閱讀約 4 分鐘</span></p>
+<h2><a href="one-session-runs-the-rest.html">我只跟一個工作階段對話，其餘都交給它去跑</a></h2>
+<p>Andrej Karpathy 寫到他現在只跟 Claude 對話，只有三件事自己動手。Yardlet 自己的開發好幾週來也是這樣運作的：一個由我對話的長駐工作階段、它啟動的子工作階段，以及少數仍由我點頭的環節。最後落到我身上的幾乎不是核准，大部分反而是閱讀。</p></li>
+<li><p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-11-05">2026年11月5日</time></span><span>閱讀約 5 分鐘</span></p>
+<h2><a href="moving-a-task-costs-its-cache.html">把 Claude Code 任務移到另一個帳號，代價是多少</a></h2>
+<p>任務移到另一個帳號時，原本的提示詞快取會留在原帳號，下一次請求就必須把整段對話重新寫入快取。我用自己對話紀錄中的 381,700 次請求做了實測，現在 Yardlet 只在搬移毫無額外成本，或原本就已撞上限而停下時才會搬移任務。</p></li>
+<li><p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-11-04">2026年11月4日</time></span><span>閱讀約 3 分鐘</span></p>
+<h2><a href="accounts-with-room-left.html">讓每個代理任務都從剩餘額度最多的帳號啟動</a></h2>
+<p>我在 Claude Code 與 Codex 上都同時有工作與個人帳號。Yardlet 會直接從 CLI 讀取每個帳號的剩餘額度，自動在空間最多的帳號上啟動任務，不再每次都要我手動挑選。</p></li>
+<li><p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-11-03">2026年11月3日</time></span><span>閱讀約 5 分鐘</span></p>
+<h2><a href="mail-for-agents.html">把信件交給編碼代理處理，但把「寄出」留給自己</a></h2>
+<p>Yardlet 0.11.8 新增了支援 Gmail、Outlook 與 IMAP 帳號的信箱。代理透過帳號的連結器閱讀信件串並撰寫回信草稿，而每一次寄出都會經過代理的核准流程。</p></li>
+<li><p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-11-01">2026年11月1日</time></span><span>閱讀約 4 分鐘</span></p>
+<h2><a href="mcp-server-without-settings.html">不寫入設定檔，也能把 MCP 伺服器交給編碼代理</a></h2>
+<p>Yardlet 以單一工作階段為單位，將內建的 MCP 伺服器交給 Codex、Claude Code 與 ACP 代理：前者透過啟動參數，後者透過請求欄位。全程不會寫入任何代理設定檔。</p></li>
+<li><p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-11-01">2026年11月1日</time></span><span>閱讀約 3 分鐘</span></p>
+<h2><a href="logger-isenabled-macos-15.html">macOS 15 缺少一個 Logger 符號，讓我的 Mac 應用程式無法啟動</a></h2>
+<p>Yardlet 在 macOS 15 上連續四天一啟動就閃退。SDK 將 Logger.isEnabled(type:) 標記為自 macOS 11 起可用，但 macOS 15.6.1 的 libswiftos 裡其實沒有這個符號。</p></li>
+</ul>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="頁尾">
+            <a href="/zh-Hant/">首頁</a>
+            <a href="/privacy.html">隱私權政策</a>
+            <a href="/terms.html">使用條款</a>
+            <a href="/changelog.html">更新日誌</a>
+            <a href="/zh-Hant/blog/">部落格</a>
+            <a href="/support.html">支援</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是以 MIT 授權釋出的個人開源專案。本網站不使用任何 Cookie、分析追蹤工具或第三方請求。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

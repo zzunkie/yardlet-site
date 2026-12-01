@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>同一台 Mac 上，八款編碼代理應用程式的記憶體與 CPU 實測 · Yardlet 部落格</title>
+<meta name="description" content="11 月 9 日與 10 日，我在同一台 MacBook Pro 上量測了 Yardlet 0.11.10 與另外七款編碼代理應用程式：首次啟動閒置、十個任務同時串流、開啟二十個瀏覽器分頁，以及連續執行一小時。以下是實測數據、Yardlet 表現較差的地方、表格沒涵蓋的項目，以及原始資料。">
+<link rel="canonical" href="https://yardlet.app/zh-Hant/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/agent-apps-memory-cpu.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 部落格" href="https://yardlet.app/zh-Hant/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/zh-Hant/blog/agent-apps-memory-cpu.html">
+<meta property="og:title" content="同一台 Mac 上，八款編碼代理應用程式的記憶體與 CPU 實測">
+<meta property="og:description" content="11 月 9 日與 10 日，我在同一台 MacBook Pro 上量測了 Yardlet 0.11.10 與另外七款編碼代理應用程式：首次啟動閒置、十個任務同時串流、開啟二十個瀏覽器分頁，以及連續執行一小時。以下是實測數據、Yardlet 表現較差的地方、表格沒涵蓋的項目，以及原始資料。">
+<meta property="og:image" content="https://yardlet.app/blog/og/agent-apps-memory-cpu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-11">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="同一台 Mac 上，八款編碼代理應用程式的記憶體與 CPU 實測">
+<meta name="twitter:description" content="11 月 9 日與 10 日，我在同一台 MacBook Pro 上量測了 Yardlet 0.11.10 與另外七款編碼代理應用程式：首次啟動閒置、十個任務同時串流、開啟二十個瀏覽器分頁，以及連續執行一小時。以下是實測數據、Yardlet 表現較差的地方、表格沒涵蓋的項目，以及原始資料。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/agent-apps-memory-cpu.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hant", "headline": "同一台 Mac 上，八款編碼代理應用程式的記憶體與 CPU 實測", "description": "11 月 9 日與 10 日，我在同一台 MacBook Pro 上量測了 Yardlet 0.11.10 與另外七款編碼代理應用程式：首次啟動閒置、十個任務同時串流、開啟二十個瀏覽器分頁，以及連續執行一小時。以下是實測數據、Yardlet 表現較差的地方、表格沒涵蓋的項目，以及原始資料。", "datePublished": "2026-11-11", "url": "https://yardlet.app/zh-Hant/blog/agent-apps-memory-cpu.html", "image": "https://yardlet.app/blog/og/agent-apps-memory-cpu.png", "mainEntityOfPage": "https://yardlet.app/zh-Hant/blog/agent-apps-memory-cpu.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章節">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hant/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首頁章節">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hant/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>什麼是 Yardlet</a></li>
+            <li><a class="task" href="/zh-Hant/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>掌握各帳號額度</a></li>
+            <li><a class="task" href="/zh-Hant/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>讓代理協同作業</a></li>
+            <li><a class="task" href="/zh-Hant/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>各家代理，統一操作</a></li>
+            <li><a class="task" href="/zh-Hant/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原句傳遞你的核准</a></li>
+            <li><a class="task" href="/zh-Hant/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>審查後直接合併</a></li>
+            <li><a class="task" href="/zh-Hant/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理專用的瀏覽器</a></li>
+            <li><a class="task" href="/zh-Hant/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>所有代理共用的連結器</a></li>
+            <li><a class="task" href="/zh-Hant/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>用手機隨時掌握</a></li>
+            <li><a class="task" href="/zh-Hant/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>安心試用</a></li>
+            <li><a class="task" href="/zh-Hant/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安裝</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文件">
+          <p class="group">文件</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隱私權政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用條款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日誌</a></li>
+            <li><a class="task" href="/zh-Hant/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>部落格</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免費且開源，MIT 授權</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">部落格</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hant/#what">什麼是 Yardlet</a></li>
+            <li><a href="/zh-Hant/#accounts">掌握各帳號額度</a></li>
+            <li><a href="/zh-Hant/#together">讓代理協同作業</a></li>
+            <li><a href="/zh-Hant/#agents">各家代理，統一操作</a></li>
+            <li><a href="/zh-Hant/#approvals">原句傳遞你的核准</a></li>
+            <li><a href="/zh-Hant/#review">審查後直接合併</a></li>
+            <li><a href="/zh-Hant/#browser">代理專用的瀏覽器</a></li>
+            <li><a href="/zh-Hant/#connectors">所有代理共用的連結器</a></li>
+            <li><a href="/zh-Hant/#phone">用手機隨時掌握</a></li>
+            <li><a href="/zh-Hant/#trust">安心試用</a></li>
+            <li><a href="/zh-Hant/#install">安裝</a></li>
+            <li class="sep"><a href="/privacy.html">隱私權政策</a></li>
+            <li><a href="/terms.html">使用條款</a></li>
+            <li><a href="/changelog.html">更新日誌</a></li>
+            <li><a href="/zh-Hant/blog/">部落格</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 原始碼</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">部落格</span></p>
+        <nav class="bar-links" aria-label="網站導覽">
+          <details class="lang-switch">
+            <summary aria-label="語言: 繁體中文" title="語言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">繁體</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/agent-apps-memory-cpu.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/agent-apps-memory-cpu.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/agent-apps-memory-cpu.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/agent-apps-memory-cpu.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/agent-apps-memory-cpu.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a></li>
+              <li><a href="/es/blog/agent-apps-memory-cpu.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/agent-apps-memory-cpu.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/agent-apps-memory-cpu.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/agent-apps-memory-cpu.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hant/">首頁</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下載</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">量測</span><span><time datetime="2026-11-11">2026年11月11日</time></span><span>閱讀約 6 分鐘</span></p>
+<h1>同一台 Mac 上，八款編碼代理應用程式的記憶體與 CPU 實測</h1>
+<p class="dek">11 月 9 日與 10 日，我在同一台 MacBook Pro 上量測了 Yardlet 0.11.10 與另外七款編碼代理應用程式：首次啟動閒置、十個任務同時串流、開啟二十個瀏覽器分頁，以及連續執行一小時。以下是實測數據、Yardlet 表現較差的地方、表格沒涵蓋的項目，以及原始資料。</p>
+</header>
+<div class="post-body">
+<p>我開發了 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>，這是一款免費、開源的 Mac 應用程式，可以在單一視窗中並行執行 Codex 與 Claude Code 等編碼代理。</p>
+<p>當初開始做它，是因為我原本用的代理應用程式一直把我的 Mac 吃垮。同時開幾個代理跑起來，Electron 應用程式佔用的記憶體就越滾越大，所以我寫了一個原生的。但那只是體感，不是量測。11 月 9 日與 10 日，我在同一台 Mac 上，用完全相同的方法把 Yardlet 跟大家實際拿來跑代理的幾款應用程式放在一起測了一次。這篇文章就是那兩天的紀錄。這裡每一款應用程式都更新得非常頻繁，請把它當作一份標註日期的快照，而不是排行榜。</p>
+<h2 id="量測對象與方法"><a class="anchor" href="#量測對象與方法" aria-hidden="true">#</a>量測對象與方法</h2>
+<p>共八款應用程式，皆取 11 月 9 日當時的最新公開正式版（T3 Code 取最新的非 nightly 版本），每份下載檔都核對過官方公布的 SHA-256 與 Apple 公證狀態：Yardlet 0.11.10、Herdr 0.1.14（含其 herdr-core 伺服器 0.1.19）、Conductor 0.93.0、cmux 0.65.2、Superset 2.0.6、T3 Code 0.1.7、Paseo 0.15.3 與 Orca 1.4.254。Yardlet 0.11.11 是在這批測試結束後才發布的，因此不在表內。Codex 官方應用程式與 Claude 官方應用程式也沒有列入：兩者一開啟就是登入畫面，而這次測試不登入任何帳號。</p>
+<p>所有測試都在同一台 MacBook Pro（M1 Pro，16 GB，macOS 15.6.1）上進行，背景維持這台 Mac 平常就開著的 Docker Desktop。每款應用程式都從全新的空白家目錄啟動，沒有既有設定，也沒有登入狀態。<code>claude</code> 與 <code>codex</code> 指令改由替身腳本代打：它們會模擬真實 CLI 的回應格式，但不呼叫任何模型，因此不會有任何流量離開本機，每款應用程式收到的串流輸出型態與速率也完全一致（約每秒 30 個片段）。</p>
+<p>記憶體數字取的是 <code>phys_footprint</code> 的總和——也就是「活動監視器」中顯示的「記憶體」——涵蓋 macOS 歸帳到該應用程式的所有進程：自身進程、網頁算繪器、GPU 輔助進程、Web View 用到的系統 WebKit 服務，以及它啟動的 shell 與伺服器。Herdr 透過獨立伺服器 herdr-core 執行代理，macOS 不會將它算在主應用程式名下，所以我手動把它加回 Herdr 的總計中。替身代理 CLI 一律不計入任何一款的總量。CPU 為採樣期間的平均值，每秒採樣一次；100% 代表吃滿一顆核心。</p>
+<h2 id="首次啟動後的閒置狀態"><a class="anchor" href="#首次啟動後的閒置狀態" aria-hidden="true">#</a>首次啟動後的閒置狀態</h2>
+<p>每款應用程式首次開啟後先靜置 60 秒，接著採樣 120 秒。以輪替順序各跑三輪，下表列出中位數那一輪的結果。</p>
+<div class="table" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>應用程式</th><th class="num">記憶體</th><th class="num">CPU</th><th>初始畫面</th></tr></thead><tbody><tr><td>Yardlet 0.11.10</td><td class="num">53 MiB</td><td class="num">0.5%</td><td>主畫面</td></tr><tr><td>Herdr 0.1.14</td><td class="num">77 MiB</td><td class="num">0.9%</td><td>主視窗（未登入）</td></tr><tr><td>Conductor 0.93.0</td><td class="num">153 MiB</td><td class="num">6.0%</td><td>註冊前的空白視窗</td></tr><tr><td>cmux 0.65.2</td><td class="num">193 MiB</td><td class="num">28.9%</td><td>歡迎影片</td></tr><tr><td>Superset 2.0.6</td><td class="num">259 MiB</td><td class="num">0.2%</td><td>登入畫面</td></tr><tr><td>T3 Code 0.1.7</td><td class="num">532 MiB</td><td class="num">1.2%</td><td>導覽設定</td></tr><tr><td>Paseo 0.15.3</td><td class="num">537 MiB</td><td class="num">6.1%</td><td>初始設定</td></tr><tr><td>Orca 1.4.254</td><td class="num">675 MiB</td><td class="num">17.2%</td><td>導覽設定</td></tr></tbody></table></div>
+<p>這是每款應用程式「第一個畫面」——也就是新使用者第一次看到的畫面——的資源成本，而不是登入後開啟真實專案的用量。Conductor 與 Superset 必須登入帳號才能繼續往下走。cmux 首次啟動會播放歡迎影片；第二次啟動不播影片時，cmux 的用量是 168 MiB 與 2.9%。</p>
+<h2 id="高負載情境"><a class="anchor" href="#高負載情境" aria-hidden="true">#</a>高負載情境</h2>
+<p>負載情境需要一個不登入也能對接替身代理的對話畫面，因此只有三款應用程式能跑完整組測試：Yardlet、T3 Code 與 Paseo。所有點擊與輸入都由腳本驅動，每款應用程式步驟相同、視窗大小也相同。每個情境跑一次。</p>
+<ul>
+<li><strong>十個任務同時串流：</strong> 十個各自已有冗長對話紀錄的任務同時串流約六分半鐘，取其中五分鐘採樣。</li>
+<li><strong>切換長對話任務：</strong> 帶著上述對話紀錄，每 10 秒切換到下一個任務並向上再向下捲動，持續五分鐘。</li>
+<li><strong>二十個瀏覽器分頁：</strong> 在應用程式的內建瀏覽器中開啟二十個真實公開網頁（GitHub 儲存庫、Pull Request 與 Issue；Apple、Python、MDN、React、Tailwind、Next.js、Kubernetes 與 TypeScript 文件；兩篇 Wikipedia 條目、Stack Overflow、Hacker News、Reddit，以及 Vercel、Figma 與 MacBook Pro 產品頁）；靜置一分鐘後採樣兩分鐘。</li>
+<li><strong>一小時工作階段：</strong> 維持二十個分頁開啟的狀態，每 5 分鐘有三個任務收到新的兩分鐘串流回合，瀏覽器每 30 秒切換到下一個分頁，空檔則每 10 秒開啟下一個任務並捲動。</li>
+</ul>
+<div class="table" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>情境</th><th class="num">Yardlet 0.11.10</th><th class="num">T3 Code 0.1.7</th><th class="num">Paseo 0.15.3</th></tr></thead><tbody><tr><td>十個任務同時串流</td><td class="num">214 MiB · 45%</td><td class="num">867 MiB · 47%</td><td class="num">987 MiB · 67%</td></tr><tr><td>切換長對話任務</td><td class="num">275 MiB · 7%</td><td class="num">774 MiB · 8%</td><td class="num">845 MiB · 10%</td></tr><tr><td>二十個瀏覽器分頁</td><td class="num">2,474 MiB · 1.6%</td><td class="num">無瀏覽器</td><td class="num">4,227 MiB · 90%</td></tr><tr><td>一小時記憶體（起始 → 結束）</td><td class="num">1,793 → 1,847 MiB</td><td class="num">798 → 908 MiB</td><td class="num">4,361 → 4,362 MiB</td></tr><tr><td>一小時 CPU</td><td class="num">16%</td><td class="num">16%</td><td class="num">100%</td></tr></tbody></table></div>
+<p>前三列的記憶體為採樣期間的中位數。一小時那兩列則是第一分鐘與最後一分鐘的記憶體，以及平均 CPU。Yardlet 實際跑了兩小時；表格顯示的是第一小時，第二小時結束時落在 1,904 MiB。Yardlet 在前兩個情境只有 1 個進程，瀏覽器情境有 27 個；Paseo 在瀏覽器情境則有 56 個進程。</p>
+<p>T3 Code 沒有內建瀏覽器，所以它的一小時工作階段裡沒有任何分頁，而 Yardlet 與 Paseo 都開著二十個分頁。它在那一列較低的記憶體無法與 Yardlet 直接對等比較；瀏覽器部分的直接對照是 Yardlet 與 Paseo。另外，T3 Code 跑的是 Claude Code 替身（因為它的 Codex 路徑要求登入 ChatGPT），Yardlet 與 Paseo 跑的則是 Codex 替身。</p>
+<h2 id="yardlet"><a class="anchor" href="#yardlet" aria-hidden="true">#</a>Yardlet 表現較差的地方</h2>
+<ul>
+<li>閒置時，Superset 的登入畫面比 Yardlet 更省 CPU：0.16% 對上 0.48%。</li>
+<li>Yardlet 是這批應用程式中唯一在啟動時就會拉起代理 CLI 的（一個用來讀取帳號資訊的 Codex app-server）。本次測試用的是替身腳本且未計入總量，真實 CLI 會各自佔用額外記憶體。</li>
+<li>二十個分頁讓 Yardlet 用掉 2.5 GB，絕大部分在瀏覽器的網頁算繪器裡。雖然比 Paseo 開相同網頁的 4.2 GB 少，卻仍是 Yardlet 在這篇文章裡最大的數字。我沒有測 Yardlet 不開分頁跑一小時的情況，因此表格無法告訴你如果完全不用瀏覽器，一小時會用掉多少記憶體。</li>
+<li>在兩小時的工作階段裡，Yardlet 的主執行緒有 264 次忙碌超過四分之一秒，其中 122 次發生在第一小時。中位數為 0.28 秒，最長為 0.44 秒。這些停頓是 Yardlet 自己記錄下來的；其他應用程式沒有這類紀錄，因此無法比較。</li>
+</ul>
+<h2 id="這份測試沒告訴你的事"><a class="anchor" href="#這份測試沒告訴你的事" aria-hidden="true">#</a>這份測試沒告訴你的事</h2>
+<p>測試用的是代理 CLI 替身。真實模型、真實代理輸出與已登入後的狀態都未量測，而且在任何一款應用程式裡，真實的代理 CLI 都會佔用自己的記憶體。啟動速度與操作跟手感也沒有納入量測。</p>
+<p>這些數據來自同一台 Mac。上面跑著的 Docker Desktop VM 大約佔用 4.8 GB，因此剩餘可用記憶體偏低（尤其在負載情境），CPU 讀數也可能比記憶體更充裕的 Mac 偏高。每個負載情境也都只跑過一次。</p>
+<p>Herdr、cmux 與 Orca 這次只測了閒置狀態。它們是在終端機裡顯示代理，這屬於跟對話檢視不同的比較類別，而我這次時間不夠。Conductor 與 Superset 則必須登入帳號才會顯示後續畫面。</p>
+<h2 id="自行驗證"><a class="anchor" href="#自行驗證" aria-hidden="true">#</a>自行驗證</h2>
+<p>表格背後的所有檔案都放在這篇文章旁邊：</p>
+<ul>
+<li><a href="/blog/assets/agent-apps-memory-cpu/runs.csv">runs.csv</a>：每一次測試的完整數據，包含記憶體中位數與最大值、平均與第 95 百分位 CPU、進程數與系統負載平均值。裡面也包含第二次啟動、當天稍晚把 Yardlet 放在 Herdr 旁邊重測的結果，以及我排除的兩輪數據——那兩輪因為空白家目錄觸發了 macOS「找不到鑰匙圈」對話框（一般有登入鑰匙圈的使用者不會遇到），所以我重新測了那幾款應用程式。</li>
+<li><a href="/blog/assets/agent-apps-memory-cpu/fake-codex.py">fake-codex.py</a> 與 <a href="/blog/assets/agent-apps-memory-cpu/fake-claude.py">fake-claude.py</a>：我實際使用的替身腳本。它們衍生自 Yardlet 儲存庫中的 <a href="https://github.com/zzunkie/yardlet/tree/main/scripts/perf-bench">scripts/perf-bench</a>，補上了幾款應用程式會查詢的額外回應。</li>
+<li><a href="/blog/assets/agent-apps-memory-cpu/sample-group.swift">sample-group.swift</a>：採樣程式。每秒透過 <code>proc_pid_rusage</code> 讀取應用程式套件下或 macOS 歸帳給它的所有進程之 <code>phys_footprint</code> 與 CPU 時間。</li>
+<li><a href="/blog/assets/agent-apps-memory-cpu/table.png">整張表格的圖片檔</a>。</li>
+</ul>
+<p>想在自己的 Mac 上重現閒置測試，請下載各版本的發行檔並檢查 SHA-256 與公證狀態，將 <code>HOME</code> 與 <code>CFFIXED_USER_HOME</code> 指向空白資料夾、把替身腳本放在 <code>PATH</code> 最前面來啟動，若跳出鑰匙圈對話框就取消它，等待 60 秒後執行採樣程式 120 秒即可。</p>
+<p>如果之後再重測，我會另發一篇標註新日期的文章，而不會直接改寫這篇。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hant/">Yardlet</a></strong> 是一款免費、開源的原生 Mac 應用程式，可並行執行真正的 Claude Code、Codex 與其他編碼代理 CLI，各自保留原有的登入狀態與對話紀錄。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hant/#install">下載 Mac 版</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">在 GitHub 檢視</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章導覽"><a href="./">← 所有文章</a><a href="what-agent-apps-add.html">編碼代理桌面應用程式，實際上替 Claude Code 與 Codex 加了什麼 →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="頁尾">
+            <a href="/zh-Hant/">首頁</a>
+            <a href="/privacy.html">隱私權政策</a>
+            <a href="/terms.html">使用條款</a>
+            <a href="/changelog.html">更新日誌</a>
+            <a href="/zh-Hant/blog/">部落格</a>
+            <a href="/support.html">支援</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是以 MIT 授權釋出的個人開源專案。本網站不使用任何 Cookie、分析追蹤工具或第三方請求。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>把每个代理任务分配给余量最充足的账号 · Yardlet 博客</title>
+<meta name="description" content="我的 Claude Code 和 Codex 都有工作和个人两套账号。Yardlet 直接从 CLI 读取每个账号的剩余限额，自动把任务分给余量最充足的那一个，不用每次都来问我。">
+<link rel="canonical" href="https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/accounts-with-room-left.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/accounts-with-room-left.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 博客" href="https://yardlet.app/zh-Hans/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html">
+<meta property="og:title" content="把每个代理任务分配给余量最充足的账号">
+<meta property="og:description" content="我的 Claude Code 和 Codex 都有工作和个人两套账号。Yardlet 直接从 CLI 读取每个账号的剩余限额，自动把任务分给余量最充足的那一个，不用每次都来问我。">
+<meta property="og:image" content="https://yardlet.app/blog/og/accounts-with-room-left.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-04">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="把每个代理任务分配给余量最充足的账号">
+<meta name="twitter:description" content="我的 Claude Code 和 Codex 都有工作和个人两套账号。Yardlet 直接从 CLI 读取每个账号的剩余限额，自动把任务分给余量最充足的那一个，不用每次都来问我。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/accounts-with-room-left.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hans", "headline": "把每个代理任务分配给余量最充足的账号", "description": "我的 Claude Code 和 Codex 都有工作和个人两套账号。Yardlet 直接从 CLI 读取每个账号的剩余限额，自动把任务分给余量最充足的那一个，不用每次都来问我。", "datePublished": "2026-11-04", "url": "https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html", "image": "https://yardlet.app/blog/og/accounts-with-room-left.png", "mainEntityOfPage": "https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至正文</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章节导航">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hans/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首页章节">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hans/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 是什么</a></li>
+            <li><a class="task" href="/zh-Hans/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>各账号限额一览</a></li>
+            <li><a class="task" href="/zh-Hans/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>代理协同工作</a></li>
+            <li><a class="task" href="/zh-Hans/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>不同代理，统一操作</a></li>
+            <li><a class="task" href="/zh-Hans/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原话传递审批</a></li>
+            <li><a class="task" href="/zh-Hans/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>审查并合并</a></li>
+            <li><a class="task" href="/zh-Hans/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理专用浏览器</a></li>
+            <li><a class="task" href="/zh-Hans/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>全代理共享连接器</a></li>
+            <li><a class="task" href="/zh-Hans/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>手机远程操控</a></li>
+            <li><a class="task" href="/zh-Hans/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>放心试用</a></li>
+            <li><a class="task" href="/zh-Hans/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安装</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文档">
+          <p class="group">文档</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隐私政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用条款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日志</a></li>
+            <li><a class="task" href="/zh-Hans/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>博客</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免费开源，MIT 许可证</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">博客</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hans/#what">Yardlet 是什么</a></li>
+            <li><a href="/zh-Hans/#accounts">各账号限额一览</a></li>
+            <li><a href="/zh-Hans/#together">代理协同工作</a></li>
+            <li><a href="/zh-Hans/#agents">不同代理，统一操作</a></li>
+            <li><a href="/zh-Hans/#approvals">原话传递审批</a></li>
+            <li><a href="/zh-Hans/#review">审查并合并</a></li>
+            <li><a href="/zh-Hans/#browser">代理专用浏览器</a></li>
+            <li><a href="/zh-Hans/#connectors">全代理共享连接器</a></li>
+            <li><a href="/zh-Hans/#phone">手机远程操控</a></li>
+            <li><a href="/zh-Hans/#trust">放心试用</a></li>
+            <li><a href="/zh-Hans/#install">安装</a></li>
+            <li class="sep"><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/terms.html">使用条款</a></li>
+            <li><a href="/changelog.html">更新日志</a></li>
+            <li><a href="/zh-Hans/blog/">博客</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 源码</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">博客</span></p>
+        <nav class="bar-links" aria-label="站点导航">
+          <details class="lang-switch">
+            <summary aria-label="语言: 简体中文" title="语言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">简体</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/accounts-with-room-left.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/accounts-with-room-left.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/accounts-with-room-left.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/accounts-with-room-left.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/accounts-with-room-left.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/accounts-with-room-left.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/accounts-with-room-left.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/accounts-with-room-left.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/accounts-with-room-left.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hans/">首页</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下载</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">工程实践</span><span><time datetime="2026-11-04">2026年11月4日</time></span><span>阅读约 3 分钟</span></p>
+<h1>把每个代理任务分配给余量最充足的账号</h1>
+<p class="dek">我的 Claude Code 和 Codex 都有工作和个人两套账号。Yardlet 直接从 CLI 读取每个账号的剩余限额，自动把任务分给余量最充足的那一个，不用每次都来问我。</p>
+</header>
+<div class="post-body">
+<p>我开发了 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>，一款免费开源的 Mac 应用，用于在一个窗口中并行运行 Codex、Claude Code 等编程代理。</p>
+<p>这两个代理我各有两个账号（工作号和个人号），平时同时开着大约十个会话。11 月 1 日那天，我的会话一连撞了三次限额：凌晨 5:21 触发一次 5 小时限额，晚上 9:27 弹出“You've hit your weekly limit · resets 3am”，到了 10:57 又撞上一次 5 小时限额。每次冒出来的问题都一模一样：现在到底哪个账号还有余量？</p>
+<h2 id="cli"><a class="anchor" href="#cli" aria-hidden="true">#</a>直接从 CLI 读取每个账号的限额</h2>
+<p>“设置 › 账号”里列出了每个登录账号的 5 小时窗口和周窗口用量，以及各自的重置时间。Yardlet 不会拿自己的令牌去调服务商接口，而是直接用每个 CLI 现有的登录态去问 CLI 本身：Claude Code 走 <code>get_usage</code> 控制请求（不触发模型轮次），Codex 走 App Server 的限额读取接口，Antigravity CLI 走 <code>agy --print /usage</code>。如果某个 CLI 不返回某项限额，界面上就显示为不可用，绝不伪装成零。</p>
+<h2 id="让任务自己挑账号"><a class="anchor" href="#让任务自己挑账号" aria-hidden="true">#</a>让任务自己挑账号</h2>
+<p>新建任务时，除非我手动指定，账号菜单默认选的是“自动”。代理发起的任务（子任务或子代理）、我采纳的建议任务，或是我在“自动”模式下新建的任务，都会落到剩余额度最充足的那个账号上；同时启动的多个任务则会自动分散到各个账号。任务卡片上会写明选了谁以及为什么：</p>
+<figure class="code"><figcaption><span>Task card</span><button class="copy" type="button" data-label-copy="复制" data-label-copied="已复制" data-label-fallback="选中并复制" hidden>复制</button></figcaption><pre><code>work@example.com · Chosen automatically · 5 hour limit 12% used · Resets 3:00 PM</code></pre></figure>
+<p>账号会在任务启动时一并记录下来，之后恢复会话时继续使用同一个账号。</p>
+<p>定时任务在每次触发前也会先检查一遍。如果原本要用的账号在某个窗口里只剩 10% 或更少，这次运行就会改到余量最多的账号上启动；要是所有账号都快耗尽了，就挑最早重置的那一个。定时任务的运行历史里会注明这次实际用了哪个账号、替代了原本的哪一个。</p>
+<p>自己反复撞限额之后，还顺手补了两个小改进。从 0.11.7 开始，Claude 的限额卡片在额度重置后会直接给出“继续”按钮，回来时不用再手打“continue”。从 0.11.8 开始，在任务运行中途切换账号，会在当前轮次结束后生效，期间新发的消息会直接走新账号；而此前在轮次进行中切换账号会被悄悄忽略。</p>
+<h2 id="哪些代理支持多账号"><a class="anchor" href="#哪些代理支持多账号" aria-hidden="true">#</a>哪些代理支持多账号</h2>
+<ul>
+<li><strong>Claude Code：</strong> 支持，每个账号对应一个 <code>CLAUDE_CONFIG_DIR</code> 目录。Yardlet 创建的账号目录会共享默认目录的对话历史，因此任务换到另一个账号后依然能接着原对话继续。</li>
+<li><strong>Codex：</strong> 支持，每个账号对应一个 <code>CODEX_HOME</code>。各目录独立保存历史，因此额外账号只有在我手动勾选纳入后才会参与自动分配。</li>
+<li><strong>Kimi Code 和 Grok Build：</strong> 支持，分别通过 <code>KIMI_CODE_HOME</code> 和 <code>GROK_HOME</code> 实现，机制与 Codex 相同。</li>
+<li><strong>Cursor Agent 和 Antigravity CLI：</strong> 不支持。它们各自把登录态固定存在同一个钥匙串条目里。</li>
+</ul>
+<h2 id="它不会做什么"><a class="anchor" href="#它不会做什么" aria-hidden="true">#</a>它不会做什么</h2>
+<p>每个账号都是我自己在该代理的 CLI 里登录好的。Yardlet 不会创建账号，不会把登录态从一个目录复制到另一个目录，也不会强行迁移正在进行中的轮次。它只决定下一个任务从哪个账号起跑。</p>
+<p>详细规则见 <a href="https://github.com/zzunkie/yardlet/blob/main/docs/NATIVE_SESSION_STORAGE.md">docs/NATIVE_SESSION_STORAGE.md</a>（“Automatic account assignment”一节）和 <a href="https://github.com/zzunkie/yardlet/blob/main/docs/PROVIDER_CONNECTIONS.md">docs/PROVIDER_CONNECTIONS.md</a>。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hans/">Yardlet</a></strong> 是一款免费开源的原生 Mac 应用，可并行运行真正的 Claude Code、Codex 及其他编程代理 CLI，各自保留原有的登录态与会话历史。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hans/#install">下载 Mac 版</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">在 GitHub 上查看</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章导航"><a href="./">← 所有文章</a><a href="moving-a-task-costs-its-cache.html">把一个 Claude Code 任务迁到另一个账号，到底要花多少代价 →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="页脚">
+            <a href="/zh-Hans/">首页</a>
+            <a href="/privacy.html">隐私政策</a>
+            <a href="/terms.html">使用条款</a>
+            <a href="/changelog.html">更新日志</a>
+            <a href="/zh-Hans/blog/">博客</a>
+            <a href="/support.html">支持</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是一个基于 MIT 许可证发布的个人开源项目。本网站不使用 Cookie、统计埋点或任何第三方请求。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

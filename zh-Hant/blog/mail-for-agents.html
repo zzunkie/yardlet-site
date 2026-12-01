@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>把信件交給編碼代理處理，但把「寄出」留給自己 · Yardlet 部落格</title>
+<meta name="description" content="Yardlet 0.11.8 新增了支援 Gmail、Outlook 與 IMAP 帳號的信箱。代理透過帳號的連結器閱讀信件串並撰寫回信草稿，而每一次寄出都會經過代理的核准流程。">
+<link rel="canonical" href="https://yardlet.app/zh-Hant/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mail-for-agents.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mail-for-agents.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 部落格" href="https://yardlet.app/zh-Hant/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/zh-Hant/blog/mail-for-agents.html">
+<meta property="og:title" content="把信件交給編碼代理處理，但把「寄出」留給自己">
+<meta property="og:description" content="Yardlet 0.11.8 新增了支援 Gmail、Outlook 與 IMAP 帳號的信箱。代理透過帳號的連結器閱讀信件串並撰寫回信草稿，而每一次寄出都會經過代理的核准流程。">
+<meta property="og:image" content="https://yardlet.app/blog/og/mail-for-agents.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-03">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="把信件交給編碼代理處理，但把「寄出」留給自己">
+<meta name="twitter:description" content="Yardlet 0.11.8 新增了支援 Gmail、Outlook 與 IMAP 帳號的信箱。代理透過帳號的連結器閱讀信件串並撰寫回信草稿，而每一次寄出都會經過代理的核准流程。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/mail-for-agents.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hant", "headline": "把信件交給編碼代理處理，但把「寄出」留給自己", "description": "Yardlet 0.11.8 新增了支援 Gmail、Outlook 與 IMAP 帳號的信箱。代理透過帳號的連結器閱讀信件串並撰寫回信草稿，而每一次寄出都會經過代理的核准流程。", "datePublished": "2026-11-03", "url": "https://yardlet.app/zh-Hant/blog/mail-for-agents.html", "image": "https://yardlet.app/blog/og/mail-for-agents.png", "mainEntityOfPage": "https://yardlet.app/zh-Hant/blog/mail-for-agents.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章節">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hant/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首頁章節">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hant/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>什麼是 Yardlet</a></li>
+            <li><a class="task" href="/zh-Hant/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>掌握各帳號額度</a></li>
+            <li><a class="task" href="/zh-Hant/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>讓代理協同作業</a></li>
+            <li><a class="task" href="/zh-Hant/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>各家代理，統一操作</a></li>
+            <li><a class="task" href="/zh-Hant/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原句傳遞你的核准</a></li>
+            <li><a class="task" href="/zh-Hant/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>審查後直接合併</a></li>
+            <li><a class="task" href="/zh-Hant/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理專用的瀏覽器</a></li>
+            <li><a class="task" href="/zh-Hant/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>所有代理共用的連結器</a></li>
+            <li><a class="task" href="/zh-Hant/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>用手機隨時掌握</a></li>
+            <li><a class="task" href="/zh-Hant/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>安心試用</a></li>
+            <li><a class="task" href="/zh-Hant/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安裝</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文件">
+          <p class="group">文件</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隱私權政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用條款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日誌</a></li>
+            <li><a class="task" href="/zh-Hant/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>部落格</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免費且開源，MIT 授權</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">部落格</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hant/#what">什麼是 Yardlet</a></li>
+            <li><a href="/zh-Hant/#accounts">掌握各帳號額度</a></li>
+            <li><a href="/zh-Hant/#together">讓代理協同作業</a></li>
+            <li><a href="/zh-Hant/#agents">各家代理，統一操作</a></li>
+            <li><a href="/zh-Hant/#approvals">原句傳遞你的核准</a></li>
+            <li><a href="/zh-Hant/#review">審查後直接合併</a></li>
+            <li><a href="/zh-Hant/#browser">代理專用的瀏覽器</a></li>
+            <li><a href="/zh-Hant/#connectors">所有代理共用的連結器</a></li>
+            <li><a href="/zh-Hant/#phone">用手機隨時掌握</a></li>
+            <li><a href="/zh-Hant/#trust">安心試用</a></li>
+            <li><a href="/zh-Hant/#install">安裝</a></li>
+            <li class="sep"><a href="/privacy.html">隱私權政策</a></li>
+            <li><a href="/terms.html">使用條款</a></li>
+            <li><a href="/changelog.html">更新日誌</a></li>
+            <li><a href="/zh-Hant/blog/">部落格</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 原始碼</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">部落格</span></p>
+        <nav class="bar-links" aria-label="網站導覽">
+          <details class="lang-switch">
+            <summary aria-label="語言: 繁體中文" title="語言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">繁體</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/mail-for-agents.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/mail-for-agents.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/mail-for-agents.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/mail-for-agents.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/mail-for-agents.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a></li>
+              <li><a href="/es/blog/mail-for-agents.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/mail-for-agents.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/mail-for-agents.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/mail-for-agents.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hant/">首頁</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下載</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-11-03">2026年11月3日</time></span><span>閱讀約 5 分鐘</span></p>
+<h1>把信件交給編碼代理處理，但把「寄出」留給自己</h1>
+<p class="dek">Yardlet 0.11.8 新增了支援 Gmail、Outlook 與 IMAP 帳號的信箱。代理透過帳號的連結器閱讀信件串並撰寫回信草稿，而每一次寄出都會經過代理的核准流程。</p>
+</header>
+<div class="post-body">
+<p>我開發了 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>，這是一款免費、開源的 Mac 應用程式，可以在單一視窗中並行執行 Codex 與 Claude Code 等編碼代理。</p>
+<p>我以前都用 Apple Mail 處理信件。這週換到新 Mac 時，原本的信箱帳號沒有一起移過來；重新設定到一半時我才發現，我已經好一陣子沒有在 Apple Mail 裡看信或回信了。在 Yardlet 裡的代理會透過 Gmail 與 Outlook 連結器直接讀完信件串，然後把回信寫成草稿。郵件應用程式早就不再是我處理信件的地方了，所以信箱應該直接放進工作台，就在代理旁邊。</p>
+<p>Yardlet 0.11.8 新增了信箱功能，預設為關閉。從「設定 › General › Mailbox」開啟後，側邊欄就會在 Tasks 與 Personal agents 旁邊多出 Mail。這篇文章會說明它保存哪些資料、信件串如何交給代理、誰來按下「寄出」，以及為什麼 Naver Mail 需要 IMAP。</p>
+<h2 id="直接讀取服務-幾乎不留存本機資料"><a class="anchor" href="#直接讀取服務-幾乎不留存本機資料" aria-hidden="true">#</a>直接讀取服務，幾乎不留存本機資料</h2>
+<p>信箱沿用連結器既有的登入狀態。Gmail 透過 Gmail API 使用連結器原本請求的 <code>gmail.modify</code> 權限範圍讀取，Outlook 則透過 Microsoft Graph 使用 <code>Mail.ReadWrite</code> 與 <code>Mail.Send</code>。不會額外請求其他權限，連結器與信箱共用同一組 token。</p>
+<p>信件本身留在原本的服務上。信箱只有在顯示時才抓取清單並保存在記憶體中：每個收件匣的第一頁、視窗開啟過的資料夾，以及最近 30 封信件串。寫入磁碟的每個帳號只有一項資訊，就是目前讀到收件匣歷史的哪個位置（Gmail 的 history ID、Graph 的 delta link、IMAP 收件匣的下一個 UID），好讓 Yardlet 關閉期間寄達的信件依然能發出通知。任何主旨、寄件地址或內文都不會寫進磁碟或日誌。</p>
+<p>新信檢查每分鐘執行一次：Gmail 呼叫 <code>users.history.list</code>（僅消耗 2 個配額單位），Outlook 使用收件匣的 delta 查詢，IMAP 則執行 <code>STATUS</code>。完全不經過模型。落在 Gmail「主要」分頁或 Outlook「焦點」收件匣的新信會觸發通知。</p>
+<p>HTML 信件在繪製時會停用腳本、不提供 Cookie 或儲存空間，並套用內容規則封鎖所有 <code>http</code> 與 <code>https</code> 載入，直到我針對該封信按下 <strong>Show images</strong>，因此追蹤像素不會回傳任何資訊。如果規則編譯失敗，該信件會直接改以純文字顯示。</p>
+<h2 id="把信件串交給代理"><a class="anchor" href="#把信件串交給代理" aria-hidden="true">#</a>把信件串交給代理</h2>
+<p>在信件串上按下 <strong>Ask an agent</strong>，就會開啟一段新對話，並在輸入列預填該信件串的資訊：</p>
+<figure class="code"><figcaption><span>Composer</span><button class="copy" type="button" data-label-copy="複製" data-label-copied="已複製" data-label-fallback="選取並複製" hidden>複製</button></figcaption><pre><code>Subject: October invoice
+From: Dana Kim &lt;dana@example.com&gt;
+Account: me@example.com · thread 19a3f0c2e1b4d5a6, read with `gmail_get_thread`</code></pre></figure>
+<p>接著我只要寫下想請它做的事。信件內文不會直接貼進輸入列，而是由代理透過那一行指定的連結器工具去讀取，這樣它看到的就是帳號裡最新的完整內容，而陌生人的文字也不會直接混進我的指令裡。</p>
+<p>之後代理就會照常透過連結器工具作業：搜尋帳號、翻閱其他信件串確認脈絡，再用 <code>create_draft</code> 寫好回信。草稿會存進帳號自己的「草稿」資料夾，因此除了會以橘色 <strong>Draft</strong> 標記出現在信箱的該信件串底下，在任何其他讀取此帳號的郵件程式中也看得到。</p>
+<h2 id="誰來按下-寄出"><a class="anchor" href="#誰來按下-寄出" aria-hidden="true">#</a>誰來按下「寄出」</h2>
+<p>在信箱裡看到草稿時，我會有 <strong>Send</strong>、<strong>Edit</strong> 與 <strong>Discard</strong> 三個選項。Send 會將草稿原封不動寄出，因此代理寫好的 HTML 回信會照原樣送出。Edit 則會帶著收件人、密件副本與附件，改以純文字繼續編輯。我自己按下 Send 後會等待五秒鐘，這段期間按 <strong>Undo</strong> 可以把信拉回來。</p>
+<p>代理也能寄信，但無法擅作主張。寄信工具（<code>send_draft</code> 與 <code>send_message</code>）列在每次呼叫都必須經過代理核准的清單上。在 Claude Code 裡，這類請求卡片不會提供「永遠允許（Always allow）」選項。針對 Gmail 與 Outlook，卡片會顯示收件人、主旨以及內文前 1,200 個字元；當代理以 ID 寄送 Gmail 草稿時，Yardlet 會先從 Gmail 抓出草稿內容顯示出來，而不是只顯示一串 ID。Codex 則依該任務的核准設定與工具註記來決定，ACP 代理使用各自的 MCP 核准流程。Yardlet 本身不維護額外的核准規則。如果任務是以略過權限檢查模式執行，這些工具也會像其他工具一樣不再跳出詢問。</p>
+<h2 id="naver-mail-api"><a class="anchor" href="#naver-mail-api" aria-hidden="true">#</a>Naver Mail 沒有 API</h2>
+<p>Gmail 與 Outlook 都有 API。韓國有大量信件放在 Naver、Daum 或 Kakao，而它們全都沒有可供 Yardlet 讀信的 API。它們共同提供的是搭配應用程式密碼的 IMAP 與 SMTP，也就是 Apple Mail 與 Thunderbird 加入帳號的方式。這成了第三種帳號類型：設定 › Connectors › Add connector › <strong>Mail (IMAP)</strong>。</p>
+<p>輸入電子郵件地址後，系統會依地址自動帶出服務商設定：IMAP 與 SMTP 伺服器、使用者名稱（iCloud 則為 <code>@</code> 之前的部分），以及需要先在該服務網站上完成的步驟，每一步都附有連結。通常包括開啟兩步驟驗證、產生應用程式密碼，以及在 Naver、Daum、Kakao 與 Zoho 上啟用 IMAP。清單中也收錄了 NAVER WORKS、iCloud、Yahoo、AOL、Fastmail 與 Proton Mail Bridge，也可以透過 <strong>Other IMAP server</strong> 手動填入伺服器資訊。</p>
+<p>按下 <strong>Connect</strong> 後，會分別登入 IMAP 與 SMTP 伺服器各一次隨即登出，期間不讀取也不寄送任何內容。只有當兩邊都接受這組密碼時，帳號才會被加入。應用程式密碼只會存入鑰匙圈，不會出現在任何檔案、日誌或指令列參數中。伺服器位址與信箱地址並非機密，因此保存在連結器的紀錄裡。所有連線皆從第一個位元組就採用 TLS，或在登入前透過 STARTTLS 升級加密，並驗證憑證是否與伺服器名稱相符；兩者皆不支援的伺服器不會被使用。</p>
+<p>相較於 API，IMAP 把更多細節留給客戶端處理。它本身沒有信件串概念，所以每封信各占一行。資料夾是透過 special-use 旗標，或是各服務使用的英文與韓文名稱（보낸편지함、임시보관함、스팸편지함、휴지통）來辨識，且資料夾名稱採用 IMAP 的修改版 UTF-7 編碼。讀取信件時使用 <code>BODY.PEEK</code>，因此除非我在信箱裡親自點開，否則不會把信件標為已讀。草稿是附加到「草稿」資料夾、帶有自身 <code>From</code>、<code>Date</code> 與 <code>Message-ID</code> 的信件。寄信時會透過 SMTP 傳給每位收件人（移除 Bcc 標頭行），若伺服器未自動留存備份（透過 <code>Message-ID</code> 檢查），客戶端就會將副本放進「寄件備份」。</p>
+<p>針對這類帳號，代理會取得五個與 Outlook 命名一致的工具：<code>search_messages</code>、<code>get_message</code>、<code>list_folders</code>、<code>create_draft</code> 與 <code>send_draft</code>。沒有刪除工具，而 <code>send_draft</code> 在每次呼叫前都會請求核准。</p>
+<h2 id="關閉信箱"><a class="anchor" href="#關閉信箱" aria-hidden="true">#</a>關閉信箱</h2>
+<p>關閉信箱後，輪詢檢查會停止、開啟中的畫面會關閉、所有清單與信件串以及編輯中的草稿會從記憶體清除，磁碟上的歷史進度標記也會刪除。連結器與它們的鑰匙圈項目則會保留，因為它們歸屬於「設定 › Connectors」，在那裡移除 IMAP 帳號時才會一併刪除對應的密碼。應用程式密碼本身在服務端仍會維持有效，直到你到該服務的網站上撤銷它為止。</p>
+<p>信箱的詳細文件見 <a href="https://github.com/zzunkie/yardlet/blob/main/docs/MAILBOX.md">docs/MAILBOX.md</a>，連結器端則見 <a href="https://github.com/zzunkie/yardlet/blob/main/docs/CONNECTORS.md">docs/CONNECTORS.md</a>。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hant/">Yardlet</a></strong> 是一款免費、開源的原生 Mac 應用程式，可並行執行真正的 Claude Code、Codex 與其他編碼代理 CLI，各自保留原有的登入狀態與對話紀錄。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hant/#install">下載 Mac 版</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">在 GitHub 檢視</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章導覽"><a href="./">← 所有文章</a><a href="accounts-with-room-left.html">讓每個代理任務都從剩餘額度最多的帳號啟動 →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="頁尾">
+            <a href="/zh-Hant/">首頁</a>
+            <a href="/privacy.html">隱私權政策</a>
+            <a href="/terms.html">使用條款</a>
+            <a href="/changelog.html">更新日誌</a>
+            <a href="/zh-Hant/blog/">部落格</a>
+            <a href="/support.html">支援</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是以 MIT 授權釋出的個人開源專案。本網站不使用任何 Cookie、分析追蹤工具或第三方請求。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

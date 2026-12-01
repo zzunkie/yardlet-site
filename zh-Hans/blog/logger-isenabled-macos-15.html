@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>macOS 15 缺少一个 Logger 符号，导致我的 Mac 应用连续四天启动即闪退 · Yardlet 博客</title>
+<meta name="description" content="连续四天里，Yardlet 在 macOS 15 上一启动就会闪退。SDK 标明 Logger.isEnabled(type:) 自 macOS 11 起可用，但 macOS 15.6.1 的 libswiftos 实际并不导出这个符号。">
+<link rel="canonical" href="https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 博客" href="https://yardlet.app/zh-Hans/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html">
+<meta property="og:title" content="macOS 15 缺少一个 Logger 符号，导致我的 Mac 应用连续四天启动即闪退">
+<meta property="og:description" content="连续四天里，Yardlet 在 macOS 15 上一启动就会闪退。SDK 标明 Logger.isEnabled(type:) 自 macOS 11 起可用，但 macOS 15.6.1 的 libswiftos 实际并不导出这个符号。">
+<meta property="og:image" content="https://yardlet.app/blog/og/logger-isenabled-macos-15.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-01">
+<meta property="article:modified_time" content="2026-11-05">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="macOS 15 缺少一个 Logger 符号，导致我的 Mac 应用连续四天启动即闪退">
+<meta name="twitter:description" content="连续四天里，Yardlet 在 macOS 15 上一启动就会闪退。SDK 标明 Logger.isEnabled(type:) 自 macOS 11 起可用，但 macOS 15.6.1 的 libswiftos 实际并不导出这个符号。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/logger-isenabled-macos-15.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hans", "headline": "macOS 15 缺少一个 Logger 符号，导致我的 Mac 应用连续四天启动即闪退", "description": "连续四天里，Yardlet 在 macOS 15 上一启动就会闪退。SDK 标明 Logger.isEnabled(type:) 自 macOS 11 起可用，但 macOS 15.6.1 的 libswiftos 实际并不导出这个符号。", "datePublished": "2026-11-01", "url": "https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html", "image": "https://yardlet.app/blog/og/logger-isenabled-macos-15.png", "mainEntityOfPage": "https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "dateModified": "2026-11-05"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至正文</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章节导航">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hans/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首页章节">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hans/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 是什么</a></li>
+            <li><a class="task" href="/zh-Hans/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>各账号限额一览</a></li>
+            <li><a class="task" href="/zh-Hans/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>代理协同工作</a></li>
+            <li><a class="task" href="/zh-Hans/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>不同代理，统一操作</a></li>
+            <li><a class="task" href="/zh-Hans/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原话传递审批</a></li>
+            <li><a class="task" href="/zh-Hans/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>审查并合并</a></li>
+            <li><a class="task" href="/zh-Hans/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理专用浏览器</a></li>
+            <li><a class="task" href="/zh-Hans/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>全代理共享连接器</a></li>
+            <li><a class="task" href="/zh-Hans/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>手机远程操控</a></li>
+            <li><a class="task" href="/zh-Hans/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>放心试用</a></li>
+            <li><a class="task" href="/zh-Hans/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安装</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文档">
+          <p class="group">文档</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隐私政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用条款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日志</a></li>
+            <li><a class="task" href="/zh-Hans/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>博客</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免费开源，MIT 许可证</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">博客</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hans/#what">Yardlet 是什么</a></li>
+            <li><a href="/zh-Hans/#accounts">各账号限额一览</a></li>
+            <li><a href="/zh-Hans/#together">代理协同工作</a></li>
+            <li><a href="/zh-Hans/#agents">不同代理，统一操作</a></li>
+            <li><a href="/zh-Hans/#approvals">原话传递审批</a></li>
+            <li><a href="/zh-Hans/#review">审查并合并</a></li>
+            <li><a href="/zh-Hans/#browser">代理专用浏览器</a></li>
+            <li><a href="/zh-Hans/#connectors">全代理共享连接器</a></li>
+            <li><a href="/zh-Hans/#phone">手机远程操控</a></li>
+            <li><a href="/zh-Hans/#trust">放心试用</a></li>
+            <li><a href="/zh-Hans/#install">安装</a></li>
+            <li class="sep"><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/terms.html">使用条款</a></li>
+            <li><a href="/changelog.html">更新日志</a></li>
+            <li><a href="/zh-Hans/blog/">博客</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 源码</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">博客</span></p>
+        <nav class="bar-links" aria-label="站点导航">
+          <details class="lang-switch">
+            <summary aria-label="语言: 简体中文" title="语言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">简体</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/logger-isenabled-macos-15.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/logger-isenabled-macos-15.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/logger-isenabled-macos-15.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/logger-isenabled-macos-15.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/logger-isenabled-macos-15.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/logger-isenabled-macos-15.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/logger-isenabled-macos-15.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/logger-isenabled-macos-15.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/logger-isenabled-macos-15.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hans/">首页</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下载</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">工程实践</span><span><time datetime="2026-11-01">2026年11月1日</time></span><span>阅读约 3 分钟</span></p>
+<h1>macOS 15 缺少一个 Logger 符号，导致我的 Mac 应用连续四天启动即闪退</h1>
+<p class="dek">连续四天里，Yardlet 在 macOS 15 上一启动就会闪退。SDK 标明 Logger.isEnabled(type:) 自 macOS 11 起可用，但 macOS 15.6.1 的 libswiftos 实际并不导出这个符号。</p>
+</header>
+<div class="post-body">
+<p>我开发了 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>，一款免费开源的 Mac 应用，可以在同一个窗口里并行运行 Codex、Claude Code 等编程代理。产品说明写着支持 macOS 15 及以上版本。但在整整四天里，它在 macOS 15 上一启动就会闪退，而我对此一无所知。</p>
+<h2 id="我是怎么发现的"><a class="anchor" href="#我是怎么发现的" aria-hidden="true">#</a>我是怎么发现的</h2>
+<p>10 月 31 日，我正准备把公司的 MacBook 拿来做一次性能对比测试。那台 Mac 还停留在 macOS 15.6.1。结果 Yardlet 一打开就立刻退出，连窗口都没弹出来，只留下一份崩溃报告。我第一反应还以为是公司这台 Mac 太老了。</p>
+<figure class="code"><figcaption><span>Crash report</span><button class="copy" type="button" data-label-copy="复制" data-label-copied="已复制" data-label-fallback="选中并复制" hidden>复制</button></figcaption><pre><code>Termination Reason: DYLD, Symbol missing
+Symbol not found: _$s2os6LoggerV9isEnabled4typeSbSo0a5_log_E2_ta_tF
+Expected in: /usr/lib/swift/libswiftos.dylib</code></pre></figure>
+<p>缺失的符号是 <code>os</code> 模块里的 <code>Logger.isEnabled(type:)</code>。我只在代码里用过它一次，用来在没人查看调试日志时跳过拼接文本选区相关的调试信息。</p>
+<p>我把公开发布的 0.11.0、0.11.4 和 0.11.5 的磁盘镜像都下载下来，用 <code>nm -u</code> 检查了一遍：三个版本全导入了这个符号。首个公开发布版 0.11.0 是在 10 月 27 日放出的，而我自己的 Mac 运行的是 macOS 27，所以一直没撞上这个问题。</p>
+<h2 id="为什么编译时没有报错"><a class="anchor" href="#为什么编译时没有报错" aria-hidden="true">#</a>为什么编译时没有报错</h2>
+<p>项目的部署目标（deployment target）设的是 macOS 15，所以我原本以为只要调用了更高版本的 API，编译器就会报可用性错误。但在 Xcode 27.1 的 SDK 里，<code>Logger</code> 标注的是自 macOS 11 起可用，而 <code>isEnabled(type:)</code> 本身没有单独的可用性标注（此处做了精简）：</p>
+<figure class="code"><figcaption><span>Swift</span><button class="copy" type="button" data-label-copy="复制" data-label-copied="已复制" data-label-fallback="选中并复制" hidden>复制</button></figcaption><pre><code><span class="hl-a">@available</span>(macOS <span class="hl-n">11.0</span>, iOS <span class="hl-n">14.0</span>, watchOS <span class="hl-n">7.0</span>, tvOS <span class="hl-n">14.0</span>, *)
+<span class="hl-k">public</span> <span class="hl-k">struct</span> <span class="hl-t">Logger</span> : <span class="hl-a">@unchecked</span> <span class="hl-t">Sendable</span> {
+  <span class="hl-c">// ...</span>
+  <span class="hl-k">public</span> <span class="hl-k">func</span> isEnabled(type: <span class="hl-t">OSLogType</span>) -&gt; <span class="hl-t">Bool</span></code></pre></figure>
+<p>于是编译器就默认这个符号从 macOS 11 开始一直存在。但 Command Line Tools 自带的 macOS 15.5 SDK 的 <code>libswiftos.tbd</code> 里根本没有它，macOS 27 SDK 里才有，而 macOS 15.6.1 上的 <code>libswiftos.dylib</code> 也确实没有导出这个符号。macOS 26 我当时还没来得及测。</p>
+<aside class="note"><p><strong>11 月 5 日更新：</strong> Apple Developer Technical Support 的 Quinn 后来检查了 macOS 26。该符号在 26.2 上缺失、在 26.7.1 上存在，Apple 内部的缺陷记录显示它是在 26.4 才加入的。他也针对这处可用性标注不一致提交了 bug。<a href="https://developer.apple.com/forums/thread/855301?answerId=914801022#914801022">他在 Apple Developer Forums 上的回复</a>。</p></aside>
+<h2 id="修复方法"><a class="anchor" href="#修复方法" aria-hidden="true">#</a>修复方法</h2>
+<p><code>OSLog</code> 自身也有一个 <code>isEnabled(type:)</code>，底层调用的是自 macOS 10.12 就存在的 C 函数 <code>os_log_type_enabled</code>。所以我改为保留一个 <code>OSLog</code> 句柄，再由它构造 <code>Logger</code>，需要判断时直接问这个句柄：</p>
+<figure class="code"><figcaption><span>Swift</span><button class="copy" type="button" data-label-copy="复制" data-label-copied="已复制" data-label-fallback="选中并复制" hidden>复制</button></figcaption><pre><code><span class="hl-k">static</span> <span class="hl-k">let</span> logHandle = <span class="hl-t">OSLog</span>(subsystem: bundleID, category: <span class="hl-s">"conversation-selection"</span>)
+<span class="hl-k">static</span> <span class="hl-k">let</span> log = <span class="hl-t">Logger</span>(logHandle)
+
+<span class="hl-k">guard</span> logHandle.isEnabled(type: .debug) <span class="hl-k">else</span> { <span class="hl-k">return</span> }</code></pre></figure>
+<h2 id="排查其余所有导入符号"><a class="anchor" href="#排查其余所有导入符号" aria-hidden="true">#</a>排查其余所有导入符号</h2>
+<p>我不想下一次再以同样的方式踩坑。于是我在那台 macOS 15.6.1 的 Mac 上，列出了可执行文件里所有非弱链接（non-weak）的导入符号，并逐一比对目标系统库在当地实际导出的符号。下面是一份简略版脚本（未检查进程退出码）：</p>
+<figure class="code"><figcaption><span>check-imports.py</span><button class="copy" type="button" data-label-copy="复制" data-label-copied="已复制" data-label-fallback="选中并复制" hidden>复制</button></figcaption><pre><code><span class="hl-k">import</span> re, subprocess, sys
+
+<span class="hl-k">def</span> run(*args):
+    <span class="hl-k">return</span> subprocess.run(args, capture_output=<span class="hl-k">True</span>, text=<span class="hl-k">True</span>).stdout
+
+<span class="hl-k">def</span> short(path):
+    name = re.sub(<span class="hl-s">r"\.dylib$"</span>, <span class="hl-s">""</span>, path.split(<span class="hl-s">"/"</span>)[-<span class="hl-n">1</span>])
+    <span class="hl-k">return</span> re.sub(<span class="hl-s">r"(\.[A-Z0-9]+)+$"</span>, <span class="hl-s">""</span>, name)
+
+binary = sys.argv[<span class="hl-n">1</span>]
+wanted = {}
+<span class="hl-k">for</span> line <span class="hl-k">in</span> run(<span class="hl-s">"dyld_info"</span>, <span class="hl-s">"-imports"</span>, binary).splitlines():
+    m = re.match(<span class="hl-s">r"\s+0x[0-9A-F]+\s+(_\S+)\s+(\[weak-import\]\s+)?\(from (\S+)\)"</span>, line)
+    <span class="hl-k">if</span> m <span class="hl-k">and</span> <span class="hl-k">not</span> m.group(<span class="hl-n">2</span>):
+        wanted.setdefault(m.group(<span class="hl-n">3</span>), set()).add(m.group(<span class="hl-n">1</span>))
+
+<span class="hl-k">for</span> line <span class="hl-k">in</span> run(<span class="hl-s">"dyld_info"</span>, <span class="hl-s">"-dependents"</span>, binary).splitlines():
+    path = line.strip().split()[-<span class="hl-n">1</span>] <span class="hl-k">if</span> line.strip() <span class="hl-k">else</span> <span class="hl-s">""</span>
+    <span class="hl-k">if</span> <span class="hl-k">not</span> path.startswith((<span class="hl-s">"/usr/lib"</span>, <span class="hl-s">"/System"</span>)) <span class="hl-k">or</span> short(path) <span class="hl-k">not</span> <span class="hl-k">in</span> wanted:
+        <span class="hl-k">continue</span>
+    libraries = [path] + [l.split()[-<span class="hl-n">1</span>] <span class="hl-k">for</span> l <span class="hl-k">in</span> run(<span class="hl-s">"dyld_info"</span>, <span class="hl-s">"-dependents"</span>, path).splitlines() <span class="hl-k">if</span> <span class="hl-s">"re-export"</span> <span class="hl-k">in</span> l]
+    exported = set()
+    <span class="hl-k">for</span> library <span class="hl-k">in</span> libraries:
+        exported |= set(re.findall(<span class="hl-s">r"(_\S+)"</span>, run(<span class="hl-s">"dyld_info"</span>, <span class="hl-s">"-exports"</span>, library)))
+    <span class="hl-k">for</span> symbol <span class="hl-k">in</span> sorted(wanted[short(path)] - exported):
+        print(short(path), run(<span class="hl-s">"xcrun"</span>, <span class="hl-s">"swift-demangle"</span>, <span class="hl-s">"--compact"</span>, symbol).strip())</code></pre></figure>
+<p>脚本会跟踪直接 re-export 的库，因为 SwiftUI 在 macOS 15 上会 re-export SwiftUICore。用它扫描 0.11.5 的 4,261 个强导入符号，结果只打印出一行：<code class="long">libswiftos os.Logger.isEnabled(type: __C.os_log_type_t) -&gt; Swift.Bool</code>。</p>
+<p>当天晚上我就发布了 0.11.6。发布前，我把公证后的磁盘镜像拷贝到那台 macOS 15.6.1 的 Mac 上验证了一遍：脚本检查了全部 4,291 个导入符号，没有任何输出；在空白主目录下启动应用也能稳定运行。</p>
+<h2 id="后续改动"><a class="anchor" href="#后续改动" aria-hidden="true">#</a>后续改动</h2>
+<p>现在每个版本发布前，都会先在那台 macOS 15 的 Mac 上跑一遍这个符号检查并实机启动。后续也计划补上一条在最低支持版本 macOS 上自动拉起应用的 CI 任务，目前尚未搭建。</p>
+<p>以前我总觉得只要设好 deployment target，编译器就能替我兜底。其实编译器能替你守住的，只是 SDK 声明里的版本边界——而这一次，SDK 写的是 macOS 11。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hans/">Yardlet</a></strong> 是一款免费开源的原生 Mac 应用，可并行运行真正的 Claude Code、Codex 及其他编程代理 CLI，各自保留原有的登录态与会话历史。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hans/#install">下载 Mac 版</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">在 GitHub 上查看</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章导航"><a href="./">← 所有文章</a><a href="mcp-server-without-settings.html">不改代理的配置文件，也能为编程代理接入 MCP 服务 →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="页脚">
+            <a href="/zh-Hans/">首页</a>
+            <a href="/privacy.html">隐私政策</a>
+            <a href="/terms.html">使用条款</a>
+            <a href="/changelog.html">更新日志</a>
+            <a href="/zh-Hans/blog/">博客</a>
+            <a href="/support.html">支持</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是一个基于 MIT 许可证发布的个人开源项目。本网站不使用 Cookie、统计埋点或任何第三方请求。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,8 +1,131 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://yardlet.app/</loc>
     <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ko/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ja/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hans/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hant/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/es/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/de/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/fr/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/pt-BR/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/"/>
   </url>
   <url>
     <loc>https://yardlet.app/privacy.html</loc>
@@ -27,53 +150,1639 @@
   <url>
     <loc>https://yardlet.app/blog/</loc>
     <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ko/blog/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ja/blog/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hans/blog/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hant/blog/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/es/blog/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/de/blog/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/fr/blog/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/pt-BR/blog/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/"/>
   </url>
   <url>
     <loc>https://yardlet.app/blog/harness-multiplexer-ade.html</loc>
     <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/harness-multiplexer-ade.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html</loc>
     <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html</loc>
     <lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/blog/what-agent-apps-add.html</loc>
     <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/what-agent-apps-add.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/blog/agent-apps-memory-cpu.html</loc>
     <lastmod>2026-11-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/agent-apps-memory-cpu.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html</loc>
     <lastmod>2026-11-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/blog/one-session-runs-the-rest.html</loc>
     <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/one-session-runs-the-rest.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/blog/moving-a-task-costs-its-cache.html</loc>
     <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/blog/accounts-with-room-left.html</loc>
     <lastmod>2026-11-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/accounts-with-room-left.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/blog/mail-for-agents.html</loc>
     <lastmod>2026-11-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mail-for-agents.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/blog/mcp-server-without-settings.html</loc>
     <lastmod>2026-11-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mcp-server-without-settings.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/blog/logger-isenabled-macos-15.html</loc>
     <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ko/blog/harness-multiplexer-ade.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/harness-multiplexer-ade.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html</loc>
+    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ko/blog/renamed-mcp-tools-sessions-said-disconnected.html</loc>
+    <lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ko/blog/what-agent-apps-add.html</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/what-agent-apps-add.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ko/blog/agent-apps-memory-cpu.html</loc>
+    <lastmod>2026-11-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/agent-apps-memory-cpu.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html</loc>
+    <lastmod>2026-11-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ko/blog/one-session-runs-the-rest.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/one-session-runs-the-rest.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ko/blog/moving-a-task-costs-its-cache.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ko/blog/accounts-with-room-left.html</loc>
+    <lastmod>2026-11-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/accounts-with-room-left.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ko/blog/mail-for-agents.html</loc>
+    <lastmod>2026-11-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mail-for-agents.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ko/blog/mcp-server-without-settings.html</loc>
+    <lastmod>2026-11-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mcp-server-without-settings.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ko/blog/logger-isenabled-macos-15.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ja/blog/harness-multiplexer-ade.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/harness-multiplexer-ade.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ja/blog/claude-code-tokens-cache-reads-cost.html</loc>
+    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ja/blog/renamed-mcp-tools-sessions-said-disconnected.html</loc>
+    <lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ja/blog/what-agent-apps-add.html</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/what-agent-apps-add.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ja/blog/agent-apps-memory-cpu.html</loc>
+    <lastmod>2026-11-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/agent-apps-memory-cpu.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html</loc>
+    <lastmod>2026-11-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ja/blog/one-session-runs-the-rest.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/one-session-runs-the-rest.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ja/blog/moving-a-task-costs-its-cache.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ja/blog/accounts-with-room-left.html</loc>
+    <lastmod>2026-11-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/accounts-with-room-left.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ja/blog/mail-for-agents.html</loc>
+    <lastmod>2026-11-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mail-for-agents.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ja/blog/mcp-server-without-settings.html</loc>
+    <lastmod>2026-11-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mcp-server-without-settings.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ja/blog/logger-isenabled-macos-15.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hans/blog/harness-multiplexer-ade.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/harness-multiplexer-ade.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hans/blog/claude-code-tokens-cache-reads-cost.html</loc>
+    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html</loc>
+    <lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hans/blog/what-agent-apps-add.html</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/what-agent-apps-add.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hans/blog/agent-apps-memory-cpu.html</loc>
+    <lastmod>2026-11-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/agent-apps-memory-cpu.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hans/blog/codex-reviewed-claude-codes-patch.html</loc>
+    <lastmod>2026-11-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hans/blog/one-session-runs-the-rest.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/one-session-runs-the-rest.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hans/blog/moving-a-task-costs-its-cache.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html</loc>
+    <lastmod>2026-11-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/accounts-with-room-left.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hans/blog/mail-for-agents.html</loc>
+    <lastmod>2026-11-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mail-for-agents.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hans/blog/mcp-server-without-settings.html</loc>
+    <lastmod>2026-11-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mcp-server-without-settings.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hant/blog/harness-multiplexer-ade.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/harness-multiplexer-ade.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html</loc>
+    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hant/blog/renamed-mcp-tools-sessions-said-disconnected.html</loc>
+    <lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hant/blog/what-agent-apps-add.html</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/what-agent-apps-add.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hant/blog/agent-apps-memory-cpu.html</loc>
+    <lastmod>2026-11-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/agent-apps-memory-cpu.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html</loc>
+    <lastmod>2026-11-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/one-session-runs-the-rest.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hant/blog/moving-a-task-costs-its-cache.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hant/blog/accounts-with-room-left.html</loc>
+    <lastmod>2026-11-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/accounts-with-room-left.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hant/blog/mail-for-agents.html</loc>
+    <lastmod>2026-11-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mail-for-agents.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hant/blog/mcp-server-without-settings.html</loc>
+    <lastmod>2026-11-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mcp-server-without-settings.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hant/blog/logger-isenabled-macos-15.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/es/blog/harness-multiplexer-ade.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/harness-multiplexer-ade.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/es/blog/claude-code-tokens-cache-reads-cost.html</loc>
+    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/es/blog/renamed-mcp-tools-sessions-said-disconnected.html</loc>
+    <lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/es/blog/what-agent-apps-add.html</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/what-agent-apps-add.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/es/blog/agent-apps-memory-cpu.html</loc>
+    <lastmod>2026-11-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/agent-apps-memory-cpu.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/es/blog/codex-reviewed-claude-codes-patch.html</loc>
+    <lastmod>2026-11-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/es/blog/one-session-runs-the-rest.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/one-session-runs-the-rest.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/es/blog/moving-a-task-costs-its-cache.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/es/blog/accounts-with-room-left.html</loc>
+    <lastmod>2026-11-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/accounts-with-room-left.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/es/blog/mail-for-agents.html</loc>
+    <lastmod>2026-11-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mail-for-agents.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/es/blog/mcp-server-without-settings.html</loc>
+    <lastmod>2026-11-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mcp-server-without-settings.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/es/blog/logger-isenabled-macos-15.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/de/blog/harness-multiplexer-ade.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/harness-multiplexer-ade.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/de/blog/claude-code-tokens-cache-reads-cost.html</loc>
+    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/de/blog/renamed-mcp-tools-sessions-said-disconnected.html</loc>
+    <lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/de/blog/what-agent-apps-add.html</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/what-agent-apps-add.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/de/blog/agent-apps-memory-cpu.html</loc>
+    <lastmod>2026-11-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/agent-apps-memory-cpu.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/de/blog/codex-reviewed-claude-codes-patch.html</loc>
+    <lastmod>2026-11-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/de/blog/one-session-runs-the-rest.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/one-session-runs-the-rest.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/de/blog/moving-a-task-costs-its-cache.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/de/blog/accounts-with-room-left.html</loc>
+    <lastmod>2026-11-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/accounts-with-room-left.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/de/blog/mail-for-agents.html</loc>
+    <lastmod>2026-11-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mail-for-agents.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/de/blog/mcp-server-without-settings.html</loc>
+    <lastmod>2026-11-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mcp-server-without-settings.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/de/blog/logger-isenabled-macos-15.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/fr/blog/harness-multiplexer-ade.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/harness-multiplexer-ade.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/fr/blog/claude-code-tokens-cache-reads-cost.html</loc>
+    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/fr/blog/renamed-mcp-tools-sessions-said-disconnected.html</loc>
+    <lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/fr/blog/what-agent-apps-add.html</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/what-agent-apps-add.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/fr/blog/agent-apps-memory-cpu.html</loc>
+    <lastmod>2026-11-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/agent-apps-memory-cpu.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/fr/blog/codex-reviewed-claude-codes-patch.html</loc>
+    <lastmod>2026-11-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/fr/blog/one-session-runs-the-rest.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/one-session-runs-the-rest.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/fr/blog/moving-a-task-costs-its-cache.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/fr/blog/accounts-with-room-left.html</loc>
+    <lastmod>2026-11-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/accounts-with-room-left.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/fr/blog/mail-for-agents.html</loc>
+    <lastmod>2026-11-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mail-for-agents.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/fr/blog/mcp-server-without-settings.html</loc>
+    <lastmod>2026-11-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mcp-server-without-settings.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/fr/blog/logger-isenabled-macos-15.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/pt-BR/blog/harness-multiplexer-ade.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/harness-multiplexer-ade.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/harness-multiplexer-ade.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/pt-BR/blog/claude-code-tokens-cache-reads-cost.html</loc>
+    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-tokens-cache-reads-cost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/pt-BR/blog/renamed-mcp-tools-sessions-said-disconnected.html</loc>
+    <lastmod>2026-11-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/pt-BR/blog/what-agent-apps-add.html</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/what-agent-apps-add.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/what-agent-apps-add.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/pt-BR/blog/agent-apps-memory-cpu.html</loc>
+    <lastmod>2026-11-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/agent-apps-memory-cpu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/agent-apps-memory-cpu.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/pt-BR/blog/codex-reviewed-claude-codes-patch.html</loc>
+    <lastmod>2026-11-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/codex-reviewed-claude-codes-patch.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/pt-BR/blog/one-session-runs-the-rest.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/one-session-runs-the-rest.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/one-session-runs-the-rest.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/pt-BR/blog/moving-a-task-costs-its-cache.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/moving-a-task-costs-its-cache.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/pt-BR/blog/accounts-with-room-left.html</loc>
+    <lastmod>2026-11-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/accounts-with-room-left.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/accounts-with-room-left.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/pt-BR/blog/mail-for-agents.html</loc>
+    <lastmod>2026-11-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mail-for-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mail-for-agents.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/pt-BR/blog/mcp-server-without-settings.html</loc>
+    <lastmod>2026-11-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/mcp-server-without-settings.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/mcp-server-without-settings.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html</loc>
+    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
   </url>
 </urlset>

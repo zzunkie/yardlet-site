@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
-"""Write the blog from the posts in blog/posts/*.md: blog/<slug>.html and blog/og/<slug>.png for each post,
-blog/index.html, blog/feed.xml, the post list in llms.txt and sitemap.xml.
+"""Write the blog from blog/posts/*.md (English) and blog/posts/<lang>/*.md (localized):
+- blog/<slug>.html, blog/index.html, blog/feed.xml, llms.txt (English)
+- <lang>/blog/<slug>.html, <lang>/blog/index.html, <lang>/blog/feed.xml (localized)
+- sitemap.xml
 
-Run it from the site's root after adding or changing a post: python3 scripts/blog.py
-A post starts with a front matter block (title, slug, date as YYYY-MM-DD, description, and optionally kind and
-updated, a YYYY-MM-DD date for a later change) and is written in the small part of Markdown the posts use: ## and ### headings, paragraphs, - lists, > notes,
-fenced code blocks (swift and python are colored), | tables (a cell of the |---| rule that ends in : sets
-its column right; a table of five or more columns wraps its cells, and on a phone shows each row as a block), `code`, **bold**, [links](url) and notes:
-[^3] in the text points to a line "[^3]: text" (lines of them in a row make one numbered list). The pages use terms.html's
-frame one folder down; the share images need Pillow and the Inter fonts in scripts/fonts.
+Run from the site's root after adding or changing a post: python3 scripts/blog.py
+Pass --regen-og to regenerate existing English blog/og/<slug>.png images.
 """
 import datetime
 import html
@@ -18,14 +15,26 @@ import re
 import sys
 from pathlib import Path
 
+import locales
 import sitemap
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://yardlet.app"
+SITE = locales.SITE
 FONTS = ROOT / "scripts" / "fonts"
+I18N_DIR = ROOT / "i18n"
 
 
 # --- Markdown ---------------------------------------------------------------------------------------------
+
+def strip_outer_quotes(val):
+    val = val.strip()
+    if len(val) >= 2 and val[0] == val[-1] and val[0] in ('"', "'"):
+        quote = val[0]
+        val = val[1:-1]
+        if quote == '"':
+            val = val.replace('\\"', '"')
+    return val
+
 
 def front_matter(text):
     m = re.match(r"---\n(.*?)\n---\n", text, re.S)
@@ -33,16 +42,30 @@ def front_matter(text):
         sys.exit("a post must start with a --- front matter block")
     meta = {}
     for line in m.group(1).splitlines():
-        key, _, value = line.partition(":")
-        meta[key.strip()] = value.strip().strip('"')
+        if not line.strip():
+            continue
+        key, sep, value = line.partition(":")
+        if not sep:
+            continue
+        meta[key.strip()] = strip_outer_quotes(value)
     for key in ("title", "slug", "date", "description"):
         if not meta.get(key):
             sys.exit(f"front matter needs {key}")
     return meta, text[m.end():]
 
 
-def inline(text):
+def inline(text, lang="en", localized_slugs=None):
     out = []
+    prefix = locales.LOCALE_BY_CODE[lang]["prefix"]
+
+    def rewrite_href(m):
+        label, href = m.group(1), m.group(2)
+        if prefix and localized_slugs:
+            post_m = re.match(r"^(?:https://yardlet\.app)?/blog/([a-z0-9-]+)\.html$", href)
+            if post_m and post_m.group(1) in localized_slugs:
+                href = f"/{prefix}/blog/{post_m.group(1)}.html"
+        return f'<a href="{href}">{label}</a>'
+
     for part in re.split(r"(`[^`]+`)", text):
         if len(part) > 1 and part.startswith("`") and part.endswith("`"):
             # Short code stays on one line; a long one may break, or it would push a phone's page wider.
@@ -51,7 +74,7 @@ def inline(text):
             continue
         part = html.escape(part, quote=False)
         part = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", part)
-        part = re.sub(r"\[([^\]]+)\]\(((?:https?://|/|\.\./)[^)\s]+)\)", r'<a href="\2">\1</a>', part)
+        part = re.sub(r"\[([^\]]+)\]\(((?:https?://|/|\.\./)[^)\s]+)\)", rewrite_href, part)
         part = re.sub(r"\[\^(\w+)\]", r'<sup class="fn"><a href="#note-\1">\1</a></sup>', part)
         out.append(part)
     return "".join(out)
@@ -98,13 +121,12 @@ def highlight(code, lang):
 LANGUAGE_NAMES = {"swift": "Swift", "python": "Python", "": "Output", "text": "Output", "sh": "Shell"}
 
 
-def table_html(rows):
+def table_html(rows, lang="en", localized_slugs=None, table_aria="Table"):
     """A | table |: the first row is the head and the second its |---| rule; a wide table scrolls on its own."""
     head, rule, body = rows[0], rows[1], rows[2:]
     right = [cell.endswith(":") for cell in rule]
 
     wrap = " wrap" if len(head) >= 5 else ""  # too many columns to keep each cell on one line
-    # A wrapped table becomes one block per row on a phone, each cell under its column's name.
     labels = [html.escape(re.sub(r"\[\^\w+\]|[`*]", "", c), quote=True) for c in head] if wrap else []
 
     def cells(row, tag):
@@ -113,52 +135,87 @@ def table_html(rows):
             label = f' data-label="{labels[j]}"' if tag == "td" and j < len(labels) else ""
             return num + label
         def content(c):
-            return f"<span>{inline(c)}</span>" if wrap and tag == "td" else inline(c)
+            rendered = inline(c, lang, localized_slugs)
+            return f"<span>{rendered}</span>" if wrap and tag == "td" else rendered
         return "".join(f"<{tag}{attrs(j)}>{content(c)}</{tag}>" for j, c in enumerate(row))
-    return (f'<div class="table{wrap}" role="region" aria-label="Table" tabindex="0"><table>'
+    return (f'<div class="table{wrap}" role="region" aria-label="{html.escape(table_aria, quote=True)}" tabindex="0"><table>'
             f"<thead><tr>{cells(head, 'th')}</tr></thead><tbody>"
             + "".join(f"<tr>{cells(r, 'td')}</tr>" for r in body) + "</tbody></table></div>")
 
 
-def body_html(markdown):
-    blocks, para, items, note, notes = [], [], [], [], []
+def make_anchor(title, seen):
+    ascii_slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+    if ascii_slug:
+        base = ascii_slug
+    else:
+        uni_slug = re.sub(r"[^\w]+", "-", title.lower(), flags=re.U).strip("-")
+        base = uni_slug or f"section-{len(seen) + 1}"
+    anchor = base
+    n = 2
+    while anchor in seen:
+        anchor = f"{base}-{n}"
+        n += 1
+    seen.add(anchor)
+    return anchor
+
+
+def body_html(markdown, lang="en", ui=None, blog_ui=None, localized_slugs=None):
+    blocks, para, items, ol_items, note, notes = [], [], [], [], [], []
     lines = markdown.split("\n")
+    seen_anchors = set()
+
+    copy_label = (ui or {}).get("copy", "Copy")
+    copied_label = (ui or {}).get("copied", "Copied")
+    fallback_label = (ui or {}).get("select_copy", "Select and copy")
+    table_aria = (blog_ui or {}).get("table_aria", "Table")
+    output_label = (blog_ui or {}).get("code_output", "Output")
+    copy_attrs = (
+        f'data-label-copy="{html.escape(copy_label, quote=True)}" '
+        f'data-label-copied="{html.escape(copied_label, quote=True)}" '
+        f'data-label-fallback="{html.escape(fallback_label, quote=True)}"'
+    )
 
     def note_item(name, text):
         value = f' value="{name}"' if name.isdigit() else ""
-        return f'<li id="note-{name}"{value}>{inline(text)}</li>\n'
+        return f'<li id="note-{name}"{value}>{inline(text, lang, localized_slugs)}</li>\n'
 
     def flush():
         if notes:
             blocks.append('<ol class="notes">\n' + "".join(note_item(*n) for n in notes) + "</ol>")
             notes.clear()
         if para:
-            blocks.append(f"<p>{inline(' '.join(para))}</p>")
+            blocks.append(f"<p>{inline(' '.join(para), lang, localized_slugs)}</p>")
             para.clear()
         if items:
-            blocks.append("<ul>\n" + "".join(f"<li>{inline(x)}</li>\n" for x in items) + "</ul>")
+            blocks.append("<ul>\n" + "".join(f"<li>{inline(x, lang, localized_slugs)}</li>\n" for x in items) + "</ul>")
             items.clear()
+        if ol_items:
+            blocks.append("<ol>\n" + "".join(f"<li>{inline(x, lang, localized_slugs)}</li>\n" for x in ol_items) + "</ol>")
+            ol_items.clear()
         if note:
             paragraphs = [p for p in "\n".join(note).split("\n\n") if p.strip()]
-            blocks.append('<aside class="note">' + "".join(f"<p>{inline(' '.join(p.split()))}</p>" for p in paragraphs) + "</aside>")
+            blocks.append('<aside class="note">' + "".join(
+                f"<p>{inline(' '.join(p.split()), lang, localized_slugs)}</p>" for p in paragraphs
+            ) + "</aside>")
             note.clear()
 
     i = 0
     while i < len(lines):
         line = lines[i]
+        ol_match = re.match(r"^\d+\.\s+(.*)", line)
         if line.startswith("```"):
             flush()
-            # A fence may name a label after the language: ```text Crash report
-            lang, _, given = line[3:].strip().partition(" ")
+            lang_name, _, given = line[3:].strip().partition(" ")
             code = []
             i += 1
             while i < len(lines) and not lines[i].startswith("```"):
                 code.append(lines[i])
                 i += 1
-            label = given.strip() or LANGUAGE_NAMES.get(lang, lang.capitalize())
+            default_label = output_label if lang_name in ("", "text") else LANGUAGE_NAMES.get(lang_name, lang_name.capitalize())
+            label = given.strip() or default_label
             blocks.append(f'<figure class="code"><figcaption><span>{html.escape(label)}</span>'
-                          f'<button class="copy" type="button" hidden>Copy</button></figcaption>'
-                          f'<pre><code>{highlight(chr(10).join(code), lang)}</code></pre></figure>')
+                          f'<button class="copy" type="button" {copy_attrs} hidden>{html.escape(copy_label)}</button></figcaption>'
+                          f'<pre><code>{highlight(chr(10).join(code), lang_name)}</code></pre></figure>')
         elif line.startswith("|"):
             flush()
             rows = []
@@ -166,39 +223,45 @@ def body_html(markdown):
                 rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
                 i += 1
             i -= 1
-            blocks.append(table_html(rows))
+            blocks.append(table_html(rows, lang, localized_slugs, table_aria))
         elif re.match(r"\[\^\w+\]: ", line):
-            if para or items or note:
+            if para or items or ol_items or note:
                 flush()
             name, text = re.match(r"\[\^(\w+)\]: (.*)", line).groups()
             notes.append((name, text.strip()))
         elif line.startswith("  ") and notes and line.strip():
             notes[-1] = (notes[-1][0], notes[-1][1] + " " + line.strip())
         elif line.startswith("> ") or line == ">":
-            if para or items:
+            if para or items or ol_items or notes:
                 flush()
             note.append(line[2:] if line.startswith("> ") else "")
         elif line.startswith("### "):
             flush()
-            blocks.append(f"<h3>{inline(line[4:].strip())}</h3>")
+            blocks.append(f"<h3>{inline(line[4:].strip(), lang, localized_slugs)}</h3>")
         elif line.startswith("## "):
             flush()
             title = line[3:].strip()
-            anchor = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
-            blocks.append(f'<h2 id="{anchor}"><a class="anchor" href="#{anchor}" aria-hidden="true">#</a>{inline(title)}</h2>')
+            anchor = make_anchor(title, seen_anchors)
+            blocks.append(f'<h2 id="{anchor}"><a class="anchor" href="#{anchor}" aria-hidden="true">#</a>{inline(title, lang, localized_slugs)}</h2>')
         elif line.startswith("- "):
-            if para or note or notes:
+            if para or ol_items or note or notes:
                 flush()
             items.append(line[2:].strip())
         elif line.startswith("  ") and items and line.strip():
             items[-1] += " " + line.strip()
+        elif ol_match:
+            if para or items or note or notes:
+                flush()
+            ol_items.append(ol_match.group(1).strip())
+        elif line.startswith("  ") and ol_items and line.strip():
+            ol_items[-1] += " " + line.strip()
         elif not line.strip():
             if not note:
                 flush()
             else:
                 note.append("")
         else:
-            if items or note or notes:
+            if items or ol_items or note or notes:
                 flush()
             para.append(line.strip())
         i += 1
@@ -208,23 +271,24 @@ def body_html(markdown):
 
 def reading_minutes(markdown):
     prose = re.sub(r"```.*?```", "", markdown, flags=re.S)
-    prose = re.sub(r"\]\([^)\s]+\)", "]", prose)  # a link's address is not read
-    return max(1, math.ceil(len(re.findall(r"\w+", prose)) / 230))
-
-
-def say_date(day):
-    return f"{day:%B} {day.day}, {day.year}"
+    prose = re.sub(r"\]\([^)\s]+\)", "]", prose)
+    cjk = len(re.findall(r"[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\uac00-\ud7af]", prose))
+    non_cjk = re.sub(r"[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\uac00-\ud7af]", " ", prose)
+    words = len(re.findall(r"\w+", non_cjk))
+    return max(1, math.ceil(cjk / 500 + words / 230))
 
 
 # --- Share images -----------------------------------------------------------------------------------------
 
-def share_image(post, path):
-    """A 1200x630 card for links to the post: the blog's name, the title and the date."""
+def share_image(post, path, regen=False):
+    """A 1200x630 card for links to the post. Preserves existing English OG PNGs unless regen=True."""
+    if path.exists() and not regen:
+        return True
     try:
         from PIL import Image, ImageDraw, ImageFont
     except ImportError:
         print("Pillow is not installed: share images left as they are")
-        return False
+        return path.exists()
     w, h = 1200, 630
     img = Image.new("RGB", (w, h), (255, 255, 255))
     draw = ImageDraw.Draw(img)
@@ -253,7 +317,7 @@ def share_image(post, path):
         draw.text((80, y), line, font=font, fill=(29, 29, 31))
         y += int(size * 1.12)
     small = ImageFont.truetype(str(FONTS / "Inter-Medium.ttf"), 26)
-    draw.text((80, h - 84), f"{say_date(post['day'])} · {post['minutes']} min read", font=small, fill=(107, 107, 115))
+    draw.text((80, h - 84), f"{locales.format_date(post['day'], 'en')} · {post['minutes']} min read", font=small, fill=(107, 107, 115))
     tag = "yardlet.app"
     draw.text((w - 80 - draw.textlength(tag, font=small), h - 84), tag, font=small, fill=(107, 107, 115))
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -263,142 +327,345 @@ def share_image(post, path):
 
 # --- Pages ------------------------------------------------------------------------------------------------
 
-def frame(title, description, canonical, main, extra_head, current_index):
-    """terms.html's page one folder down, with this page's head and main, and site.js for the copy buttons."""
-    page = (ROOT / "terms.html").read_text()
-    page = re.sub(r'<(?:link rel="canonical"|meta (?:property="og:|name="twitter:))[^>]*>\n', "", page)
-    page = re.sub(r'(href|src)="(?!https?:|#|mailto:|/|\.\./)([^"]*)"', lambda m: f'{m.group(1)}="../{m.group(2)}"', page)
-    page = page.replace('href=".././', 'href="../').replace('href="../blog/"', 'href="./"')
-    page = page.replace("default-src 'none'; img-src 'self'; style-src 'self';",
-                        "default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self';", 1)
-    page = re.sub(r"<title>.*?</title>", lambda _: f"<title>{html.escape(title)}</title>", page, count=1)
-    page = re.sub(r'<meta name="description" content="[^"]*">',
-                  lambda _: f'<meta name="description" content="{html.escape(description)}">\n'
-                            f'<link rel="canonical" href="{canonical}">\n'
-                            f'<link rel="alternate" type="application/atom+xml" title="Yardlet blog" href="{SITE}/blog/feed.xml">\n'
-                            + extra_head, page, count=1)
-    page = page.replace('<link rel="stylesheet" href="../style.css">',
-                        '<link rel="stylesheet" href="../style.css">\n<link rel="stylesheet" href="../blog.css">\n'
-                        '<script src="../site.js" defer></script>', 1)
-    page = page.replace(' aria-current="page"', "", 1)
-    if current_index:
-        page = page.replace('<a class="task" href="./">', '<a class="task" href="./" aria-current="page">', 1)
-    page = page.replace('<span class="jump-title">Terms of use</span>', '<span class="jump-title">Blog</span>')
-    page = re.sub(r'<main class="doc" id="main">.*?</main>', lambda _: main, page, count=1, flags=re.S)
-    for needed in ("<title>", 'rel="canonical"', '<span class="jump-title">Blog</span>', 'href="../blog.css"',
-                   "script-src 'self'", 'src="../site.js"'):
-        if needed not in page:
-            sys.exit(f"terms.html no longer has the frame this script expects ({needed!r} missing)")
-    return page
+def load_i18n(lang):
+    path = I18N_DIR / f"{lang}.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads((I18N_DIR / "en.json").read_text(encoding="utf-8"))
 
 
-def meta_line(p, kind=True):
+def blog_frame(lang, d, title, description, rel_path, main, extra_head, current_index, available_codes):
+    ui = d["ui"]
+    blog_ui = d["blog"]
+    home_path = locales.page_path(lang, "")
+    blog_path = locales.page_path(lang, "blog/")
+    canonical = locales.page_url(lang, rel_path)
+    feed_url = locales.page_url(lang, "blog/feed.xml")
+    hreflang_block = locales.hreflang_links(rel_path, available_codes)
+    switcher = locales.lang_switcher_html(lang, rel_path, ui["aria_language"], available_codes)
+    current_blog_attr = ' aria-current="page"' if current_index else ""
+    esc = lambda s: html.escape(s, quote=True)
+
+    return f'''<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{canonical}">
+{hreflang_block}
+<link rel="alternate" type="application/atom+xml" title="{esc(blog_ui["title"])}" href="{feed_url}">
+{extra_head}
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">{html.escape(ui["skip_to_content"])}</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="{esc(ui["aria_sections"])}">
+      <div class="side-inner">
+        <a class="brand" href="{home_path}"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="{esc(ui["aria_home_sections"])}">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="{home_path}#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>{html.escape(ui["nav_what"])}</a></li>
+            <li><a class="task" href="{home_path}#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>{html.escape(ui["nav_accounts"])}</a></li>
+            <li><a class="task" href="{home_path}#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>{html.escape(ui["nav_together"])}</a></li>
+            <li><a class="task" href="{home_path}#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>{html.escape(ui["nav_agents"])}</a></li>
+            <li><a class="task" href="{home_path}#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>{html.escape(ui["nav_approvals"])}</a></li>
+            <li><a class="task" href="{home_path}#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>{html.escape(ui["nav_review"])}</a></li>
+            <li><a class="task" href="{home_path}#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>{html.escape(ui["nav_browser"])}</a></li>
+            <li><a class="task" href="{home_path}#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>{html.escape(ui["nav_connectors_long"])}</a></li>
+            <li><a class="task" href="{home_path}#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>{html.escape(ui["nav_phone"])}</a></li>
+            <li><a class="task" href="{home_path}#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>{html.escape(ui["nav_trust"])}</a></li>
+            <li><a class="task" href="{home_path}#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>{html.escape(ui["nav_install"])}</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="{esc(ui["aria_documents"])}">
+          <p class="group">{html.escape(ui["group_documents"])}</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>{html.escape(ui["nav_privacy"])}</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>{html.escape(ui["nav_terms"])}</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>{html.escape(ui["nav_changelog"])}</a></li>
+            <li><a class="task" href="{blog_path}"{current_blog_attr}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>{html.escape(ui["nav_blog"])}</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>{html.escape(ui["side_foot_license"])}</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">{html.escape(ui["nav_blog"])}</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="{home_path}#what">{html.escape(ui["nav_what"])}</a></li>
+            <li><a href="{home_path}#accounts">{html.escape(ui["nav_accounts"])}</a></li>
+            <li><a href="{home_path}#together">{html.escape(ui["nav_together"])}</a></li>
+            <li><a href="{home_path}#agents">{html.escape(ui["nav_agents"])}</a></li>
+            <li><a href="{home_path}#approvals">{html.escape(ui["nav_approvals"])}</a></li>
+            <li><a href="{home_path}#review">{html.escape(ui["nav_review"])}</a></li>
+            <li><a href="{home_path}#browser">{html.escape(ui["nav_browser"])}</a></li>
+            <li><a href="{home_path}#connectors">{html.escape(ui["nav_connectors_long"])}</a></li>
+            <li><a href="{home_path}#phone">{html.escape(ui["nav_phone"])}</a></li>
+            <li><a href="{home_path}#trust">{html.escape(ui["nav_trust"])}</a></li>
+            <li><a href="{home_path}#install">{html.escape(ui["nav_install"])}</a></li>
+            <li class="sep"><a href="/privacy.html">{html.escape(ui["nav_privacy"])}</a></li>
+            <li><a href="/terms.html">{html.escape(ui["nav_terms"])}</a></li>
+            <li><a href="/changelog.html">{html.escape(ui["nav_changelog"])}</a></li>
+            <li><a href="{blog_path}">{html.escape(ui["nav_blog"])}</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">{html.escape(ui["nav_source_github"])}</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">{html.escape(ui["nav_blog"])}</span></p>
+        <nav class="bar-links" aria-label="{esc(ui["aria_site"])}">
+          {switcher}
+          <a href="{home_path}">{html.escape(ui["nav_home"])}</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">{html.escape(ui["nav_download"])}</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+{main}
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="{esc(ui["aria_footer"])}">
+            <a href="{home_path}">{html.escape(ui["nav_home"])}</a>
+            <a href="/privacy.html">{html.escape(ui["nav_privacy"])}</a>
+            <a href="/terms.html">{html.escape(ui["nav_terms"])}</a>
+            <a href="/changelog.html">{html.escape(ui["nav_changelog"])}</a>
+            <a href="{blog_path}">{html.escape(ui["nav_blog"])}</a>
+            <a href="/support.html">{html.escape(ui["nav_support"])}</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>{html.escape(d["home"]["footer"]["p1"])}</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
+'''
+
+
+def meta_line(p, lang, blog_ui, kind=True):
     parts = []
     if kind:
-        parts.append(f'<span class="kind">{html.escape(p.get("kind") or "Engineering")}</span>')
-    parts.append(f'<span><time datetime="{p["day"].isoformat()}">{say_date(p["day"])}</time></span>')
-    parts.append(f'<span>{p["minutes"]} min read</span>')
+        parts.append(f'<span class="kind">{html.escape(p.get("kind") or blog_ui["kind_default"])}</span>')
+    parts.append(f'<span><time datetime="{p["day"].isoformat()}">{html.escape(locales.format_date(p["day"], lang))}</time></span>')
+    parts.append(f'<span>{html.escape(blog_ui["min_read"].format(n=p["minutes"]))}</span>')
     return '<p class="post-meta">' + "".join(parts) + "</p>"
 
 
-def post_page(p, others):
-    url = f"{SITE}/blog/{p['slug']}.html"
-    image = f"{SITE}/blog/og/{p['slug']}.png" if p.get("image") else f"{SITE}/screens/og.jpg"
-    ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["description"],
-          "datePublished": p["day"].isoformat(), "url": url, "image": image, "mainEntityOfPage": url,
-          "author": {"@type": "Organization", "name": "Yardlet", "url": SITE + "/"},
-          "publisher": {"@type": "Organization", "name": "Yardlet", "url": SITE + "/"}}
+def render_about_paragraph(text, home_path):
+    escaped = html.escape(text, quote=False)
+    escaped = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
+    escaped = re.sub(r"\[([^\]]+)\]\(home\)", lambda m: f'<a href="{home_path}">{m.group(1)}</a>', escaped)
+    return escaped
+
+
+def post_page(p, others, lang, d, available_codes):
+    blog_ui = d["blog"]
+    home_path = locales.page_path(lang, "")
+    rel_path = f"blog/{p['slug']}.html"
+    url = locales.page_url(lang, rel_path)
+    # Reuse existing English OG image for all locales (avoids missing CJK glyphs and preserves PNGs).
+    image = f"{SITE}/blog/og/{p['slug']}.png" if (ROOT / "blog" / "og" / f"{p['slug']}.png").exists() else f"{SITE}/screens/og.jpg"
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "inLanguage": lang,
+        "headline": p["title"],
+        "description": p["description"],
+        "datePublished": p["day"].isoformat(),
+        "url": url,
+        "image": image,
+        "mainEntityOfPage": url,
+        "author": {"@type": "Organization", "name": "Yardlet", "url": SITE + "/"},
+        "publisher": {"@type": "Organization", "name": "Yardlet", "url": SITE + "/"},
+    }
     if p.get("updated"):
         ld["dateModified"] = p["updated"]
-    head = (f'<meta property="og:type" content="article">\n<meta property="og:site_name" content="Yardlet">\n'
-            f'<meta property="og:url" content="{url}">\n<meta property="og:title" content="{html.escape(p["title"])}">\n'
-            f'<meta property="og:description" content="{html.escape(p["description"])}">\n'
-            f'<meta property="og:image" content="{image}">\n<meta property="og:image:width" content="1200">\n'
-            f'<meta property="og:image:height" content="630">\n<meta property="article:published_time" content="{p["day"].isoformat()}">\n'
-            + (f'<meta property="article:modified_time" content="{p["updated"]}">\n' if p.get("updated") else "") +
-            f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="{image}">\n'
-            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
+    head = (
+        f'<meta property="og:type" content="article">\n<meta property="og:site_name" content="Yardlet">\n'
+        f'<meta property="og:url" content="{url}">\n<meta property="og:title" content="{html.escape(p["title"], quote=True)}">\n'
+        f'<meta property="og:description" content="{html.escape(p["description"], quote=True)}">\n'
+        f'<meta property="og:image" content="{image}">\n<meta property="og:image:width" content="1200">\n'
+        f'<meta property="og:image:height" content="630">\n<meta property="article:published_time" content="{p["day"].isoformat()}">\n'
+        + (f'<meta property="article:modified_time" content="{p["updated"]}">\n' if p.get("updated") else "")
+        + f'<meta name="twitter:card" content="summary_large_image">\n'
+        f'<meta name="twitter:title" content="{html.escape(p["title"], quote=True)}">\n'
+        f'<meta name="twitter:description" content="{html.escape(p["description"], quote=True)}">\n'
+        f'<meta name="twitter:image" content="{image}">\n'
+        f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+    )
     i = others.index(p)
-    newer = others[i - 1] if i > 0 else None  # the next post up the list, newest first
-    nav_right = f'<a href="{newer["slug"]}.html">{html.escape(newer["title"])} →</a>' if newer else '<a href="feed.xml">Feed</a>'
+    newer = others[i - 1] if i > 0 else None
+    nav_right = (
+        f'<a href="{newer["slug"]}.html">{html.escape(newer["title"])} →</a>'
+        if newer
+        else f'<a href="feed.xml">{html.escape(blog_ui["feed"])}</a>'
+    )
+    about_p = render_about_paragraph(blog_ui["about"], home_path)
     main = (
         '<main class="doc blog" id="main">\n<article class="post">\n<header class="post-head">\n'
-        f"{meta_line(p)}\n<h1>{inline(p['title'])}</h1>\n<p class=\"dek\">{inline(p['description'])}</p>\n</header>\n"
+        f'{meta_line(p, lang, blog_ui)}\n<h1>{inline(p["title"], lang)}</h1>\n'
+        f'<p class="dek">{inline(p["description"], lang)}</p>\n</header>\n'
         f'<div class="post-body">\n{p["body"]}\n</div>\n</article>\n'
-        '<footer class="post-end">\n<div class="about">\n<img src="../assets/icon-256.png" alt="" width="44" height="44">\n'
-        '<div><p><strong><a href="../">Yardlet</a></strong> is a free, open-source native Mac app that runs the real '
-        'Claude Code, Codex and other coding agent CLIs side by side, each with its own sign-in and history.</p>\n<p class="links">'
-        '<a class="btn btn-small" href="../#install">Download for Mac</a>'
-        '<a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">View on GitHub</a></p></div>\n</div>\n'
-        f'<nav class="post-nav" aria-label="Posts"><a href="./">← All posts</a>{nav_right}</nav>\n</footer>\n</main>')
-    return frame(p["title"] + " · Yardlet blog", p["description"], url, main, head, False)
+        '<footer class="post-end">\n<div class="about">\n<img src="/assets/icon-256.png" alt="" width="44" height="44">\n'
+        f'<div><p>{about_p}</p>\n<p class="links">'
+        f'<a class="btn btn-small" href="{home_path}#install">{html.escape(blog_ui["download_btn"])}</a>'
+        f'<a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">{html.escape(blog_ui["github_btn"])}</a></p></div>\n</div>\n'
+        f'<nav class="post-nav" aria-label="{html.escape(blog_ui["posts_nav_aria"], quote=True)}">'
+        f'<a href="./">{html.escape(blog_ui["all_posts"])}</a>{nav_right}</nav>\n</footer>\n</main>'
+    )
+    return blog_frame(lang, d, f'{p["title"]} · {blog_ui["title"]}', p["description"], rel_path, main, head, False, available_codes)
 
 
-def index_page(posts):
+def index_page(posts, lang, d, available_codes):
+    blog_ui = d["blog"]
+    rel_path = "blog/"
+    url = locales.page_url(lang, rel_path)
     items = "\n".join(
-        f'<li>{meta_line(p)}\n<h2><a href="{p["slug"]}.html">{inline(p["title"])}</a></h2>\n<p>{inline(p["description"])}</p></li>'
-        for p in posts)
-    main = ('<main class="doc blog" id="main">\n<header class="blog-head">\n<h1>Yardlet blog</h1>\n'
-            '<p>Notes from building Yardlet, an app for running coding agents side by side: what broke, what we '
-            'measured and what we changed.</p>\n<p class="feed"><a href="feed.xml">Subscribe to the feed</a></p>\n</header>\n'
-            f'<ul class="post-list">\n{items}\n</ul>\n</main>')
-    description = ("Notes from building Yardlet, a native Mac app for running Claude Code, Codex and other coding "
-                   "agents side by side: what broke, what we measured and what we changed.")
-    head = ('<meta property="og:type" content="website">\n<meta property="og:site_name" content="Yardlet">\n'
-            '<meta property="og:title" content="Yardlet blog">\n'
-            f'<meta property="og:description" content="{description}">\n'
-            f'<meta property="og:url" content="{SITE}/blog/">\n<meta property="og:image" content="{SITE}/screens/og.jpg">\n'
-            '<meta name="twitter:card" content="summary_large_image">')
-    return frame("Yardlet blog: notes on running coding agents side by side", description, f"{SITE}/blog/", main, head, True)
+        f'<li>{meta_line(p, lang, blog_ui)}\n'
+        f'<h2><a href="{p["slug"]}.html">{inline(p["title"], lang)}</a></h2>\n'
+        f'<p>{inline(p["description"], lang)}</p></li>'
+        for p in posts
+    )
+    main = (
+        f'<main class="doc blog" id="main">\n<header class="blog-head">\n<h1>{html.escape(blog_ui["title"])}</h1>\n'
+        f'<p>{html.escape(blog_ui["index_intro"])}</p>\n'
+        f'<p class="feed"><a href="feed.xml">{html.escape(blog_ui["subscribe"])}</a></p>\n</header>\n'
+        f'<ul class="post-list">\n{items}\n</ul>\n</main>'
+    )
+    desc = blog_ui["index_description"]
+    head = (
+        f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="Yardlet">\n'
+        f'<meta property="og:title" content="{html.escape(blog_ui["title"], quote=True)}">\n'
+        f'<meta property="og:description" content="{html.escape(desc, quote=True)}">\n'
+        f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}/screens/og.jpg">\n'
+        f'<meta name="twitter:card" content="summary_large_image">\n'
+        f'<meta name="twitter:title" content="{html.escape(blog_ui["title"], quote=True)}">\n'
+        f'<meta name="twitter:description" content="{html.escape(desc, quote=True)}">'
+    )
+    return blog_frame(lang, d, blog_ui["index_page_title"], desc, rel_path, main, head, True, available_codes)
 
 
-def feed(posts):
+def feed(posts, lang, blog_ui):
+    blog_url = locales.page_url(lang, "blog/")
+    feed_url = locales.page_url(lang, "blog/feed.xml")
     updated = (posts[0]["day"] if posts else datetime.date.today()).isoformat() + "T00:00:00Z"
     entries = "".join(
         "  <entry>\n"
         f"    <title>{html.escape(p['title'])}</title>\n"
-        f'    <link href="{SITE}/blog/{p["slug"]}.html"/>\n'
-        f"    <id>{SITE}/blog/{p['slug']}.html</id>\n"
+        f'    <link href="{locales.page_url(lang, f"blog/{p["slug"]}.html")}"/>\n'
+        f'    <id>{locales.page_url(lang, f"blog/{p["slug"]}.html")}</id>\n'
         f"    <updated>{p.get('updated') or p['day'].isoformat()}T00:00:00Z</updated>\n"
         f"    <summary>{html.escape(p['description'])}</summary>\n"
         f'    <content type="html">{html.escape(p["body"])}</content>\n'
-        "  </entry>\n" for p in posts)
-    return ('<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
-            "  <title>Yardlet blog</title>\n"
-            f'  <link href="{SITE}/blog/"/>\n  <link rel="self" href="{SITE}/blog/feed.xml"/>\n'
-            f"  <id>{SITE}/blog/</id>\n  <updated>{updated}</updated>\n"
-            "  <author><name>Yardlet</name></author>\n" + entries + "</feed>\n")
+        "  </entry>\n"
+        for p in posts
+    )
+    return (
+        '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
+        f"  <title>{html.escape(blog_ui['title'])}</title>\n"
+        f'  <link href="{blog_url}"/>\n  <link rel="self" href="{feed_url}"/>\n'
+        f"  <id>{blog_url}</id>\n  <updated>{updated}</updated>\n"
+        "  <author><name>Yardlet</name></author>\n" + entries + "</feed>\n"
+    )
 
 
 def llms(posts):
-    """The list of posts at the end of llms.txt."""
+    """The list of English posts at the end of llms.txt."""
     path = ROOT / "llms.txt"
     items = "".join(f'- [{p["title"]}]({SITE}/blog/{p["slug"]}.html): {p["description"]}\n' for p in posts)
-    text, found = re.subn(r"(?ms)^## Blog posts\n.*\Z", lambda _: f"## Blog posts\n\n{items}", path.read_text())
+    text, found = re.subn(r"(?ms)^## Blog posts\n.*\Z", lambda _: f"## Blog posts\n\n{items}", path.read_text(encoding="utf-8"))
     if not found:
         sys.exit("llms.txt no longer ends with its ## Blog posts section")
-    path.write_text(text)
+    path.write_text(text, encoding="utf-8")
+
+
+def load_locale_posts(lang, d):
+    posts_dir = ROOT / "blog" / "posts" if lang == "en" else ROOT / "blog" / "posts" / lang
+    if not posts_dir.exists():
+        return []
+    raw = []
+    for path in sorted(posts_dir.glob("*.md"), reverse=True):
+        meta, body = front_matter(path.read_text(encoding="utf-8"))
+        meta["day"] = datetime.date.fromisoformat(meta["date"])
+        meta["minutes"] = reading_minutes(body)
+        meta["_raw_body"] = body
+        meta["_source"] = path
+        raw.append(meta)
+    localized_slugs = {p["slug"] for p in raw}
+    for p in raw:
+        p["body"] = body_html(p["_raw_body"], lang=lang, ui=d["ui"], blog_ui=d["blog"], localized_slugs=localized_slugs)
+    raw.sort(key=lambda p: (p["day"], p["slug"]), reverse=True)
+    return raw
 
 
 def main():
-    posts = []
-    for path in sorted((ROOT / "blog" / "posts").glob("*.md"), reverse=True):
-        meta, body = front_matter(path.read_text())
-        meta["day"] = datetime.date.fromisoformat(meta["date"])
-        meta["minutes"] = reading_minutes(body)
-        meta["body"] = body_html(body)
-        posts.append(meta)
-    posts.sort(key=lambda p: p["day"], reverse=True)
-    out = ROOT / "blog"
-    for p in posts:
-        p["image"] = share_image(p, out / "og" / f"{p['slug']}.png")
-    for p in posts:
-        (out / f"{p['slug']}.html").write_text(post_page(p, posts))
-    (out / "index.html").write_text(index_page(posts))
-    (out / "feed.xml").write_text(feed(posts))
-    llms(posts)
+    regen_og = "--regen-og" in sys.argv[1:]
+
+    # 1. Load posts for every locale that has markdown sources.
+    posts_by_lang = {}
+    i18n_by_lang = {}
+    for loc in locales.LOCALES:
+        code = loc["code"]
+        d = load_i18n(code)
+        posts = load_locale_posts(code, d)
+        if code == "en" or posts:
+            posts_by_lang[code] = posts
+            i18n_by_lang[code] = d
+
+    index_langs = [loc["code"] for loc in locales.LOCALES if loc["code"] in posts_by_lang]
+    slug_langs = {}
+    for code, posts in posts_by_lang.items():
+        for p in posts:
+            slug_langs.setdefault(p["slug"], []).append(code)
+
+    # 2. Ensure English OG images exist (without overwriting existing PNGs unless --regen-og).
+    for p in posts_by_lang["en"]:
+        p["image"] = share_image(p, ROOT / "blog" / "og" / f"{p['slug']}.png", regen=regen_og)
+
+    # 3. Render every locale's blog pages and Atom feed.
+    total_posts = 0
+    for code in index_langs:
+        posts = posts_by_lang[code]
+        d = i18n_by_lang[code]
+        prefix = locales.LOCALE_BY_CODE[code]["prefix"]
+        out = (ROOT / prefix / "blog") if prefix else (ROOT / "blog")
+        out.mkdir(parents=True, exist_ok=True)
+        for p in posts:
+            avail = [loc["code"] for loc in locales.LOCALES if loc["code"] in slug_langs.get(p["slug"], [])]
+            (out / f"{p['slug']}.html").write_text(post_page(p, posts, code, d, avail), encoding="utf-8")
+            total_posts += 1
+        (out / "index.html").write_text(index_page(posts, code, d, index_langs), encoding="utf-8")
+        (out / "feed.xml").write_text(feed(posts, code, d["blog"]), encoding="utf-8")
+
+    llms(posts_by_lang["en"])
     sitemap.write()
-    print(f"blog: {len(posts)} posts")
+    print(f"blog: {len(index_langs)} locales, {total_posts} post pages")
 
 
 if __name__ == "__main__":

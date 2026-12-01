@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>自分が話すのは1つのセッションだけ、残りはそれが動かす · Yardletブログ</title>
+<meta name="description" content="Andrej Karpathy氏が、今はClaudeと話すだけで手作業は3つしかしていないと書いた。Yardlet自身の開発もここ数週間まったく同じ形になっている。自分が話す長期セッションが1つ、それが起動する子セッション群、そして自分がイエスを出すわずかな箇所。最後に自分へ戻ってくる仕事の大半は承認ではなく、読むことだった。">
+<link rel="canonical" href="https://yardlet.app/ja/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/one-session-runs-the-rest.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/one-session-runs-the-rest.html">
+<link rel="alternate" type="application/atom+xml" title="Yardletブログ" href="https://yardlet.app/ja/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/ja/blog/one-session-runs-the-rest.html">
+<meta property="og:title" content="自分が話すのは1つのセッションだけ、残りはそれが動かす">
+<meta property="og:description" content="Andrej Karpathy氏が、今はClaudeと話すだけで手作業は3つしかしていないと書いた。Yardlet自身の開発もここ数週間まったく同じ形になっている。自分が話す長期セッションが1つ、それが起動する子セッション群、そして自分がイエスを出すわずかな箇所。最後に自分へ戻ってくる仕事の大半は承認ではなく、読むことだった。">
+<meta property="og:image" content="https://yardlet.app/blog/og/one-session-runs-the-rest.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-05">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="自分が話すのは1つのセッションだけ、残りはそれが動かす">
+<meta name="twitter:description" content="Andrej Karpathy氏が、今はClaudeと話すだけで手作業は3つしかしていないと書いた。Yardlet自身の開発もここ数週間まったく同じ形になっている。自分が話す長期セッションが1つ、それが起動する子セッション群、そして自分がイエスを出すわずかな箇所。最後に自分へ戻ってくる仕事の大半は承認ではなく、読むことだった。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/one-session-runs-the-rest.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ja", "headline": "自分が話すのは1つのセッションだけ、残りはそれが動かす", "description": "Andrej Karpathy氏が、今はClaudeと話すだけで手作業は3つしかしていないと書いた。Yardlet自身の開発もここ数週間まったく同じ形になっている。自分が話す長期セッションが1つ、それが起動する子セッション群、そして自分がイエスを出すわずかな箇所。最後に自分へ戻ってくる仕事の大半は承認ではなく、読むことだった。", "datePublished": "2026-11-05", "url": "https://yardlet.app/ja/blog/one-session-runs-the-rest.html", "image": "https://yardlet.app/blog/og/one-session-runs-the-rest.png", "mainEntityOfPage": "https://yardlet.app/ja/blog/one-session-runs-the-rest.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="セクション">
+      <div class="side-inner">
+        <a class="brand" href="/ja/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="ホームページのセクション">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/ja/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardletとは</a></li>
+            <li><a class="task" href="/ja/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>全アカウントの上限を一望</a></li>
+            <li><a class="task" href="/ja/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>連携して動くエージェント</a></li>
+            <li><a class="task" href="/ja/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>全エージェント共通の操作</a></li>
+            <li><a class="task" href="/ja/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>あなたの言葉で届く承認</a></li>
+            <li><a class="task" href="/ja/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>レビューしてマージ</a></li>
+            <li><a class="task" href="/ja/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>エージェント用ブラウザ</a></li>
+            <li><a class="task" href="/ja/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>全エージェント共通のコネクタ</a></li>
+            <li><a class="task" href="/ja/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>スマートフォンから操作</a></li>
+            <li><a class="task" href="/ja/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>安心して試せる理由</a></li>
+            <li><a class="task" href="/ja/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>インストール</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="ドキュメント">
+          <p class="group">ドキュメント</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>プライバシーポリシー</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>利用規約</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>変更履歴</a></li>
+            <li><a class="task" href="/ja/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>ブログ</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>無料・オープンソース、MITライセンス</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">ブログ</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/ja/#what">Yardletとは</a></li>
+            <li><a href="/ja/#accounts">全アカウントの上限を一望</a></li>
+            <li><a href="/ja/#together">連携して動くエージェント</a></li>
+            <li><a href="/ja/#agents">全エージェント共通の操作</a></li>
+            <li><a href="/ja/#approvals">あなたの言葉で届く承認</a></li>
+            <li><a href="/ja/#review">レビューしてマージ</a></li>
+            <li><a href="/ja/#browser">エージェント用ブラウザ</a></li>
+            <li><a href="/ja/#connectors">全エージェント共通のコネクタ</a></li>
+            <li><a href="/ja/#phone">スマートフォンから操作</a></li>
+            <li><a href="/ja/#trust">安心して試せる理由</a></li>
+            <li><a href="/ja/#install">インストール</a></li>
+            <li class="sep"><a href="/privacy.html">プライバシーポリシー</a></li>
+            <li><a href="/terms.html">利用規約</a></li>
+            <li><a href="/changelog.html">変更履歴</a></li>
+            <li><a href="/ja/blog/">ブログ</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHubのソースコード</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">ブログ</span></p>
+        <nav class="bar-links" aria-label="サイト">
+          <details class="lang-switch">
+            <summary aria-label="言語: 日本語" title="言語"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">日本語</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/one-session-runs-the-rest.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/one-session-runs-the-rest.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/one-session-runs-the-rest.html" hreflang="ja" lang="ja" aria-current="page">日本語</a></li>
+              <li><a href="/zh-Hans/blog/one-session-runs-the-rest.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/one-session-runs-the-rest.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/one-session-runs-the-rest.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/one-session-runs-the-rest.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/one-session-runs-the-rest.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/one-session-runs-the-rest.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/ja/">ホーム</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">ダウンロード</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">エンジニアリング</span><span><time datetime="2026-11-05">2026年11月5日</time></span><span>読了目安 5分</span></p>
+<h1>自分が話すのは1つのセッションだけ、残りはそれが動かす</h1>
+<p class="dek">Andrej Karpathy氏が、今はClaudeと話すだけで手作業は3つしかしていないと書いた。Yardlet自身の開発もここ数週間まったく同じ形になっている。自分が話す長期セッションが1つ、それが起動する子セッション群、そして自分がイエスを出すわずかな箇所。最後に自分へ戻ってくる仕事の大半は承認ではなく、読むことだった。</p>
+</header>
+<div class="post-body">
+<p>CodexやClaude Codeといったコーディングエージェントを1つのウィンドウで動かせる、無料・オープンソースのMacアプリ<a href="https://github.com/zzunkie/yardlet">Yardlet</a>を作っている。</p>
+<p>先週、Andrej Karpathy氏がひと朝で<a href="https://karpathy.bearblog.dev/hacker-tube/">HackerTubeを作り上げ</a>、最近の働き方についてこう書き添えた。「もはや従来のエンジニアリングらしい作業（コードを読み書きしたり、ターミナルでコマンドを打ったり等）は実質何もしていない。Claudeと話すだけで全部やらせている」。そのプロジェクトで人間が手作業したのは3つだけだった（Google Cloud画面でのAPIキー取得、VPS、ドメイン名）。読んでいて既視感があった。ここ数週間、Yardlet自身の開発もまさにそのやり方で回しているからだ。そこで1つのセッションに両者を比較させ、どこが違うのかを整理させた。</p>
+<h2 id="1"><a class="anchor" href="#1" aria-hidden="true">#</a>自分が話すセッションは1つ</h2>
+<p>Yardlet上では常時10個ほどのタスクを開いている。そのうちの1つが、10月中旬から動き続けているYardletプロジェクトの調整役（coordinating）セッションだ。私はこのセッションにコードを渡さない。「複数アカウントがあるときメール一覧は最初から折りたたんでおいてほしい」「スマホからの長いコマンド承認の件は直っている？」といった指示を出すだけだ。すると調整役がそれぞれ専用のworktreeを持つ独立した子タスクを起動し、戻ってきた結果をレビューし、プルリクエストを<code>main</code>へマージし、署名済みビルドを作って手元のMac群へアップデート候補として配置する。</p>
+<p>自分のやり取りがどれだけその1セッションに集まっているかは、手元のログの2つの数字が物語っている。10月16日から31日にかけて、スマートフォンからMac上のタスクへ送ったメッセージは128通あった。そのうち45通（35%）が調整役セッション宛てで、次に多かったタスクは13通だった。この2週間、スマートフォンから承認リクエストや質問に答えた回数はゼロだった。</p>
+<p>昨夜も典型的な1日だった。私が「アップデートを入れた」と言ってから「終わったタスクをアーカイブして」と言うまでの間に、調整役セッションは複数のプルリクエストをマージし、署名済みビルドを作って配置し、子タスクから上がってきた2件の不具合を別の子タスクへ振り直した。その日、私に返ってきた作業は「このMacのSSH鍵をWindows PCに貼る」「通知が実際に画面に出たか目視する」「テストメールを承認する」「ビルドをインストールする」だけだった。Karpathy氏のリストはAPIキー、サーバー、ドメインだった。どちらも結局、エージェントが動いている間に人間が自分の手やアカウントで片づけるしかない作業に行き着く。</p>
+<h2 id="違いが出る点"><a class="anchor" href="#違いが出る点" aria-hidden="true">#</a>違いが出る点</h2>
+<p><strong>数週間生き続けるセッション。</strong> HackerTubeは2時間ほどで完成した。一方、私の調整役セッションは10月中旬からずっとプロジェクトを背負い続けている。それを支えているのはセッション自身の記憶ではなく、コードの横に置いた引き継ぎファイルだ。日ごとのセクションに、何がマージされたか、どのビルドがどのMacに配置済みか、CI待ちは何か、私待ちは何かが書かれている。再起動やコンパクションが起きてもそのファイルから再開する。セッションをこれだけ長く生かし続ける仕事の大半は、そのファイルを最新に保つことにある。</p>
+<p><strong>ワーカーがそれぞれ独立したセッションになっている。</strong> Karpathy氏はClaude CodeのWorkflow機能でHacker Newsのコメント群へSonnetを並列展開した。その方式ではワーカーが親セッションの内側で動く。私の場合、子タスクはそれぞれ自分のworktreeと履歴を持つフルセッションだ。サイドバーに他のタスクと並んで表示されるため、調整役を介さず直接開いて話しかけられる。介入しやすい反面、後述する「読む手間」もここから生まれる。</p>
+<p><strong>イエスを出す箇所をいくつか残している。</strong> 彼はClaudeにサーバーのIPを渡してそのままデプロイさせた。アカウントも他人に迷惑をかける要素もない個人サイトならそれでいい。私は調整役セッションにマージとビルドまでは任せているが、本番デプロイ、一般公開リリース、他人の目に触れる投稿やメッセージ、データ削除だけは今でも明示的なイエスを待つようにしている。そこでミスをするとアプリの利用者や同僚に届くからだ。10月28日、あるエージェントが「この一文をサイトとREADMEに入れるべきか」と聞いてきた。私が実態は質問に近い一行のつぶやきで返したところ、エージェントはそれをイエスと解釈してサイトをデプロイし、READMEの変更もマージしてしまった。それ以来、エージェントは明確な承諾か曖昧さのない指示があったときだけ動くようにしている。</p>
+<h2 id="どこまで手放すべきか"><a class="anchor" href="#どこまで手放すべきか" aria-hidden="true">#</a>どこまで手放すべきか</h2>
+<p>彼の記事を読んで実際に気になったのは、自分もさらに手を離すべきかどうかだった。そこで1つのセッションに、いまだ自分の手元に落ちてきている作業を数えさせた。</p>
+<p>それは承認ではなかった。2週間スマートフォンから一度も承認していないし、その朝も私のイエスを待っているタスクはゼロだった。正体は「読むこと」だった。サイドバーに未読タスクが11個あり、そのうち7個が子タスクだった。子タスクは終了前に起動元のセッションへ報告するため、私が開く頃にはすでに結果が調整役へ届き、調整役の報告としても私のところへ返ってきている。同じ結果を二度読んでいたのだ。</p>
+<p>原因はYardletの既読処理にある。未読マークはウィンドウにそのタスクを表示したときに消える仕様で、別セッションがツール経由で結果を読んだだけでは消えない。調整役が子タスクを読んだ時点で未読を消すようにすれば私のサイドバーは片づく。だがそれはやらないことにした。全Yardletユーザーの見え方を何の予告もなく変えてしまい、子タスクの結果を直接読む人が見落とすからだ。自分の働き方にしか合わず他人が好まない変更は、アプリ本体には入れない。</p>
+<p>代わりに自分の指示ファイルへルールを足した。子タスクを起動したセッションは、作業が着地して私待ちの事項がなくなったらその子タスクをアーカイブし、何をアーカイブしたか報告に添える。必要ならアーカイブからいつでも見返せるし、終わった子タスクが未読一覧に残らなくなる。</p>
+<p>そうして残ったのは、Karpathy氏が書いたのと同じ姿だ。私が話すセッションは1つ、人間にしかできない短い作業リストを合間に片づけ、他人に届くミスだけは自分のイエスを挟む。Yardletはそのセッション群が暮らすウィンドウであり、調整役セッションはYardlet上のどのエージェントにも渡されるのと同じタスクツールを使って他のセッションを動かしている。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/ja/">Yardlet</a></strong>は、本物のClaude Code、Codex、その他のコーディングエージェントCLIを並べて実行できる、無料・オープンソースのネイティブMacアプリです。各エージェント自身のサインインと履歴をそのまま保ちます。</p>
+<p class="links"><a class="btn btn-small" href="/ja/#install">Mac版をダウンロード</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">GitHubで見る</a></p></div>
+</div>
+<nav class="post-nav" aria-label="記事ナビゲーション"><a href="./">← 記事一覧</a><a href="codex-reviewed-claude-codes-patch.html">Claude CodeのパッチをCodexに3回レビューさせた結果：本物のリグレッション2件と誤指摘1件 →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="フッター">
+            <a href="/ja/">ホーム</a>
+            <a href="/privacy.html">プライバシーポリシー</a>
+            <a href="/terms.html">利用規約</a>
+            <a href="/changelog.html">変更履歴</a>
+            <a href="/ja/blog/">ブログ</a>
+            <a href="/support.html">サポート</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>YardletはMITライセンスで公開している個人のオープンソースプロジェクトです。このサイトではCookie、アナリティクス、サードパーティリクエストを一切使用していません。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

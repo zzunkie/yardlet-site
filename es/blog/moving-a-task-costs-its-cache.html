@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Lo que cuesta mover una tarea de Claude Code a otra cuenta · Blog de Yardlet</title>
+<meta name="description" content="Una tarea que se mueve a otra cuenta deja atrás su caché de prompts, y la siguiente petición vuelve a escribir toda la conversación. Lo medí en 381,700 peticiones de mis propias transcripciones, y ahora Yardlet solo mueve una tarea cuando no cuesta nada o cuando un límite ya la detuvo.">
+<link rel="canonical" href="https://yardlet.app/es/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html">
+<link rel="alternate" type="application/atom+xml" title="Blog de Yardlet" href="https://yardlet.app/es/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:url" content="https://yardlet.app/es/blog/moving-a-task-costs-its-cache.html">
+<meta property="og:title" content="Lo que cuesta mover una tarea de Claude Code a otra cuenta">
+<meta property="og:description" content="Una tarea que se mueve a otra cuenta deja atrás su caché de prompts, y la siguiente petición vuelve a escribir toda la conversación. Lo medí en 381,700 peticiones de mis propias transcripciones, y ahora Yardlet solo mueve una tarea cuando no cuesta nada o cuando un límite ya la detuvo.">
+<meta property="og:image" content="https://yardlet.app/blog/og/moving-a-task-costs-its-cache.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-05">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lo que cuesta mover una tarea de Claude Code a otra cuenta">
+<meta name="twitter:description" content="Una tarea que se mueve a otra cuenta deja atrás su caché de prompts, y la siguiente petición vuelve a escribir toda la conversación. Lo medí en 381,700 peticiones de mis propias transcripciones, y ahora Yardlet solo mueve una tarea cuando no cuesta nada o cuando un límite ya la detuvo.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/moving-a-task-costs-its-cache.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "es", "headline": "Lo que cuesta mover una tarea de Claude Code a otra cuenta", "description": "Una tarea que se mueve a otra cuenta deja atrás su caché de prompts, y la siguiente petición vuelve a escribir toda la conversación. Lo medí en 381,700 peticiones de mis propias transcripciones, y ahora Yardlet solo mueve una tarea cuando no cuesta nada o cuando un límite ya la detuvo.", "datePublished": "2026-11-05", "url": "https://yardlet.app/es/blog/moving-a-task-costs-its-cache.html", "image": "https://yardlet.app/blog/og/moving-a-task-costs-its-cache.png", "mainEntityOfPage": "https://yardlet.app/es/blog/moving-a-task-costs-its-cache.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Ir al contenido</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Secciones">
+      <div class="side-inner">
+        <a class="brand" href="/es/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Secciones de la página principal">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/es/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Qué es Yardlet</a></li>
+            <li><a class="task" href="/es/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Límites de cada cuenta</a></li>
+            <li><a class="task" href="/es/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agentes que trabajan juntos</a></li>
+            <li><a class="task" href="/es/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Cualquier agente, los mismos controles</a></li>
+            <li><a class="task" href="/es/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Aprobaciones con tus palabras</a></li>
+            <li><a class="task" href="/es/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Revisa y fusiona</a></li>
+            <li><a class="task" href="/es/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>Un navegador para agentes</a></li>
+            <li><a class="task" href="/es/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Conectores para cada agente</a></li>
+            <li><a class="task" href="/es/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>Desde tu teléfono</a></li>
+            <li><a class="task" href="/es/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Seguro de probar</a></li>
+            <li><a class="task" href="/es/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Instalar</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Documentos">
+          <p class="group">Documentos</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Política de privacidad</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Términos de uso</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Registro de cambios</a></li>
+            <li><a class="task" href="/es/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Gratis y de código abierto, licencia MIT</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/es/#what">Qué es Yardlet</a></li>
+            <li><a href="/es/#accounts">Límites de cada cuenta</a></li>
+            <li><a href="/es/#together">Agentes que trabajan juntos</a></li>
+            <li><a href="/es/#agents">Cualquier agente, los mismos controles</a></li>
+            <li><a href="/es/#approvals">Aprobaciones con tus palabras</a></li>
+            <li><a href="/es/#review">Revisa y fusiona</a></li>
+            <li><a href="/es/#browser">Un navegador para agentes</a></li>
+            <li><a href="/es/#connectors">Conectores para cada agente</a></li>
+            <li><a href="/es/#phone">Desde tu teléfono</a></li>
+            <li><a href="/es/#trust">Seguro de probar</a></li>
+            <li><a href="/es/#install">Instalar</a></li>
+            <li class="sep"><a href="/privacy.html">Política de privacidad</a></li>
+            <li><a href="/terms.html">Términos de uso</a></li>
+            <li><a href="/changelog.html">Registro de cambios</a></li>
+            <li><a href="/es/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Código en GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Sitio">
+          <details class="lang-switch">
+            <summary aria-label="Idioma: Español" title="Idioma"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">ES</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/moving-a-task-costs-its-cache.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/moving-a-task-costs-its-cache.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/moving-a-task-costs-its-cache.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/moving-a-task-costs-its-cache.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/moving-a-task-costs-its-cache.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/moving-a-task-costs-its-cache.html" hreflang="es" lang="es" aria-current="page">Español</a></li>
+              <li><a href="/de/blog/moving-a-task-costs-its-cache.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/moving-a-task-costs-its-cache.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/moving-a-task-costs-its-cache.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/es/">Inicio</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Descargar</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">Ingeniería</span><span><time datetime="2026-11-05">5 de noviembre de 2026</time></span><span>6 min de lectura</span></p>
+<h1>Lo que cuesta mover una tarea de Claude Code a otra cuenta</h1>
+<p class="dek">Una tarea que se mueve a otra cuenta deja atrás su caché de prompts, y la siguiente petición vuelve a escribir toda la conversación. Lo medí en 381,700 peticiones de mis propias transcripciones, y ahora Yardlet solo mueve una tarea cuando no cuesta nada o cuando un límite ya la detuvo.</p>
+</header>
+<div class="post-body">
+<p>Creo <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, una app para Mac gratuita y de código abierto que ejecuta agentes de programación como Codex y Claude Code en una sola ventana.</p>
+<p>En la <a href="/es/blog/accounts-with-room-left.html">entrada anterior</a> conté que Yardlet inicia cada tarea nueva en la cuenta con margen disponible. No expliqué qué significaba eso para una ejecución programada que continúa una tarea existente de Claude Code: si la cuenta de la tarea estaba casi agotada, con un 10% o menos restante en alguna ventana, la ejecución movía primero la tarea a otra cuenta. La tarea conserva su conversación en ambos casos, porque las carpetas de cuenta de Yardlet comparten el historial de Claude Code. Había asumido que moverla era gratis. No lo es, y quería saber cuánto costaba antes de mantener la regla.</p>
+<h2 id="la-cach-se-queda-atr-s"><a class="anchor" href="#la-cach-se-queda-atr-s" aria-hidden="true">#</a>La caché se queda atrás</h2>
+<p>Claude Code envía sus peticiones con caché de prompts. En mis transcripciones, la conversación principal se ha almacenado en caché con un tiempo de vida de una hora desde mediados de octubre, y los subagentes usan el de cinco minutos. La caché pertenece al espacio de trabajo que la escribió, así que una cuenta no puede leer lo que almacenó en caché otra cuenta. Cuando una tarea se mueve, su primera petición en la cuenta nueva vuelve a escribir toda la conversación en la caché.</p>
+<p>En Opus 5.5, la entrada cuesta $4 por millón de tokens, una escritura en caché de una hora cuesta el doble y una lectura de caché una vigésima parte, $0.20. Escribir los mismos tokens cuesta unas cuarenta veces más que leerlos. Hay una parte que sobrevive al cambio: Claude Code marca el primer bloque de su prompt de sistema con alcance de caché global, y ese bloque sigue leyéndose desde la caché en la cuenta nueva. En los cambios que revisé eran entre 26,000 y 41,000 tokens; abajo uso 30,000. Todo lo que viene después se vuelve a escribir.</p>
+<p>Así que mover una tarea una vez cuesta aproximadamente <code class="long">(context - 30,000) × $7.80 por millón de tokens</code>:</p>
+<ul>
+<li>100,000 tokens de contexto: alrededor de $0.55</li>
+<li>300,000: alrededor de $2.10</li>
+<li>500,000: alrededor de $3.70</li>
+<li>900,000: alrededor de $6.80</li>
+</ul>
+<p>En las tareas que analicé, esa sola petición cuesta lo mismo que unas treinta peticiones normales de la tarea.</p>
+<h2 id="lo-que-dijeron-381-700-peticiones"><a class="anchor" href="#lo-que-dijeron-381-700-peticiones" aria-hidden="true">#</a>Lo que dijeron 381,700 peticiones</h2>
+<p>Claude Code guarda cada conversación en formato JSONL bajo <code>~/.claude/projects</code>, y cada línea del asistente incluye <code>message.usage</code> con tokens de entrada, escrituras en caché por duración, lecturas de caché y salida. Desde principios de octubre, la mayoría de las líneas también llevan <code>cache_miss_reason</code>, el término de la API para explicar por qué una petición no leyó la caché. <code class="long">previous_message_not_found</code> dentro de la hora es el que interpreto como cambio de cuenta. Leí todos los archivos de conversación modificados desde el 1 de octubre: 3,472 archivos y 381,700 peticiones tras eliminar duplicados. Sin ningún turno de modelo y sin tocar ningún inicio de sesión.</p>
+<p>Una pérdida de caché, tal como la conté, solo en conversaciones principales: la petición anterior tenía al menos 30,000 tokens de contexto, esta leyó menos de la mitad, el modelo era el mismo y el contexto no se redujo. Los tokens perdidos son el menor valor entre lo que escribió esta petición y lo que la anterior tenía en caché, y el coste adicional son esos tokens al precio de escritura menos el precio de lectura.</p>
+<ul>
+<li>Cambios entre cuentas: 44 en total, $164 en equivalente de API, el 0.4% de los $41,099 que suman esas cinco semanas.</li>
+<li>Cachés que simplemente caducaron porque la tarea estuvo inactiva más de una hora: $5,632, un 13.7%.</li>
+<li>Reiniciar la CLI en la misma cuenta conserva la caché. De 460 reinicios ocurridos en menos de una hora tras la petición anterior, 374 leyeron la caché como si nada hubiera pasado; 18 fueron cambios de cuenta y 67 la perdieron porque habían cambiado el prompt de sistema, los mensajes o las herramientas.</li>
+</ul>
+<p>El propio Yardlet solo había registrado seis cambios, los que hicieron sus ejecuciones programadas, y tres de ellos fueron en tareas que llevaban entre cinco y nueve horas inactivas, así que su caché ya había caducado antes del cambio. Los otros 41 los encontré en los diagnósticos. Uno de los registrados es justo el caso que me preocupaba: el 2 de noviembre a las 11:25 de la noche, una ejecución programada retomó una tarea 2.4 minutos después de su última petición, la movió, y la siguiente petición escribió 390,000 tokens, $3.02, 33 veces una petición habitual de esa tarea.</p>
+<p>De los 15 cambios que ocurrieron tras alcanzar un límite, 8 tenían un restablecimiento en los siguientes 15 a 50 minutos. Esperar habría mantenido viva la caché. Los otros 7 tenían un restablecimiento a varias horas vista o un límite semanal. La cuenta nueva igualmente pagó la escritura, pero esperar en la antigua habría dejado pasar la hora y caducar la caché, así que el cambio no perdió nada que esperar hubiera conservado.</p>
+<p>La compactación automática de Claude Code se ejecutó 167 veces en esas semanas, reduciendo una mediana de 970,000 tokens de contexto a 90,000, y la primera petición posterior escribe la caché desde cero en cualquier cuenta. Una tarea que acaba de compactarse podría moverse sin coste, aunque Yardlet todavía no aprovecha eso: la compactación ocurre dentro de un turno y un cambio nunca interrumpe un turno. Lo que no sirve de nada es esperar a que termine el turno: el tiempo de la caché cuenta desde la última petición, no desde el final del turno.</p>
+<h2 id="qu-hace-yardlet-ahora"><a class="anchor" href="#qu-hace-yardlet-ahora" aria-hidden="true">#</a>Qué hace Yardlet ahora</h2>
+<p>Ajustes › Cuentas tiene un interruptor, «Mover tareas a una cuenta con margen», activado por defecto, y solo mueve una tarea de Claude Code cuando hacerlo no cuesta nada o la tarea no puede continuar donde está:</p>
+<ul>
+<li>Una tarea inactiva en una cuenta casi agotada se mueve una vez que su caché ha caducado, una hora después de su última petición, sin arrancar su CLI.</li>
+<li>Una tarea detenida por un límite se mueve y continúa en una cuenta con margen, salvo que el límite se restablezca dentro del día y antes de que caduque su caché. En ese caso, la tarea se queda y continúa al restablecerse. Una tarjeta que yo mismo activé también mantiene la tarea en su sitio.</li>
+<li>Una tarea cuya caché sigue viva se queda donde está hasta que un límite la detiene o pasa la hora. Una ejecución programada que continúa esa tarea la deja en su cuenta.</li>
+</ul>
+<p>Un cambio nunca corta un turno a medias. Un segundo interruptor al lado, «Continuar automáticamente al alcanzar el límite de uso», también viene activado por defecto: una tarea de Claude Code detenida por un límite que se restablece dentro del día continúa sola al restablecerse, como hace la CLI en una terminal, en lugar de esperar a que yo active un interruptor en la tarjeta. Ambos trabajan juntos: una tarea cuyo límite se restablece después de que caduque su caché se mueve de inmediato a una cuenta con margen, y una cuyo límite se restablece antes espera.</p>
+<p>Esto está en <code>main</code> y saldrá en el próximo lanzamiento.</p>
+<h2 id="lo-que-no-puedo-afirmar-a-partir-de-esto"><a class="anchor" href="#lo-que-no-puedo-afirmar-a-partir-de-esto" aria-hidden="true">#</a>Lo que no puedo afirmar a partir de esto</h2>
+<p>Los dólares son equivalentes de API. En una suscripción no se cobra por token; en su lugar, un cambio consume parte de una ventana de límite y, según mi estimación aproximada, mover 500,000 tokens supone menos de un uno por ciento de una ventana de cinco horas y mucho menos de una semanal.</p>
+<p>Los 41 cambios no registrados se infirieron a partir de los diagnósticos, así que una caché que el servidor hubiera descartado antes de tiempo se vería igual. Y Yardlet no mueve tareas de Codex entre cuentas, así que no medí ninguna.</p>
+<p>La regla está documentada en <a href="https://github.com/zzunkie/yardlet/blob/main/docs/PROVIDER_CONNECTIONS.md">docs/PROVIDER_CONNECTIONS.md</a> («Moving tasks to an account with room»).</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/es/">Yardlet</a></strong> es una app nativa para Mac, gratuita y de código abierto, que ejecuta las CLI reales de Claude Code, Codex y otros agentes de programación en paralelo, cada uno con su propio inicio de sesión e historial.</p>
+<p class="links"><a class="btn btn-small" href="/es/#install">Descargar para Mac</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Ver en GitHub</a></p></div>
+</div>
+<nav class="post-nav" aria-label="Entradas"><a href="./">← Todas las entradas</a><a href="one-session-runs-the-rest.html">Hablo con una sola sesión, y ella dirige al resto →</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Pie de página">
+            <a href="/es/">Inicio</a>
+            <a href="/privacy.html">Política de privacidad</a>
+            <a href="/terms.html">Términos de uso</a>
+            <a href="/changelog.html">Registro de cambios</a>
+            <a href="/es/blog/">Blog</a>
+            <a href="/support.html">Soporte</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet es un proyecto personal de código abierto, publicado bajo la licencia MIT. Este sitio no usa cookies, analíticas ni peticiones a terceros.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
