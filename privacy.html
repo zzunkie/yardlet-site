@@ -100,7 +100,7 @@
 <main class="doc" id="main">
   <div class="narrow">
     <h1>Yardlet Privacy Policy</h1>
-    <p class="updated">Last updated: November 29, 2026</p>
+    <p class="updated">Last updated: December 4, 2026</p>
 
     <p class="summary">Yardlet runs your agents on your Mac. Yardlet Remote lets you use those tasks from a
       paired phone. Task contents are encrypted between your devices. This policy explains what stays on each
@@ -224,8 +224,8 @@
 
     <h2 id="downloads">Downloads</h2>
     <p>A download link that points to <code>dl.yardlet.app</code> sends your browser on to the disk image on GitHub
-      Releases. It counts the download by where the link was placed
-      (for example this website or Homebrew) and by Mac architecture, and leaves out crawlers and link previews. It
+      Releases. It counts the download by where the link was placed (for example this website or Homebrew), Mac
+      architecture, and coarse referring source or site path when sent, and leaves out crawlers and link previews. It
       keeps no IP address and no identifier.</p>
 
     <h2 id="feedback">Feedback and problem reports</h2>
@@ -324,7 +324,10 @@
       Privacy Statement</a>, and reaches you through Cloudflare's network.</p>
     <p>HTML pages pass through the same small Cloudflare Worker on their way from GitHub Pages, unchanged. For each
       non-bot visit it adds one to an anonymous count for the page path and the referring domain (or campaign tag) if
-      sent. It keeps nothing else about the request: no IP address, no cookie and no identifier.</p>
+      sent. While a tab is open, a small first-party script keeps only that initial referring domain and landing path in
+      <code>sessionStorage</code> (cleared when you close the tab) and sends an anonymous same-origin count to
+      <code>/_e</code> when you click a download button, copy the Homebrew command, or follow the GitHub or App Store
+      links. It keeps nothing else about the request: no IP address, no cookie and no identifier.</p>
 
     <h2 id="changes">Changes</h2>
     <p>When this policy changes, the date at the top changes with it. Earlier versions are in the
@@ -344,8 +347,8 @@
             <a href="blog/">Blog</a>
             <a href="support.html">Support</a>
           </nav>
-          <p>Yardlet is a personal open-source project, released under the MIT License. This site uses no cookies,
-            trackers or third-party requests.</p>
+          <p>Yardlet is a personal open-source project, released under the MIT License. This site uses no cookies or
+            third-party trackers, only anonymous page and download counts.</p>
           <p>Codex, Claude Code and the other agents named here belong to their owners. Yardlet is not affiliated with or
             endorsed by them.</p>
         </footer>

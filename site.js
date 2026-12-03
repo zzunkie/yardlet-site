@@ -83,6 +83,7 @@ if (navigator.clipboard) {
     const copiedLabel = copy.dataset.labelCopied || 'Copied';
     const fallbackLabel = copy.dataset.labelFallback || 'Select and copy';
     copy.addEventListener('click', async () => {
+      if ((copy.dataset.copy || '').includes('brew install')) trackAction('copy_brew');
       try {
         await navigator.clipboard.writeText(copy.dataset.copy);
         copy.textContent = copiedLabel;
@@ -113,3 +114,85 @@ if (navigator.clipboard) {
     });
   }
 }
+
+// Lightweight first-party conversion counter (no cookies, no third-party requests, tab-only sessionStorage).
+function normalizePath(pathname) {
+  if (!pathname || pathname === '/index.html') return '/';
+  if (pathname.endsWith('/index.html')) return pathname.slice(0, -'index.html'.length);
+  return pathname;
+}
+
+function initAttribution() {
+  const page = normalizePath(location.pathname);
+  const params = new URLSearchParams(location.search);
+  const rawUtm = (params.get('utm_source') || '').trim().toLowerCase();
+  const utm = /^[a-z0-9._-]{1,32}$/.test(rawUtm) ? `utm:${rawUtm}` : '';
+
+  let refHost = '';
+  if (document.referrer) {
+    try {
+      const ref = new URL(document.referrer);
+      const h = ref.hostname.toLowerCase().replace(/^(?:www\.|m\.|mobile\.)/, '');
+      if (h && h !== 'yardlet.app' && !h.endsWith('.yardlet.app')) refHost = h;
+    } catch {}
+  }
+
+  let src = utm || refHost || 'direct';
+  let land = page;
+  try {
+    const savedSrc = sessionStorage.getItem('y_src');
+    const savedLand = sessionStorage.getItem('y_land');
+    if (utm) {
+      sessionStorage.setItem('y_src', utm);
+      sessionStorage.setItem('y_land', page);
+      src = utm;
+      land = page;
+    } else if (savedSrc) {
+      src = savedSrc;
+      land = savedLand || page;
+    } else {
+      sessionStorage.setItem('y_src', src);
+      sessionStorage.setItem('y_land', land);
+    }
+  } catch {}
+  return { src, land, page };
+}
+
+const attribution = initAttribution();
+
+function trackAction(action) {
+  if (location.hostname !== 'yardlet.app') return;
+  const body = JSON.stringify({
+    e: action,
+    s: attribution.src,
+    l: attribution.land,
+    p: normalizePath(location.pathname),
+  });
+  try {
+    if (navigator.sendBeacon && navigator.sendBeacon('/_e', body)) return;
+  } catch {}
+  try {
+    fetch('/_e', { method: 'POST', body, keepalive: true }).catch(() => {});
+  } catch {}
+}
+
+function classifyLink(href) {
+  if (!href) return null;
+  if (href.startsWith('https://dl.yardlet.app/site/arm64')) return 'dl_arm64';
+  if (href.startsWith('https://dl.yardlet.app/site/x86_64')) return 'dl_x86_64';
+  if (href.startsWith('https://github.com/zzunkie/yardlet/releases/download/') && href.endsWith('.apk')) return 'dl_apk';
+  if (href.startsWith('https://apps.apple.com/app/id6830269853')) return 'click_appstore';
+  if (href.startsWith('https://github.com/zzunkie/yardlet')) return 'click_github';
+  return null;
+}
+
+function handleLinkEvent(event) {
+  if (event.type === 'auxclick' && event.button !== 1) return;
+  const link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+  if (!link) return;
+  const action = classifyLink(link.getAttribute('href') || '');
+  if (action) trackAction(action);
+}
+
+document.addEventListener('click', handleLinkEvent);
+document.addEventListener('auxclick', handleLinkEvent);

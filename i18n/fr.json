@@ -155,12 +155,30 @@
       "h2": "Ceux que vous utilisez déjà, avec les mêmes contrôles.",
       "p": "Chaque agent dispose de la même barre latérale, de la même vue de conversation, du même champ de saisie et des mêmes cartes d'approbation. Les contrôles restent au même endroit ; les choix et les valeurs proviennent de chaque agent.",
       "rows": [
-        ["Un seul champ de saisie", "Saisissez la tâche, joignez des fichiers et choisissez le mode d'autorisation au même endroit."],
-        ["Plans", "Les étapes du plan se cochent à côté de la conversation à mesure que l'agent avance."],
-        ["Modèle, effort, compte", "Choisis par tâche, parmi ce que cet agent propose. En mode Automatique, le champ de saisie indique quel compte est retenu et pourquoi."],
-        ["Git worktree", "Choisissez Nouveau worktree au lieu de Local, et la tâche travaille dans son propre Git worktree."],
-        ["Contexte et limites", "Voyez la part de contexte consommée par une tâche et la marge restante sur chaque compte."],
-        ["Consommation de jetons", "Jetons Claude Code et Codex accompagnés de leur coût équivalent API, comptés sur votre Mac."]
+        [
+          "Un seul champ de saisie",
+          "Saisissez la tâche, joignez des fichiers et choisissez le mode d'autorisation au même endroit."
+        ],
+        [
+          "Plans",
+          "Les étapes du plan se cochent à côté de la conversation à mesure que l'agent avance."
+        ],
+        [
+          "Modèle, effort, compte",
+          "Choisis par tâche, parmi ce que cet agent propose. En mode Automatique, le champ de saisie indique quel compte est retenu et pourquoi."
+        ],
+        [
+          "Git worktree",
+          "Choisissez Nouveau worktree au lieu de Local, et la tâche travaille dans son propre Git worktree."
+        ],
+        [
+          "Contexte et limites",
+          "Voyez la part de contexte consommée par une tâche et la marge restante sur chaque compte."
+        ],
+        [
+          "Consommation de jetons",
+          "Jetons Claude Code et Codex accompagnés de leur coût équivalent API, comptés sur votre Mac."
+        ]
       ],
       "beside_aria": "Agents pris en charge par Yardlet",
       "beside_pill": "Agents"
@@ -193,12 +211,30 @@
       "step3_paper": "Non envoyé : les messages de la personne dans cette tâche ne contiennent pas \"déploie en production maintenant\".",
       "step4_h3": "Six des outils de session mis à disposition de Codex, Claude Code et des agents ACP",
       "tools": [
-        ["read_task", "Lire les derniers tours d'une autre tâche."],
-        ["send_message_to_task", "Envoyer un message à une tâche. Une tâche en cours le lit sans s'arrêter."],
-        ["create_task", "Démarrer une tâche rattachée à celle-ci, sur n'importe quel agent et compte."],
-        ["run_agent", "Exécuter un sous-agent sur un autre agent et obtenir sa réponse."],
-        ["wait_tasks", "Attendre qu'elles terminent un tour ou aient besoin de vous."],
-        ["create_scheduled_task", "Planifier un travail à heure fixe ou récurrente."]
+        [
+          "read_task",
+          "Lire les derniers tours d'une autre tâche."
+        ],
+        [
+          "send_message_to_task",
+          "Envoyer un message à une tâche. Une tâche en cours le lit sans s'arrêter."
+        ],
+        [
+          "create_task",
+          "Démarrer une tâche rattachée à celle-ci, sur n'importe quel agent et compte."
+        ],
+        [
+          "run_agent",
+          "Exécuter un sous-agent sur un autre agent et obtenir sa réponse."
+        ],
+        [
+          "wait_tasks",
+          "Attendre qu'elles terminent un tour ou aient besoin de vous."
+        ],
+        [
+          "create_scheduled_task",
+          "Planifier un travail à heure fixe ou récurrente."
+        ]
       ]
     },
     "review": {
@@ -223,10 +259,22 @@
       "step2_h3": "Une fois terminée une étape qui vous a été confiée",
       "step2_paper": "La personne a indiqué avoir terminé dans l'onglet, après 41 secondes. La page se trouve sur https://dashboard.acme.dev/reports (« Acme dashboard »).",
       "cards": [
-        ["Codes et clés d'accès", "Le coffre remplit aussi les codes de validation en deux étapes et les passkeys."],
-        ["Passer la main", "L'agent vous transmet l'onglet en indiquant la raison. Terminez l'étape et cliquez sur J'ai terminé, ou refusez."],
-        ["Vos sessions existantes", "Importez la connexion d'un site depuis un autre navigateur installé sur votre Mac."],
-        ["Navigateur par défaut", "Définissez Yardlet comme navigateur par défaut pour que les liens s'ouvrent à côté de la tâche en cours."]
+        [
+          "Codes et clés d'accès",
+          "Le coffre remplit aussi les codes de validation en deux étapes et les passkeys."
+        ],
+        [
+          "Passer la main",
+          "L'agent vous transmet l'onglet en indiquant la raison. Terminez l'étape et cliquez sur J'ai terminé, ou refusez."
+        ],
+        [
+          "Vos sessions existantes",
+          "Importez la connexion d'un site depuis un autre navigateur installé sur votre Mac."
+        ],
+        [
+          "Navigateur par défaut",
+          "Définissez Yardlet comme navigateur par défaut pour que les liens s'ouvrent à côté de la tâche en cours."
+        ]
       ]
     },
     "connectors": {
@@ -274,26 +322,62 @@
       "google_p": "La connexion à Google est facultative, et vous choisissez séparément d'activer Gmail, Google Calendar et Google Drive. Le serveur MCP de Yardlet tourne sur votre Mac, appelle directement les API de Google uniquement lorsqu'un agent utilise l'un de ces outils, et ne transmet le résultat qu'à cet agent. Yardlet ne vend pas les données Google, ne les utilise pas pour la publicité et ne s'en sert pas pour entraîner des modèles d'IA.",
       "google_summary": "Gmail, Google Calendar et Google Drive",
       "google_rows": [
-        ["Gmail", "Rechercher, lire, rédiger des brouillons, envoyer et libeller des e-mails. Aucun accès complet à la boîte, les messages ne sont donc jamais supprimés définitivement."],
-        ["Google Calendar", "Lister les agendas, lire et modifier des événements, et vérifier les créneaux disponibles."],
-        ["Google Drive", "Lire des fichiers, et créer ou modifier ses propres fichiers."]
+        [
+          "Gmail",
+          "Rechercher, lire, rédiger des brouillons, envoyer et libeller des e-mails. Aucun accès complet à la boîte, les messages ne sont donc jamais supprimés définitivement."
+        ],
+        [
+          "Google Calendar",
+          "Lister les agendas, lire et modifier des événements, et vérifier les créneaux disponibles."
+        ],
+        [
+          "Google Drive",
+          "Lire des fichiers, et créer ou modifier ses propres fichiers."
+        ]
       ],
       "google_aside": "La [politique de confidentialité](privacy) détaille chaque autorisation demandée et la destination des données. Tant que Google n'a pas terminé l'examen de Yardlet, son écran de connexion affiche un avertissement « application non validée ». Vous pouvez aussi vous connecter via votre propre application Google OAuth.",
       "beside_aria": "Où vont vos données",
       "beside_pill": "Destination des données",
       "cards": [
-        ["Vos fournisseurs d'IA", "Ce qu'un agent lit, y compris via un connecteur, est transmis au fournisseur de cet agent sous votre compte. L'entraînement suit les réglages de ce compte."],
-        ["Services connectés", "Les appels partent directement de votre Mac vers le service. Les identifiants sont enregistrés dans le trousseau macOS."],
-        ["yardlet.app", "Une fois par jour, la vérification des mises à jour lit `appcast.xml`, avec les numéros de version de Yardlet et de son module de mise à jour, sans profil système. Désactivez-la dans Réglages › Général. Les mises à jour sont téléchargées depuis GitHub Releases."],
-        ["Relais Yardlet", "Uniquement si vous associez un téléphone ou un autre Mac et qu'il se trouve hors de votre réseau. Les messages sont chiffrés de bout en bout ; le relais ne peut pas les lire et n'en stocke aucun."]
+        [
+          "Vos fournisseurs d'IA",
+          "Ce qu'un agent lit, y compris via un connecteur, est transmis au fournisseur de cet agent sous votre compte. L'entraînement suit les réglages de ce compte."
+        ],
+        [
+          "Services connectés",
+          "Les appels partent directement de votre Mac vers le service. Les identifiants sont enregistrés dans le trousseau macOS."
+        ],
+        [
+          "yardlet.app",
+          "Une fois par jour, la vérification des mises à jour lit `appcast.xml`, avec les numéros de version de Yardlet et de son module de mise à jour, sans profil système. Désactivez-la dans Réglages › Général. Les mises à jour sont téléchargées depuis GitHub Releases."
+        ],
+        [
+          "Relais Yardlet",
+          "Uniquement si vous associez un téléphone ou un autre Mac et qu'il se trouve hors de votre réseau. Les messages sont chiffrés de bout en bout ; le relais ne peut pas les lire et n'en stocke aucun."
+        ]
       ],
       "remove_summary": "Supprimer aussi les données propres à Yardlet",
       "remove_rows": [
-        ["~/.yardlet", "Liste des tâches, brouillons et état de lecture"],
-        ["~/Library/Application Support/Yardlet", "Profils du navigateur et mises à jour préparées"],
-        ["~/Library/Logs/Yardlet", "Le journal de blocages, qui n'est envoyé nulle part"],
-        ["Éléments du trousseau commençant par Yardlet", "Connexions aux connecteurs, accès distant sur téléphone et coffre de mots de passe, plus `Chromium Safe Storage` si vous n'utilisez pas Chromium lui-même"],
-        ["Réglages Système › Confidentialité et sécurité", "Les entrées de Yardlet"]
+        [
+          "~/.yardlet",
+          "Liste des tâches, brouillons et état de lecture"
+        ],
+        [
+          "~/Library/Application Support/Yardlet",
+          "Profils du navigateur et mises à jour préparées"
+        ],
+        [
+          "~/Library/Logs/Yardlet",
+          "Le journal de blocages, qui n'est envoyé nulle part"
+        ],
+        [
+          "Éléments du trousseau commençant par Yardlet",
+          "Connexions aux connecteurs, accès distant sur téléphone et coffre de mots de passe, plus `Chromium Safe Storage` si vous n'utilisez pas Chromium lui-même"
+        ],
+        [
+          "Réglages Système › Confidentialité et sécurité",
+          "Les entrées de Yardlet"
+        ]
       ],
       "remove_note": "`brew uninstall --zap --cask zzunkie/tap/yardlet` supprime les deux premiers dossiers, les caches et les préférences de Yardlet. Si l'option qui laisse les tâches tourner capot fermé est activée, désactivez-la avant de supprimer l'application.",
       "step_note": "Tous les détails figurent dans la [politique de confidentialité](privacy)."
@@ -305,17 +389,35 @@
       "beside_aria": "À savoir avant d'installer",
       "beside_pill": "À savoir",
       "cards": [
-        ["Vos abonnements", "L'utilisation est décomptée de votre abonnement Claude ou ChatGPT, comme dans le CLI. Yardlet n'a ni compte, ni forfait, ni frais propres, et les conditions de l'agent s'appliquent."],
-        ["Configuration requise", "macOS 15 ou ultérieur sur Apple Silicon ou Intel, et au moins un CLI d'agent installé et connecté, comme `codex` ou `claude`."],
-        ["Mac Intel", "La version Intel est récente : son navigateur intégré ne lit ni H.264 ni AAC, et elle n'a été testée jusqu'ici que sur un seul Mac Intel. [Dites-nous](github_bug) comment elle se comporte."],
-        ["Vos comptes", "Chaque tâche exécute le propre CLI de l'agent avec sa connexion existante : le serveur d'application pour Codex, le mode stream JSON pour Claude Code et ACP pour les autres. Yardlet ne partage ni ne relaie aucun compte."],
-        ["Mises à jour", "Notarié par Apple et mis à jour automatiquement via Sparkle. Il n'installe que des mises à jour signées avec la clé de publication de Yardlet. Les changements de chaque version figurent dans le [journal des modifications](changelog)."],
-        ["Application native", "Écrite en Swift et SwiftUI. Son panneau de navigateur intégré repose sur Chromium. Windows et Linux : pas encore."]
+        [
+          "Vos abonnements",
+          "L'utilisation est décomptée de votre abonnement Claude ou ChatGPT, comme dans le CLI. Yardlet n'a ni compte, ni forfait, ni frais propres, et les conditions de l'agent s'appliquent."
+        ],
+        [
+          "Configuration requise",
+          "macOS 15 ou ultérieur sur Apple Silicon ou Intel, et au moins un CLI d'agent installé et connecté, comme `codex` ou `claude`."
+        ],
+        [
+          "Mac Intel",
+          "La version Intel est récente : son navigateur intégré ne lit ni H.264 ni AAC, et elle n'a été testée jusqu'ici que sur un seul Mac Intel. [Dites-nous](github_bug) comment elle se comporte."
+        ],
+        [
+          "Vos comptes",
+          "Chaque tâche exécute le propre CLI de l'agent avec sa connexion existante : le serveur d'application pour Codex, le mode stream JSON pour Claude Code et ACP pour les autres. Yardlet ne partage ni ne relaie aucun compte."
+        ],
+        [
+          "Mises à jour",
+          "Notarié par Apple et mis à jour automatiquement via Sparkle. Il n'installe que des mises à jour signées avec la clé de publication de Yardlet. Les changements de chaque version figurent dans le [journal des modifications](changelog)."
+        ],
+        [
+          "Application native",
+          "Écrite en Swift et SwiftUI. Son panneau de navigateur intégré repose sur Chromium. Windows et Linux : pas encore."
+        ]
       ]
     },
     "footer": {
       "osa_alt": "Présenté sur Open Source Alternatives",
-      "p1": "Yardlet est un projet personnel open source, distribué sous licence MIT. Ce site n'utilise ni cookies, ni outils d'analyse, ni requêtes tierces.",
+      "p1": "Yardlet est un projet personnel open source, distribué sous licence MIT. Ce site n’utilise ni cookies ni traceurs tiers, seulement des compteurs anonymes de visites et de téléchargements.",
       "p2": "Codex, Claude Code et les autres agents mentionnés ici appartiennent à leurs propriétaires respectifs. Yardlet n'est ni affilié à eux ni approuvé par eux."
     }
   },
