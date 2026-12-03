@@ -10,7 +10,7 @@ description: "有人把同一套工具里的不同部分分别叫做 harness、m
 
 ![Theo Browne 的 X 推文：“I give up. You can call T3 Code a harness.”](/blog/assets/theo-harness-tweet.png)
 
-同一个词之所以被拉扯得面目全非，是因为现代编程代理体系里其实存在**四个不同的层级**，而在现实中，这四层又经常互相越界。
+同一个词之所以被拉扯得面目全非，是因为现代编程代理体系里存在**四个不同的层级**，而在现实中，这四层又经常互相越界。
 
 ```diagram 4-layers
 Layer 4  Outer Workspace   PTY multiplexers, protocol workbenches, session bridges
@@ -43,7 +43,7 @@ Cross-cutting tool standard: MCP (connects external tools across Layers 2, 3, an
 
 两类工具都位于第 2 层，因为它们都直接掌管模型循环。
 
-近期的基准测试也说明，在前沿模型之间并不存在唯一的“最强”Harness。Google DeepMind 的 [MultiVerse 基准](https://arxiv.org/abs/2611.37957)在 35 个模拟服务和 809 个工具上，用一套裸循环和四款终端用户 Harness（OpenCode、OpenClaw、OpenHands、Hermes）评测了 12 个模型，结果没有任何一款 Harness 始终占优。从均值来看，终端用户 Harness 与朴素的“模型加工具循环”表现几乎持平，但在具体的“模型 + 场景”组合上却可能带来显著提升或明显回退。强模型并不依赖某一个神奇的 Harness，而且帮到甲模型的 Harness 反而可能拖累乙模型。
+近期的基准测试也说明，在前沿模型之间并不存在唯一的“最强”Harness。Google DeepMind 的 [MultiVerse 基准](https://arxiv.org/abs/2611.37957)在 35 个模拟服务和 809 个工具上，用一套裸循环和四款终端用户 Harness（OpenCode、OpenClaw、OpenHands、Hermes）评测了 12 个模型，结果没有任何一款 Harness 始终占优。从均值来看，终端用户 Harness 与朴素的“模型加工具循环”表现几乎持平，但在具体的“模型 + 场景”组合上却可能带来明显提升或回退。强模型并不依赖某一个神奇的 Harness，而且帮到甲模型的 Harness 反而可能拖累乙模型。
 
 ## 第 3 层：子 Harness（以及为什么四类截然不同的东西混在了一起）
 
@@ -94,4 +94,4 @@ Cross-cutting tool standard: MCP (connects external tools across Layers 2, 3, an
 
 第 4 层真正有价值的，是保持**轻盈、无侵入，让你随时自由替换第 1、2、3 层，同时在外围提供实实在在的日常便利**。落到具体工程上，就是只在启动进程时临时传入本次会话的配置与 MCP 服务（`--mcp-config`、线程 `config`、ACP 的 `mcpServers`），绝不往 `~/.claude` 或 `~/.codex` 写任何东西，并把提升日常体验的功能（结构化审批卡片、多账号额度路由、共享 Diff/浏览器/模拟器面板、手机远程访问）干干净净地留在各 CLI 自身文件之外。要是下个月你觉得终端多路复用器或其他工具更趁手，删掉第 4 层后，你的第 2 层运行时和第 3 层规则应当毫发无损。
 
-正是这条原则塑造了 [Yardlet](https://github.com/zzunkie/yardlet)——我为自己日常在 macOS 上干活而写的开源 Swift / AppKit 工作台（MIT 许可证，概览见 [yardlet.app](https://yardlet.app)）。我并不指望一个 ADE 能满足所有人；我把它做成轻盈且不挡着第 1、2、3 层的样子，好让任何想要协议级便利、又不想从零给六种 CLI 传输协议写适配层的人，可以直接从这里起步，也能在任何时候干干净净地转身离开。
+正是这条原则塑造了 [Yardlet](https://github.com/zzunkie/yardlet)：我为自己日常在 macOS 上干活写的开源 Swift / AppKit 工作台（MIT 许可证，概览见 [yardlet.app](https://yardlet.app)）。我并不指望一个 ADE 能满足所有人；我把它做成轻盈且不挡着第 1、2、3 层的样子，好让任何想要协议级便利、又不想从零给六种 CLI 传输协议写适配层的人，可以直接从这里起步，也能在任何时候干干净净地转身离开。

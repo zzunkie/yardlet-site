@@ -42,7 +42,7 @@
 <meta name="twitter:description" content="分析我 Mac 上 8 天的 Claude Code 對話紀錄後發現，快取讀取佔了 98% 的 token，但只佔等值 API 費用的 52%；快取寫入與輸出則分別佔了 35% 與 13%。">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/claude-code-tokens-cache-reads-cost.png">
 <meta name="twitter:image:alt" content="我們的 Claude Code 用量裡，98% 的 token 是快取讀取，卻只佔成本的 52%">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hant", "headline": "我們的 Claude Code 用量裡，98% 的 token 是快取讀取，卻只佔成本的 52%", "description": "分析我 Mac 上 8 天的 Claude Code 對話紀錄後發現，快取讀取佔了 98% 的 token，但只佔等值 API 費用的 52%；快取寫入與輸出則分別佔了 35% 與 13%。", "datePublished": "2026-11-23", "dateModified": "2026-11-23", "wordCount": 1314, "url": "https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html", "image": "https://yardlet.app/blog/og/claude-code-tokens-cache-reads-cost.png", "mainEntityOfPage": "https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hant", "headline": "我們的 Claude Code 用量裡，98% 的 token 是快取讀取，卻只佔成本的 52%", "description": "分析我 Mac 上 8 天的 Claude Code 對話紀錄後發現，快取讀取佔了 98% 的 token，但只佔等值 API 費用的 52%；快取寫入與輸出則分別佔了 35% 與 13%。", "datePublished": "2026-11-23", "dateModified": "2026-11-23", "wordCount": 1312, "url": "https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html", "image": "https://yardlet.app/blog/og/claude-code-tokens-cache-reads-cost.png", "mainEntityOfPage": "https://yardlet.app/zh-Hant/blog/claude-code-tokens-cache-reads-cost.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -151,17 +151,17 @@
 </header>
 <div class="post-body">
 <p>11 月 3 日 18:39（韓國時間），我用韓文傳訊息給我的協調工作階段（負責調度其他工作階段的代理）：「大家似乎很喜歡監控 token 用量之類的數據，我們是不是該把它放到主畫面或適合的位置？」18:49 我又補了一句：「先查查看大家喜歡什麼，並做個基準比較。」</p>
-<p><a href="https://github.com/zzunkie/yardlet">Yardlet</a> 是我開發的免費、開源 Mac 應用程式，可以在單一視窗中並行執行 Claude Code 與 Codex 等編碼代理。一個工作階段調研了各代理自家應用程式裡的用量頁面，以及補足缺口的社群工具。代理官方的頁面把方案配額（5 小時與每週視窗的使用百分比）和重置時間擺在最前面，但沒有提供是哪個任務或專案花掉這些 token、照目前速度什麼時候會用完額度，以及等值 API 費用——而這些正是社群工具主打的資訊。</p>
+<p><a href="https://github.com/zzunkie/yardlet">Yardlet</a> 是我開發的免費、開源 Mac 應用程式，可以在單一視窗中並行執行 Claude Code 與 Codex 等編碼代理。一個工作階段調研了各代理自家應用程式裡的用量頁面，以及補足缺口的社群工具。代理官方的頁面把方案配額（5 小時與每週視窗的使用百分比）和重置時間擺在最前面，但沒有提供是哪個任務或專案花掉這些 token、照目前速度什麼時候會用完額度，以及等值 API 費用，這些正是社群工具主打的資訊。</p>
 <p>最後整理出四個決策項目：是否在主畫面放一條用量列、主畫面是否一併顯示等值 API 費用、是否預設開啟統計，以及是否保留一年份的統計紀錄。我把決定權交給協調工作階段，它為每一項都採用了建議方案。</p>
 <h2 id="8"><a class="anchor" href="#8" aria-hidden="true">#</a>8 天的對話紀錄顯示了什麼</h2>
 <p>在動手寫任何程式碼之前，該工作階段先以唯讀方式分析了這台 Mac 上從 10 月 27 日到 11 月 3 日、共 8 天的 Claude Code 對話紀錄。</p>
 <p>在這 8 天內，Claude Code 的 token 有 98% 是快取讀取，但快取讀取只佔等值 API 費用的 52%。快取寫入佔了 2% 的 token 與 35% 的費用，輸出佔了 0.2% 的 token 與 13% 的費用，而新的（未快取）輸入在兩項占比都不到 0.01%。11 月 17 日，有個工作階段改用已上線功能自己的統計資料重算了同樣的 8 天，得出完全一致的比例。接著用同樣方式計算接下來兩週（11 月 4 日到 16 日），快取讀取同樣佔 98% 的 token，並佔 49% 的費用；快取寫入佔 35% 的費用，輸出佔 16% 的費用。</p>
 <div class="table" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>類別</th><th>Token 占比</th><th>等值 API 費用占比</th></tr></thead><tbody><tr><td>快取讀取</td><td>98%</td><td>52%</td></tr><tr><td>快取寫入</td><td>2%</td><td>35%</td></tr><tr><td>輸出</td><td>0.2%</td><td>13%</td></tr><tr><td>新輸入</td><td>低於 0.01%</td><td>低於 0.01%</td></tr></tbody></table></div>
-<p>這些 token 中有 99.6% 來自 Claude Opus 5.5。根據 Anthropic 公開定價頁（11 月 3 日複製進 Yardlet 的價目），它每百萬 token 的費率為：輸入 $4、5 分鐘快取寫入 $5 或 1 小時快取寫入 $8、快取讀取 $0.20、輸出 $20。也就是說，快取讀取的成本只有新輸入的 1/20，快取寫入是快取讀取的 25 到 40 倍，而輸出更是快取讀取的 100 倍。</p>
-<p>這些美元金額是等值 API 費用。訂閱方案不是按這個金額收費，而是消耗方案配額，因此應用程式將這組數字標記為「API equivalent」。在主畫面的用量列與用量頁面中，我們選擇用等值 API 費用（而不是 token 數）來繪製長條圖，並在分類拆解中並列兩條長條——上方是 token、下方是費用——讓你一次看清兩種視角。</p>
+<p>這些 token 中有 99.6% 來自 Claude Opus 5.5。根據 Anthropic 公開定價頁（11 月 3 日複製進 Yardlet 的價目），它每百萬 token 的費率為：輸入 $4、5 分鐘快取寫入 $5 或 1 小時快取寫入 $8、快取讀取 $0.20、輸出 $20。也就是說，快取讀取的成本只有新輸入的 1/20，快取寫入是快取讀取的 25 到 40 倍，而輸出是快取讀取的 100 倍。</p>
+<p>這些美元金額是等值 API 費用。訂閱方案不是按這個金額收費，而是消耗方案配額，因此應用程式將這組數字標記為「API equivalent」。在主畫面的用量列與用量頁面中，我們選擇用等值 API 費用（而不是 token 數）來繪製長條圖，並在分類拆解中並列兩條長條（上方是 token、下方是費用），讓你一次看清兩種視角。</p>
 <h2 id="統計過程踩到的坑"><a class="anchor" href="#統計過程踩到的坑" aria-hidden="true">#</a>統計過程踩到的坑</h2>
 <p>Claude Code 會為回應的每一個內容區塊各寫入一行紀錄，而且每一行都會帶上這則回應的用量，其中的輸出數值會一路累加到最終值。因此每則回應（<code>message.id</code>）只能計算一次，並取其最大的輸出量。</p>
-<p>分支（forked 或 branched）後的對話會把先前的回應複製進新檔案。我們最初想靠檔案建立時間來辨識複製內容，結果行不通：在最近 3 天的檔案裡，222 個檔案中有 94 個的第一則回應時間早於檔案建立時間，原因包括帳號資料夾經過整理等。我們最後改用一個小型 SQLite 檔案保存最近 14 天的回應 ID，遇到重複出現的 ID 只補算尚未計入的輸出。在大約 79,000 筆回應中，同一個 ID 出現在兩個檔案裡的情況共發生了 152 次。</p>
+<p>分支（forked 或 branched）後的對話會把先前的回應複製進新檔案。我們最初想靠檔案建立時間來辨識複製內容，結果行不通：在最近 3 天的檔案裡，222 個檔案中有 94 個的第一則回應時間早於檔案建立時間，原因包括帳號資料夾經過整理等。我們最後改用一個小型 SQLite 檔案儲存最近 14 天的回應 ID，遇到重複出現的 ID 只補算尚未計入的輸出。在大約 79,000 筆回應中，同一個 ID 出現在兩個檔案裡的情況共發生了 152 次。</p>
 <p>Codex 記錄的是累計總量，所以每次統計取的是與前一筆的差值；此外，Codex 子代理的紀錄檔開頭會先重播父工作階段的歷史，這一段我們會略過。</p>
 <h2 id="讀取方案額度"><a class="anchor" href="#讀取方案額度" aria-hidden="true">#</a>讀取方案額度</h2>
 <p>我們絕不用本機 token 去推算方案額度，只顯示供應商自己回傳的額度讀數。「預計多久用完（runs out in）」則是取最近一小時內、相隔至少 15 分鐘的兩次同視窗官方讀數來推估。原本在主畫面開啟時每 5 分鐘讀取一次額度，結果每小時啟動三個帳號的 CLI 多達 36 次，後來我們改成每 15 分鐘讀取一次。</p>

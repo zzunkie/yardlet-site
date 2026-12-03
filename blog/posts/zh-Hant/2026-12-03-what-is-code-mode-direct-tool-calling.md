@@ -10,13 +10,13 @@ description: "Anthropic 在 Claude Code（v2.1.323）加入實驗性 Code Mode�
 
 那麼，Code Mode 到底*是*什麼？當編碼代理透過 MCP 與外部工具（瀏覽器、電子郵件、Slack、議題追蹤系統、資料庫）溝通時，呼叫工具與讀回結果的方式如今分成兩條根本不同的路線：**Direct Tool Calling（直接工具呼叫）**與 **Code Mode**。
 
-談論這兩種模式時，大家常圍繞同一個表面問題：數百個工具 Schema 在第一輪就擠爆了上下文視窗。不過，檢視現今 10 款編碼代理 CLI 實際載入 MCP 工具的方式，並量測實際環境中 4,459 次沙盒腳本執行紀錄後，會看到截然不同的真相。多數現代 CLI 早已解決第一輪 Schema 膨脹的問題。兩者真正的分水嶺在於：**中間工具結果存放在哪裡，以及多步驟讀取如何流過上下文視窗**。
+談論這兩種模式時，大家常圍繞同一個表面問題：數百個工具 Schema 在第一輪就擠爆了上下文視窗。不過，檢視現今 10 款編碼代理 CLI 實際載入 MCP 工具的方式，並量測實際環境中 4,459 次沙盒腳本執行紀錄後，會看到不一樣的現實。多數現代 CLI 早已解決第一輪 Schema 膨脹的問題。兩者真正的分水嶺在於：**中間工具結果存放在哪裡，以及多步驟讀取如何流過上下文視窗**。
 
 ```diagram tool-calling-modes
 Direct Tool Calling（每輪呼叫一次，原始結果直接進入 LLM 上下文）
   Model -> callTool(A) -> [12 KB 原始結果進入上下文] -> Model -> callTool(B) -> [原始結果進入上下文] -> 回答
 
-Code Mode（於沙盒內執行多次呼叫，淬鍊後的結果進入 LLM 上下文）
+Code Mode（於沙盒內執行多次呼叫，精簡後的結果進入 LLM 上下文）
   Model -> run_script(JS) -> [Sandbox: callTool(A) -> filter -> callTool(B) -> distill] -> [650 B JSON 進入上下文] -> 回答
 ```
 
@@ -24,18 +24,18 @@ Code Mode（於沙盒內執行多次呼叫，淬鍊後的結果進入 LLM 上下
 
 | 面向 | Direct Tool Calling | Code Mode |
 | --- | --- | --- |
-| **執行迴圈** | 模型每輪送出一筆結構化工具呼叫；主程式執行後把原始結果送回上下文 | 模型撰寫簡短腳本；沙盒串連多次 `callTool()`，只回傳一筆淬鍊後的 JSON 值 |
+| **執行迴圈** | 模型每輪送出一筆結構化工具呼叫；主程式執行後把原始結果送回上下文 | 模型撰寫簡短腳本；沙盒串連多次 `callTool()`，只回傳一筆精簡後的 JSON 值 |
 | **中間資料存放位置** | 留在 LLM 上下文視窗中（後續每一輪都會重讀） | 留在沙盒記憶體中（腳本回傳後即釋放） |
 | **Schema 載入方式** | 第一輪全量即時載入（eager），或透過 `ToolSearch` / `tool_load` 延遲載入（deferred） | 以兩個精簡的元工具（`search` + `run_script`）取代數百個 Schema |
 | **核准粒度** | 由主程式 CLI 原生提供逐工具核准 | 必須在工具代理層（broker）針對每次*內部*呼叫核准；外層包裝工具的核准過於粗略 |
-| **圖片與 UI 繪製工具** | 原生支援（截圖、建議膠囊、行內小工具都能直接呈現） | 契合度低（腳本僅回傳淬鍊後的 JSON，並將內部呼叫收合為單一項目） |
+| **圖片與 UI 繪製工具** | 原生支援（截圖、建議膠囊、行內小工具都能直接呈現） | 契合度低（腳本僅回傳精簡後的 JSON，並將內部呼叫收合為單一項目） |
 | **最適合的情境** | 單次動作、需要明確確認的外部寫入、截圖、UI 繪製工具 | 多步驟讀取-篩選-再讀取鏈路、雜訊偏多的快照、跨服務彙整 |
 
 在 **Direct Tool Calling** 之下，用戶端又細分為 **eager loading（即時全量載入）**（第一輪即注入所有 MCP 工具 Schema）與 **deferred loading（延遲載入）**（將 Schema 置於按需搜尋工具之後，直到模型主動查詢才載入）。
 
 ## 10 款編碼代理 Harness 實際如何處理 MCP 工具
 
-在決定 MCP 伺服器或工作區是否該加入 Code Mode 之前，先看清各家 CLI 本身已經做了什麼相當重要。截至 2026 年 11 月下旬，檢查 10 款編碼代理 Harness 的原始碼、已安裝執行檔與官方文件後可見，**10 款中有 8 款已預設避免即時全量載入 MCP Schema**，大致分為三群：
+在決定 MCP 伺服器或工作區是否該加入 Code Mode 之前，先看清各家 CLI 本身已經做了什麼更有幫助。截至 2026 年 11 月下旬，檢查 10 款編碼代理 Harness 的原始碼、已安裝執行檔與官方文件後可見，**10 款中有 8 款已預設避免即時全量載入 MCP Schema**，大致分為三群：
 
 | Harness | 預設 MCP 模式 | 其他支援能力 | 關鍵細節 / 限制 |
 | --- | --- | --- | --- |
@@ -47,10 +47,10 @@ Code Mode（於沙盒內執行多次呼叫，淬鍊後的結果進入 LLM 上下
 | **Hermes** (0.21.2) | **延遲直接呼叫**（`tool_search: auto`） | 可於 `config.yaml` 關閉（退回即時全量載入） | 延遲索引上限取 4,000 token 或上下文 5% 中較小者 |
 | **Kiro CLI** (3.6.1, V3) | **延遲直接呼叫**（`tool_load` / `tool_call`） | 於使用者設定透過 `toolSearch.neverDefer` 固定特定工具 | 預設按需載入 MCP 工具 Schema；不讀取 `_meta` 的 `alwaysLoad` |
 | **Cursor Agent** | **延遲直接呼叫**（`get_mcp_tools` / `call_mcp_tool`） | 設定檔 MCP（`mcp.json`）與 ACP `session/new` | 會將工具 Schema JSON 檔寫入專案的 MCP 資料夾 |
-| **Antigravity CLI** (1.5.17) | **設定檔採延遲；ACP `session/new` 採即時全量** | `mcp_config.json` 伺服器支援 `call_mcp_tool` 延遲載入與 `antigravity/alwaysLoad` | ACP 伺服器強制即時全量載入，並與技能、子代理共用 20,000 token 的 `customization-token-budget`；超額時會靜默優先捨棄*體積最大*的項目 |
+| **Antigravity CLI** (1.5.17) | **設定檔採延遲；ACP `session/new` 採即時全量** | `mcp_config.json` 伺服器支援 `call_mcp_tool` 延遲載入與 `antigravity/alwaysLoad` | ACP 伺服器強制即時全量載入，並與技能、子代理共用 20,000 token 的 `customization-token-budget`；超額時會不顯示錯誤直接優先捨棄*體積最大*的項目 |
 | **Kimi Code** (0.36.0) | **即時直接呼叫（Eager Direct）** | 可選實驗性 `tool-select`（`KIMI_CODE_EXPERIMENTAL_TOOL_SELECT`） | 除非啟用實驗旗標且供應商能力配合，否則每輪皆傳送全部 MCP 工具 Schema |
 
-Antigravity ACP 的這項細節極容易漏看，直到實際工作階段出錯才察覺。因為 20,000 token 的共用預算同時涵蓋技能、工作流、子代理與 MCP 伺服器，且截斷邏輯會優先丟棄最大的項目，我們曾僅在參數說明裡加上幾百位元組，就讓核心工具超出剩餘預算，進而讓最大的 12 個工具（`create_task`、`create_scheduled_task`、`spawn_task`、`run_agent`、`browser_snapshot`、`list_tasks` 以及另外 6 個）在毫無錯誤訊息的情況下靜默消失。
+Antigravity ACP 的這項細節很容易漏看，直到實際工作階段出錯才察覺。因為 20,000 token 的共用預算同時涵蓋技能、工作流、子代理與 MCP 伺服器，且截斷邏輯會優先丟棄最大的項目，我們曾僅在參數說明裡加上幾百位元組，就讓核心工具超出剩餘預算，進而讓最大的 12 個工具（`create_task`、`create_scheduled_task`、`spawn_task`、`run_agent`、`browser_snapshot`、`list_tasks` 以及另外 6 個）在毫無錯誤訊息的情況下直接被丟棄。
 
 ## Yardlet 的 MCP Code Mode 與 9 天實測結果
 
@@ -59,11 +59,11 @@ Antigravity ACP 的這項細節極容易漏看，直到實際工作階段出錯�
 - **`search_yardlet_tools`：** 回傳結構化 JSON（`{count, groups, tools}`）；只要符合的工具不超過 10 個就附上完整 `inputSchema`，超過則回傳精簡的單行摘要。
 - **`run_yardlet_script`：** 在隔離的 macOS `JavaScriptCore` 沙盒內執行模型撰寫的 JavaScript，提供同步的 `callTool(name, args)` 橋接介面，不開放檔案系統或網路 API，呼叫上限為 20 次，預設逾時 30 秒（上限 60 秒）。
 
-啟用 Code Mode 時，`tools/list` 上的連接器工具會被這兩個元工具取代，而 Yardlet 的核心工具則維持直接列出（同時 `callTool()` 仍可呼叫核心與連接器工具）。
+啟用 Code Mode 時，`tools/list` 上的連結器工具會被這兩個元工具取代，而 Yardlet 的核心工具則維持直接列出（同時 `callTool()` 仍可呼叫核心與連結器工具）。
 
 ### 第一輪提示詞 Token：`tools/list` 縮小 90%，首輪省下的幾乎是 0%
 
-掛載 9 項服務（Gmail、Calendar、Drive/Docs/Sheets/Slides、Mail、Slack、Linear、Notion、GitHub 與 Stripe），共 280 個連接器工具加 58 個核心工具後，開啟 Code Mode 讓 `tools/list` 從 **644.3 KB**（約 160k 到 184k token）縮減到 **65.3 KB**，降幅達 **89.9%**。
+掛載 9 項服務（Gmail、Calendar、Drive/Docs/Sheets/Slides、Mail、Slack、Linear、Notion、GitHub 與 Stripe），共 280 個連結器工具加 58 個核心工具後，開啟 Code Mode 讓 `tools/list` 從 **644.3 KB**（約 160k 到 184k token）縮減到 **65.3 KB**，降幅達 **89.9%**。
 
 但當我們比對開啟 Code Mode 前後的配對工作階段（透過 `realpath` 排除符號連結造成的紀錄重複），實際的第一輪輸入 token 幾乎紋風不動：
 
@@ -71,9 +71,9 @@ Antigravity ACP 的這項細節極容易漏看，直到實際工作階段出錯�
 | --- | --- | --- | --- |
 | **Claude Code** | 644.3 KB -> 65.3 KB (-89.9%) | 62,864 -> 61,482（-2.2%，cache create 34,825 -> 32,579） | 原生 `ToolSearch` 早已扣下 338 個 Schema 中的 336 個；Code Mode 只刪減了延遲清單的名稱行 |
 | **Codex** | 643.4 KB -> 64.4 KB (-90.0%) | 24,568 -> 25,220（節省 0%） | 本身已執行原生 code mode 並延遲載入 MCP Schema |
-| **Antigravity CLI** | 39.5 KB -> 39.7 KB (+0.5%) | 無 Schema 縮減 | 連接器在該處原本就已收合在 2 工具閘道器之後 |
+| **Antigravity CLI** | 39.5 KB -> 39.7 KB (+0.5%) | 無 Schema 縮減 | 連結器在該處原本就已收合在 2 工具閘道器之後 |
 
-這與前文的 10 款 CLI 盤點完全一致：只要主程式 CLI 已經延遲載入 Schema，Code Mode 就不會帶來顯著的第一輪 token 節省。
+這與前文的 10 款 CLI 盤點完全一致：只要主程式 CLI 已經延遲載入 Schema，Code Mode 在第一輪就省不下多少 token。
 
 ### 對話中途的成效：4,459 次執行與縮小 5.3 倍的負載
 
@@ -91,7 +91,7 @@ Antigravity ACP 的這項細節極容易漏看，直到實際工作階段出錯�
 - **錯誤率為 2.4%**（3,547 筆工具結果中有 84 筆錯誤）。
 - **平均回傳負載減少 81.1%（縮小 5.3 倍）：** `run_yardlet_script` 平均回傳 **2,278 位元組**（中位數 **651 B**，p90 **6,462 B**），相較之下，同一期間 **79,307** 次直接 `mcp__yardlet__*` 呼叫平均回傳 **12,028 位元組**（中位數 **178 B**，p90 **13,328 B**）。
 
-這項對比有一個值得誠實說明的前提：直接呼叫的中位數之所以極小（178 B），是因為點擊或短暫等待這類簡單動作只回傳極簡確認訊息。真正拖垮上下文的，是瀏覽器快照、郵件討論串與 Slack 歷史紀錄所構成的長尾，將直接呼叫的平均值推高至 12 KB、p90 推高至 13.3 KB。Code Mode 將這條長尾砍半，並把多步驟讀取-篩選-再讀取鏈路收合進同一輪。
+這項對比有個前提要先說明：直接呼叫的中位數之所以極小（178 B），是因為點選或短暫等待這類簡單動作只回傳極簡確認訊息。真正拖垮上下文的，是瀏覽器快照、郵件討論串與 Slack 歷史紀錄所構成的長尾，將直接呼叫的平均值推高至 12 KB、p90 推高至 13.3 KB。Code Mode 將這條長尾砍半，並把多步驟讀取-篩選-再讀取鏈路收合進同一輪。
 
 更耐人尋味的是，Claude Code 在 `run_yardlet_script` 裡面主動挑選了*哪些*工具：
 
@@ -105,7 +105,7 @@ Antigravity ACP 的這項細節極容易漏看，直到實際工作階段出錯�
 | `read_*`（任務、終端機） | **291** |
 | `wait_*` / `linear_*` / `archive_*` / `create_*` | 合計 **280** |
 
-我們最初導入 Code Mode 是為了隱藏連接器的 Schema。但即便所有瀏覽器工具仍直接列在 `tools/list` 上，**將近一半的腳本內部呼叫竟然都是 `browser_*` 工具**。當兩種選項同時存在時，模型自發把雜訊偏高的快照檢查與多分頁讀取交給 JavaScript，只把簡單的單次動作留給直接呼叫。
+我們最初導入 Code Mode 是為了隱藏連結器的 Schema。但即便所有瀏覽器工具仍直接列在 `tools/list` 上，**將近一半的腳本內部呼叫竟然都是 `browser_*` 工具**。當兩種選項同時存在時，模型自發把雜訊偏高的快照檢查與多分頁讀取交給 JavaScript，只把簡單的單次動作留給直接呼叫。
 
 同一 9 天裡，Codex 呼叫 `run_yardlet_script` 的次數為 **0**，再次印證在已具原生 code mode 的 Harness 中套疊 MCP Code Mode 包裝沒有任何益處。
 
@@ -114,8 +114,8 @@ Antigravity ACP 的這項細節極容易漏看，直到實際工作階段出錯�
 在實際環境上線 Code Mode，也浮現出三個 Direct Tool Calling 不會碰到的限制：
 
 1. **授權檢查必須移入代理層，且以每次內部呼叫為單位。** 在 Direct Tool Calling 下，主程式 CLI 能辨別 `gmail_read_thread` 與 `gmail_send_message` 並分別提示確認。但在 Code Mode 下，主程式只看得到 `run_yardlet_script`。一旦使用者對唯讀腳本核准了整個工作階段的權限，外層 CLI 就再也無法區分後續是唯讀還是外部寫入。在 Yardlet 中，每次內部 `callTool()` 都必須經過代理層自建的授權流程：唯讀服務每個任務詢問一次；所有外部寫入、排程異動或憑證填入皆於每次呼叫時詢問（不提供工作階段整批核准）；而 `Plan` / `:read-only` 任務即使在腳本內部也會強制拒絕任何變更狀態的內部呼叫。
-2. **雙重延遲載入會白白多花輪次。** 最初，`search_yardlet_tools` 與 `run_yardlet_script` 未標記 `alwaysLoad: true`，分類搜尋回傳的也是純文字。Claude Code 光是為了找出搜尋工具就得多走一輪 `ToolSearch`，而預期拿到 JSON 的腳本卻收到 `{text: "..."}`。為兩個元工具加上 `alwaysLoad: true`，並改回傳結構化 JSON（符合 10 個以下工具時內嵌 `inputSchema`）後，這多餘的一步便徹底消失。
-3. **圖片與 UI 繪製工具必須維持直接呼叫。** 將輸出淬鍊為 JSON 的腳本橋接會剝除二進位圖片（截圖），也會將個別呼叫隱藏在單一筆 `run_script` 紀錄底下。凡是直接呼叫時會在對話紀錄繪製 UI 的工具，例如任務建議膠囊（`spawn_task`）與行內 HTML 小工具（`show_widget`），從腳本內部皆無法呈現。Yardlet 會將它們從 `search_yardlet_tools` 排除，並在 `callTool()` 內拒絕執行，讓模型一律改用直接呼叫。
+2. **雙重延遲載入會白白多花輪次。** 最初，`search_yardlet_tools` 與 `run_yardlet_script` 未標記 `alwaysLoad: true`，分類搜尋回傳的也是純文字。Claude Code 光是為了找出搜尋工具就得多走一輪 `ToolSearch`，而預期拿到 JSON 的腳本卻收到 `{text: "..."}`。為兩個元工具加上 `alwaysLoad: true`，並改回傳結構化 JSON（符合 10 個以下工具時內嵌 `inputSchema`）後，這多餘的一步就消失了。
+3. **圖片與 UI 繪製工具必須維持直接呼叫。** 將輸出精簡為 JSON 的腳本橋接會剝除二進位圖片（截圖），也會將個別呼叫隱藏在單一筆 `run_script` 紀錄底下。凡是直接呼叫時會在對話紀錄繪製 UI 的工具，例如任務建議膠囊（`spawn_task`）與行內 HTML 小工具（`show_widget`），從腳本內部皆無法呈現。Yardlet 會將它們從 `search_yardlet_tools` 排除，並在 `callTool()` 內拒絕執行，讓模型一律改用直接呼叫。
 
 ## 如何在兩者間做選擇
 
@@ -126,6 +126,6 @@ Antigravity ACP 的這項細節極容易漏看，直到實際工作階段出錯�
 | 單次動作、需明確確認的外部寫入、截圖或 UI 繪製工具 | **Direct Tool Calling** |
 | 跨越雜訊偏高快照、日誌、郵件或 Slack 討論串的多步驟讀取-篩選-再讀取鏈路 | **Code Mode** |
 | 主程式 CLI 已內建原生 code mode（Codex、OpenCode、Pi） | **直接 / 原生模式**（避免層層套疊包裝） |
-| 主程式 CLI 會即時全量載入 MCP Schema（Antigravity ACP、Kimi Code），或在延遲載入 CLI 上接了 30+ 個連接器工具 | **Code Mode**（搭配代理層逐次內部呼叫核准） |
+| 主程式 CLI 會即時全量載入 MCP Schema（Antigravity ACP、Kimi Code），或在延遲載入 CLI 上接了 30+ 個連結器工具 | **Code Mode**（搭配代理層逐次內部呼叫核准） |
 
-這正是 Yardlet 的 `Settings > General > Tasks > MCP Code Mode`（`CodeModePreference`）預設為 **`Auto`** 而非全域開關的原因：對 Codex 與 Pi 為 **Off**，對 Claude Code 在連接器工具達到 30+ 個時轉為 **On**，對 Antigravity 及其他 Harness 則從第一個連接器起即為 **On**。完整實作已於 [Yardlet](https://github.com/zzunkie/yardlet)（[yardlet.app](https://yardlet.app)）開源。
+這正是 Yardlet 的 `Settings > General > Tasks > MCP Code Mode`（`CodeModePreference`）預設為 **`Auto`** 而非全域開關的原因：對 Codex 與 Pi 為 **Off**，對 Claude Code 在連結器工具達到 30+ 個時轉為 **On**，對 Antigravity 及其他 Harness 則從第一個連結器起即為 **On**。完整實作已於 [Yardlet](https://github.com/zzunkie/yardlet)（[yardlet.app](https://yardlet.app)）開源。

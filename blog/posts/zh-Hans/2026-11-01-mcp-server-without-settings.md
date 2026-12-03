@@ -7,7 +7,7 @@ description: "Yardlet 按会话逐次把自己的 MCP 服务交给 Codex、Claud
 
 我开发了 [Yardlet](https://github.com/zzunkie/yardlet)，一款免费开源的 Mac 应用，用于在一个窗口中并行运行 Codex、Claude Code 等编程代理。代理在 Yardlet 里会获得几项额外工具：可供代理在你眼前操控的浏览器面板、查看其他任务的能力，以及只需登录一次即可复用的各类连接器。这些能力都由应用包里的一个轻量 MCP 服务 `yardlet-mcp` 提供。
 
-给代理接入 MCP 服务，常见做法是直接写进代理的配置文件：Claude Code 执行 `claude mcp add`，Codex 则在 `config.toml` 里加一段 `mcp_servers`。Yardlet 不这么做。它在每次会话启动时，按各个代理所支持的单次会话方式把服务传进去。这篇文章讲清楚为什么这么选，以及不同代理各自支持哪种传参机制。
+给代理接入 MCP 服务，常见做法是直接写进代理的配置文件：Claude Code 执行 `claude mcp add`，Codex 则在 `config.toml` 里加一段 `mcp_servers`。Yardlet 不这么做。它在每次会话启动时，按各个代理所支持的单次会话方式把服务传进去。下文说明为什么这么选，以及不同代理各自支持哪种机制。
 
 ## 为什么不写进配置文件
 
@@ -76,7 +76,7 @@ Antigravity 当时差一点就能行。它的 CLI 会从 `--add-dir` 传入的�
 
 ## 把令牌锁定在对应会话内
 
-`yardlet-mcp` 本身逻辑很薄。它向正在运行的 Yardlet 应用查询当前任务的工具列表，再把每次调用通过本地 Socket 转发给应用，由应用去操作浏览器和连接器。每个会话在服务端环境变量里都会分到一个随机生成的 256 位令牌。只有当令牌与任务 ID 匹配，且建立连接的进程确实归属于 Yardlet 为该任务拉起的代理进程树时（对应任务的 Claude Code 进程、Yardlet 启动的 Codex App Server，或 ACP 代理场景下的 Yardlet 自身），应用才会执行调用。同用户的其他进程即便从环境变量里读到了令牌，也无法从别处发起调用。审批权则完全留在代理那边——沿用 Claude 的权限卡片或 Codex 的审批策略，Yardlet 不会再弹第二次确认。
+`yardlet-mcp` 本身逻辑很薄。它向正在运行的 Yardlet 应用查询当前任务的工具列表，再把每次调用通过本地 Socket 转发给应用，由应用去操作浏览器和连接器。每个会话在服务端环境变量里都会分到一个随机生成的 256 位令牌。只有当令牌与任务 ID 匹配，且建立连接的进程确实归属于 Yardlet 为该任务拉起的代理进程树时（对应任务的 Claude Code 进程、Yardlet 启动的 Codex App Server，或 ACP 代理场景下的 Yardlet 自身），应用才会执行调用。同用户的其他进程即便从环境变量里读到了令牌，也无法从别处发起调用。审批权也留在代理那边，沿用 Claude 的权限卡片或 Codex 的审批策略，Yardlet 不会再弹第二次确认。
 
 ## 卸载后会剩下什么
 

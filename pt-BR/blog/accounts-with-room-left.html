@@ -42,7 +42,7 @@
 <meta name="twitter:description" content="Mantenho contas de trabalho e pessoais para Claude Code e Codex. O Yardlet lê os limites de cada conta direto pela CLI e inicia cada tarefa na que tem mais folga, em vez de me perguntar toda vez.">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/accounts-with-room-left.png">
 <meta name="twitter:image:alt" content="Iniciando cada tarefa de agente na conta com folga">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "pt-BR", "headline": "Iniciando cada tarefa de agente na conta com folga", "description": "Mantenho contas de trabalho e pessoais para Claude Code e Codex. O Yardlet lê os limites de cada conta direto pela CLI e inicia cada tarefa na que tem mais folga, em vez de me perguntar toda vez.", "datePublished": "2026-11-04", "dateModified": "2026-11-04", "wordCount": 700, "url": "https://yardlet.app/pt-BR/blog/accounts-with-room-left.html", "image": "https://yardlet.app/blog/og/accounts-with-room-left.png", "mainEntityOfPage": "https://yardlet.app/pt-BR/blog/accounts-with-room-left.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "pt-BR", "headline": "Iniciando cada tarefa de agente na conta com folga", "description": "Mantenho contas de trabalho e pessoais para Claude Code e Codex. O Yardlet lê os limites de cada conta direto pela CLI e inicia cada tarefa na que tem mais folga, em vez de me perguntar toda vez.", "datePublished": "2026-11-04", "dateModified": "2026-11-04", "wordCount": 698, "url": "https://yardlet.app/pt-BR/blog/accounts-with-room-left.html", "image": "https://yardlet.app/blog/og/accounts-with-room-left.png", "mainEntityOfPage": "https://yardlet.app/pt-BR/blog/accounts-with-room-left.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -89,7 +89,7 @@
         </nav>
         <!-- side:end -->
         <div class="side-foot">
-          <p>Gratuito e open source, Licença MIT</p>
+          <p>Gratuito e open source, licença MIT</p>
           <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
         </div>
       </div>
@@ -150,32 +150,32 @@
 <p class="dek">Mantenho contas de trabalho e pessoais para Claude Code e Codex. O Yardlet lê os limites de cada conta direto pela CLI e inicia cada tarefa na que tem mais folga, em vez de me perguntar toda vez.</p>
 </header>
 <div class="post-body">
-<p>Eu desenvolvo o <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, um app gratuito e de código aberto para Mac que executa agentes de programação como Codex e Claude Code em uma única janela.</p>
-<p>Tenho mais de uma conta para ambos os agentes, de trabalho e pessoal, e costumo manter cerca de dez sessões abertas. Em 1º de novembro minhas sessões bateram no limite três vezes: um limite de cinco horas às 5h21 da manhã, "You've hit your weekly limit · resets 3am" às 21h27 da noite e outro limite de cinco horas às 22h57. Toda vez a pergunta era a mesma: qual conta ainda tem folga?</p>
+<p>Eu desenvolvo o <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, um app gratuito e de código aberto para Mac que roda agentes de programação como Codex e Claude Code em uma única janela.</p>
+<p>Tenho mais de uma conta para os dois agentes, de trabalho e pessoal, e costumo manter cerca de dez sessões abertas. Em 1º de novembro, minhas sessões bateram no limite três vezes: um limite de cinco horas às 5h21, "You've hit your weekly limit · resets 3am" às 21h27 e outro limite de cinco horas às 22h57. Toda vez a pergunta era a mesma: qual conta ainda tem folga?</p>
 <h2 id="os-limites-de-cada-conta-lidos-direto-da-cli"><a class="anchor" href="#os-limites-de-cada-conta-lidos-direto-da-cli" aria-hidden="true">#</a>Os limites de cada conta, lidos direto da CLI</h2>
-<p>Configurações › Contas lista cada login com suas janelas de cinco horas e semanal e o horário em que cada uma zera. O Yardlet não chama os provedores com um token próprio. Ele consulta cada CLI usando o login que ela já possui: o Claude Code via requisição de controle <code>get_usage</code>, que não dispara nenhum turno de modelo; o Codex pela leitura de rate limit do App Server; e a Antigravity CLI via <code>agy --print /usage</code>. Quando uma CLI não informa determinado limite, ele aparece como indisponível, nunca como zero.</p>
+<p>Configurações › Contas lista cada login com suas janelas de cinco horas e semanal e o horário em que cada uma zera. O Yardlet não chama os provedores com um token próprio. Ele consulta cada CLI usando o login que ela já tem: o Claude Code via requisição de controle <code>get_usage</code>, que não dispara nenhum turno de modelo; o Codex pela leitura de rate limit do App Server; e a Antigravity CLI via <code>agy --print /usage</code>. Quando uma CLI não informa um limite, ele aparece como indisponível, nunca como zero.</p>
 <h2 id="a-tarefa-escolhe-a-conta"><a class="anchor" href="#a-tarefa-escolhe-a-conta" aria-hidden="true">#</a>A tarefa escolhe a conta</h2>
-<p>O menu de conta de uma nova tarefa fica em Automático, a menos que eu escolha uma conta específica. Uma tarefa iniciada por um agente (uma tarefa filha ou um subagente), uma sugestão que eu aceito ou uma nova tarefa que eu abro em Automático vai para a conta com mais folga disponível, e tarefas iniciadas juntas são distribuídas entre as contas. O cartão da tarefa informa o que foi escolhido e o motivo:</p>
+<p>O menu de conta de uma nova tarefa fica em Automático, a menos que eu escolha uma conta específica. Uma tarefa iniciada por um agente (uma tarefa filha ou um subagente), uma sugestão que eu aceito ou uma nova tarefa que eu abro em Automático vai para a conta com mais folga, e tarefas iniciadas juntas são distribuídas entre as contas. O cartão da tarefa mostra qual conta entrou e por quê:</p>
 <figure class="code"><figcaption><span>Task card</span><button class="copy" type="button" data-label-copy="Copiar" data-label-copied="Copiado" data-label-fallback="Selecionar e copiar" hidden>Copiar</button></figcaption><pre><code>work@example.com · Chosen automatically · 5 hour limit 12% used · Resets 3:00 PM</code></pre></figure>
-<p>A conta fica salva junto com a tarefa quando ela começa, então retomá-la depois usa a mesma conta.</p>
+<p>A conta fica gravada na tarefa desde o início, então retomá-la depois continua na mesma conta.</p>
 <p>Execuções agendadas fazem essa verificação antes de começar. Se a conta que uma execução usaria estiver com 10% ou menos sobrando em uma janela, a execução começa na conta com mais folga; se todas estiverem quase esgotadas, vai para a que libera primeiro. A linha da execução no histórico do agendamento registra qual conta foi usada e qual foi substituída.</p>
-<p>Duas melhorias menores vieram de bater nos limites no dia a dia. Desde a 0.11.7, o cartão de limite do Claude oferece Retomar assim que o limite zera, para eu não precisar digitar "continue" quando volto. Desde a 0.11.8, escolher outra conta em uma tarefa em andamento passa a valer quando o turno atual termina, e qualquer mensagem que eu enviar nesse meio-tempo já vai para a nova conta. Antes, essa escolha era silenciosamente ignorada enquanto um turno estava rodando.</p>
+<p>Duas melhorias menores vieram de bater nos limites no dia a dia. Desde a 0.11.7, o cartão de limite do Claude mostra a opção Retomar assim que o limite zera, para eu não precisar digitar "continue" quando volto. Desde a 0.11.8, escolher outra conta em uma tarefa em andamento passa a valer quando o turno atual termina, e qualquer mensagem que eu enviar nesse meio-tempo já vai para a nova conta. Antes, essa escolha era ignorada sem aviso enquanto um turno estava rodando.</p>
 <h2 id="quais-agentes-aceitam-mais-de-uma-conta"><a class="anchor" href="#quais-agentes-aceitam-mais-de-uma-conta" aria-hidden="true">#</a>Quais agentes aceitam mais de uma conta</h2>
 <ul>
-<li><strong>Claude Code:</strong> sim, uma pasta <code>CLAUDE_CONFIG_DIR</code> por conta. As pastas criadas pelo Yardlet compartilham o histórico de conversas da pasta padrão, então uma tarefa pode mudar para outra conta mantendo a conversa.</li>
-<li><strong>Codex:</strong> sim, um <code>CODEX_HOME</code> por conta. Cada um guarda seu próprio histórico, então uma conta extra só entra na distribuição automática quando eu a incluo.</li>
+<li><strong>Claude Code:</strong> sim, uma pasta <code>CLAUDE_CONFIG_DIR</code> por conta. As pastas criadas pelo Yardlet compartilham o histórico de conversas da pasta padrão, então uma tarefa pode mudar de conta sem perder a conversa.</li>
+<li><strong>Codex:</strong> sim, um <code>CODEX_HOME</code> por conta. Cada um guarda seu próprio histórico, então uma conta extra só entra na distribuição automática quando eu incluo a conta.</li>
 <li><strong>Kimi Code e Grok Build:</strong> sim, com <code>KIMI_CODE_HOME</code> e <code>GROK_HOME</code>, do mesmo jeito que o Codex.</li>
 <li><strong>Cursor Agent e Antigravity CLI:</strong> não. Cada um guarda seu login em um único item fixo no Keychain.</li>
 </ul>
 <h2 id="o-que-ele-n-o-faz"><a class="anchor" href="#o-que-ele-n-o-faz" aria-hidden="true">#</a>O que ele não faz</h2>
-<p>Toda conta é uma conta na qual eu mesmo fiz login na CLI daquele agente. O Yardlet não cria contas, não copia logins de uma pasta para outra e não move um turno que já está em execução. Ele apenas decide onde a próxima tarefa começa.</p>
+<p>Todas as contas ali são logins que eu mesmo fiz na CLI de cada agente. O Yardlet não cria contas, não copia logins de uma pasta para outra e não move um turno que já está rodando. Ele só decide em qual conta a próxima tarefa começa.</p>
 <p>As regras estão descritas em <a href="https://github.com/zzunkie/yardlet/blob/main/docs/NATIVE_SESSION_STORAGE.md">docs/NATIVE_SESSION_STORAGE.md</a> ("Automatic account assignment") e em <a href="https://github.com/zzunkie/yardlet/blob/main/docs/PROVIDER_CONNECTIONS.md">docs/PROVIDER_CONNECTIONS.md</a>.</p>
 </div>
 </article>
 <footer class="post-end">
 <div class="about">
 <img src="/assets/icon-256.png" alt="" width="44" height="44">
-<div><p><strong><a href="/pt-BR/">Yardlet</a></strong> é um app nativo gratuito e de código aberto para Mac que executa as CLIs reais do Claude Code, Codex e outros agentes de programação lado a lado, cada um com seu próprio login e histórico.</p>
+<div><p><strong><a href="/pt-BR/">Yardlet</a></strong> é um app nativo gratuito e de código aberto para Mac que roda as CLIs reais do Claude Code, Codex e outros agentes de programação lado a lado, cada um com seu próprio login e histórico.</p>
 <p class="links"><a class="btn btn-small" href="/pt-BR/#install">Baixar para Mac</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Ver no GitHub</a></p></div>
 </div>
 <nav class="post-nav" aria-label="Posts"><a href="./">← Todos os posts</a><a href="moving-a-task-costs-its-cache.html">Quanto custa mover uma tarefa do Claude Code para outra conta →</a></nav>
@@ -193,7 +193,7 @@
             <a href="/support.html">Suporte</a>
             <a href="https://github.com/zzunkie/yardlet">GitHub</a>
           </nav>
-          <p>O Yardlet é um projeto pessoal de código aberto, distribuído sob a Licença MIT. Este site não usa cookies, telemetria nem requisições a terceiros.</p>
+          <p>O Yardlet é um projeto pessoal de código aberto, distribuído sob a licença MIT. Este site não usa cookies, telemetria nem requisições a terceiros.</p>
         </footer>
       </div>
     </div>

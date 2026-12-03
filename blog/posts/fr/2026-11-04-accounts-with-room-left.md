@@ -7,23 +7,23 @@ description: "J'utilise des comptes professionnels et personnels pour Claude Cod
 
 Je développe [Yardlet](https://github.com/zzunkie/yardlet), une application Mac gratuite et open source qui exécute des agents de codage comme Codex et Claude Code dans une seule fenêtre.
 
-J'ai plusieurs comptes pour chacun de ces deux agents — un professionnel et un personnel — et je garde généralement une dizaine de sessions ouvertes en même temps. Le 1er novembre, mes sessions ont atteint une limite trois fois dans la même journée : une limite de cinq heures à 5 h 21 du matin, « You've hit your weekly limit · resets 3am » à 21 h 27, puis une autre limite de cinq heures à 22 h 57. À chaque fois, la même question revenait : quel compte dispose encore de marge ?
+J'ai plusieurs comptes pour chacun de ces deux agents (un professionnel et un personnel), et je garde généralement une dizaine de sessions ouvertes en même temps. Le 1er novembre, mes sessions ont atteint une limite trois fois dans la même journée : une limite de cinq heures à 5 h 21 du matin, « You've hit your weekly limit · resets 3am » à 21 h 27, puis une autre limite de cinq heures à 22 h 57. À chaque fois, la même question revenait : quel compte dispose encore de marge ?
 
 ## Les limites de chaque compte, lues depuis le CLI
 
-Réglages › Comptes liste chaque connexion avec ses fenêtres de cinq heures et hebdomadaire ainsi que leur heure de réinitialisation. Yardlet n'appelle pas les fournisseurs avec un jeton propre. Il interroge chaque CLI avec la connexion dont ce CLI dispose déjà : Claude Code via sa requête de contrôle `get_usage`, qui ne lance aucun tour de modèle, Codex via la lecture des limites de son App Server, et Antigravity CLI via `agy --print /usage`. Une limite qu'un CLI ne renvoie pas s'affiche comme indisponible, jamais comme zéro.
+Réglages › Comptes liste chaque connexion avec ses fenêtres de cinq heures et hebdomadaire et leur heure de réinitialisation. Yardlet n'appelle pas les fournisseurs avec un jeton propre. Il interroge chaque CLI avec la connexion dont ce CLI dispose déjà : Claude Code via sa requête de contrôle `get_usage`, qui ne lance aucun tour de modèle, Codex via la lecture des limites de son App Server, et Antigravity CLI via `agy --print /usage`. Une limite qu'un CLI ne renvoie pas s'affiche comme indisponible, jamais comme zéro.
 
 ## La tâche choisit le compte
 
-Le menu de compte d'une nouvelle tâche indique Automatique tant que je n'en sélectionne pas un moi-même. Une tâche lancée par un agent (une tâche enfant ou un sous-agent), une suggestion que j'accepte ou une nouvelle tâche que je démarre en mode Automatique est attribuée au compte disposant de la plus grande marge restante, et les tâches lancées en même temps se répartissent entre les comptes. La carte de la tâche précise ce qui a été choisi et pourquoi :
+Le menu de compte d'une nouvelle tâche indique Automatique tant que je n'en sélectionne pas un moi-même. Une tâche lancée par un agent (une tâche enfant ou un sous-agent), une suggestion que j'accepte ou une nouvelle tâche que je démarre en mode Automatique est attribuée au compte qui a le plus de marge, et les tâches lancées en même temps se répartissent entre les comptes. La carte de la tâche précise ce qui a été choisi et pourquoi :
 
 ```text Task card
 work@example.com · Chosen automatically · 5 hour limit 12% used · Resets 3:00 PM
 ```
 
-Le compte est enregistré avec la tâche au démarrage, de sorte qu'une reprise ultérieure réutilise le même.
+Le compte est enregistré avec la tâche au démarrage ; une reprise ultérieure réutilise donc le même.
 
-Les exécutions planifiées vérifient la marge avant de démarrer. Si le compte qu'une exécution devrait utiliser dispose de 10 % ou moins sur une fenêtre, l'exécution démarre à la place sur le compte ayant le plus de marge — et si tous les comptes sont presque épuisés, sur celui qui se libère en premier. La ligne de l'exécution dans l'historique du planning indique le compte retenu et celui qu'il a remplacé.
+Les exécutions planifiées vérifient la marge avant de démarrer. Si le compte qu'une exécution devrait utiliser dispose de 10 % ou moins sur une fenêtre, l'exécution démarre à la place sur le compte ayant le plus de marge ; si tous les comptes sont presque épuisés, elle choisit celui qui se libère en premier. La ligne de l'exécution dans l'historique du planning indique le compte retenu et celui qu'il a remplacé.
 
 Deux autres ajustements sont venus de mes propres blocages sur les limites. Depuis la version 0.11.7, une carte de limite Claude propose Reprendre dès que la limite est réinitialisée, ce qui m'évite de taper « continue » en revenant. Depuis la version 0.11.8, choisir un autre compte sur une tâche en cours prend effet dès la fin de son tour, et les messages que j'envoie entre-temps partent vers le nouveau compte. Auparavant, ce choix était silencieusement ignoré pendant qu'un tour tournait.
 

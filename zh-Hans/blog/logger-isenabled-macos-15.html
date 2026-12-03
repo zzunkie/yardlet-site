@@ -43,7 +43,7 @@
 <meta name="twitter:description" content="连续四天里，Yardlet 在 macOS 15 上一启动就会闪退。SDK 标明 Logger.isEnabled(type:) 自 macOS 11 起可用，但 macOS 15.6.1 的 libswiftos 实际并不导出这个符号。">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/logger-isenabled-macos-15.png">
 <meta name="twitter:image:alt" content="macOS 15 缺少一个 Logger 符号，导致我的 Mac 应用连续四天启动即闪退">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hans", "headline": "macOS 15 缺少一个 Logger 符号，导致我的 Mac 应用连续四天启动即闪退", "description": "连续四天里，Yardlet 在 macOS 15 上一启动就会闪退。SDK 标明 Logger.isEnabled(type:) 自 macOS 11 起可用，但 macOS 15.6.1 的 libswiftos 实际并不导出这个符号。", "datePublished": "2026-11-01", "dateModified": "2026-11-05", "wordCount": 1221, "url": "https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html", "image": "https://yardlet.app/blog/og/logger-isenabled-macos-15.png", "mainEntityOfPage": "https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hans", "headline": "macOS 15 缺少一个 Logger 符号，导致我的 Mac 应用连续四天启动即闪退", "description": "连续四天里，Yardlet 在 macOS 15 上一启动就会闪退。SDK 标明 Logger.isEnabled(type:) 自 macOS 11 起可用，但 macOS 15.6.1 的 libswiftos 实际并不导出这个符号。", "datePublished": "2026-11-01", "dateModified": "2026-11-05", "wordCount": 1213, "url": "https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html", "image": "https://yardlet.app/blog/og/logger-isenabled-macos-15.png", "mainEntityOfPage": "https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -165,7 +165,7 @@ Expected in: /usr/lib/swift/libswiftos.dylib</code></pre></figure>
 <span class="hl-k">public</span> <span class="hl-k">struct</span> <span class="hl-t">Logger</span> : <span class="hl-a">@unchecked</span> <span class="hl-t">Sendable</span> {
   <span class="hl-c">// ...</span>
   <span class="hl-k">public</span> <span class="hl-k">func</span> isEnabled(type: <span class="hl-t">OSLogType</span>) -&gt; <span class="hl-t">Bool</span></code></pre></figure>
-<p>于是编译器就默认这个符号从 macOS 11 开始一直存在。但 Command Line Tools 自带的 macOS 15.5 SDK 的 <code>libswiftos.tbd</code> 里根本没有它，macOS 27 SDK 里才有，而 macOS 15.6.1 上的 <code>libswiftos.dylib</code> 也确实没有导出这个符号。macOS 26 我当时还没来得及测。</p>
+<p>于是编译器认为这个符号从 macOS 11 起就一直存在。但 Command Line Tools 自带的 macOS 15.5 SDK 的 <code>libswiftos.tbd</code> 里根本没有它，macOS 27 SDK 里才有，而 macOS 15.6.1 上的 <code>libswiftos.dylib</code> 也确实没有导出这个符号。macOS 26 我当时还没来得及测。</p>
 <aside class="note"><p><strong>11 月 5 日更新：</strong> Apple Developer Technical Support 的 Quinn 后来检查了 macOS 26。该符号在 26.2 上缺失、在 26.7.1 上存在，Apple 内部的缺陷记录显示它是在 26.4 才加入的。他也针对这处可用性标注不一致提交了 bug。<a href="https://developer.apple.com/forums/thread/855301?answerId=914801022#914801022">他在 Apple Developer Forums 上的回复</a>。</p></aside>
 <h2 id="修复方法"><a class="anchor" href="#修复方法" aria-hidden="true">#</a>修复方法</h2>
 <p><code>OSLog</code> 自身也有一个 <code>isEnabled(type:)</code>，底层调用的是自 macOS 10.12 就存在的 C 函数 <code>os_log_type_enabled</code>。所以我改为保留一个 <code>OSLog</code> 句柄，再由它构造 <code>Logger</code>，需要判断时直接问这个句柄：</p>
@@ -174,7 +174,7 @@ Expected in: /usr/lib/swift/libswiftos.dylib</code></pre></figure>
 
 <span class="hl-k">guard</span> logHandle.isEnabled(type: .debug) <span class="hl-k">else</span> { <span class="hl-k">return</span> }</code></pre></figure>
 <h2 id="排查其余所有导入符号"><a class="anchor" href="#排查其余所有导入符号" aria-hidden="true">#</a>排查其余所有导入符号</h2>
-<p>我不想下一次再以同样的方式踩坑。于是我在那台 macOS 15.6.1 的 Mac 上，列出了可执行文件里所有非弱链接（non-weak）的导入符号，并逐一比对目标系统库在当地实际导出的符号。下面是一份简略版脚本（未检查进程退出码）：</p>
+<p>我不想下一次再以同样的方式踩坑。于是我在那台 macOS 15.6.1 的 Mac 上，列出了可执行文件里所有非弱链接（non-weak）的导入符号，并逐一比对本地系统库实际导出的符号。下面是一份简略版脚本（未检查进程退出码）：</p>
 <figure class="code"><figcaption><span>check-imports.py</span><button class="copy" type="button" data-label-copy="复制" data-label-copied="已复制" data-label-fallback="选中并复制" hidden>复制</button></figcaption><pre><code><span class="hl-k">import</span> re, subprocess, sys
 
 <span class="hl-k">def</span> run(*args):
@@ -205,7 +205,7 @@ wanted = {}
 <p>当天晚上我就发布了 0.11.6。发布前，我把公证后的磁盘镜像拷贝到那台 macOS 15.6.1 的 Mac 上验证了一遍：脚本检查了全部 4,291 个导入符号，没有任何输出；在空白主目录下启动应用也能稳定运行。</p>
 <h2 id="后续改动"><a class="anchor" href="#后续改动" aria-hidden="true">#</a>后续改动</h2>
 <p>现在每个版本发布前，都会先在那台 macOS 15 的 Mac 上跑一遍这个符号检查并实机启动。后续也计划补上一条在最低支持版本 macOS 上自动拉起应用的 CI 任务，目前尚未搭建。</p>
-<p>以前我总觉得只要设好 deployment target，编译器就能替我兜底。其实编译器能替你守住的，只是 SDK 声明里的版本边界——而这一次，SDK 写的是 macOS 11。</p>
+<p>以前我总觉得只要设好 deployment target，编译器就能替我兜底。编译器能守住的，只是 SDK 声明里的版本边界，而这一次 SDK 写的是 macOS 11。</p>
 </div>
 </article>
 <footer class="post-end">

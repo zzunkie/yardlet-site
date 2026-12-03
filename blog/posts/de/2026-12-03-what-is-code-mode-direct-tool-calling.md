@@ -8,9 +8,9 @@ description: "Anthropic hat Claude Code (v2.1.323) einen experimentellen Code Mo
 
 Mitte November hat Anthropic einen experimentellen **Code Mode** zu Claude Code hinzugefügt (`v2.1.323`, hinter `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`). Damit kann das Modell JavaScript schreiben, um mehrere Tool-Aufrufe in einem Rutsch auszuführen, statt sie Turn für Turn einzeln anzustoßen. Codex, OpenCode und Pi liefern bereits standardmäßig ihre eigenen Varianten davon aus.
 
-Was genau *ist* Code Mode also? Wenn ein Coding-Agent über MCP mit externen Tools spricht (Browser, E-Mail, Slack, Issue-Tracker, Datenbanken), gibt es mittlerweile zwei grundlegend verschiedene Arten, diese Tools aufzurufen und ihre Ergebnisse zurückzulesen: **Direct Tool Calling** und **Code Mode**.
+Wenn ein Coding-Agent über MCP mit externen Tools spricht (Browser, E-Mail, Slack, Issue-Tracker, Datenbanken), gibt es mittlerweile zwei grundlegend verschiedene Arten, diese Tools aufzurufen und ihre Ergebnisse zurückzulesen: **Direct Tool Calling** und **Code Mode**.
 
-Beide Muster werden oft rund um dasselbe Schlagzeilenproblem diskutiert: Hunderte von Tool-Schemas, die schon im ersten Turn das Kontextfenster verstopfen. Ein Blick darauf, wie 10 Coding-Agent-CLIs MCP-Tools heute tatsächlich laden, zusammen mit Messdaten aus 4,459 Sandbox-Skriptläufen im Produktivbetrieb, zeigt jedoch etwas anderes. Die meisten modernen CLIs haben den Schema-Ballast im ersten Turn längst gelöst. Die eigentliche Trennlinie zwischen beiden Mustern liegt darin, **wo Zwischenergebnisse von Tools liegen und wie mehrstufige Lesevorgänge durch das Kontextfenster wandern**.
+Beide Muster werden oft rund um dasselbe Schlagzeilenproblem diskutiert: Hunderte von Tool-Schemas, die schon im ersten Turn das Kontextfenster verstopfen. Wie 10 Coding-Agent-CLIs MCP-Tools heute tatsächlich laden und was 4,459 Sandbox-Skriptläufe im Produktivbetrieb gemessen haben, zeigt jedoch ein anderes Bild. Die meisten modernen CLIs haben den Schema-Ballast im ersten Turn längst gelöst. Die eigentliche Trennlinie verläuft anderswo: **wo Zwischenergebnisse von Tools liegen und wie mehrstufige Lesevorgänge durch das Kontextfenster wandern**.
 
 ```diagram tool-calling-modes
 Direct Tool Calling (ein Aufruf pro Turn, Rohdaten gelangen in den LLM-Kontext)
@@ -35,7 +35,7 @@ Innerhalb von **Direct Tool Calling** teilen sich Clients weiter in **Eager Load
 
 ## Wie 10 Coding-Agent-Harnesses MCP-Tools tatsächlich handhaben
 
-Bevor man entscheidet, ob ein MCP-Server oder ein Workspace Code Mode hinzufügen sollte, lohnt sich ein Blick auf das, was die CLIs selbst bereits tun. Eine Prüfung von Quellcode, installierten Binaries und Dokumentation über 10 Coding-Agent-Harnesses hinweg (Stand Ende November 2026) zeigt: **8 von 10 vermeiden standardmäßig bereits das sofortige Laden aller MCP-Schemas**. Sie teilen sich in drei Gruppen:
+Bevor ein MCP-Server oder ein Workspace Code Mode ergänzt, lohnt der Blick darauf, was die CLIs selbst bereits tun. Eine Prüfung von Quellcode, installierten Binaries und Dokumentation über 10 Coding-Agent-Harnesses hinweg (Stand Ende November 2026) zeigt: **8 von 10 vermeiden standardmäßig bereits das sofortige Laden aller MCP-Schemas**. Sie teilen sich in drei Gruppen:
 
 | Harness | Standard-MCP-Modus | Was noch unterstützt wird | Wichtiges Detail / Einschränkung |
 | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ In [Yardlet](https://github.com/zzunkie/yardlet) (einer kostenlosen, quelloffene
 - **`search_yardlet_tools`:** liefert strukturiertes JSON (`{count, groups, tools}`), inklusive vollständigem `inputSchema` bei 10 oder weniger Treffern und ansonsten kompakten einzeiligen Zusammenfassungen.
 - **`run_yardlet_script`:** führt vom Modell geschriebenes JavaScript in einer isolierten macOS-`JavaScriptCore`-Sandbox mit einer synchronen `callTool(name, args)`-Brücke aus, ohne Dateisystem- oder Netzwerk-APIs, mit einem Limit von 20 Aufrufen und einem Standard-Timeout von 30 Sekunden (maximal 60s).
 
-Wenn Code Mode aktiv ist, werden Connector-Tools in `tools/list` durch diese beiden Meta-Tools ersetzt, während Yardlets Kern-Tools direkt gelistet bleiben (und `callTool()` weiterhin sowohl Kern- als auch Connector-Tools erreicht).
+Wenn Code Mode aktiv ist, werden Connector-Tools in `tools/list` durch diese beiden Meta-Tools ersetzt, während Yardlets Kern-Tools direkt gelistet bleiben (und `callTool()` weiterhin Kern- wie Connector-Tools erreicht).
 
 ### Prompt-Tokens im ersten Turn: 90% kleineres `tools/list`, fast 0% Ersparnis in Turn 1
 
@@ -91,7 +91,7 @@ Ein genauerer Blick auf die **3,548 Claude-Code-Läufe**:
 - **Die Fehlerrate lag bei 2.4%** (84 von 3,547 Tool-Ergebnissen).
 - **Die mittlere Ergebnisgröße sank um 81.1% (5.3x kleiner):** `run_yardlet_script` gab im Mittel **2,278 Bytes** zurück (Median **651 B**, p90 **6,462 B**), verglichen mit einem Mittelwert von **12,028 Bytes** (Median **178 B**, p90 **13,328 B**) über **79,307** direkte `mcp__yardlet__*`-Aufrufe im selben Zeitraum.
 
-Eine ehrliche Einordnung zu diesem Vergleich: Direkte Aufrufe haben einen winzigen Median (178 B), weil einfache Aktionen wie Klicks oder kurze Wartezeiten nur knappe Bestätigungen liefern. Das Aufblähen des Kontexts entsteht durch das schwere obere Ende aus Browser-Snapshots, E-Mail-Threads und Slack-Verläufen, das den direkten Mittelwert auf 12 KB und p90 auf 13.3 KB treibt. Code Mode halbiert dieses obere Ende und verdichtet gleichzeitig mehrstufige Lesen-Filtern-Lesen-Ketten in einen einzigen Turn.
+Fairerweise gehört zu diesem Vergleich: Direkte Aufrufe haben einen winzigen Median (178 B), weil einfache Aktionen wie Klicks oder kurze Wartezeiten nur knappe Bestätigungen liefern. Das Aufblähen des Kontexts entsteht durch das schwere obere Ende aus Browser-Snapshots, E-Mail-Threads und Slack-Verläufen, das den direkten Mittelwert auf 12 KB und p90 auf 13.3 KB treibt. Code Mode halbiert dieses obere Ende und zieht mehrstufige Lesen-Filtern-Lesen-Ketten in einen einzigen Turn zusammen.
 
 Noch aufschlussreicher war, *welche* Tools Claude Code innerhalb von `run_yardlet_script` aufrief:
 
@@ -107,13 +107,13 @@ Noch aufschlussreicher war, *welche* Tools Claude Code innerhalb von `run_yardle
 
 Ursprünglich hatten wir Code Mode eingebaut, um Connector-Schemas zu verbergen. Dennoch waren **fast die Hälfte aller inneren Skriptaufrufe `browser_*`-Tools**, obwohl jedes Browser-Tool weiterhin direkt in `tools/list` sichtbar war. Mit beiden Optionen zur Auswahl leitete das Modell das Auswerten umfangreicher Snapshots und das Lesen über mehrere Tabs hinweg spontan durch JavaScript und beließ einfache Einzelaktionen bei direkten Aufrufen.
 
-Codex rief `run_yardlet_script` in denselben 9 Tagen **0** Mal auf. Das bestätigt, dass ein MCP-Code-Mode-Wrapper innerhalb eines Harness mit eigenem nativem Code Mode keinen Mehrwert liefert.
+Codex rief `run_yardlet_script` in denselben 9 Tagen **0** Mal auf. Das bestätigt: Ein MCP-Code-Mode-Wrapper innerhalb eines Harness mit eigenem nativem Code Mode bringt keinen Nutzen.
 
 ## Drei strukturelle Grenzen von Code Mode
 
 Der Produktiveinsatz von Code Mode legte außerdem drei Einschränkungen offen, die Direct Tool Calling nicht kennt:
 
-1. **Die Autorisierung muss pro innerem Aufruf in den Broker wandern.** Bei Direct Tool Calling unterscheidet das Host-CLI `gmail_read_thread` von `gmail_send_message` und fragt entsprechend nach. Bei Code Mode sieht der Host nur `run_yardlet_script`. Erteilt ein Nutzer für ein reines Leseskript eine Sitzungsfreigabe, kann das äußere CLI spätere Lesezugriffe nicht mehr von externen Schreibvorgängen trennen. In Yardlet durchläuft daher jedes innere `callTool()` die eigene Autorisierung des Brokers: Nur-Lese-Dienste fragen einmal pro Task nach, jeder externe Schreibvorgang, jede Zeitplanänderung und jedes Ausfüllen von Zugangsdaten fragt bei jedem einzelnen Aufruf (ohne pauschale Sitzungsfreigabe), und `Plan`- / `:read-only`-Tasks lehnen zustandsverändernde innere Aufrufe selbst innerhalb eines Skripts strikt ab.
+1. **Die Autorisierung muss pro innerem Aufruf in den Broker wandern.** Bei Direct Tool Calling unterscheidet das Host-CLI `gmail_read_thread` von `gmail_send_message` und fragt entsprechend nach. Bei Code Mode sieht der Host nur `run_yardlet_script`. Erteilt ein Nutzer für ein reines Leseskript eine Sitzungsfreigabe, kann das äußere CLI spätere Lesezugriffe nicht mehr von externen Schreibvorgängen trennen. In Yardlet durchläuft daher jedes innere `callTool()` die eigene Autorisierung des Brokers: Nur-Lese-Dienste fragen einmal pro Task nach, jeder externe Schreibvorgang, jede Zeitplanänderung und jedes Ausfüllen von Zugangsdaten fragt bei jedem einzelnen Aufruf (ohne pauschale Sitzungsfreigabe), und `Plan`- / `:read-only`-Tasks blockieren schreibende innere Aufrufe selbst innerhalb eines Skripts.
 2. **Doppeltes Verzögern kostet zusätzliche Turns.** Anfangs waren `search_yardlet_tools` und `run_yardlet_script` nicht mit `alwaysLoad: true` markiert, und Kategoriesuchen lieferten Klartext zurück. Claude Code verschwendete einen zusätzlichen `ToolSearch`-Turn, nur um das Suchtool zu finden, und Skripte, die JSON erwarteten, erhielten `{text: "..."}`. Das Markieren beider Meta-Tools mit `alwaysLoad: true` sowie strukturiertes JSON (mit eingebettetem `inputSchema` bei 10 oder weniger Treffern) beseitigte diesen Zusatzschritt.
 3. **Bilder und UI-Tools müssen direkt bleiben.** Eine Skript-Brücke, die Ausgaben zu JSON destilliert, streift binäre Bilder (Screenshots) ab und verbirgt einzelne Aufrufe hinter einer einzigen `run_script`-Zeile. Tools, deren direkter Aufruf UI-Elemente im Transkript zeichnet, etwa Task-Vorschlags-Chips (`spawn_task`) und Inline-HTML-Widgets (`show_widget`), rendern aus einem Skript heraus nicht. Yardlet schließt sie von `search_yardlet_tools` aus und lehnt sie in `callTool()` ab, damit das Modell sie direkt aufruft.
 

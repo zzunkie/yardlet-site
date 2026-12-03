@@ -6,7 +6,7 @@ updated: 2026-11-05
 description: "Pendant quatre jours, Yardlet quittait dès le lancement sur macOS 15. Le SDK indique Logger.isEnabled(type:) comme disponible depuis macOS 11, mais libswiftos de macOS 15.6.1 ne l'exporte pas."
 ---
 
-Je développe [Yardlet](https://github.com/zzunkie/yardlet), une application Mac gratuite et open source permettant d'exécuter des agents de codage comme Codex et Claude Code dans une seule fenêtre. Elle annonce nécessiter macOS 15 ou ultérieur. Pendant quatre jours, elle a quitté dès le lancement sur macOS 15 sans que je le sache.
+Je développe [Yardlet](https://github.com/zzunkie/yardlet), une application Mac gratuite et open source qui exécute des agents de codage comme Codex et Claude Code dans une seule fenêtre. Elle annonce nécessiter macOS 15 ou ultérieur. Pendant quatre jours, elle a quitté dès le lancement sur macOS 15 sans que je le sache.
 
 ## Comment je l'ai découvert
 
@@ -89,4 +89,4 @@ La version 0.11.6 est sortie le soir même. Avant de la publier, j'ai copié l'i
 
 Désormais, chaque version passe par cette vérification et par un lancement sur ce Mac sous macOS 15 avant d'être publiée. Une tâche CI qui lance l'application sur la plus ancienne version prise en charge de macOS est prévue, mais pas encore mise en place.
 
-Je considérais la cible de déploiement comme une garantie imposée par le compilateur. En réalité, le compilateur ne fait respecter que ce qu'affirme le SDK — et ici, le SDK affirmait macOS 11.
+Je considérais la cible de déploiement comme une garantie imposée par le compilateur. En réalité, le compilateur ne fait respecter que ce qu'affirme le SDK, et ici, le SDK affirmait macOS 11.

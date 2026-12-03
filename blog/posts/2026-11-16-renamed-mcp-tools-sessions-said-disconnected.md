@@ -19,9 +19,9 @@ Having all those copies got in the way when an agent searched for tools. In a Co
 
 The change was to expose one tool per function, with a required `account` argument instead of putting the account in the name. With that change, 517 tools became 322, and the list of tool names Claude Code loads into every session got 42% shorter. The main reason was accuracy, not cost, though permission lists and skills that named the old tools had to move to the new names. When my coordinator session explained the change on November 6, I answered, "Oh, so the new way is much better."
 
-## What the 20 resumed sessions actually saw
+## What the 20 resumed sessions saw
 
-Once the 0.11.10 release was held, a separate investigating session went through all 20 resumed sessions. In every one of them, the 322 tools were there, and there were no failed or pending MCP servers (`failedMcpServers` and `pendingMcpServers` were empty). Every session that actually called a tool after the notice succeeded, and one session made 88 calls.
+Once the 0.11.10 release was held, a separate investigating session went through all 20 resumed sessions. In every one of them, the 322 tools were there, and there were no failed or pending MCP servers (`failedMcpServers` and `pendingMcpServers` were empty). Every session that called a tool after the notice succeeded, and one session made 88 calls.
 
 The tools that had disappeared numbered 195, and they were only the old per-account names that had been merged away. Multiplying 39 functions by 5 removed per-account copies gives 195, the same as 517 minus 322.
 

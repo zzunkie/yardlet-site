@@ -11,7 +11,7 @@ description: "在向 swift-winrt 提交一个五行修复前，我让 Codex 连�
 
 ## `NavigationView.MenuItems` 上的 bug
 
-在这个基于 Windows App SDK 1.7.250909003 的 WinUI 3 应用里，对 `NavigationView.MenuItems` 调用 `IVector<Object>.IndexOf` 时，找不到通过投影层追加进去的元素——甚至连 `GetAt` 刚刚返回的值都找不到。但对 `UIElementCollection` 调用 `IndexOf` 却能找到。
+在这个基于 Windows App SDK 1.7.250909003 的 WinUI 3 应用里，对 `NavigationView.MenuItems` 调用 `IVector<Object>.IndexOf` 时，找不到通过投影层追加进去的元素，甚至连 `GetAt` 刚刚返回的值都找不到。但对 `UIElementCollection` 调用 `IndexOf` 却能找到。
 
 根因出在 swift-winrt 的支持代码里。当某个 WinRT API 接收 `Object` 参数、而调用方传入一个投影后的运行时类时，对方拿到的不是这个对象本身，而是一个临时造出来的 Swift 包装对象。这个包装对象在响应 `IUnknown` 的 `QueryInterface` 时返回的是它自己，于是每次类型转换都会产生一个新的 COM 身份（COM identity），原生代码按 COM 身份比对对象时自然对不上。
 
@@ -27,7 +27,7 @@ Claude Code 写出的修复只有五行：让 `AnyWrapper.toABI` 在遇到 `WinR
 
 第一轮审查在 UTC 14:05 返回，带回一个阻塞级问题。
 
-对于没有 overrides 接口的可组合类（composable class）的 Swift 子类（例如测试组件里的 `BaseNoOverrides`），走新路径传过去的对象其实是 `WinRTClassWeakReference<BaseNoOverrides>`。共享的 `IInspectable` 虚表里的 `GetRuntimeClassName` 会试图把它转成 `WinRTClass`，转换失败后对象回报的类名就变成了 `WinRTClassWeakReference<…>`，而不是它真正的 WinRT 运行时类名。改动之前，旧包装器里包着真正的子类，所以回报的类名是对的。任何依赖运行时类名查找类型或 XAML 元数据的代码都会拿到错误结果。
+对于没有 overrides 接口的可组合类（composable class）的 Swift 子类（例如测试组件里的 `BaseNoOverrides`），走新路径传过去的对象是 `WinRTClassWeakReference<BaseNoOverrides>`。共享的 `IInspectable` 虚表里的 `GetRuntimeClassName` 会试图把它转成 `WinRTClass`，转换失败后对象回报的类名就变成了 `WinRTClassWeakReference<…>`，而不是它真正的 WinRT 运行时类名。改动之前，旧包装器里包着真正的子类，所以回报的类名是对的。任何依赖运行时类名查找类型或 XAML 元数据的代码都会拿到错误结果。
 
 为此补的一条测试在 CI 里修复前确实失败、修复后通过。现在虚表里的 `GetRuntimeClassName` 会穿透弱引用去取真实对象。
 
@@ -55,7 +55,7 @@ Yardlet 自己那份补丁也替换成了审查后的版本。截至 11 月 8 �
 
 ## 我现在怎么用这套流程
 
-让写代码的同一个代理自己复查，它往往只会顺着自己原本的假设再走一遍。换第二个代理从代码和实测结果出发重新审视，揪出了两个真正的 bug——其中一个还是直接崩溃——而写补丁的会话和全绿的测试套件都没发现它们。
+让写代码的同一个代理自己复查，它往往只会顺着自己原本的假设再走一遍。换第二个代理从代码和实测结果出发重新审视，揪出了两个真正的 bug（其中一个还是直接崩溃），而写补丁的会话和全绿的测试套件都没发现它们。
 
 所以我现在给审查代理的输入只有 diff 和测试结果，不附带我自己的结论。同时也要记住，审查代理出错时的语气，和它说对时一样笃定：每一条阻塞级意见在采纳或驳回之前，都必须经过复现或 CI 验证。即便如此，第三轮那次误判还是多花了时间，也多折腾了两处最后不得不撤回的改动。
 

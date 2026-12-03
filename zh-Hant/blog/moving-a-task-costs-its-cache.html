@@ -42,7 +42,7 @@
 <meta name="twitter:description" content="任務移到另一個帳號時，原本的提示詞快取會留在原帳號，下一次請求就必須把整段對話重新寫入快取。我用自己對話紀錄中的 381,700 次請求做了實測，現在 Yardlet 只在搬移毫無額外成本，或原本就已撞上限而停下時才會搬移任務。">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/moving-a-task-costs-its-cache.png">
 <meta name="twitter:image:alt" content="把 Claude Code 任務移到另一個帳號，代價是多少">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hant", "headline": "把 Claude Code 任務移到另一個帳號，代價是多少", "description": "任務移到另一個帳號時，原本的提示詞快取會留在原帳號，下一次請求就必須把整段對話重新寫入快取。我用自己對話紀錄中的 381,700 次請求做了實測，現在 Yardlet 只在搬移毫無額外成本，或原本就已撞上限而停下時才會搬移任務。", "datePublished": "2026-11-05", "dateModified": "2026-11-05", "wordCount": 2007, "url": "https://yardlet.app/zh-Hant/blog/moving-a-task-costs-its-cache.html", "image": "https://yardlet.app/blog/og/moving-a-task-costs-its-cache.png", "mainEntityOfPage": "https://yardlet.app/zh-Hant/blog/moving-a-task-costs-its-cache.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hant", "headline": "把 Claude Code 任務移到另一個帳號，代價是多少", "description": "任務移到另一個帳號時，原本的提示詞快取會留在原帳號，下一次請求就必須把整段對話重新寫入快取。我用自己對話紀錄中的 381,700 次請求做了實測，現在 Yardlet 只在搬移毫無額外成本，或原本就已撞上限而停下時才會搬移任務。", "datePublished": "2026-11-05", "dateModified": "2026-11-05", "wordCount": 2003, "url": "https://yardlet.app/zh-Hant/blog/moving-a-task-costs-its-cache.html", "image": "https://yardlet.app/blog/og/moving-a-task-costs-its-cache.png", "mainEntityOfPage": "https://yardlet.app/zh-Hant/blog/moving-a-task-costs-its-cache.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -151,7 +151,7 @@
 </header>
 <div class="post-body">
 <p>我開發了 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>，這是一款免費、開源的 Mac 應用程式，可以在單一視窗中並行執行 Codex 與 Claude Code 等編碼代理。</p>
-<p>在<a href="/zh-Hant/blog/accounts-with-room-left.html">上一篇文章</a>裡，我提到 Yardlet 會把每個新任務啟動在剩餘額度最多的帳號上。我沒提到這套做法套用在「接續既有 Claude Code 任務的排程」時會發生什麼事：如果該任務原本的帳號快用完了（配額視窗剩餘 10% 以下），排程執行前會先把這個任務移到另一個帳號。不管怎麼搬，任務的對話都留得住，因為 Yardlet 建立的帳號資料夾共用 Claude Code 的對話紀錄。我原本以為搬移是免費的。其實不是，而且在決定要不要保留這條規則之前，我想先弄清楚代價到底有多高。</p>
+<p>在<a href="/zh-Hant/blog/accounts-with-room-left.html">上一篇文章</a>裡，我提到 Yardlet 會把每個新任務啟動在剩餘額度最多的帳號上。我沒提到這套做法套用在「接續既有 Claude Code 任務的排程」時會發生什麼事：如果該任務原本的帳號快用完了（配額視窗剩餘 10% 以下），排程執行前會先把這個任務移到另一個帳號。不管怎麼搬，任務的對話都留得住，因為 Yardlet 建立的帳號資料夾共用 Claude Code 的對話紀錄。我原本以為搬移是免費的，但並不是；在決定要不要保留這條規則之前，我想先弄清楚代價到底有多高。</p>
 <h2 id="快取會留在原帳號"><a class="anchor" href="#快取會留在原帳號" aria-hidden="true">#</a>快取會留在原帳號</h2>
 <p>Claude Code 送出請求時會搭配提示詞快取（prompt cache）。在我的對話紀錄裡，主對話從 10 月中旬起就使用一小時存活期的快取，子代理則使用五分鐘的快取。快取歸屬於寫入它的工作區，因此一個帳號無法讀取另一個帳號寫入的快取。當任務搬家時，在新帳號上發出的第一個請求就得把整段對話重新寫入快取。</p>
 <p>以 Opus 5.5 為例，輸入價格是每百萬 token 4 美元，一小時快取寫入是它的兩倍，而快取讀取只有它的二十分之一，也就是 0.20 美元。同樣的 token，寫入成本大約是讀取的四十倍。搬移時只有一小部分能倖免：Claude Code 會把系統提示詞的第一個區塊標記為全域快取範圍，那個區塊在新帳號上依然能命中快取。在我檢視的搬移案例中，這塊大約是 26,000 到 41,000 個 token；以下我以 30,000 來估算。除此之外的所有內容都得重新寫入。</p>
@@ -173,7 +173,7 @@
 </ul>
 <p>Yardlet 自己只記錄了 6 次搬移（全部來自排程執行），而且其中 3 次的任務已經閒置了五到九小時，快取在搬移前早就過期了。其餘 41 次則是透過診斷欄位找出的。其中一次有紀錄的案例正是我最擔心的情況：11 月 2 日晚上 11 點 25 分，一個排程在某任務最後一次請求僅僅 2.4 分鐘後接手並將它搬家，下一個請求立刻重新寫入了 390,000 token、花掉 $3.02，是該任務平常單次請求的 33 倍。</p>
 <p>在因觸及上限而發生的 15 次搬移中，有 8 次的上限原本在 15 到 50 分鐘內就會重置；等一下就能保住快取。另外 7 次面對的是數小時後才重置的上限或每週上限：搬到新帳號雖然一樣要付寫入成本，但留在原帳號乾等也只會撐過一小時讓快取自然過期，所以搬移並沒有損失任何靠等待就能留住的快取。</p>
-<p>這幾週內 Claude Code 的自動壓縮（automatic compaction）一共執行了 167 次，把上下文中位數從 970,000 token 壓到 90,000，而壓縮後的第一個請求不管在哪個帳號上都會重新寫入快取。剛完成壓縮的任務其實可以零成本搬家，不過 Yardlet 目前還沒利用這一點：壓縮發生在回合進行中，而搬移絕不會中途插斷回合。至於等當前回合結束再搬並沒有幫助，因為快取計時是從上一次請求起算，而不是從回合結束起算。</p>
+<p>這幾週內 Claude Code 的自動壓縮（automatic compaction）一共執行了 167 次，把上下文中位數從 970,000 token 壓到 90,000，而壓縮後的第一個請求不管在哪個帳號上都會重新寫入快取。剛完成壓縮的任務可以零成本搬家，不過 Yardlet 目前還沒利用這一點：壓縮發生在回合執行中，而搬移絕不會中途插斷回合。至於等當前回合結束再搬並沒有幫助，因為快取計時是從上一次請求起算，而不是從回合結束起算。</p>
 <h2 id="yardlet"><a class="anchor" href="#yardlet" aria-hidden="true">#</a>Yardlet 現在的做法</h2>
 <p>「設定 › Accounts」裡有一個預設開啟的開關「Move tasks to an account with room」，它現在只會在搬移毫無額外成本，或任務在原帳號根本無法繼續時，才搬移 Claude Code 任務：</p>
 <ul>
@@ -181,7 +181,7 @@
 <li>因撞上限而停下的任務，會搬移並在尚有額度的帳號上繼續，除非原本的上限會在當天且快取過期前就重置；若屬於後者，任務會留在原地等到重置時繼續。如果我在卡片上手動預約了續跑，任務同樣會留在原處。</li>
 <li>快取仍然有效的任務會留在原帳號，直到觸及上限或滿一小時為止。接續這類任務的排程也不會幫它搬家。</li>
 </ul>
-<p>搬移絕不會打斷正在進行的回合。它旁邊的第二個開關「Continue automatically at usage limit」同樣預設開啟：被上限擋住且當天就會重置的 Claude Code 任務，會在重置時自動續跑（就像 CLI 在終端機裡的行為一樣），不必等我回頭去撥卡片上的開關。兩個開關互相配合：若上限重置時間晚於快取過期，任務立刻搬去尚有額度的帳號；若上限更早重置，就留在原地等待。</p>
+<p>搬移絕不會打斷正在執行的回合。它旁邊的第二個開關「Continue automatically at usage limit」同樣預設開啟：被上限擋住且當天就會重置的 Claude Code 任務，會在重置時自動續跑（就像 CLI 在終端機裡的行為一樣），不必等我回頭去撥卡片上的開關。兩個開關互相配合：若上限重置時間晚於快取過期，任務立刻搬去尚有額度的帳號；若上限更早重置，就留在原地等待。</p>
 <p>這項改動已經在 <code>main</code> 上，會隨下一個版本發布。</p>
 <h2 id="這份數據無法說明的事"><a class="anchor" href="#這份數據無法說明的事" aria-hidden="true">#</a>這份數據無法說明的事</h2>
 <p>上述金額都是等值 API 費用。訂閱方案不是按 token 計費，搬移消耗的是配額視窗的一部分；依我粗略估算，一次 500,000 token 的搬移大約不到五小時配額視窗的 1%，佔每週配額更微乎其微。</p>

@@ -42,7 +42,7 @@
 <meta name="twitter:description" content="swift-winrt에 다섯 줄짜리 수정 PR을 올리기 전에 Claude Code가 쓴 패치를 Codex에게 세 번 리뷰시켰다. 두 건은 실제 회귀 버그였지만 세 번째는 틀린 지적이었고, 이를 쫓느라 불필요한 수정을 두 번 했다.">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png">
 <meta name="twitter:image:alt" content="Codex가 Claude Code의 패치를 세 번 리뷰했다: 실제 회귀 두 건과 오판 한 건">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ko", "headline": "Codex가 Claude Code의 패치를 세 번 리뷰했다: 실제 회귀 두 건과 오판 한 건", "description": "swift-winrt에 다섯 줄짜리 수정 PR을 올리기 전에 Claude Code가 쓴 패치를 Codex에게 세 번 리뷰시켰다. 두 건은 실제 회귀 버그였지만 세 번째는 틀린 지적이었고, 이를 쫓느라 불필요한 수정을 두 번 했다.", "datePublished": "2026-11-08", "dateModified": "2026-11-08", "wordCount": 1988, "url": "https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html", "image": "https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png", "mainEntityOfPage": "https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ko", "headline": "Codex가 Claude Code의 패치를 세 번 리뷰했다: 실제 회귀 두 건과 오판 한 건", "description": "swift-winrt에 다섯 줄짜리 수정 PR을 올리기 전에 Claude Code가 쓴 패치를 Codex에게 세 번 리뷰시켰다. 두 건은 실제 회귀 버그였지만 세 번째는 틀린 지적이었고, 이를 쫓느라 불필요한 수정을 두 번 했다.", "datePublished": "2026-11-08", "dateModified": "2026-11-08", "wordCount": 1922, "url": "https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html", "image": "https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png", "mainEntityOfPage": "https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -68,8 +68,8 @@
             <li><a class="task" href="/ko/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 소개</a></li>
             <li><a class="task" href="/ko/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>계정별 한도</a></li>
             <li><a class="task" href="/ko/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>협업하는 에이전트</a></li>
-            <li><a class="task" href="/ko/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>어느 에이전트나 같은 조작</a></li>
-            <li><a class="task" href="/ko/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>직접 쓴 말로 승인 전달</a></li>
+            <li><a class="task" href="/ko/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>어느 에이전트든 같은 조작</a></li>
+            <li><a class="task" href="/ko/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>내가 쓴 말 그대로 승인</a></li>
             <li><a class="task" href="/ko/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>리뷰 후 병합</a></li>
             <li><a class="task" href="/ko/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>에이전트용 브라우저</a></li>
             <li><a class="task" href="/ko/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>모든 에이전트를 위한 커넥터</a></li>
@@ -104,8 +104,8 @@
             <li><a href="/ko/#what">Yardlet 소개</a></li>
             <li><a href="/ko/#accounts">계정별 한도</a></li>
             <li><a href="/ko/#together">협업하는 에이전트</a></li>
-            <li><a href="/ko/#agents">어느 에이전트나 같은 조작</a></li>
-            <li><a href="/ko/#approvals">직접 쓴 말로 승인 전달</a></li>
+            <li><a href="/ko/#agents">어느 에이전트든 같은 조작</a></li>
+            <li><a href="/ko/#approvals">내가 쓴 말 그대로 승인</a></li>
             <li><a href="/ko/#review">리뷰 후 병합</a></li>
             <li><a href="/ko/#browser">에이전트용 브라우저</a></li>
             <li><a href="/ko/#connectors">모든 에이전트를 위한 커넥터</a></li>
@@ -150,41 +150,41 @@
 <p class="dek">swift-winrt에 다섯 줄짜리 수정 PR을 올리기 전에 Claude Code가 쓴 패치를 Codex에게 세 번 리뷰시켰다. 두 건은 실제 회귀 버그였지만 세 번째는 틀린 지적이었고, 이를 쫓느라 불필요한 수정을 두 번 했다.</p>
 </header>
 <div class="post-body">
-<p>나는 Claude Code와 Codex 같은 코딩 에이전트를 하나의 창에서 실행하는 무료 오픈 소스 Mac 앱 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>을 만들고 있다. 그 주에 내가 쓰던 구성을 당시 내 표현 그대로 옮기면 "Claude Code가 쓰고, Codex가 리뷰한다"였다. 두 번째 모델은 첫 번째 모델이 대수롭지 않게 넘긴 부분을 잘 잡아낸다.</p>
-<p>10월 31일, 나는 WinRT용 Swift 프로젝션인 <a href="https://github.com/thebrowsercompany/swift-winrt">swift-winrt</a> 위에서 Swift와 WinUI 3으로 Yardlet의 Windows 버전을 시험 삼아 만들고 있었다.</p>
+<p>나는 Claude Code와 Codex 같은 코딩 에이전트를 하나의 창에서 실행하는 무료 오픈 소스 Mac 앱 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>을 만들고 있다. 그 주에 쓰던 구성은 당시 내 말 그대로 옮기면 "Claude Code가 쓰고, Codex가 리뷰한다"였다. 첫 번째 모델이 대수롭지 않게 넘긴 부분을 두 번째 모델이 잘 잡아낸다.</p>
+<p>10월 31일에는 WinRT용 Swift 프로젝션인 <a href="https://github.com/thebrowsercompany/swift-winrt">swift-winrt</a> 위에서 Swift와 WinUI 3으로 Yardlet의 Windows 버전을 시험 삼아 만들고 있었다.</p>
 <h2 id="navigationview-menuitems"><a class="anchor" href="#navigationview-menuitems" aria-hidden="true">#</a><code>NavigationView.MenuItems</code>의 버그</h2>
-<p>Windows App SDK 1.7.250909003을 쓰는 WinUI 3 앱에서 <code>NavigationView.MenuItems</code>의 <code>IVector&lt;Object&gt;.IndexOf</code>가 프로젝션을 통해 추가한 항목을 찾지 못했다. 심지어 바로 직전 <code>GetAt</code>으로 꺼낸 값조차 찾지 못했다. 반면 <code>UIElementCollection</code>의 <code>IndexOf</code>는 요소를 정상적으로 찾았다.</p>
-<p>원인은 swift-winrt의 지원 코드에 있었다. WinRT API가 <code>Object</code>를 받는 자리에 프로젝션된 런타임 클래스를 넘기면, 실제 객체가 아니라 변환 과정에서 새로 만든 Swift 래퍼가 호출 대상에 전달됐다. 이 래퍼는 <code>IUnknown</code>에 대한 <code>QueryInterface</code>에 자기 자신을 반환하므로 변환할 때마다 서로 다른 COM identity가 생겼고, COM identity로 객체를 비교하는 네이티브 코드에서 일치하지 않았다.</p>
-<p>Claude Code가 작성한 수정은 다섯 줄이었다. <code>AnyWrapper.toABI</code>가 <code>WinRTClass</code>를 <code>_getABI()</code>가 반환하는 <code>IInspectable</code> 포인터 그대로 넘기도록 고친 것이다. 저장소 스타일에 맞춰 테스트도 추가했다. 테스트만 넣었을 때는 111개 중 2개가 실패했고, 수정을 넣으니 전부 통과했다.</p>
+<p>Windows App SDK 1.7.250909003을 쓰는 WinUI 3 앱에서 <code>NavigationView.MenuItems</code>의 <code>IVector&lt;Object&gt;.IndexOf</code>가 프로젝션으로 추가한 항목을 찾지 못했다. 바로 앞에서 <code>GetAt</code>으로 꺼낸 값조차 못 찾았다. <code>UIElementCollection</code>의 <code>IndexOf</code>는 요소를 제대로 찾았다.</p>
+<p>원인은 swift-winrt의 지원 코드였다. WinRT API가 <code>Object</code>를 받는 자리에 프로젝션된 런타임 클래스를 넘기면, 호출 대상은 실제 객체 대신 변환하면서 새로 만든 Swift 래퍼를 받았다. 이 래퍼는 <code>IUnknown</code>을 묻는 <code>QueryInterface</code>에 자기 자신을 돌려주므로 변환할 때마다 COM identity가 달라졌다. 그래서 COM identity로 객체를 비교하는 네이티브 코드에서는 같은 객체로 보지 않았다.</p>
+<p>Claude Code가 쓴 수정은 다섯 줄이었다. <code>AnyWrapper.toABI</code>가 <code>WinRTClass</code>를 넘길 때 <code>_getABI()</code>가 돌려주는 <code>IInspectable</code> 포인터를 그대로 넘기게 고쳤다. 저장소 스타일에 맞춰 테스트도 넣었다. 테스트만 넣었을 때는 111개 중 2개가 실패했고, 수정까지 넣으니 모두 통과했다.</p>
 <h2 id="두-번째-리뷰를-돌린-이유"><a class="anchor" href="#두-번째-리뷰를-돌린-이유" aria-hidden="true">#</a>두 번째 리뷰를 돌린 이유</h2>
-<p>다른 사람의 프로젝트에 올릴 패치였다. 그날 저녁 세션에 남긴 내 메모는 이랬다. "외부 작업이니까 올리기 전에 제대로 한 번 더 확인하자."</p>
-<p>리뷰어는 패치를 직접 쓰지 않은 Codex(GPT-6 Astra, extra-high reasoning effort)였다. Claude Code 작업 안에서 Yardlet의 <code>run_agent</code> 도구로 Codex를 서브에이전트로 실행해 같은 대화 안에서 답을 받았다. Codex에는 베이스 커밋, diff, PR 초안 본문, 그리고 테스트만 돌렸을 때와 수정 후의 테스트 결과 두 가지를 넘겼고, 작성자의 결론은 넘기지 않았다. 매번 Codex는 소스를 직접 읽었으며 Windows 테스트를 스스로 재실행하지는 않았다고 밝혔다.</p>
-<h2 id="1-composable-getruntimeclassname"><a class="anchor" href="#1-composable-getruntimeclassname" aria-hidden="true">#</a>1차 리뷰: composable 하위 클래스의 <code>GetRuntimeClassName</code></h2>
-<p>첫 번째 리뷰는 14:05 UTC에 치명적(blocking) 지적과 함께 돌아왔다.</p>
-<p>오버라이드 인터페이스가 없는 composable 클래스의 Swift 하위 클래스(예: 테스트 컴포넌트의 <code>BaseNoOverrides</code>)는 새 경로를 탈 때 <code class="long">WinRTClassWeakReference&lt;BaseNoOverrides&gt;</code>로 전달된다. 공유 <code>IInspectable</code> vtable의 <code>GetRuntimeClassName</code>이 이를 <code>WinRTClass</code>로 캐스팅하려다 실패하면서, 실제 WinRT 클래스 이름 대신 <code class="long">WinRTClassWeakReference&lt;…&gt;</code>을 반환해 버린다. 수정 전에는 기존 래퍼가 실제 하위 클래스를 감싸고 있어 올바른 이름을 돌려주었다. 런타임 클래스 이름으로 타입이나 XAML 메타데이터를 찾는 코드는 엉뚱한 이름을 받게 된다.</p>
-<p>이 경우를 검증하는 테스트는 수정 전 CI에서 실패했고 수정 후 통과했다. 이제 vtable의 <code>GetRuntimeClassName</code>이 약한 참조(weak reference) 안쪽까지 들여다보도록 고쳤다.</p>
-<h2 id="2-resolve-access-violation"><a class="anchor" href="#2-resolve-access-violation" aria-hidden="true">#</a>2차 리뷰: <code>Resolve</code>의 액세스 위반(access violation)</h2>
-<p>14:57 UTC의 두 번째 리뷰에서도 또 다른 치명적 문제가 나왔다.</p>
-<p>지원 코드의 약한 참조 구현에 있는 <code>Resolve</code>가 <code>toABI</code>에서 받은 포인터를 정적 메서드 <code class="long">AnyWrapper.queryInterface</code>에 넘기고 있었는데, 이 메서드는 해당 포인터를 Swift 래퍼로 해석한다. 첫 번째 수정 이후에는 그 포인터가 네이티브 WinRT 객체일 수 있고, 네이티브 객체에는 Swift 래퍼 레이아웃이 없다.</p>
-<p>재현도 됐다. <code>toABI</code>와 <code>GetRuntimeClassName</code> 수정만 넣고 이 부분은 고치지 않은 채 돌리자, <code class="long">testResolveProjectedClass</code>가 시작되자마자 테스트 요약조차 남기지 않고 프로세스가 액세스 위반 코드 <code>0xC0000005</code>로 종료됐다. 이제 <code>Resolve</code>는 <code>toABI</code>가 돌려준 포인터의 vtable을 통해 <code>QueryInterface</code>를 호출하도록 바꿨고, 테스트 컴포넌트에 새 런타임 클래스 <code>ReferenceTarget</code>을 추가해 이 경로를 검증했다.</p>
-<h2 id="3-getweakreference"><a class="anchor" href="#3-getweakreference" aria-hidden="true">#</a>3차 리뷰: <code>GetWeakReference</code>에 대한 오판</h2>
-<p>15:27 UTC의 세 번째 리뷰에서는 세 번째 치명적 지적이 올라왔다. <code>GetWeakReference</code>가 Swift 전용 인터페이스에 대한 <code>QueryInterface</code>로 객체를 언래핑하기 때문에 이제 실패할 것이며, 따라서 "모든 테스트 통과"라는 결과가 이 경로에서는 맞을 수 없다는 주장이었다.</p>
-<p>코드와 CI로 확인해 보니 틀린 주장이었고 기각했다. 하지만 그 주장을 쫓는 사이에 불필요한 수정 두 개가 들어갔고 둘 다 되돌려야 했다.</p>
+<p>남의 프로젝트에 올릴 패치였다. 그날 저녁 세션에 남긴 내 메모는 이랬다. "외부 작업이니까 올리기 전에 제대로 한 번 더 확인하자."</p>
+<p>리뷰는 패치를 쓰지 않은 Codex(GPT-6 Astra, extra-high reasoning effort)가 맡았다. Claude Code 작업 안에서 Yardlet의 <code>run_agent</code> 도구로 Codex를 서브에이전트로 띄워 같은 대화에서 답을 받았다. Codex에는 베이스 커밋, diff, PR 초안 본문, 그리고 테스트만 넣었을 때와 수정까지 넣었을 때의 테스트 결과 두 가지를 넘겼다. 작성자의 결론은 넘기지 않았다. Codex는 매번 소스를 직접 읽었고, Windows 테스트를 직접 다시 돌리지는 않았다고 밝혔다.</p>
+<h2 id="1-composable-getruntimeclassname"><a class="anchor" href="#1-composable-getruntimeclassname" aria-hidden="true">#</a>1차 리뷰, composable 하위 클래스의 <code>GetRuntimeClassName</code></h2>
+<p>첫 번째 리뷰는 14:05 UTC에 치명적(blocking) 지적을 달고 돌아왔다.</p>
+<p>오버라이드 인터페이스가 없는 composable 클래스의 Swift 하위 클래스(예: 테스트 컴포넌트의 <code>BaseNoOverrides</code>)는 새 경로에서 <code class="long">WinRTClassWeakReference&lt;BaseNoOverrides&gt;</code>로 넘어간다. 공유 <code>IInspectable</code> vtable의 <code>GetRuntimeClassName</code>은 이것을 <code>WinRTClass</code>로 캐스팅하다 실패하고, 실제 WinRT 클래스 이름 대신 <code class="long">WinRTClassWeakReference&lt;…&gt;</code>을 돌려준다. 수정 전에는 기존 래퍼가 실제 하위 클래스를 감싸고 있어서 이름이 제대로 나왔다. 런타임 클래스 이름으로 타입이나 XAML 메타데이터를 찾는 코드는 엉뚱한 이름을 받는다.</p>
+<p>이 경우를 확인하는 테스트는 고치기 전 CI에서 실패했고 고친 뒤 통과했다. vtable의 <code>GetRuntimeClassName</code>이 약한 참조(weak reference) 안쪽까지 들여다보게 고쳤다.</p>
+<h2 id="2-resolve-access-violation"><a class="anchor" href="#2-resolve-access-violation" aria-hidden="true">#</a>2차 리뷰, <code>Resolve</code>의 액세스 위반(access violation)</h2>
+<p>14:57 UTC의 두 번째 리뷰에서도 다른 치명적 문제가 나왔다.</p>
+<p>지원 코드의 약한 참조 구현에 있는 <code>Resolve</code>는 <code>toABI</code>에서 받은 포인터를 정적 메서드 <code class="long">AnyWrapper.queryInterface</code>에 넘겼고, 이 메서드는 그 포인터를 Swift 래퍼로 읽는다. 첫 번째 수정 뒤로는 그 포인터가 네이티브 WinRT 객체일 수 있는데, 네이티브 객체에는 Swift 래퍼 레이아웃이 없다.</p>
+<p>재현도 됐다. <code>toABI</code>와 <code>GetRuntimeClassName</code> 수정만 넣고 이 부분은 그대로 둔 채 돌리자, <code class="long">testResolveProjectedClass</code>가 시작하자마자 프로세스가 테스트 요약도 남기지 않고 액세스 위반 코드 <code>0xC0000005</code>로 죽었다. <code>Resolve</code>가 <code>toABI</code>가 돌려준 포인터의 vtable로 <code>QueryInterface</code>를 부르도록 바꿨고, 테스트 컴포넌트에 새 런타임 클래스 <code>ReferenceTarget</code>을 넣어 이 경로를 확인했다.</p>
+<h2 id="3-getweakreference"><a class="anchor" href="#3-getweakreference" aria-hidden="true">#</a>3차 리뷰, <code>GetWeakReference</code>를 잘못 짚다</h2>
+<p>15:27 UTC의 세 번째 리뷰에서 세 번째 치명적 지적이 나왔다. <code>GetWeakReference</code>는 Swift 전용 인터페이스를 묻는 <code>QueryInterface</code>로 객체를 언래핑하므로 이제 실패할 것이고, 그러니 이 경로에서는 "모든 테스트 통과"라는 결과가 맞을 수 없다는 주장이었다.</p>
+<p>코드와 CI로 확인해 보니 틀린 주장이어서 기각했다. 그런데 그 주장을 쫓는 동안 필요 없는 수정이 두 개 들어갔고, 둘 다 되돌려야 했다.</p>
 <h2 id="현재-상태"><a class="anchor" href="#현재-상태" aria-hidden="true">#</a>현재 상태</h2>
-<p>같은 날 17:33 UTC에 풀 리퀘스트를 올렸다: <a href="https://github.com/thebrowsercompany/swift-winrt/pull/272">"Pass projected runtime classes as themselves where WinRT takes an Object"</a>. 원래 다섯 줄이던 변경은 테스트와 재생성된 테스트 바인딩이 붙어 16개 파일, +179 −6으로 커졌다. GitHub Actions Windows 러너에서 테스트 앱은 디버그 모드 Swift 6.2와 릴리스 모드 Swift 6.4.1 모두에서 112개 테스트 중 1건 건너뜀, 실패 0건으로 통과한다(<code>main</code> 기준 110개).</p>
-<p>PR에는 동작 변화도 함께 명시했다. Swift 하위 클래스가 아닌 프로젝션 객체를 <code>Object</code> 매개변수로 넘기면 이제 WinRT 객체 자체가 전달되므로, 다시 읽어 왔을 때 서로 다른 Swift 인스턴스가 되며(<code>===</code>는 false) <code>==</code>는 COM identity를 비교한다.</p>
-<p>Yardlet 쪽에 적용해 둔 패치도 리뷰를 마친 버전으로 교체했다. 11월 8일 기준으로 PR에는 아직 댓글이나 리뷰가 없고 정적 분석만 돌아간 상태이며, 포크 저장소에는 빌드·테스트 워크플로가 아직 실행되지 않았다.</p>
+<p>같은 날 17:33 UTC에 풀 리퀘스트 <a href="https://github.com/thebrowsercompany/swift-winrt/pull/272">"Pass projected runtime classes as themselves where WinRT takes an Object"</a>를 올렸다. 다섯 줄이던 변경은 테스트와 다시 생성한 테스트 바인딩이 붙어 16개 파일, +179 −6으로 커졌다. GitHub Actions Windows 러너에서 테스트 앱은 디버그 모드 Swift 6.2와 릴리스 모드 Swift 6.4.1 모두 112개 테스트 중 1건 건너뜀, 실패 0건으로 통과한다(<code>main</code> 기준 110개).</p>
+<p>PR에는 동작이 어떻게 바뀌는지도 적었다. Swift 하위 클래스가 아닌 프로젝션 객체를 <code>Object</code> 매개변수로 넘기면 이제 WinRT 객체 자체가 넘어간다. 그래서 다시 읽어 오면 다른 Swift 인스턴스가 되고(<code>===</code>는 false), <code>==</code>는 COM identity를 비교한다.</p>
+<p>Yardlet에 적용해 둔 패치도 리뷰를 마친 버전으로 바꿨다. 11월 8일 현재 PR에는 아직 댓글도 리뷰도 없고 정적 분석만 돌았다. 포크 저장소에서는 빌드·테스트 워크플로가 아직 실행되지 않았다.</p>
 <h2 id="이제-내가-일하는-방식"><a class="anchor" href="#이제-내가-일하는-방식" aria-hidden="true">#</a>이제 내가 일하는 방식</h2>
-<p>코드를 쓴 에이전트에게 다시 검토하라고 시키면 자기가 세운 전제를 그대로 다시 확인하는 경향이 있다. 두 번째 에이전트는 코드와 테스트 결과에서 출발해, 작성 세션과 통과한 테스트 스위트가 놓친 실제 버그 두 건(그중 하나는 크래시)을 찾아냈다.</p>
-<p>그래서 이제 리뷰 에이전트에게는 내 결론을 주지 않고 diff와 테스트 결과만 넘긴다. 동시에 리뷰어는 맞을 때와 똑같은 확신으로 틀릴 수도 있다. 치명적 지적은 받아들이든 기각하든 반드시 재현이나 CI 확인을 거친다. 세 번째 라운드의 오판은 확인하는 데 시간도 들었고, 되돌려야 하는 수정 두 개까지 낳았다.</p>
+<p>코드를 쓴 에이전트에게 다시 검토하라고 하면 자기가 세운 전제를 그대로 다시 확인하곤 한다. 두 번째 에이전트는 코드와 테스트 결과에서 출발했고, 작성 세션과 통과한 테스트 스위트가 놓친 실제 버그 두 건(하나는 크래시)을 찾아냈다.</p>
+<p>그래서 이제 리뷰 에이전트에게는 내 결론을 빼고 diff와 테스트 결과만 넘긴다. 다만 리뷰어는 맞을 때와 똑같은 확신으로 틀리기도 한다. 치명적 지적은 받아들이든 기각하든 반드시 재현하거나 CI로 확인한다. 세 번째 라운드의 오판은 확인하는 데 시간이 들었고, 되돌려야 할 수정도 두 개나 남겼다.</p>
 <h2 id="실행-환경"><a class="anchor" href="#실행-환경" aria-hidden="true">#</a>실행 환경</h2>
-<p>Yardlet에서는 두 에이전트 모두 이미 로그인된 각자의 CLI로 실행된다. Claude Code 작업 안에서 <code>run_agent</code>로 Codex를 서브에이전트로 불러 같은 대화에서 답을 받을 수도 있고, 두 작업을 분할 화면에 나란히 띄울 수도 있다. Git 저장소에서는 각 작업을 독립된 worktree에서 시작할 수 있다. 설정 방법은 <a href="https://github.com/zzunkie/yardlet">README</a>에 있으며 <code class="long">brew install --cask zzunkie/tap/yardlet</code>으로 설치할 수 있다.</p>
+<p>Yardlet에서는 두 에이전트 모두 이미 로그인해 둔 각자의 CLI로 실행된다. Claude Code 작업 안에서 <code>run_agent</code>로 Codex를 서브에이전트로 불러 같은 대화에서 답을 받을 수도 있고, 두 작업을 분할 화면에 나란히 띄울 수도 있다. Git 저장소에서는 작업마다 독립된 worktree에서 시작할 수 있다. 설정 방법은 <a href="https://github.com/zzunkie/yardlet">README</a>에 있고, <code class="long">brew install --cask zzunkie/tap/yardlet</code>으로 설치한다.</p>
 </div>
 </article>
 <footer class="post-end">
 <div class="about">
 <img src="/assets/icon-256.png" alt="" width="44" height="44">
-<div><p><strong><a href="/ko/">Yardlet</a></strong>은 Claude Code, Codex 등 코딩 에이전트의 실제 CLI를 각자의 로그인과 기록을 유지한 채 나란히 실행하는 무료 오픈 소스 네이티브 Mac 앱입니다.</p>
+<div><p><strong><a href="/ko/">Yardlet</a></strong>은 Claude Code, Codex 같은 코딩 에이전트의 실제 CLI를 로그인과 기록은 그대로 둔 채 나란히 실행하는 무료 오픈 소스 네이티브 Mac 앱입니다.</p>
 <p class="links"><a class="btn btn-small" href="/ko/#install">Mac용 다운로드</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">GitHub에서 보기</a></p></div>
 </div>
 <nav class="post-nav" aria-label="글 탐색"><a href="./">← 전체 글</a><a href="agent-apps-memory-cpu.html">Mac 한 대에서 측정한 코딩 에이전트 앱 여덟 개의 메모리와 CPU →</a></nav>

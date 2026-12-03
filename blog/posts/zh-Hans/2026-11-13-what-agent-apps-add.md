@@ -14,7 +14,7 @@ description: "同时运行多个代理的应用，必须知道每个代理当前
 
 ## 应用如何获知代理的当前状态
 
-**写入代理自身配置的全局 Hook。** Claude Code 和 Codex 都支持在会话关键节点触发注册好的命令：比如轮次结束、代理请求权限或发出通知时。两者都把这作为官方扩展点写入了文档。Claude Code 会从全局 `~/.claude/settings.json`、项目内的 `.claude/settings.json` 以及其他几处读取 Hook（[文档](https://code.claude.com/docs/en/hooks)）；Codex 则从 `~/.codex/hooks.json` 或 `~/.codex/config.toml` 的 `[hooks]` 段读取，并会在运行前请你审查并信任该 Hook（[文档](https://learn.chatgpt.com/docs/hooks)）。注册在这里的 Hook 能精确告知应用轮次何时结束、权限提示何时弹出——即便代理以原生终端界面运行也不受影响，且适用于任何支持 Hook 的代理。代价在于它落盘的位置：写进全局配置的 Hook 会在该代理的每一次会话里执行，包括你关掉桌面应用、自己在 Terminal 里新开的会话；而且把应用拖进废纸篓后，除非有人专门清理，否则它依然会留在那里。Orca 和 Paradev（10 月之前叫 Superset）采用的就是这种方式，两者都在 Hook 里加了判断，确保在自家终端之外立即退出。
+**写入代理自身配置的全局 Hook。** Claude Code 和 Codex 都支持在会话关键节点触发注册好的命令：比如轮次结束、代理请求权限或发出通知时。两者都把这作为官方扩展点写入了文档。Claude Code 会从全局 `~/.claude/settings.json`、项目内的 `.claude/settings.json` 以及其他几处读取 Hook（[文档](https://code.claude.com/docs/en/hooks)）；Codex 则从 `~/.codex/hooks.json` 或 `~/.codex/config.toml` 的 `[hooks]` 段读取，并会在运行前请你审查并信任该 Hook（[文档](https://learn.chatgpt.com/docs/hooks)）。注册在这里的 Hook 能精确告知应用轮次何时结束、权限提示何时弹出，即便代理以原生终端界面运行也不受影响，且适用于任何支持 Hook 的代理。代价在于它落盘的位置：写进全局配置的 Hook 会在该代理的每一次会话里执行，包括你关掉桌面应用、自己在 Terminal 里新开的会话；而且把应用拖进废纸篓后，除非有人专门清理，否则它依然会留在那里。Orca 和 Paradev（10 月之前叫 Superset）采用的就是这种方式，两者都在 Hook 里加了判断，确保在自家终端之外立即退出。
 
 **仅限单进程的 Hook。** 终端类应用可以在自己打开的 shell 里，用 shell 函数或排在 `PATH` 最前面的脚本，把自己的 `claude` 和 `codex` 垫在真正的命令前面。包装脚本再把 Hook 只传给这一个进程：Claude Code 通过 `--settings <file>` 接收附加配置（[CLI 参考](https://code.claude.com/docs/en/cli-reference)），Codex 通过 `-c` 传入配置覆盖。cmux 采用的就是这种方案，不会碰你的配置文件。它的代价在于，你敲下去的命令并不是最终原样执行的命令。今年 5 月，cmux 有个版本给每次 `claude` 启动都加上了 `--allow-dangerously-skip-permissions`，好让界面上的按钮能随时切到跳过审批模式。这个参数本身并不会开启跳过审批（Yardlet 也会传它，见下文），但在终端 UI 里它把普通的 `claude` 启动带进了 Claude Code 的危险模式分支，正如[修复 PR](https://github.com/manaflow-ai/cmux/pull/3564) 所描述的那样。发布约一小时后就有用户[提了 issue](https://github.com/manaflow-ai/cmux/issues/3547)，维护者当天就把它移除了。
 
@@ -24,7 +24,7 @@ description: "同时运行多个代理的应用，必须知道每个代理当前
 
 ## 除了状态探测，还顺带加了什么
 
-知道代理在干什么只是第一步。部分应用还会往系统提示词里拼接自己的文本，好让代理知道自己正跑在这款应用里——比如怎么关联 Pull Request、怎么把任务转交给另一个代理。这确实管用，但也意味着你对话的代理已经不完全是官方应用里的那个代理了。还有的应用会往代理的全局 skills 目录里装技能文件，或者在代理配置里把自己的工作目录标成受信任路径。
+知道代理在干什么只是第一步。部分应用还会往系统提示词里拼接自己的文本，好让代理知道自己正跑在这款应用里，比如怎么关联 Pull Request、怎么把任务转交给另一个代理。这确实管用，但也意味着你对话的代理已经不完全是官方应用里的那个代理了。还有的应用会往代理的全局 skills 目录里装技能文件，或者在代理配置里把自己的工作目录标成受信任路径。
 
 ## 截至 11 月 13 日的九款应用
 
@@ -61,11 +61,11 @@ description: "同时运行多个代理的应用，必须知道每个代理当前
 [^17]: 默认开启的一项设置会在轮次留下未提交改动时提醒代理去 commit，另一项则在你新建 Pull Request 时要求它撰写 PR 描述（[文本](https://github.com/BloopAI/vibe-kanban/blob/5f06193ef687556461589a0df89e76b111437768/crates/services/src/services/config/mod.rs#L9-L23)、[默认值](https://github.com/BloopAI/vibe-kanban/blob/5f06193ef687556461589a0df89e76b111437768/crates/services/src/services/config/versions/v8.rs#L56-L63)）。
 [^18]: 约 900 个字符的服务说明（Claude Code 和 Codex 会展示给模型）以及工具描述，加上你在 Yardlet 自定义指令里自己写的内容（默认为空）。见下一节。
 
-应用挂载的 MCP 服务本身也会向代理注入文本——包括工具描述以及有时附带的服务说明：cmux 的 Computer Use 服务、T3 Code 的服务、Paseo（保留引导默认设置时）的服务，以及 Yardlet 自己的服务，都会这样做。
+应用挂载的 MCP 服务本身也会向代理注入文本，包括工具描述以及有时附带的服务说明：cmux 的 Computer Use 服务、T3 Code 的服务、Paseo（保留引导默认设置时）的服务，以及 Yardlet 自己的服务，都会这样做。
 
 文中的源码链接均指向表格所列发布版；T3 Code、Paseo 和 Vibe Kanban 指向 11 月 12 日时的 `main` 分支，但我已核对所引用的默认值、启动参数和提示词文本与表中发布版一致。
 
-整理下来有几点很明显。凡是往全局配置写 Hook 的应用，也都各自补上了撤销办法：Paradev 在收到用户反馈后加上了开关以及之前缺失的环境变量保护；Orca 关闭开关就会清理 Hook；Paseo 的终端 Hook 则干脆默认不开启。而 cmux 证明了，哪怕要用 Hook，其实也完全不必写进用户的全局配置文件。
+整理下来有几点很明显。凡是往全局配置写 Hook 的应用，也都各自补上了撤销办法：Paradev 在收到用户反馈后加上了开关以及之前缺失的环境变量保护；Orca 关闭开关就会清理 Hook；Paseo 的终端 Hook 则干脆默认不开启。而 cmux 证明了，哪怕要用 Hook，也完全不必写进用户的全局配置文件。
 
 ## Yardlet 自身也是同样的标准
 

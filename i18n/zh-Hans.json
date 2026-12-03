@@ -60,7 +60,7 @@
       },
       {
         "q": "需要同时安装 Codex 或 Claude 官方桌面应用吗？",
-        "a": "不需要。Yardlet 只需要已登录的代理 CLI。如果你同时也使用 Codex 或 Claude 应用，同一会话可以在两边无缝继续。"
+        "a": "不需要。Yardlet 只需要已登录的代理 CLI。如果你同时也用 Codex 或 Claude 应用，同一会话在两边都能接着继续。"
       },
       {
         "q": "Yardlet 会共享或代理我的 AI 账号吗？",
@@ -76,7 +76,7 @@
       },
       {
         "q": "什么是代理式开发环境（ADE）？",
-        "a": "代理式开发环境（ADE）是专为并行运行与审查多个编程代理而构建的工作空间，而不是像传统 IDE 那样以手动编辑文件为主。Yardlet 是一款原生 macOS ADE，将各代理的真实 CLI 并排整合在同一个窗口中，提供项目、任务、Diff、Pull Request、终端和内置浏览器。"
+        "a": "代理式开发环境（ADE）是专门用来并行运行和审查多个编程代理的工作区，不像传统 IDE 那样以手动编辑文件为主。Yardlet 是一款原生 macOS ADE，将各代理的真实 CLI 并排整合在同一个窗口里，集中提供项目、任务、Diff、Pull Request、终端和内置浏览器。"
       },
       {
         "q": "Yardlet 与 tmux 或 cmux 这类终端多路复用器有什么区别？",
@@ -141,19 +141,19 @@
       "approve_homebrew_sr": "或通过 Homebrew 安装：",
       "approve_download_btn": "下载 Mac 版",
       "beside_aria": "Yardlet 中两个代理协同工作的录屏",
-      "beside_alt": "Yardlet 运行录屏：Claude Code 定位到结账测试偶发失败的原因，将固定等待改为等待 Pay 按钮出现并连续 50 次通过测试；与此同时，Codex 规划并实现了深色模式开关，并汇报了修改的文件。",
+      "beside_alt": "Yardlet 运行录屏：Claude Code 查出结账测试偶发失败的原因，将固定等待改为等待 Pay 按钮出现并连续 50 次通过测试；与此同时，Codex 规划并加上了深色模式开关，列出了改动的文件。",
       "measured_aria": "实测数据",
       "measured_1_dd": "首次启动静置时的内存占用",
       "measured_2_dd": "十个任务同时流式输出时",
       "measured_3_dt": "无需 Hook",
       "measured_3_dd": "无需包装器，也不写入代理配置",
       "measured_note": "内存数据不含各代理 CLI 本身，于 2026 年 11 月在运行 macOS 15.6 的 M1 Pro MacBook Pro 上使用 Yardlet 0.11.10 测得。[测试方法](blog:agent-apps-memory-cpu)。",
-      "about": "Yardlet 是一款免费开源的原生 macOS 应用，用于在同一个项目与任务窗口中并行运行编程代理。它直接启动 Claude Code、Codex 及其他代理的真实 CLI。每个代理都保留自己的代理循环、登录态与会话历史；Yardlet 不额外叠加代理层，也不向代理的配置文件写入任何内容。"
+      "about": "Yardlet 是一款免费开源的原生 macOS 应用，让你在同一个项目与任务窗口里并行运行多个编程代理。它直接启动 Claude Code、Codex 及其他代理的真实 CLI，各自保留原有的代理循环、登录态和会话历史；Yardlet 不额外套一层代理，也不写入代理的配置文件。"
     },
     "agents": {
       "ask": "把 Codex、Claude Code 和 OpenCode 任务并排跑起来。",
       "h2": "还是你熟悉的工具，统一的操作体验。",
-      "p": "每个代理共用同一套侧边栏、对话视图、输入框和审批卡片。控件位置始终一致，而具体选项与数值完全来自对应代理本身。",
+      "p": "每个代理共用同一套侧边栏、对话视图、输入框和审批卡片。控件位置固定不变，具体选项和数值直接来自对应代理本身。",
       "rows": [
         ["统一输入框", "在同一处输入任务、添加附件并选择权限模式。"],
         ["执行计划", "代理推进工作时，计划步骤会在对话旁逐项勾选。"],
@@ -168,7 +168,7 @@
     "accounts": {
       "ask": "挑一个剩余额度最多的账号来跑这个任务。",
       "h2": "每个账号的剩余限额，一目了然。",
-      "p": "Yardlet 展示每个账号的会话限额与周限额，并支持同一服务商下登录多个账号。选择“自动”时，新任务或子代理会从你勾选参与分配的账号中挑出余量最充足的一个；同时启动的多个任务会自动分散到不同账号。",
+      "p": "Yardlet 展示每个账号的会话限额与周限额，同一服务商下可登录多个账号。选择“自动”时，新任务或子代理会从你勾选参与分配的账号里挑出余量最充足的一个；同时启动的多个任务会自动分散到不同账号。",
       "aside": "博客文章：[将每个代理任务分配给余量最充足的账号](blog:accounts-with-room-left)。",
       "beside_aria": "Yardlet 中的 Harness 账号设置",
       "beside_pill": "设置",
@@ -179,7 +179,7 @@
       "h2": "让你的代理彼此交接工作。",
       "p": "一个任务可以读取另一个任务的进展、在对方运行期间发去消息、在自己名下用任意代理和账号启动子任务，或者调用其他代理作为子代理并取回结果。涉及跨项目操作时，会先征得你的确认。",
       "approvals_h3": "你的审批，用你的原话传递。",
-      "approvals_p": "当一个代理把你的审批转达给另一个代理时，Yardlet 会附上你的原话及发送时间，并核验这些词句确实出自你在这个任务里的发言；如果查无此句，就会直接拒绝发送。",
+      "approvals_p": "当一个代理把你的审批转达给另一个代理时，Yardlet 会附上你的原话及发送时间，并核验这些词句确实出自你在这个任务里的发言；找不到原话就会直接拒绝发送。",
       "aside": "Yardlet 自身也是这样开发出来的：[我只和一个会话对话，其余交给它调度](blog:one-session-runs-the-rest)。",
       "beside_aria": "任务之间发送的内容示例",
       "beside_pill": "任务协同",
@@ -214,7 +214,7 @@
     "browser": {
       "ask": "登录数据看板，把本周的数据拉出来。",
       "h2": "代理操控浏览器，但看不到你的密码。",
-      "p": "代理在你眼前的对话旁操控内置 Chromium 面板。保存在 Yardlet 密码库中的登录凭据，只会在对应的网站上自动填充；遇到只能由你本人完成的步骤（例如验证码），标签页会直接移交给你处理。",
+      "p": "代理在你眼前的对话旁操控内置 Chromium 面板。保存在 Yardlet 密码库中的登录凭据，只会在对应的网站上自动填充；遇到只能由你本人完成的步骤（例如验证码），标签页会直接交给你接手。",
       "beside_aria": "浏览器如何处理你的登录凭据",
       "beside_pill": "浏览器",
       "step1_h3": "代理填充已保存的登录凭据后，实际得到的返回结果",
@@ -246,7 +246,7 @@
       "ask": "出门在外时，也想跟进任务并处理审批。",
       "h2": "在 Android 手机上随时跟进任务、响应审批。",
       "p": "扫描二维码即可将手机应用与 Mac 配对。处于同一局域网时直接连接；离开局域网后，通过 Yardlet 的端到端加密中继通信，中继服务器既无法读取、也不会存储任何消息。",
-      "testing": "Android 应用目前在 Google Play 进行测试，支持 Android 10 及以上版本。请先使用手机上的 Google 账号加入测试组，再前往 Google Play 打开测试页安装；Google Play 会自动保持更新。通过这种方式参与测试，也能帮助应用早日正式上架 Play Store。",
+      "testing": "Android 应用目前在 Google Play 上开放测试，支持 Android 10 及以上版本。请先用手机上的 Google 账号加入测试组，再前往 Google Play 打开测试页安装；后续由 Google Play 自动更新。通过这种方式参与测试，也能帮助应用早日正式上架 Play Store。",
       "btn_group": "加入测试组",
       "btn_play": "前往 Google Play 获取",
       "apk_alt": "如果你不愿加入测试组，或手机没有 Google Play，也可以直接[下载 APK](android_apk) 或[不含 Google Play 服务的版本](android_foss)。更新时直接覆盖安装新版，或在 Obtainium 中订阅 `android-v` 发布标签即可。[0.3.15 版本](android_release) · 校验和与签名证书见发布页。",
@@ -271,18 +271,18 @@
       "privacy_dt": "不会向 Yardlet 开发者上传数据",
       "privacy_dd": "没有任何统计埋点，也没有接收你工作内容的服务器。唯一的联网行为只有每日更新检查，以及在你配对手机或另一台 Mac 时使用的端到端加密中继。",
       "google_h3": "Yardlet 如何使用 Google 数据",
-      "google_p": "连接 Google 完全可选，你可以自行决定启用 Gmail、Google Calendar 或 Google Drive 中的哪几项。Yardlet 内置的 MCP 服务运行在你的 Mac 本地，仅在代理调用对应工具时直接请求 Google API，且只把结果返回给该代理。Yardlet 绝不出售 Google 数据，不将其用于广告，也不用于训练 AI 模型。",
+      "google_p": "是否连接 Google 完全由你决定，可以单独开启 Gmail、Google Calendar 或 Google Drive。Yardlet 内置的 MCP 服务运行在你的 Mac 本地，只在代理调用对应工具时直接请求 Google API，结果也只返回给该代理。Yardlet 不出售 Google 数据，不将其用于广告，也不用于训练 AI 模型。",
       "google_summary": "Gmail、Google Calendar 与 Google Drive",
       "google_rows": [
         ["Gmail", "搜索、阅读、起草、发送邮件及管理标签。不申请完全邮件控制权限，因此不会永久删除邮件。"],
         ["Google Calendar", "列出日历、读取和修改日程，以及查询空闲时段。"],
         ["Google Drive", "读取文件，以及创建或修改由其自身创建的文件。"]
       ],
-      "google_aside": "[隐私政策](privacy)详细列出了每项请求的权限及数据流向。在 Google 完成对 Yardlet 的审核前，登录界面会显示“未经验证的应用”提示；你也可以改用自己创建的 Google OAuth 应用进行登录。",
+      "google_aside": "[隐私政策](privacy)详细列出了每项请求的权限及数据流向。在 Google 完成对 Yardlet 的审核前，登录界面会显示“未经验证的应用”提示；你也可以改用自己创建的 Google OAuth 应用登录。",
       "beside_aria": "你的数据流向何处",
       "beside_pill": "数据流向",
       "cards": [
-        ["你的 AI 服务商", "代理读取的所有内容（包括通过连接器读取的数据），都会按你的账号发送给对应的 AI 服务商，是否用于训练遵循该账号自身的设置。"],
+        ["你的 AI 服务商", "代理读取的所有内容（包括通过连接器读取的数据），都会按你的账号发送给对应的 AI 服务商，是否用于训练取决于该账号本身的设置。"],
         ["你连接的第三方服务", "所有请求都从你的 Mac 直接发往目标服务，登录凭据保存在 macOS 钥匙串中。"],
         ["yardlet.app", "每天一次的更新检查只会读取 `appcast.xml`，仅附带 Yardlet 与更新器的版本号，不上报系统信息。可在“设置 › 通用”中关闭。更新包从 GitHub Releases 下载。"],
         ["Yardlet 中继", "仅在你配对了手机或另一台 Mac 且设备不在同一局域网时启用。传输内容全程端到端加密，中继服务器无法读取，也不做任何留存。"]
@@ -295,7 +295,7 @@
         ["名称以 Yardlet 开头的钥匙串项目", "连接器登录凭据、手机远程配对信息与密码库；如果你本身不使用 Chromium，还可一并移除 `Chromium Safe Storage`"],
         ["系统设置 › 隐私与安全性", "Yardlet 的相关权限条目"]
       ],
-      "remove_note": "运行 `brew uninstall --zap --cask zzunkie/tap/yardlet` 会一并删除前两个文件夹及 Yardlet 的缓存和偏好设置。如果之前开启过“合盖时保持任务运行”，请在删除应用前先将其关闭。",
+      "remove_note": "运行 `brew uninstall --zap --cask zzunkie/tap/yardlet` 会一并删除前两个文件夹及 Yardlet 的缓存和偏好设置。如果开着“合盖时保持任务运行”，删除应用前请先关掉。",
       "step_note": "完整细节见[隐私政策](privacy)。"
     },
     "install": {
@@ -322,8 +322,8 @@
   "blog": {
     "title": "Yardlet 博客",
     "index_page_title": "Yardlet 博客：并行运行编程代理的工程笔记",
-    "index_intro": "构建 Yardlet（一款用于并行运行编程代理的应用）过程中的一线笔记：踩过的坑、实测的数据，以及因此做出的改动。",
-    "index_description": "构建 Yardlet（用于并行运行 Claude Code、Codex 及其他编程代理的原生 Mac 应用）过程中的一线笔记：遇到的问题、实测数据与改动记录。",
+    "index_intro": "开发 Yardlet（并行运行编程代理的应用）过程中的一线笔记：踩过的坑、实测数据，以及因此做的改动。",
+    "index_description": "开发 Yardlet（并行运行 Claude Code、Codex 及其他编程代理的原生 Mac 应用）过程中的一线笔记：遇到的问题、实测数据与改动记录。",
     "subscribe": "订阅 RSS / Atom",
     "all_posts": "← 所有文章",
     "feed": "订阅源",

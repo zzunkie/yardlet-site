@@ -25,7 +25,7 @@ The account is stored with the task when it starts, so resuming it later uses th
 
 Scheduled runs check before they start. If the account a run would use has 10% or less left in a window, the run starts on the account with the most room instead, and if every account is nearly spent, on the one that frees up first. The run's line in the schedule's history names the account it went to and the one it replaced.
 
-Two smaller things came from running into limits myself. Since 0.11.7, a Claude limit card offers Resume once the limit has reset, so I don't have to type "continue" when I come back. Since 0.11.8, choosing another account on a working task takes effect when its turn ends, and what I send meanwhile goes to the new account. Before, that choice was quietly ignored while a turn ran.
+Two smaller things came from running into limits myself. Since 0.11.7, a Claude limit card offers Resume once the limit has reset, so I don't have to type "continue" when I come back. Since 0.11.8, choosing another account on a working task takes effect when its turn ends, and what I send meanwhile goes to the new account. Before, that choice was silently ignored while a turn ran.
 
 ## Which agents can keep more than one account
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Yardlet 博客：并行运行编程代理的工程笔记</title>
-<meta name="description" content="构建 Yardlet（用于并行运行 Claude Code、Codex 及其他编程代理的原生 Mac 应用）过程中的一线笔记：遇到的问题、实测数据与改动记录。">
+<meta name="description" content="开发 Yardlet（并行运行 Claude Code、Codex 及其他编程代理的原生 Mac 应用）过程中的一线笔记：遇到的问题、实测数据与改动记录。">
 <link rel="canonical" href="https://yardlet.app/zh-Hans/blog/">
 <link rel="alternate" hreflang="en" href="https://yardlet.app/blog/">
 <link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/">
@@ -21,12 +21,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yardlet">
 <meta property="og:title" content="Yardlet 博客">
-<meta property="og:description" content="构建 Yardlet（用于并行运行 Claude Code、Codex 及其他编程代理的原生 Mac 应用）过程中的一线笔记：遇到的问题、实测数据与改动记录。">
+<meta property="og:description" content="开发 Yardlet（并行运行 Claude Code、Codex 及其他编程代理的原生 Mac 应用）过程中的一线笔记：遇到的问题、实测数据与改动记录。">
 <meta property="og:url" content="https://yardlet.app/zh-Hans/blog/">
 <meta property="og:image" content="https://yardlet.app/screens/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Yardlet 博客">
-<meta name="twitter:description" content="构建 Yardlet（用于并行运行 Claude Code、Codex 及其他编程代理的原生 Mac 应用）过程中的一线笔记：遇到的问题、实测数据与改动记录。">
+<meta name="twitter:description" content="开发 Yardlet（并行运行 Claude Code、Codex 及其他编程代理的原生 Mac 应用）过程中的一线笔记：遇到的问题、实测数据与改动记录。">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -129,7 +129,7 @@
 <main class="doc blog" id="main">
 <header class="blog-head">
 <h1>Yardlet 博客</h1>
-<p>构建 Yardlet（一款用于并行运行编程代理的应用）过程中的一线笔记：踩过的坑、实测的数据，以及因此做出的改动。</p>
+<p>开发 Yardlet（并行运行编程代理的应用）过程中的一线笔记：踩过的坑、实测数据，以及因此做的改动。</p>
 <p class="feed"><a href="feed.xml">订阅 RSS / Atom</a></p>
 </header>
 <ul class="post-list">
@@ -144,7 +144,7 @@
 <p>统计我 Mac 上 8 天的 Claude Code 对话记录发现，缓存读取占了全部 Token 的 98%，但按 API 折算只占费用的 52%；缓存写入与输出分别占费用的 35% 和 13%。</p></li>
 <li><p class="post-meta"><span class="kind">工程实践</span><span><time datetime="2026-11-16">2026年11月16日</time></span><span>阅读约 4 分钟</span></p>
 <h2><a href="renamed-mcp-tools-sessions-said-disconnected.html">我把 MCP 工具改了个名，20 个恢复的会话里有 8 个以为服务断连了</a></h2>
-<p>把按账号拆分的 MCP 工具合并成单个工具后，20 个恢复运行的 Claude Code 会话中有 8 个声称服务端已断开并停止调用工具——尽管服务从未中断过。</p></li>
+<p>把按账号拆分的 MCP 工具合并成单个工具后，20 个恢复运行的 Claude Code 会话中有 8 个声称服务端已断开并停止调用工具，尽管服务从未中断过。</p></li>
 <li><p class="post-meta"><span class="kind">原理解析</span><span><time datetime="2026-11-13">2026年11月13日</time></span><span>阅读约 11 分钟</span></p>
 <h2><a href="what-agent-apps-add.html">编程代理桌面应用究竟给 Claude Code 和 Codex 加了些什么</a></h2>
 <p>同时运行多个代理的应用，必须知道每个代理当前是在干活、等你确认还是已经完成。九款应用分别采用全局 Hook、命令包装器、终端信号或代理原生协议来解决，有的还会往系统提示词里塞入自己的文本。本文整理截至 11 月 13 日各款应用的做法、留在 Mac 上的痕迹，以及静置内存占用。</p></li>
@@ -156,7 +156,7 @@
 <p>在向 swift-winrt 提交一个五行修复前，我让 Codex 连续三次审查 Claude Code 写的补丁。前两轮揪出了两个货真价实的回归问题；第三轮是一次误判，顺着查下去还白改了两处。</p></li>
 <li><p class="post-meta"><span class="kind">工程实践</span><span><time datetime="2026-11-05">2026年11月5日</time></span><span>阅读约 4 分钟</span></p>
 <h2><a href="one-session-runs-the-rest.html">我只和一个会话对话，其余都交给它调度</a></h2>
-<p>Andrej Karpathy 写到他现在只和 Claude 对话，自己只亲手做了三件事。Yardlet 自身的开发其实也这样运转了好几周：我只对接一个长期运行的协调会话，由它派生子会话，只在少数节点留给自己拍板。真正落到我头上的几乎不是审批，而是阅读。</p></li>
+<p>Andrej Karpathy 写到他现在只和 Claude 对话，自己只亲手做了三件事。Yardlet 自身的开发也这样运转了好几周：我只对接一个长期运行的协调会话，由它派生子会话，只在少数节点留给自己拍板。真正落到我头上的几乎不是审批，而是阅读。</p></li>
 <li><p class="post-meta"><span class="kind">工程实践</span><span><time datetime="2026-11-05">2026年11月5日</time></span><span>阅读约 5 分钟</span></p>
 <h2><a href="moving-a-task-costs-its-cache.html">把一个 Claude Code 任务迁到另一个账号，到底要花多少代价</a></h2>
 <p>任务换到另一个账号时会丢掉原有的提示词缓存，下一次请求必须把整段对话重新写入缓存。我用自己对话记录里的 381,700 次请求测了一遍；现在 Yardlet 只在零额外代价、或已被限额拦住时才会迁移任务。</p></li>

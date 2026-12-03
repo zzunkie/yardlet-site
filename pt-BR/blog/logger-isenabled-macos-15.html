@@ -43,7 +43,7 @@
 <meta name="twitter:description" content="Durante quatro dias o Yardlet fechou ao abrir no macOS 15. O SDK marca Logger.isEnabled(type:) como disponível desde o macOS 11, mas a libswiftos do macOS 15.6.1 não tem esse símbolo.">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/logger-isenabled-macos-15.png">
 <meta name="twitter:image:alt" content="Um símbolo ausente de Logger no macOS 15 impediu meu app para Mac de abrir">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "pt-BR", "headline": "Um símbolo ausente de Logger no macOS 15 impediu meu app para Mac de abrir", "description": "Durante quatro dias o Yardlet fechou ao abrir no macOS 15. O SDK marca Logger.isEnabled(type:) como disponível desde o macOS 11, mas a libswiftos do macOS 15.6.1 não tem esse símbolo.", "datePublished": "2026-11-01", "dateModified": "2026-11-05", "wordCount": 917, "url": "https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html", "image": "https://yardlet.app/blog/og/logger-isenabled-macos-15.png", "mainEntityOfPage": "https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "pt-BR", "headline": "Um símbolo ausente de Logger no macOS 15 impediu meu app para Mac de abrir", "description": "Durante quatro dias o Yardlet fechou ao abrir no macOS 15. O SDK marca Logger.isEnabled(type:) como disponível desde o macOS 11, mas a libswiftos do macOS 15.6.1 não tem esse símbolo.", "datePublished": "2026-11-01", "dateModified": "2026-11-05", "wordCount": 911, "url": "https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html", "image": "https://yardlet.app/blog/og/logger-isenabled-macos-15.png", "mainEntityOfPage": "https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -90,7 +90,7 @@
         </nav>
         <!-- side:end -->
         <div class="side-foot">
-          <p>Gratuito e open source, Licença MIT</p>
+          <p>Gratuito e open source, licença MIT</p>
           <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
         </div>
       </div>
@@ -151,30 +151,30 @@
 <p class="dek">Durante quatro dias o Yardlet fechou ao abrir no macOS 15. O SDK marca Logger.isEnabled(type:) como disponível desde o macOS 11, mas a libswiftos do macOS 15.6.1 não tem esse símbolo.</p>
 </header>
 <div class="post-body">
-<p>Eu desenvolvo o <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, um app gratuito e de código aberto para Mac que executa agentes de programação como Codex e Claude Code em uma única janela. A especificação diz que ele precisa do macOS 15 ou posterior. Durante quatro dias ele fechou imediatamente ao abrir no macOS 15, e eu não fazia ideia.</p>
+<p>Eu desenvolvo o <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, um app gratuito e de código aberto para Mac que roda agentes de programação como Codex e Claude Code em uma única janela. Os requisitos pedem macOS 15 ou posterior. Durante quatro dias, ele fechou na hora em que abria no macOS 15, e eu nem desconfiava.</p>
 <h2 id="como-descobri"><a class="anchor" href="#como-descobri" aria-hidden="true">#</a>Como descobri</h2>
-<p>Em 31 de outubro eu estava preparando o MacBook da empresa para um comparativo de desempenho. Esse Mac ainda roda macOS 15.6.1. O Yardlet fechou no instante em que abriu. Nenhuma janela, apenas um relatório de falha. Meu primeiro pensamento foi que o Mac da empresa era antigo demais.</p>
+<p>Em 31 de outubro, eu estava preparando o MacBook da empresa para um teste comparativo de desempenho. Esse Mac ainda roda macOS 15.6.1. O Yardlet fechou assim que abriu: nenhuma janela, só um relatório de crash. Na hora, achei que o Mac da empresa fosse antigo demais.</p>
 <figure class="code"><figcaption><span>Crash report</span><button class="copy" type="button" data-label-copy="Copiar" data-label-copied="Copiado" data-label-fallback="Selecionar e copiar" hidden>Copiar</button></figcaption><pre><code>Termination Reason: DYLD, Symbol missing
 Symbol not found: _$s2os6LoggerV9isEnabled4typeSbSo0a5_log_E2_ta_tF
 Expected in: /usr/lib/swift/libswiftos.dylib</code></pre></figure>
-<p>Esse símbolo é <code>Logger.isEnabled(type:)</code>, do módulo <code>os</code>. Eu o usei em um único lugar, para evitar montar mensagens de depuração sobre seleção de texto quando ninguém está lendo logs de debug.</p>
-<p>Baixei as imagens de disco públicas das versões 0.11.0, 0.11.4 e 0.11.5 e verifiquei com <code>nm -u</code>. Todas as três importam o símbolo. A 0.11.0, primeiro lançamento público, saiu em 27 de outubro. Meu próprio Mac roda macOS 27, então eu nunca tinha visto o problema.</p>
+<p>Esse símbolo é <code>Logger.isEnabled(type:)</code>, do módulo <code>os</code>. Usei esse método em um único lugar, para evitar montar mensagens de debug sobre seleção de texto quando ninguém está lendo esses logs.</p>
+<p>Baixei as imagens de disco públicas das versões 0.11.0, 0.11.4 e 0.11.5 e conferi com <code>nm -u</code>. Todas as três importam o símbolo. A 0.11.0, primeira release pública, saiu em 27 de outubro. Meu Mac roda macOS 27, então eu nunca tinha topado com o problema.</p>
 <h2 id="por-que-compilou"><a class="anchor" href="#por-que-compilou" aria-hidden="true">#</a>Por que compilou</h2>
-<p>O deployment target é macOS 15, então eu esperava um erro de disponibilidade se chamasse algo mais recente. No SDK do Xcode 27.1, <code>Logger</code> está marcado como disponível desde o macOS 11, e <code>isEnabled(type:)</code> não tem marcação própria de disponibilidade (trecho resumido):</p>
+<p>O deployment target é macOS 15, então eu esperava um erro de disponibilidade ao chamar qualquer API mais recente. No SDK do Xcode 27.1, <code>Logger</code> aparece como disponível desde o macOS 11, e <code>isEnabled(type:)</code> não tem anotação própria de disponibilidade (trecho resumido):</p>
 <figure class="code"><figcaption><span>Swift</span><button class="copy" type="button" data-label-copy="Copiar" data-label-copied="Copiado" data-label-fallback="Selecionar e copiar" hidden>Copiar</button></figcaption><pre><code><span class="hl-a">@available</span>(macOS <span class="hl-n">11.0</span>, iOS <span class="hl-n">14.0</span>, watchOS <span class="hl-n">7.0</span>, tvOS <span class="hl-n">14.0</span>, *)
 <span class="hl-k">public</span> <span class="hl-k">struct</span> <span class="hl-t">Logger</span> : <span class="hl-a">@unchecked</span> <span class="hl-t">Sendable</span> {
   <span class="hl-c">// ...</span>
   <span class="hl-k">public</span> <span class="hl-k">func</span> isEnabled(type: <span class="hl-t">OSLogType</span>) -&gt; <span class="hl-t">Bool</span></code></pre></figure>
-<p>Por isso, o compilador trata o método como presente desde o macOS 11. Mas o SDK do macOS 15.5 que acompanha as Command Line Tools não tem esse símbolo em <code>libswiftos.tbd</code>, o SDK 27 tem, e a <code>libswiftos.dylib</code> no macOS 15.6.1 não o exporta. Não cheguei a testar no macOS 26.</p>
-<aside class="note"><p><strong>Atualização, 5 de novembro:</strong> Quinn, do Apple Developer Technical Support, verificou o macOS 26 depois disso. O símbolo está ausente na 26.2 e presente na 26.7.1, e os registros de bugs da Apple indicam que ele chegou na 26.4. Ele também abriu um bug sobre a divergência de disponibilidade. <a href="https://developer.apple.com/forums/thread/855301?answerId=914801022#914801022">Veja a resposta dele no Apple Developer Forums</a>.</p></aside>
+<p>Por isso o compilador assume que o método existe desde o macOS 11. Só que o SDK do macOS 15.5 que vem nas Command Line Tools não tem esse símbolo em <code>libswiftos.tbd</code>, o SDK 27 tem, e a <code>libswiftos.dylib</code> do macOS 15.6.1 não o exporta. Não cheguei a testar no macOS 26.</p>
+<aside class="note"><p><strong>Atualização, 5 de novembro:</strong> Quinn, do Apple Developer Technical Support, verificou o macOS 26 depois da publicação. O símbolo não existe na 26.2 e já aparece na 26.7.1; pelos registros de bugs da Apple, ele entrou na 26.4. Ele também abriu um bug para a divergência de disponibilidade. <a href="https://developer.apple.com/forums/thread/855301?answerId=914801022#914801022">Veja a resposta dele no Apple Developer Forums</a>.</p></aside>
 <h2 id="a-corre-o"><a class="anchor" href="#a-corre-o" aria-hidden="true">#</a>A correção</h2>
-<p><code>OSLog</code> tem o próprio <code>isEnabled(type:)</code>, que chama a função C <code>os_log_type_enabled</code>, disponível desde o macOS 10.12. Então passei a guardar um handle de <code>OSLog</code>, criar o <code>Logger</code> a partir dele e consultar o handle:</p>
+<p><code>OSLog</code> tem seu próprio <code>isEnabled(type:)</code>, que chama a função C <code>os_log_type_enabled</code>, disponível desde o macOS 10.12. Passei a guardar um handle de <code>OSLog</code>, criar o <code>Logger</code> a partir dele e checar pelo handle:</p>
 <figure class="code"><figcaption><span>Swift</span><button class="copy" type="button" data-label-copy="Copiar" data-label-copied="Copiado" data-label-fallback="Selecionar e copiar" hidden>Copiar</button></figcaption><pre><code><span class="hl-k">static</span> <span class="hl-k">let</span> logHandle = <span class="hl-t">OSLog</span>(subsystem: bundleID, category: <span class="hl-s">"conversation-selection"</span>)
 <span class="hl-k">static</span> <span class="hl-k">let</span> log = <span class="hl-t">Logger</span>(logHandle)
 
 <span class="hl-k">guard</span> logHandle.isEnabled(type: .debug) <span class="hl-k">else</span> { <span class="hl-k">return</span> }</code></pre></figure>
 <h2 id="verificando-as-outras-importa-es"><a class="anchor" href="#verificando-as-outras-importa-es" aria-hidden="true">#</a>Verificando as outras importações</h2>
-<p>Não queria descobrir o próximo símbolo ausente do mesmo jeito. No Mac com macOS 15.6.1, listei os símbolos que o executável importa sem weak linking e conferi cada um contra o que a biblioteca do sistema exporta ali. Uma versão simplificada do script (sem checar códigos de saída):</p>
+<p>Não queria descobrir o próximo símbolo faltando do mesmo jeito. No Mac com macOS 15.6.1, listei os símbolos que o binário importa sem weak linking e comparei cada um com o que a biblioteca do sistema exporta ali. Aqui está uma versão simplificada do script (sem checar códigos de saída):</p>
 <figure class="code"><figcaption><span>check-imports.py</span><button class="copy" type="button" data-label-copy="Copiar" data-label-copied="Copiado" data-label-fallback="Selecionar e copiar" hidden>Copiar</button></figcaption><pre><code><span class="hl-k">import</span> re, subprocess, sys
 
 <span class="hl-k">def</span> run(*args):
@@ -202,19 +202,19 @@ wanted = {}
     <span class="hl-k">for</span> symbol <span class="hl-k">in</span> sorted(wanted[short(path)] - exported):
         print(short(path), run(<span class="hl-s">"xcrun"</span>, <span class="hl-s">"swift-demangle"</span>, <span class="hl-s">"--compact"</span>, symbol).strip())</code></pre></figure>
 <p>O script segue reexportações diretas, já que o SwiftUI reexporta o SwiftUICore no macOS 15. Na versão 0.11.5, entre 4,261 importações fortes, ele imprimiu uma única linha: <code class="long">libswiftos os.Logger.isEnabled(type: __C.os_log_type_t) -&gt; Swift.Bool</code>.</p>
-<p>A versão 0.11.6 saiu na mesma noite. Antes de publicar, copiei a imagem de disco notarizada para o Mac com macOS 15.6.1. O script não imprimiu nada para suas 4,291 importações, e o app permaneceu aberto quando o iniciei com uma pasta pessoal vazia.</p>
+<p>A versão 0.11.6 saiu na mesma noite. Antes de publicar, copiei a imagem de disco notarizada para o Mac com macOS 15.6.1. O script não imprimiu nada para as 4,291 importações, e o app abriu e ficou de pé quando rodei com um diretório home vazio.</p>
 <h2 id="o-que-mudou"><a class="anchor" href="#o-que-mudou" aria-hidden="true">#</a>O que mudou</h2>
-<p>Agora cada release passa por essa checagem e por uma abertura real nesse Mac com macOS 15 antes de ir ao ar. Um job de CI que abra o app na versão mais antiga suportada do macOS está nos planos, mas ainda não foi montado.</p>
-<p>Eu encarava o deployment target como algo que o compilador garantiria por mim. Na prática, ele só garante o que o SDK declara, e aqui o SDK declarava macOS 11.</p>
+<p>Agora cada release passa por essa checagem e por um teste abrindo o app de verdade nesse Mac com macOS 15 antes de sair. Ainda quero montar um job de CI que abra o app na versão mais antiga suportada do macOS, mas não cheguei lá.</p>
+<p>Eu tratava o deployment target como uma garantia do compilador. Na prática, ele só garante o que o SDK declara, e neste caso o SDK declarava macOS 11.</p>
 </div>
 </article>
 <footer class="post-end">
 <div class="about">
 <img src="/assets/icon-256.png" alt="" width="44" height="44">
-<div><p><strong><a href="/pt-BR/">Yardlet</a></strong> é um app nativo gratuito e de código aberto para Mac que executa as CLIs reais do Claude Code, Codex e outros agentes de programação lado a lado, cada um com seu próprio login e histórico.</p>
+<div><p><strong><a href="/pt-BR/">Yardlet</a></strong> é um app nativo gratuito e de código aberto para Mac que roda as CLIs reais do Claude Code, Codex e outros agentes de programação lado a lado, cada um com seu próprio login e histórico.</p>
 <p class="links"><a class="btn btn-small" href="/pt-BR/#install">Baixar para Mac</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Ver no GitHub</a></p></div>
 </div>
-<nav class="post-nav" aria-label="Posts"><a href="./">← Todos os posts</a><a href="mcp-server-without-settings.html">Como entregar um servidor MCP para agentes de programação sem gravar nas configurações deles →</a></nav>
+<nav class="post-nav" aria-label="Posts"><a href="./">← Todos os posts</a><a href="mcp-server-without-settings.html">Como entregar um servidor MCP a agentes de programação sem gravar nas configurações deles →</a></nav>
 </footer>
 </main>
 
@@ -229,7 +229,7 @@ wanted = {}
             <a href="/support.html">Suporte</a>
             <a href="https://github.com/zzunkie/yardlet">GitHub</a>
           </nav>
-          <p>O Yardlet é um projeto pessoal de código aberto, distribuído sob a Licença MIT. Este site não usa cookies, telemetria nem requisições a terceiros.</p>
+          <p>O Yardlet é um projeto pessoal de código aberto, distribuído sob a licença MIT. Este site não usa cookies, telemetria nem requisições a terceiros.</p>
         </footer>
       </div>
     </div>

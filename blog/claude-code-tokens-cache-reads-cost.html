@@ -162,7 +162,8 @@
 <h2 id="where-counting-went-wrong"><a class="anchor" href="#where-counting-went-wrong" aria-hidden="true">#</a>Where counting went wrong</h2>
 <p>Claude Code writes one transcript line per content block of a response, and every one of those lines carries the response's usage while the output grows to its final count. So each response (<code>message.id</code>) is counted once, taking its largest output.</p>
 <p>A forked or branched conversation copies earlier responses into a new file. Our first idea was to recognize copies by the file's creation time, which did not work. Among the files from the last 3 days, 94 of 222 had a first response older than the file's creation time for reasons such as account folders being tidied up. Instead, we keep the last 14 days of response ids in a small SQLite file, and an id seen again adds only output not counted yet. The same id showed up in two files 152 times out of about 79,000.</p>
-<p>Codex writes running totals, so each count is the difference from the one before, and a Codex subagent's file first replays its parent's history, which we skip. ## Reading plan limits</p>
+<p>Codex writes running totals, so each count is the difference from the one before, and a Codex subagent's file first replays its parent's history, which we skip.</p>
+<h2 id="reading-plan-limits"><a class="anchor" href="#reading-plan-limits" aria-hidden="true">#</a>Reading plan limits</h2>
 <p>We never estimate plan limits from local tokens and show only the limit readings the provider itself returns. Our "runs out in" time comes from two of the provider's own readings of the same window at least 15 minutes apart within the last hour. Reading the limits every 5 minutes while Home was open started three accounts' CLIs 36 times an hour, so we changed that to every 15 minutes.</p>
 <p>Counting shipped on by default in Yardlet 0.11.9, and turning it off deletes the counts folder (<code>~/.yardlet/usage/</code>).</p>
 </div>

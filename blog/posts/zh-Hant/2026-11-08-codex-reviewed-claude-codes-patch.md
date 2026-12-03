@@ -5,7 +5,7 @@ date: 2026-11-08
 description: "在把一個五行修正送往 swift-winrt 之前，我讓 Codex 三度審查 Claude Code 寫的修補。其中兩項是真正的迴歸缺陷，第三項則是誤判，追查它白白多了兩次不必要的改動。"
 ---
 
-我開發了 [Yardlet](https://github.com/zzunkie/yardlet)，這是一款免費、開源的 Mac 應用程式，可以在單一視窗中並行執行 Claude Code 與 Codex 等編碼代理。我那一週的工作配置，用當時的話說就是「Claude Code 寫、Codex 審」。第二個模型能抓出第一個模型輕易帶過的問題。
+我開發了 [Yardlet](https://github.com/zzunkie/yardlet)，這是一款免費、開源的 Mac 應用程式，可以在單一視窗中並行執行 Claude Code 與 Codex 等編碼代理。我那一週的工作模式，用當時的話說就是「Claude Code 寫、Codex 審」。第二個模型能抓出第一個模型輕易帶過的問題。
 
 10 月 31 日，我正在嘗試用 Swift 與 WinUI 3 打造 Windows 版 Yardlet，底層採用 WinRT 的 Swift 投影套件 [swift-winrt](https://github.com/thebrowsercompany/swift-winrt)。
 
@@ -13,7 +13,7 @@ description: "在把一個五行修正送往 swift-winrt 之前，我讓 Codex �
 
 在這個採用 Windows App SDK 1.7.250909003 的 WinUI 3 應用程式中，對 `NavigationView.MenuItems` 呼叫 `IVector<Object>.IndexOf` 找不到透過投影附加進去的項目，甚至連剛剛用 `GetAt` 取出的值都找不到。相對地，對 `UIElementCollection` 呼叫 `IndexOf` 就能找到元素。
 
-問題出在 swift-winrt 的支援程式碼。當 WinRT API 接收 `Object` 型別時，傳入一個投影出的執行期類別，被呼叫端收到的其實是為了這次轉型而產生的 Swift 包裝物件，而不是原物件本身。該包裝物件對 `IUnknown` 的 `QueryInterface` 回傳的是自己，於是每次轉型都有各自獨立的 COM 身分（COM identity），透過 COM 身分比對物件的原生程式碼因此判定它們不相符。
+問題出在 swift-winrt 的支援程式碼。當 WinRT API 接收 `Object` 型別時，傳入一個投影出的執行時期類別，被呼叫端收到的是為了這次轉型而產生的 Swift 包裝物件，而不是原物件本身。該包裝物件對 `IUnknown` 的 `QueryInterface` 回傳的是自己，於是每次轉型都有各自獨立的 COM 身分（COM identity），透過 COM 身分比對物件的原生程式碼因此判定它們不相符。
 
 Claude Code 寫出的修補只有五行：`AnyWrapper.toABI` 直接把 `WinRTClass` 以 `_getABI()` 回傳的 `IInspectable` 指標傳出去。它也按照儲存庫原本的風格補上了測試。只加測試不套用修補時，111 項測試中有 2 項失敗；套用修補後全數通過。
 
@@ -27,7 +27,7 @@ Claude Code 寫出的修補只有五行：`AnyWrapper.toABI` 直接把 `WinRTCla
 
 第一輪審查在 14:05 UTC 回報了一項阻斷性問題。
 
-對於沒有 overrides 介面的可組合類別的 Swift 子類別（例如測試元件中的 `BaseNoOverrides`），經過新路徑傳遞的物件會是 `WinRTClassWeakReference<BaseNoOverrides>`。共用 `IInspectable` vtable 中的 `GetRuntimeClassName` 會嘗試將其轉型成 `WinRTClass`，轉型失敗後，物件回報的會是 `WinRTClassWeakReference<…>` 而不是原本的 WinRT 類別名稱。修改前，舊的包裝物件持有真正的子類別，因此能回報正確名稱。任何依據執行期類別名稱查詢型別或 XAML 中繼資料的程式碼都會拿到錯誤結果。
+對於沒有 overrides 介面的可組合類別的 Swift 子類別（例如測試元件中的 `BaseNoOverrides`），經過新路徑傳遞的物件會是 `WinRTClassWeakReference<BaseNoOverrides>`。共用 `IInspectable` vtable 中的 `GetRuntimeClassName` 會嘗試將其轉型成 `WinRTClass`，轉型失敗後，物件回報的會是 `WinRTClassWeakReference<…>` 而不是原本的 WinRT 類別名稱。修改前，舊的包裝物件持有真正的子類別，因此能回報正確名稱。任何依據執行時期類別名稱查詢型別或 XAML 中繼資料的程式碼都會拿到錯誤結果。
 
 針對這個情境補寫的測試在修正前於 CI 失敗，修正後通過。現在 vtable 的 `GetRuntimeClassName` 會穿透弱參考查詢真正的物件。
 
@@ -35,9 +35,9 @@ Claude Code 寫出的修補只有五行：`AnyWrapper.toABI` 直接把 `WinRTCla
 
 14:57 UTC 的第二輪審查又找出另一個阻斷性問題。
 
-支援程式碼中弱參考的 `Resolve` 方法，把 `toABI` 回傳的指標交給了靜態的 `AnyWrapper.queryInterface`，而後者會將這個指標當作 Swift 包裝物件來讀取。在第一次修改之後，那個指標可能是原生的 WinRT 物件，並不具備那種記憶體配置。
+支援程式碼中弱參考的 `Resolve` 方法，把 `toABI` 回傳的指標交給了靜態的 `AnyWrapper.queryInterface`，而後者會將這個指標當作 Swift 包裝物件來讀取。在第一次修改之後，那個指標可能是原生的 WinRT 物件，並不具備那種記憶體佈局。
 
-這個問題成功重現。在套用 `toABI` 與 `GetRuntimeClassName` 修正、但尚未修正此處的情況下，測試進程在 `testResolveProjectedClass` 剛開始執行時就以 `0xC0000005`（存取違規）崩潰退出，連測試摘要都來不及印出。現在 `Resolve` 改為透過 `toABI` 回傳指標的 vtable 呼叫 `QueryInterface`，並在測試元件裡新增 `ReferenceTarget` 執行期類別來覆蓋此路徑。
+這個問題成功重現。在套用 `toABI` 與 `GetRuntimeClassName` 修正、但尚未修正此處的情況下，測試行程在 `testResolveProjectedClass` 剛開始執行時就以 `0xC0000005`（存取違規）當機退出，連測試摘要都來不及印出。現在 `Resolve` 改為透過 `toABI` 回傳指標的 vtable 呼叫 `QueryInterface`，並在測試元件裡新增 `ReferenceTarget` 執行時期類別來覆蓋此路徑。
 
 ## 第三輪：對 `GetWeakReference` 的誤判
 

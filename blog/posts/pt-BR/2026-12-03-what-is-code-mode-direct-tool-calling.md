@@ -6,11 +6,11 @@ keywords: "o que é code mode, MCP Code Mode, Claude Code code mode, CLAUDE_CODE
 description: "A Anthropic adicionou um Code Mode experimental ao Claude Code (v2.1.323), enquanto Codex, OpenCode e Pi já vêm com ele por padrão. O que é o Code Mode na prática, como 10 CLIs de agentes de programação lidam com ferramentas MCP e o que 4,459 execuções em produção no Yardlet mediram."
 ---
 
-Em meados de novembro, a Anthropic adicionou um **Code Mode** experimental ao Claude Code (`v2.1.323`, atrás de `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`), permitindo que o modelo escreva JavaScript para executar várias chamadas de ferramentas de uma só vez em vez de chamá-las turno a turno. Codex, OpenCode e Pi já trazem suas próprias versões disso por padrão.
+Em meados de novembro, a Anthropic adicionou um **Code Mode** experimental ao Claude Code (`v2.1.323`, sob a flag `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`). Com ele, o modelo escreve JavaScript para disparar várias chamadas de ferramenta de uma vez, em vez de chamá-las turno a turno. Codex, OpenCode e Pi já trazem suas próprias versões disso por padrão.
 
-Afinal, o que *é* Code Mode? Quando um agente de programação conversa com ferramentas externas via MCP (navegadores, e-mail, Slack, rastreadores de issues, bancos de dados), existem agora duas formas fundamentalmente diferentes de chamar essas ferramentas e ler os resultados: **Direct Tool Calling** (chamada direta de ferramentas) e **Code Mode**.
+Afinal, o que *é* Code Mode? Quando um agente de programação fala com ferramentas externas via MCP (navegadores, e-mail, Slack, trackers de issues, bancos de dados), hoje existem dois jeitos bem diferentes de chamá-las e ler os resultados: **Direct Tool Calling** (chamada direta de ferramentas) e **Code Mode**.
 
-Os dois padrões costumam ser discutidos em torno do mesmo problema de manchete: centenas de esquemas de ferramentas lotando a janela de contexto já no primeiro turno. Observar como 10 CLIs de agentes de programação carregam ferramentas MCP hoje e medir 4,459 execuções de scripts em sandbox em produção mostra outra coisa. A maioria das CLIs modernas já resolveu o inchaço de esquemas no primeiro turno. A divisão real entre os dois padrões está em **onde vivem os resultados intermediários das ferramentas e como leituras em várias etapas trafegam pela janela de contexto**.
+Os dois padrões costumam ser discutidos em torno do mesmo argumento de sempre: centenas de schemas de ferramentas lotando a janela de contexto já no primeiro turno. Olhar como 10 CLIs de agentes de programação carregam ferramentas MCP hoje e medir 4,459 execuções de scripts em sandbox em produção mostra outra coisa. A maioria das CLIs modernas já resolveu o inchaço de schemas no primeiro turno. A diferença real entre os dois padrões está em **onde ficam os resultados intermediários das ferramentas e como leituras em várias etapas passam pela janela de contexto**.
 
 ```diagram tool-calling-modes
 Direct Tool Calling (uma chamada por turno, resultado bruto entra no contexto do LLM)
@@ -25,55 +25,55 @@ Code Mode (várias chamadas dentro da sandbox, resultado destilado entra no cont
 | Dimensão | Direct Tool Calling | Code Mode |
 | --- | --- | --- |
 | **Loop de execução** | O modelo emite uma chamada de ferramenta estruturada por turno; o host executa e devolve o resultado bruto ao contexto | O modelo escreve um script curto; a sandbox encadeia chamadas `callTool()` e devolve um único valor JSON destilado |
-| **Onde vivem os dados intermediários** | Dentro da janela de contexto do LLM (relidos em cada turno seguinte) | Dentro da memória da sandbox (descartados assim que o script retorna) |
-| **Carregamento de esquemas** | Imediato (todos os esquemas no turno 1) ou sob demanda via `ToolSearch` / `tool_load` | Duas metaferramentas compactas (`search` + `run_script`) substituem centenas de esquemas |
-| **Granularidade de aprovação** | Aprovação nativa por ferramenta na CLI host | Precisa ficar dentro do broker de ferramentas por chamada *interna*; aprovar o invólucro externo é amplo demais |
-| **Imagens e ferramentas com UI** | Suporte nativo (capturas de tela, chips de sugestão e widgets inline renderizam diretamente) | Mau encaixe (scripts devolvem JSON destilado e agrupam chamadas internas em uma única entrada) |
-| **Mais indicado para** | Ações pontuais, escritas externas que exigem confirmação clara, capturas de tela, ferramentas de UI | Cadeias de várias etapas de leitura-filtro-leitura, snapshots ruidosos, agregação entre serviços |
+| **Onde ficam os dados intermediários** | Dentro da janela de contexto do LLM (relidos em cada turno seguinte) | Dentro da memória da sandbox (descartados assim que o script retorna) |
+| **Carregamento de schemas** | Imediato (todos os schemas no turno 1) ou sob demanda via `ToolSearch` / `tool_load` | Duas metaferramentas compactas (`search` + `run_script`) substituem centenas de schemas |
+| **Granularidade de aprovação** | Aprovação nativa por ferramenta na CLI host | Precisa ficar dentro do broker de ferramentas por chamada *interna*; aprovar o wrapper externo libera coisa demais |
+| **Imagens e ferramentas com UI** | Suporte nativo (capturas de tela, chips de sugestão e widgets inline renderizam direto) | Funciona mal (scripts devolvem JSON destilado e agrupam chamadas internas em uma única entrada) |
+| **Mais indicado para** | Ações pontuais, escritas externas que exigem confirmação clara, capturas de tela, ferramentas de UI | Cadeias de várias etapas de leitura, filtro e nova leitura, snapshots ruidosos, agregação entre serviços |
 
-Dentro de **Direct Tool Calling**, os clientes ainda se dividem entre **carregamento imediato (eager)** (injetar todos os esquemas de ferramentas MCP no primeiro turno) e **carregamento adiado (deferred)** (manter os esquemas atrás de uma ferramenta de busca sob demanda até que o modelo peça por eles).
+Dentro de **Direct Tool Calling**, os clientes ainda se dividem entre **carregamento imediato (eager)** (injetar todos os schemas de ferramentas MCP no primeiro turno) e **carregamento adiado (deferred)** (carregar os schemas sob demanda com uma ferramenta de busca até o modelo pedir por eles).
 
 ## Como 10 harnesses de agentes de programação lidam de fato com ferramentas MCP
 
-Antes de decidir se um servidor MCP ou workspace deve adicionar Code Mode, vale olhar o que as próprias CLIs já fazem. Inspecionando código-fonte, binários instalados e documentação de 10 harnesses de agentes de programação (no fim de novembro de 2026), vê-se que **8 dos 10 já evitam o carregamento imediato de esquemas MCP por padrão**, divididos em três grupos:
+Antes de decidir se um servidor MCP ou workspace deve adicionar Code Mode, vale olhar o que as próprias CLIs já fazem. Olhando o código-fonte, os binários instalados e a documentação de 10 harnesses de agentes de programação (no fim de novembro de 2026), **8 dos 10 já evitam carregar todos os schemas MCP de cara por padrão**. Eles se dividem em três grupos:
 
 | Harness | Modo MCP padrão | O que mais suporta | Detalhe-chave / restrição |
 | --- | --- | --- | --- |
-| **Codex** | **Code Mode nativo** + adiado (`tool_search`) | Chamadas MCP diretas dentro de seu próprio runtime `exec` | Já encadeia chamadas de ferramentas nativamente; adicionar um invólucro externo de Code Mode aninha um dentro do outro |
+| **Codex** | **Code Mode nativo** + adiado (`tool_search`) | Chamadas MCP diretas dentro de seu próprio runtime `exec` | Já encadeia chamadas de ferramentas nativamente; colocar um wrapper externo de Code Mode acaba aninhando um dentro do outro |
 | **OpenCode** (2.4.1) | **Code Mode nativo** (`execute` + catálogo de ~2k tokens) | Exposição direta via `codemode: false` por servidor na configuração do usuário | Recorre ao `search(...)` global quando o catálogo estoura; `codemode: false` não pode ser passado via ACP |
-| **Pi** (1.6.1) | **Code Mode nativo** (`searchTools()`) | Modos `deferred` (`tool_search`) e direto via configuração ou extensão | Por padrão, adiciona apenas uma linha por servidor MCP ao prompt de sistema |
-| **Claude Code** | **Direto adiado** (`ToolSearch`) | Code Mode local experimental (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`, `v2.1.323+`, apenas terminal interativo); `anthropic/alwaysLoad: true`; servidores externos de MCP Code Mode | Code Mode local desligado por padrão; em sessões padrão ou de SDK, apenas ferramentas com `alwaysLoad` carregam esquemas completos no turno 1 |
-| **Grok Build** (1.0.92) | **Direto adiado** (`search_tool` / `use_tool`) | Sempre ativado no modo local; injeta o resumo de `instructions` do servidor | Busca BM25 pelos 5 melhores esquemas; sem flag de metadados `alwaysLoad` |
+| **Pi** (1.6.1) | **Code Mode nativo** (`searchTools()`) | Modos `deferred` (`tool_search`) e direto via configuração ou extensão | Por padrão, adiciona só uma linha por servidor MCP ao system prompt |
+| **Claude Code** | **Direto adiado** (`ToolSearch`) | Code Mode local experimental (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`, `v2.1.323+`, apenas terminal interativo); `anthropic/alwaysLoad: true`; servidores externos de MCP Code Mode | Code Mode local desligado por padrão; em sessões padrão ou de SDK, só ferramentas com `alwaysLoad` carregam schemas completos no turno 1 |
+| **Grok Build** (1.0.92) | **Direto adiado** (`search_tool` / `use_tool`) | Sempre ativado no modo local; injeta o resumo de `instructions` do servidor | Busca BM25 pelos 5 melhores schemas; sem flag de metadados `alwaysLoad` |
 | **Hermes** (0.21.2) | **Direto adiado** (`tool_search: auto`) | Pode ser desativado em `config.yaml` (volta para carregamento imediato) | O índice adiado é limitado ao menor valor entre 4,000 tokens ou 5% do contexto |
-| **Kiro CLI** (3.6.1, V3) | **Direto adiado** (`tool_load` / `tool_call`) | Fixação de ferramentas específicas via `toolSearch.neverDefer` na configuração do usuário | Carrega esquemas de ferramentas MCP sob demanda por padrão; não lê `alwaysLoad` em `_meta` |
-| **Cursor Agent** | **Direto adiado** (`get_mcp_tools` / `call_mcp_tool`) | MCP por arquivo de configuração (`mcp.json`) e `session/new` via ACP | Grava arquivos JSON de esquemas de ferramentas na pasta MCP do projeto |
-| **Antigravity CLI** (1.5.17) | **Lazy para arquivos de configuração; Eager para `session/new` via ACP** | Carregamento sob demanda `call_mcp_tool` + `antigravity/alwaysLoad` em servidores de `mcp_config.json` | Servidores ACP são forçados ao modo eager e dividem um `customization-token-budget` de 20,000 tokens com skills e subagentes; no estouro, ele descarta silenciosamente os itens *maiores* primeiro |
-| **Kimi Code** (0.36.0) | **Direto imediato (Eager)** | `tool-select` experimental opcional (`KIMI_CODE_EXPERIMENTAL_TOOL_SELECT`) | Envia todos os esquemas de ferramentas MCP em todos os turnos, salvo se a flag experimental e a capacidade do provedor estiverem ativadas |
+| **Kiro CLI** (3.6.1, V3) | **Direto adiado** (`tool_load` / `tool_call`) | Fixação de ferramentas específicas via `toolSearch.neverDefer` na configuração do usuário | Carrega schemas de ferramentas MCP sob demanda por padrão; não lê `alwaysLoad` em `_meta` |
+| **Cursor Agent** | **Direto adiado** (`get_mcp_tools` / `call_mcp_tool`) | MCP por arquivo de configuração (`mcp.json`) e `session/new` via ACP | Grava arquivos JSON de schemas de ferramentas na pasta MCP do projeto |
+| **Antigravity CLI** (1.5.17) | **Lazy para arquivos de configuração; Eager para `session/new` via ACP** | Carregamento sob demanda `call_mcp_tool` + `antigravity/alwaysLoad` em servidores de `mcp_config.json` | Servidores ACP entram no modo eager e dividem um `customization-token-budget` de 20,000 tokens com skills e subagentes; quando estoura, ele descarta em silêncio os itens *maiores* primeiro |
+| **Kimi Code** (0.36.0) | **Direto imediato (Eager)** | `tool-select` experimental opcional (`KIMI_CODE_EXPERIMENTAL_TOOL_SELECT`) | Envia todos os schemas de ferramentas MCP em todos os turnos, salvo se a flag experimental e a capacidade do provedor estiverem ativadas |
 
-Esse detalhe do Antigravity via ACP é fácil de deixar passar até quebrar uma sessão em produção. Como seu orçamento compartilhado de 20,000 tokens cobre skills, workflows, subagentes e servidores MCP juntos, e sua rotina de truncamento remove os maiores itens primeiro, adicionar algumas centenas de bytes às descrições de parâmetros certa vez empurrou nossas ferramentas principais além do orçamento restante e descartou silenciosamente nossas 12 maiores ferramentas (`create_task`, `create_scheduled_task`, `spawn_task`, `run_agent`, `browser_snapshot`, `list_tasks` e mais seis) sem nenhum erro.
+Esse detalhe do Antigravity via ACP passa fácil despercebido até quebrar uma sessão em produção. Como o limite compartilhado de 20,000 tokens cobre skills, workflows, subagentes e servidores MCP juntos, e o corte remove os maiores itens primeiro, bastou adicionar algumas centenas de bytes às descrições de parâmetros para nossas ferramentas principais estourarem o espaço restante. Ele descartou em silêncio nossas 12 maiores ferramentas (`create_task`, `create_scheduled_task`, `spawn_task`, `run_agent`, `browser_snapshot`, `list_tasks` e mais seis), sem nenhum erro.
 
 ## O MCP Code Mode do Yardlet e o que 9 dias de medições mostraram
 
-No [Yardlet](https://github.com/zzunkie/yardlet) (um app nativo gratuito e de código aberto para Mac que roda essas CLIs lado a lado), um workspace pode se conectar a serviços MCP locais e remotos junto das próprias ferramentas de navegador, sessão e agendamento do Yardlet. Como o Code Mode experimental da Anthropic se limita a sessões interativas de terminal e não roda em `stream-json` nem em sessões integradas a apps desktop, e harnesses como Antigravity CLI e Kimi Code não têm nenhum Code Mode nativo, implementamos o Code Mode na camada do servidor MCP (`CodeModeToolCatalog.swift` e `CodeModeRunner.swift`):
+No [Yardlet](https://github.com/zzunkie/yardlet), um app nativo gratuito e de código aberto para Mac que roda essas CLIs lado a lado, cada workspace pode conectar serviços MCP locais e remotos junto das ferramentas de navegador, sessão e agendamento do próprio Yardlet. O Code Mode experimental da Anthropic só funciona em sessões interativas de terminal (não roda em `stream-json` nem em sessões integradas a apps desktop), e harnesses como Antigravity CLI e Kimi Code não têm Code Mode nativo. Por isso implementamos o recurso na camada do servidor MCP (`CodeModeToolCatalog.swift` e `CodeModeRunner.swift`):
 
-- **`search_yardlet_tools`:** retorna JSON estruturado (`{count, groups, tools}`), incluindo o `inputSchema` completo sempre que 10 ou menos ferramentas correspondem, e resumos compactos de uma linha nos demais casos.
-- **`run_yardlet_script`:** executa JavaScript escrito pelo modelo dentro de uma sandbox isolada `JavaScriptCore` do macOS com uma ponte síncrona `callTool(name, args)`, sem APIs de sistema de arquivos ou rede, limite de 20 chamadas e timeout padrão de 30 segundos (máximo de 60s).
+- **`search_yardlet_tools`:** retorna JSON estruturado (`{count, groups, tools}`), com o `inputSchema` completo sempre que 10 ou menos ferramentas correspondem e resumos compactos de uma linha nos demais casos.
+- **`run_yardlet_script`:** roda JavaScript escrito pelo modelo dentro de uma sandbox isolada `JavaScriptCore` do macOS com uma ponte síncrona `callTool(name, args)`, sem APIs de sistema de arquivos ou rede, limite de 20 chamadas e timeout padrão de 30 segundos (máximo de 60s).
 
-Quando o Code Mode está ativo, as ferramentas de conectores são substituídas em `tools/list` por essas duas metaferramentas, enquanto as ferramentas principais do Yardlet permanecem listadas diretamente (e `callTool()` continua alcançando tanto ferramentas principais quanto de conectores).
+Com o Code Mode ligado, essas duas metaferramentas substituem as ferramentas de conectores em `tools/list`. As ferramentas principais do Yardlet continuam listadas diretamente, e `callTool()` alcança tanto ferramentas principais quanto de conectores.
 
 ### Tokens de prompt no primeiro turno: `tools/list` 90% menor, quase 0% de economia no turno 1
 
-Com 9 serviços conectados (Gmail, Calendar, Drive/Docs/Sheets/Slides, Mail, Slack, Linear, Notion, GitHub e Stripe) totalizando 280 ferramentas de conectores mais 58 ferramentas principais, ligar o Code Mode reduziu `tools/list` de **644.3 KB** (~160k a 184k tokens) para **65.3 KB**, uma queda de **89.9%**.
+Com 9 serviços conectados (Gmail, Calendar, Drive/Docs/Sheets/Slides, Mail, Slack, Linear, Notion, GitHub e Stripe), totalizando 280 ferramentas de conectores mais 58 ferramentas principais, ligar o Code Mode reduziu `tools/list` de **644.3 KB** (~160k a 184k tokens) para **65.3 KB**, uma queda de **89.9%**.
 
-Ainda assim, quando medimos sessões pareadas antes e depois de ativar o Code Mode (deduplicando caminhos de transcrição com links simbólicos via `realpath`), os tokens reais de entrada no primeiro turno quase não mudaram:
+Mesmo assim, quando medimos sessões pareadas antes e depois de ativar o Code Mode (deduplicando caminhos de transcrição com links simbólicos via `realpath`), os tokens reais de entrada no primeiro turno quase não mudaram:
 
 | Harness | Tamanho de `tools/list` (9 serviços) | Mediana de tokens de entrada no turno 1 (OFF -> ON) | Motivo |
 | --- | --- | --- | --- |
-| **Claude Code** | 644.3 KB -> 65.3 KB (-89.9%) | 62,864 -> 61,482 (-2.2%, criação de cache 34,825 -> 32,579) | O `ToolSearch` nativo já segurava 336 de 338 esquemas; o Code Mode só cortou linhas de nomes adiados |
-| **Codex** | 643.4 KB -> 64.4 KB (-90.0%) | 24,568 -> 25,220 (0% de economia) | Já roda seu próprio code mode nativo e adia esquemas MCP |
-| **Antigravity CLI** | 39.5 KB -> 39.7 KB (+0.5%) | Sem redução de esquemas | Os conectores lá já estavam agrupados atrás de um gateway de 2 ferramentas |
+| **Claude Code** | 644.3 KB -> 65.3 KB (-89.9%) | 62,864 -> 61,482 (-2.2%, criação de cache 34,825 -> 32,579) | O `ToolSearch` nativo já segurava 336 de 338 schemas; o Code Mode só cortou linhas de nomes adiados |
+| **Codex** | 643.4 KB -> 64.4 KB (-90.0%) | 24,568 -> 25,220 (0% de economia) | Já roda seu próprio code mode nativo e adia schemas MCP |
+| **Antigravity CLI** | 39.5 KB -> 39.7 KB (+0.5%) | Sem redução de schemas | Os conectores lá já estavam agrupados atrás de um gateway de 2 ferramentas |
 
-Isso bate diretamente com a auditoria das 10 CLIs acima: se a sua CLI host já adia esquemas, o Code Mode não vai entregar uma economia drástica de tokens no primeiro turno.
+Isso bate direto com o levantamento das 10 CLIs acima: se a CLI host já adia o carregamento de schemas, o Code Mode não vai trazer uma grande economia de tokens no primeiro turno.
 
 ### Resultados no meio da conversa: 4,459 execuções e payloads 5.3x menores
 
@@ -87,13 +87,13 @@ O ganho real apareceu *durante* as conversas, não no primeiro turno. Ao longo d
 
 Olhando de perto as **3,548 execuções no Claude Code**:
 
-- **60.0% (2,130 de 3,548)** encadearam duas ou mais invocações de `callTool()` ou executaram um loop em um único turno (`6,577` chamadas internas estáticas no total).
+- **60.0% (2,130 de 3,548)** encadearam duas ou mais invocações de `callTool()` ou rodaram um loop em um único turno (`6,577` chamadas internas estáticas no total).
 - **A taxa de erro foi de 2.4%** (84 de 3,547 resultados de ferramentas).
 - **O payload médio de resultado caiu 81.1% (5.3x menor):** `run_yardlet_script` devolveu média de **2,278 bytes** (mediana **651 B**, p90 **6,462 B**), contra média de **12,028 bytes** (mediana **178 B**, p90 **13,328 B**) em **79,307** chamadas diretas `mcp__yardlet__*` na mesma janela.
 
-Uma ressalva honesta sobre essa comparação: chamadas diretas têm uma mediana minúscula (178 B) porque ações simples como cliques ou esperas curtas devolvem confirmações mínimas. O inchaço de contexto vem da cauda pesada de snapshots do navegador, threads de e-mail e históricos do Slack que empurra a média direta para 12 KB e o p90 para 13.3 KB. O Code Mode corta essa cauda pela metade enquanto colapsa cadeias de várias etapas de leitura-filtro-leitura em um único turno.
+Uma ressalva importante sobre essa comparação: chamadas diretas têm uma mediana bem baixa (178 B) porque ações simples como cliques ou esperas curtas devolvem confirmações mínimas. O que infla o contexto são os casos mais pesados (snapshots do navegador, threads de e-mail e históricos do Slack), que empurram a média direta para 12 KB e o p90 para 13.3 KB. O Code Mode corta esse pico pela metade e junta cadeias de várias etapas de leitura, filtro e nova leitura em um único turno.
 
-Ainda mais revelador foi *quais* ferramentas o Claude Code escolheu chamar dentro de `run_yardlet_script`:
+Mais revelador ainda foi ver *quais* ferramentas o Claude Code escolheu chamar dentro de `run_yardlet_script`:
 
 | Prefixo de ferramenta interna dentro de `run_yardlet_script` | Contagem estática de `callTool()` (Claude Code, 9 dias) |
 | --- | --- |
@@ -105,17 +105,17 @@ Ainda mais revelador foi *quais* ferramentas o Claude Code escolheu chamar dentr
 | `read_*` (tarefas, terminal) | **291** |
 | `wait_*` / `linear_*` / `archive_*` / `create_*` | **280** combinadas |
 
-Originalmente adicionamos o Code Mode para esconder esquemas de conectores. Mesmo assim, **quase metade de todas as chamadas internas de scripts foram ferramentas `browser_*`**, embora todas as ferramentas do navegador continuassem expostas diretamente em `tools/list`. Com as duas opções disponíveis, o modelo direcionou espontaneamente a inspeção de snapshots ruidosos e leituras em múltiplas abas para JavaScript, e manteve ações simples pontuais em chamadas diretas.
+Originalmente adicionamos o Code Mode para esconder schemas de conectores. Mesmo assim, **quase metade de todas as chamadas internas de scripts foram ferramentas `browser_*`**, mesmo com todas as ferramentas do navegador expostas diretamente em `tools/list`. Com as duas opções disponíveis, o modelo jogou sozinho a inspeção de snapshots ruidosos e leituras em várias abas para o JavaScript, e manteve ações simples pontuais em chamadas diretas.
 
-O Codex chamou `run_yardlet_script` **0** vezes ao longo dos mesmos 9 dias, confirmando que aninhar um invólucro MCP Code Mode dentro de um harness com seu próprio code mode nativo não agrega nada.
+Nos mesmos 9 dias, o Codex chamou `run_yardlet_script` **0** vezes. Isso mostra na prática que empilhar um wrapper MCP de Code Mode em cima de um harness com code mode nativo não serve para nada.
 
 ## Três limites estruturais do Code Mode
 
-Colocar o Code Mode em produção também expôs três restrições que o Direct Tool Calling não enfrenta:
+Colocar o Code Mode em produção também expôs três restrições que o Direct Tool Calling não tem:
 
-1. **A autorização precisa ir para dentro do broker por chamada interna.** No Direct Tool Calling, a CLI host diferencia `gmail_read_thread` de `gmail_send_message` e pede confirmação de acordo. No Code Mode, o host vê apenas `run_yardlet_script`. Se o usuário concede aprovação de sessão para um script somente leitura, a CLI externa não consegue mais separar leituras futuras de escritas externas. No Yardlet, cada `callTool()` interno passa pela autorização própria do broker: serviços somente leitura perguntam uma vez por tarefa, toda escrita externa, mudança de agendamento ou preenchimento de credenciais pergunta a cada chamada (sem liberação ampla de sessão), e tarefas `Plan` / `:read-only` recusam estritamente chamadas internas que alteram estado, mesmo dentro de um script.
-2. **O adiamento duplo desperdiça turnos extras.** No início, `search_yardlet_tools` e `run_yardlet_script` não tinham `alwaysLoad: true` e buscas por categoria retornavam texto simples. O Claude Code gastava um turno extra de `ToolSearch` só para encontrar a ferramenta de busca, e scripts que esperavam JSON recebiam `{text: "..."}`. Marcar as duas metaferramentas com `alwaysLoad: true` e retornar JSON estruturado (com `inputSchema` embutido quando 10 ou menos ferramentas correspondem) eliminou o salto extra.
-3. **Imagens e ferramentas com UI precisam permanecer diretas.** Uma ponte de script que destila a saída para JSON remove imagens binárias (capturas de tela) e esconde chamadas individuais atrás de uma única linha `run_script`. Ferramentas cuja chamada direta desenha elementos de interface na transcrição, como chips de sugestão de tarefas (`spawn_task`) e widgets HTML inline (`show_widget`), não renderizam de dentro de um script. O Yardlet as exclui de `search_yardlet_tools` e as recusa dentro de `callTool()` para que o modelo as chame diretamente.
+1. **A autorização precisa ir para dentro do broker por chamada interna.** No Direct Tool Calling, a CLI host diferencia `gmail_read_thread` de `gmail_send_message` e pede confirmação caso a caso. No Code Mode, o host vê só `run_yardlet_script`. Se o usuário aprova a sessão inteira para um script somente leitura, a CLI externa não consegue mais separar leituras futuras de escritas externas. No Yardlet, cada `callTool()` interno passa pela autorização própria do broker: serviços somente leitura perguntam uma vez por tarefa, toda escrita externa, mudança de agendamento ou preenchimento de credenciais pergunta a cada chamada (sem aprovação geral para a sessão), e tarefas `Plan` / `:read-only` bloqueiam chamadas internas que alteram estado, mesmo dentro de um script.
+2. **O adiamento duplo desperdiça turnos extras.** No início, `search_yardlet_tools` e `run_yardlet_script` não tinham `alwaysLoad: true` e buscas por categoria retornavam texto simples. O Claude Code gastava um turno extra de `ToolSearch` só para achar a ferramenta de busca, e scripts que esperavam JSON recebiam `{text: "..."}`. Marcar as duas metaferramentas com `alwaysLoad: true` e devolver JSON estruturado (com `inputSchema` embutido quando 10 ou menos ferramentas correspondem) eliminou o salto extra.
+3. **Imagens e ferramentas com UI precisam continuar diretas.** Uma ponte de script que destila a saída para JSON remove imagens binárias (capturas de tela) e esconde chamadas individuais atrás de uma única linha `run_script`. Ferramentas cuja chamada direta desenha elementos de interface na transcrição, como chips de sugestão de tarefas (`spawn_task`) e widgets HTML inline (`show_widget`), não renderizam de dentro de um script. O Yardlet as exclui de `search_yardlet_tools` e as recusa dentro de `callTool()` para que o modelo as chame diretamente.
 
 ## Escolhendo entre os dois
 
@@ -124,8 +124,8 @@ Nenhum modo substitui o outro:
 | Situação | Melhor opção |
 | --- | --- |
 | Ação pontual, escrita externa que exige confirmação clara, captura de tela ou ferramenta com UI | **Direct Tool Calling** |
-| Cadeia de várias etapas de leitura-filtro-leitura sobre snapshots ruidosos, logs, e-mails ou threads do Slack | **Code Mode** |
-| A CLI host já possui code mode nativo (Codex, OpenCode, Pi) | **Direto / nativo** (não aninhar invólucros) |
-| A CLI host carrega esquemas MCP imediatamente (Antigravity ACP, Kimi Code) ou conecta 30+ ferramentas de conectores em uma CLI com carregamento adiado | **Code Mode** (com aprovações do broker por chamada interna) |
+| Cadeia de várias etapas de leitura, filtro e nova leitura sobre snapshots ruidosos, logs, e-mails ou threads do Slack | **Code Mode** |
+| A CLI host já tem code mode nativo (Codex, OpenCode, Pi) | **Direto / nativo** (sem empilhar wrappers) |
+| A CLI host carrega schemas MCP imediatamente (Antigravity ACP, Kimi Code) ou conecta 30+ ferramentas de conectores em uma CLI com carregamento adiado | **Code Mode** (com aprovações do broker por chamada interna) |
 
-É por isso que `Settings > General > Tasks > MCP Code Mode` (`CodeModePreference`) no Yardlet vem definido como **`Auto`** por padrão em vez de uma chave global: **Off** para Codex e Pi, **On** a partir de 30+ ferramentas de conectores para Claude Code, e **On** desde o primeiro conector para Antigravity e os demais harnesses. A implementação é código aberto no [Yardlet](https://github.com/zzunkie/yardlet) ([yardlet.app](https://yardlet.app)).
+Por isso, `Settings > General > Tasks > MCP Code Mode` (`CodeModePreference`) no Yardlet vem em **`Auto`** por padrão, em vez de uma chave global: **Off** para Codex e Pi, **On** a partir de 30+ ferramentas de conectores no Claude Code, e **On** desde o primeiro conector no Antigravity e nos outros harnesses. O código está aberto no [Yardlet](https://github.com/zzunkie/yardlet) ([yardlet.app](https://yardlet.app)).

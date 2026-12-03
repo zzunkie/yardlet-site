@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>1台のMacで計測したコーディングエージェントアプリ8種のメモリとCPU · Yardletブログ</title>
-<meta name="description" content="11月9日と10日に、Yardlet 0.11.10と他のコーディングエージェントアプリ7種を1台のMacBook Proで計測した。初回起動時の待機、10タスク同時ストリーミング、ブラウザ20タブ、そして1時間連続運用。実測値、Yardletが劣る点、表に含まれない前提、そして生データを公開する。">
+<meta name="description" content="11月9日と10日に、Yardlet 0.11.10と他のコーディングエージェントアプリ7種を1台のMacBook Proで計測した。初回起動時の待機、10タスク同時ストリーミング、ブラウザ20タブ、そして1時間連続運用。実測値、Yardletが劣る点、表に載らない前提、生データをまとめて公開する。">
 <link rel="canonical" href="https://yardlet.app/ja/blog/agent-apps-memory-cpu.html">
 <link rel="alternate" hreflang="en" href="https://yardlet.app/blog/agent-apps-memory-cpu.html">
 <link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/agent-apps-memory-cpu.html">
@@ -31,7 +31,7 @@
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:url" content="https://yardlet.app/ja/blog/agent-apps-memory-cpu.html">
 <meta property="og:title" content="1台のMacで計測したコーディングエージェントアプリ8種のメモリとCPU">
-<meta property="og:description" content="11月9日と10日に、Yardlet 0.11.10と他のコーディングエージェントアプリ7種を1台のMacBook Proで計測した。初回起動時の待機、10タスク同時ストリーミング、ブラウザ20タブ、そして1時間連続運用。実測値、Yardletが劣る点、表に含まれない前提、そして生データを公開する。">
+<meta property="og:description" content="11月9日と10日に、Yardlet 0.11.10と他のコーディングエージェントアプリ7種を1台のMacBook Proで計測した。初回起動時の待機、10タスク同時ストリーミング、ブラウザ20タブ、そして1時間連続運用。実測値、Yardletが劣る点、表に載らない前提、生データをまとめて公開する。">
 <meta property="og:image" content="https://yardlet.app/blog/og/agent-apps-memory-cpu.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -39,10 +39,10 @@
 <meta property="article:published_time" content="2026-11-11">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="1台のMacで計測したコーディングエージェントアプリ8種のメモリとCPU">
-<meta name="twitter:description" content="11月9日と10日に、Yardlet 0.11.10と他のコーディングエージェントアプリ7種を1台のMacBook Proで計測した。初回起動時の待機、10タスク同時ストリーミング、ブラウザ20タブ、そして1時間連続運用。実測値、Yardletが劣る点、表に含まれない前提、そして生データを公開する。">
+<meta name="twitter:description" content="11月9日と10日に、Yardlet 0.11.10と他のコーディングエージェントアプリ7種を1台のMacBook Proで計測した。初回起動時の待機、10タスク同時ストリーミング、ブラウザ20タブ、そして1時間連続運用。実測値、Yardletが劣る点、表に載らない前提、生データをまとめて公開する。">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/agent-apps-memory-cpu.png">
 <meta name="twitter:image:alt" content="1台のMacで計測したコーディングエージェントアプリ8種のメモリとCPU">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ja", "headline": "1台のMacで計測したコーディングエージェントアプリ8種のメモリとCPU", "description": "11月9日と10日に、Yardlet 0.11.10と他のコーディングエージェントアプリ7種を1台のMacBook Proで計測した。初回起動時の待機、10タスク同時ストリーミング、ブラウザ20タブ、そして1時間連続運用。実測値、Yardletが劣る点、表に含まれない前提、そして生データを公開する。", "datePublished": "2026-11-11", "dateModified": "2026-11-11", "wordCount": 3130, "url": "https://yardlet.app/ja/blog/agent-apps-memory-cpu.html", "image": "https://yardlet.app/blog/og/agent-apps-memory-cpu.png", "mainEntityOfPage": "https://yardlet.app/ja/blog/agent-apps-memory-cpu.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ja", "headline": "1台のMacで計測したコーディングエージェントアプリ8種のメモリとCPU", "description": "11月9日と10日に、Yardlet 0.11.10と他のコーディングエージェントアプリ7種を1台のMacBook Proで計測した。初回起動時の待機、10タスク同時ストリーミング、ブラウザ20タブ、そして1時間連続運用。実測値、Yardletが劣る点、表に載らない前提、生データをまとめて公開する。", "datePublished": "2026-11-11", "dateModified": "2026-11-11", "wordCount": 3139, "url": "https://yardlet.app/ja/blog/agent-apps-memory-cpu.html", "image": "https://yardlet.app/blog/og/agent-apps-memory-cpu.png", "mainEntityOfPage": "https://yardlet.app/ja/blog/agent-apps-memory-cpu.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -69,7 +69,7 @@
             <li><a class="task" href="/ja/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>全アカウントの上限を一望</a></li>
             <li><a class="task" href="/ja/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>連携して動くエージェント</a></li>
             <li><a class="task" href="/ja/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>全エージェント共通の操作</a></li>
-            <li><a class="task" href="/ja/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>あなたの言葉で届く承認</a></li>
+            <li><a class="task" href="/ja/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>自分の言葉で届く承認</a></li>
             <li><a class="task" href="/ja/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>レビューしてマージ</a></li>
             <li><a class="task" href="/ja/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>エージェント用ブラウザ</a></li>
             <li><a class="task" href="/ja/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>全エージェント共通のコネクタ</a></li>
@@ -105,7 +105,7 @@
             <li><a href="/ja/#accounts">全アカウントの上限を一望</a></li>
             <li><a href="/ja/#together">連携して動くエージェント</a></li>
             <li><a href="/ja/#agents">全エージェント共通の操作</a></li>
-            <li><a href="/ja/#approvals">あなたの言葉で届く承認</a></li>
+            <li><a href="/ja/#approvals">自分の言葉で届く承認</a></li>
             <li><a href="/ja/#review">レビューしてマージ</a></li>
             <li><a href="/ja/#browser">エージェント用ブラウザ</a></li>
             <li><a href="/ja/#connectors">全エージェント共通のコネクタ</a></li>
@@ -147,57 +147,57 @@
 <header class="post-head">
 <p class="post-meta"><span class="kind">計測</span><span><time datetime="2026-11-11">2026年11月11日</time></span><span>読了目安 8分</span></p>
 <h1>1台のMacで計測したコーディングエージェントアプリ8種のメモリとCPU</h1>
-<p class="dek">11月9日と10日に、Yardlet 0.11.10と他のコーディングエージェントアプリ7種を1台のMacBook Proで計測した。初回起動時の待機、10タスク同時ストリーミング、ブラウザ20タブ、そして1時間連続運用。実測値、Yardletが劣る点、表に含まれない前提、そして生データを公開する。</p>
+<p class="dek">11月9日と10日に、Yardlet 0.11.10と他のコーディングエージェントアプリ7種を1台のMacBook Proで計測した。初回起動時の待機、10タスク同時ストリーミング、ブラウザ20タブ、そして1時間連続運用。実測値、Yardletが劣る点、表に載らない前提、生データをまとめて公開する。</p>
 </header>
 <div class="post-body">
 <p>CodexやClaude Codeといったコーディングエージェントを1つのウィンドウで動かせる、無料・オープンソースのMacアプリ<a href="https://github.com/zzunkie/yardlet">Yardlet</a>を作っている。</p>
-<p>そもそも作り始めたきっかけは、使っていたエージェントアプリがMacの資源を食い続けていたことだった。エージェントをいくつか同時に動かすとElectron製アプリのメモリがどんどん膨らんでいったため、ネイティブアプリを書いた。だがそれは体感であって計測ではなかった。11月9日と10日、実際に使われている他のアプリとYardletを1台のMac上で同じ条件で計測した。この記事はその2日間の記録だ。どのアプリも更新が速いので、ランキングではなく日付付きのスナップショットとして読んでほしい。</p>
+<p>そもそも作り始めたきっかけは、使っていたエージェントアプリがMacのメモリを食い続けていたことだった。エージェントをいくつか同時に動かすとElectron製アプリのメモリがどんどん膨らんでいったので、ネイティブアプリを書いた。ただ、それは体感であって実測ではなかった。11月9日と10日、実際に使われている他のアプリとYardletを1台のMac上で同じ条件で計測した。これはその2日間の記録だ。どのアプリも更新が速いので、ランキングではなく日付付きのスナップショットとして読んでほしい。</p>
 <h2 id="計測対象と方法"><a class="anchor" href="#計測対象と方法" aria-hidden="true">#</a>計測対象と方法</h2>
-<p>対象は8つのアプリで、11月9日時点の最新公開リリース（T3 Codeはnightlyではない最新版）を使い、すべて公開SHA-256とApple公証を確認した。Yardlet 0.11.10、Herdr 0.1.14（付属のherdr-coreサーバー 0.1.19を含む）、Conductor 0.93.0、cmux 0.65.2、Superset 2.0.6、T3 Code 0.1.7、Paseo 0.15.3、Orca 1.4.254である。Yardlet 0.11.11は計測後に公開されたため表に含めていない。CodexアプリとClaudeアプリも含めていない。どちらもサインイン画面から始まるため、アカウントなしで回す今回の計測には入れられなかった。</p>
-<p>すべて同一のMacBook Pro（M1 Pro、16 GB、macOS 15.6.1）上で実行した。そのMacで普段動かしているDocker Desktopは起動したままだ。各アプリは設定もサインインもない空の新規ホームフォルダで起動した。<code>claude</code>と<code>codex</code>コマンドには代役（スタブ）を使った。本物のCLIと同じ形式で応答するがモデルは呼ばない小さなスクリプトで、外部通信を一切せず、どのアプリにも同じ種類のストリーミング出力を毎秒約30断片の一定ペースで流した。</p>
-<p>メモリは、アクティビティモニタが「メモリ」として表示する<code>phys_footprint</code>を、macOSがそのアプリに計上する全プロセス（本体プロセス、Webレンダラ、GPUヘルパー、WebViewが使うシステムWebKitサービス、アプリが起動したシェルやサーバー）について合算した値だ。Herdrは別サーバー<code>herdr-core</code>経由でエージェントを動かすためmacOSの計上には乗らないが、Herdrの合計に加えている。代役のエージェントCLI自体のメモリはすべての合計から除外した。CPUは1秒ごとにサンプリングした期間の平均で、100%が1コアフル稼働に相当する。</p>
+<p>対象は8つのアプリで、11月9日時点の最新公開リリース（T3 Codeはnightlyではない最新版）を使い、すべて公開SHA-256とApple公証を確認した。顔ぶれはYardlet 0.11.10、Herdr 0.1.14（付属のherdr-coreサーバー 0.1.19を含む）、Conductor 0.93.0、cmux 0.65.2、Superset 2.0.6、T3 Code 0.1.7、Paseo 0.15.3、Orca 1.4.254だ。Yardlet 0.11.11は計測後に公開されたので表に入れていない。CodexアプリとClaudeアプリも外した。どちらもサインイン画面から始まるため、アカウントなしで回す今回の計測には入れられなかった。</p>
+<p>すべて同一のMacBook Pro（M1 Pro、16 GB、macOS 15.6.1）上で測った。普段から動かしているDocker Desktopは起動したままだ。各アプリは設定もサインインもない空の新規ホームフォルダで起動した。<code>claude</code>と<code>codex</code>コマンドには代役（スタブ）を使った。本物のCLIと同じ形式で応答するがモデルは呼ばない小さなスクリプトで、外部通信は一切せず、どのアプリにも同じ種類のストリーミング出力を毎秒約30断片の一定ペースで流した。</p>
+<p>メモリは、アクティビティモニタが「メモリ」として出す<code>phys_footprint</code>を、macOSがそのアプリに計上する全プロセス（本体プロセス、Webレンダラ、GPUヘルパー、WebViewが使うシステムWebKitサービス、アプリが起動したシェルやサーバー）について合算した値だ。Herdrは別サーバー<code>herdr-core</code>経由でエージェントを動かすためmacOSの計上には乗らないが、Herdrの合計に足している。代役のエージェントCLI自体のメモリはすべての合計から抜いた。CPUは1秒ごとにサンプリングした期間の平均で、100%が1コアフル稼働にあたる。</p>
 <h2 id="初回起動時の待機状態"><a class="anchor" href="#初回起動時の待機状態" aria-hidden="true">#</a>初回起動時の待機状態</h2>
-<p>各アプリを初めて起動し、60秒放置したあと120秒間サンプリングした。順番をローテーションしながら3回計測し、中央値の回を載せている。</p>
+<p>各アプリを初めて起動し、60秒放置したあと120秒間サンプリングした。順番をローテーションしながら3回測り、中央値の回を載せている。</p>
 <div class="table" role="region" aria-label="表" tabindex="0"><table><thead><tr><th>アプリ</th><th class="num">メモリ</th><th class="num">CPU</th><th>初期画面</th></tr></thead><tbody><tr><td>Yardlet 0.11.10</td><td class="num">53 MiB</td><td class="num">0.5%</td><td>ホーム画面</td></tr><tr><td>Herdr 0.1.14</td><td class="num">77 MiB</td><td class="num">0.9%</td><td>メインウィンドウ（未サインイン）</td></tr><tr><td>Conductor 0.93.0</td><td class="num">153 MiB</td><td class="num">6.0%</td><td>サインアップ前の空ウィンドウ</td></tr><tr><td>cmux 0.65.2</td><td class="num">193 MiB</td><td class="num">28.9%</td><td>ウェルカム動画</td></tr><tr><td>Superset 2.0.6</td><td class="num">259 MiB</td><td class="num">0.2%</td><td>サインイン画面</td></tr><tr><td>T3 Code 0.1.7</td><td class="num">532 MiB</td><td class="num">1.2%</td><td>オンボーディング</td></tr><tr><td>Paseo 0.15.3</td><td class="num">537 MiB</td><td class="num">6.1%</td><td>セットアップ</td></tr><tr><td>Orca 1.4.254</td><td class="num">675 MiB</td><td class="num">17.2%</td><td>オンボーディング</td></tr></tbody></table></div>
-<p>これは新規ユーザーが最初に見る初期画面のコストであり、実プロジェクトを開いたサインイン済み状態ではない。ConductorとSupersetは先へ進むのにアカウントが必要だ。cmuxは初回起動でウェルカム動画を再生するため高く出ている。動画の出ない2回目起動では168 MiB、2.9%だった。</p>
+<p>これは新規ユーザーが最初に見る初期画面のコストで、実プロジェクトを開いたサインイン済み状態ではない。ConductorとSupersetは先へ進むのにアカウントが要る。cmuxは初回起動でウェルカム動画を再生するので高く出ている。動画の出ない2回目起動では168 MiB、2.9%だった。</p>
 <h2 id="負荷をかけた状態"><a class="anchor" href="#負荷をかけた状態" aria-hidden="true">#</a>負荷をかけた状態</h2>
-<p>負荷シナリオではアカウントなしで代役エージェントを受け付けるチャット画面が必要なため、実行できたのはYardlet、T3 Code、Paseoの3アプリだけだった。クリックと入力はスクリプトで自動化し、ウィンドウサイズも全アプリで揃えた。各シナリオ1回計測している。</p>
+<p>負荷シナリオではアカウントなしで代役エージェントを受け付けるチャット画面が必要なため、回せたのはYardlet、T3 Code、Paseoの3アプリだけだった。クリックと入力はスクリプトで自動化し、ウィンドウサイズも全アプリで揃えた。各シナリオ1回ずつ測っている。</p>
 <ul>
-<li><strong>10タスク同時ストリーミング:</strong> 長い履歴を持つ10個のタスクが同時に約6分半ストリーミングし、そのうち5分間を計測。</li>
-<li><strong>長いタスクの切り替え:</strong> その履歴を持ったまま、10秒ごとに次のタスクを開いて上下にスクロールする操作を5分間繰り返す。</li>
-<li><strong>ブラウザ20タブ:</strong> 実際の公開ページ20枚（GitHubのリポジトリ・PR・Issue、Apple・Python・MDN・React・Tailwind・Next.js・Kubernetes・TypeScriptのドキュメント、Wikipedia記事2本、Stack Overflow、Hacker News、Reddit、Vercel・Figma・MacBook Proのページ）を内蔵ブラウザで開き、1分落ち着かせてから2分間計測。</li>
-<li><strong>1時間連続セッション:</strong> 20タブを開いたまま、5分ごとに3つのタスクへ2分間のストリーミングターンを流し、30秒ごとにブラウザのタブを切り替え、その合間に10秒ごとに次のタスクを開いてスクロールする。</li>
+<li>10タスク同時ストリーミングでは、長い履歴を持つ10個のタスクが同時に約6分半ストリーミングし、そのうち5分間を計測した。</li>
+<li>長いタスクの切り替えでは、その履歴を持ったまま10秒ごとに次のタスクを開いて上下にスクロールする操作を5分間繰り返した。</li>
+<li>ブラウザ20タブでは、実際の公開ページ20枚（GitHubのリポジトリ・PR・Issue、Apple・Python・MDN・React・Tailwind・Next.js・Kubernetes・TypeScriptのドキュメント、Wikipedia記事2本、Stack Overflow、Hacker News、Reddit、Vercel・Figma・MacBook Proのページ）を内蔵ブラウザで開き、1分落ち着かせてから2分間計測した。</li>
+<li>1時間連続セッションでは、20タブを開いたまま5分ごとに3つのタスクへ2分間のストリーミングターンを流し、30秒ごとにブラウザのタブを切り替え、その合間に10秒ごとに次のタスクを開いてスクロールした。</li>
 </ul>
 <div class="table" role="region" aria-label="表" tabindex="0"><table><thead><tr><th>シナリオ</th><th class="num">Yardlet 0.11.10</th><th class="num">T3 Code 0.1.7</th><th class="num">Paseo 0.15.3</th></tr></thead><tbody><tr><td>10タスク同時ストリーミング</td><td class="num">214 MiB · 45%</td><td class="num">867 MiB · 47%</td><td class="num">987 MiB · 67%</td></tr><tr><td>長いタスクの切り替え</td><td class="num">275 MiB · 7%</td><td class="num">774 MiB · 8%</td><td class="num">845 MiB · 10%</td></tr><tr><td>ブラウザ20タブ</td><td class="num">2,474 MiB · 1.6%</td><td class="num">ブラウザなし</td><td class="num">4,227 MiB · 90%</td></tr><tr><td>1時間運用（開始 → 終了メモリ）</td><td class="num">1,793 → 1,847 MiB</td><td class="num">798 → 908 MiB</td><td class="num">4,361 → 4,362 MiB</td></tr><tr><td>1時間運用（CPU）</td><td class="num">16%</td><td class="num">16%</td><td class="num">100%</td></tr></tbody></table></div>
-<p>最初の3行のメモリはサンプル期間の中央値だ。1時間運用の行は最初の1分と最後の1分のメモリ、および平均CPUを示している。Yardletは2時間動かしたが表には最初の1時間を載せており、2時間目の終了時は1,904 MiBだった。プロセス数はYardletが最初の2シナリオで1個、ブラウザシナリオで27個。Paseoはブラウザシナリオで56個だった。</p>
-<p>T3 Codeには内蔵ブラウザがないため、1時間運用にもタブが含まれていない（YardletとPaseoは20タブを抱えている）。したがって1時間運用のメモリがT3 Codeの方が低いのは同条件の比較ではない。ブラウザ込みの比較はYardlet対Paseoになる。また、T3 CodeのCodex経路はChatGPTサインインを要求するためClaude Codeの代役を使い、YardletとPaseoはCodexの代役を使った。</p>
+<p>最初の3行のメモリはサンプル期間の中央値だ。1時間運用の行は最初の1分と最後の1分のメモリ、それに平均CPUを出している。Yardletは2時間動かしたが表には最初の1時間を載せており、2時間目の終了時は1,904 MiBだった。プロセス数はYardletが最初の2シナリオで1個、ブラウザシナリオで27個。Paseoはブラウザシナリオで56個だった。</p>
+<p>T3 Codeには内蔵ブラウザがないので、1時間運用にもタブが入っていない（YardletとPaseoは20タブを抱えている）。だから1時間運用のメモリがT3 Codeの方が低いのは同条件の比較ではない。ブラウザ込みで比べるならYardlet対Paseoになる。また、T3 CodeのCodex経路はChatGPTサインインを求めるためClaude Codeの代役を使い、YardletとPaseoはCodexの代役を使った。</p>
 <h2 id="yardlet"><a class="anchor" href="#yardlet" aria-hidden="true">#</a>Yardletが劣っている点</h2>
 <ul>
 <li>待機時のCPU使用率は、Supersetのサインイン画面の方がYardletより低かった（0.16%対0.48%）。</li>
-<li>8アプリの中で、起動時にエージェントCLI（アカウント確認用のCodex app-server）を立ち上げるのはYardletだけだ。今回は代役だったため合計から除いたが、本物のCLIは独自のメモリを消費する。</li>
-<li>20タブを開くとYardletは2.5 GB使った。大半は内蔵ブラウザのWebレンダラ分だ。同じページ群でのPaseoの4.2 GBよりは少ないが、この記事内でYardletが出した最大の数字である。タブなしの1時間運用は計測していないため、ブラウザを一切開かない場合の1時間推移はこの表からは分からない。</li>
-<li>2時間セッションの間、Yardletのメインスレッドが0.25秒以上詰まった回数は264回（最初の1時間で122回）あった。中央値は0.28秒、最長は0.44秒だった。Yardletはこの停止を自前でログに記録するが、他のアプリには同等のログがないため比較できなかった。</li>
+<li>8アプリの中で、起動時にエージェントCLI（アカウント確認用のCodex app-server）を立ち上げるのはYardletだけだ。今回は代役だったため合計から抜いたが、本物のCLIは当然メモリを食う。</li>
+<li>20タブを開くとYardletは2.5 GB使った。大半は内蔵ブラウザのWebレンダラ分だ。同じページ群でのPaseoの4.2 GBよりは少ないが、今回の計測でYardletが出した最大の数字になる。タブなしの1時間運用は測っていないので、ブラウザを一切開かない場合の1時間推移はこの表からは分からない。</li>
+<li>2時間セッションの間、Yardletのメインスレッドが0.25秒以上詰まった回数は264回（最初の1時間で122回）あった。中央値は0.28秒、最長は0.44秒。Yardletはこの停止を自前でログに書くが、他のアプリには同等のログがないため比べられなかった。</li>
 </ul>
 <h2 id="この計測からは分からないこと"><a class="anchor" href="#この計測からは分からないこと" aria-hidden="true">#</a>この計測からは分からないこと</h2>
-<p>エージェントCLIはすべて代役である。実際のモデル、実際の出力、サインイン済み状態は測っていない。本物のエージェントCLIはどのアプリでも相応のメモリを使う。起動時間や体感の応答性も計測対象外だ。</p>
-<p>計測機は1台だけである。そのMacではDocker DesktopのVMが約4.8 GBを占めていたため、特に負荷シナリオでは空きメモリが少なく、より余裕のあるMacよりCPUが高めに出た可能性がある。負荷シナリオは各1回のみの実行だ。</p>
-<p>Herdr、cmux、Orcaは今回待機状態しか測っていない。これらはエージェントをターミナル上に表示するためチャットビューとは別枠の比較になり、時間が足りなかった。ConductorとSupersetはアカウントがないと初期画面より先へ進めなかった。</p>
+<p>エージェントCLIはすべて代役だ。実際のモデル、実際の出力、サインイン済み状態は測っていない。本物のエージェントCLIはどのアプリでもそれなりにメモリを使う。起動時間や体感の応答性も測っていない。</p>
+<p>計測機は1台だけだ。そのMacではDocker DesktopのVMが約4.8 GBを占めていたため、特に負荷シナリオでは空きメモリが少なく、より余裕のあるMacよりCPUが高めに出た可能性がある。負荷シナリオは各1回しか回していない。</p>
+<p>Herdr、cmux、Orcaは今回待機状態しか測っていない。これらはエージェントをターミナル上に出すためチャットビューとは別枠の比較になり、時間が足りなかった。ConductorとSupersetはアカウントがないと初期画面より先へ進めなかった。</p>
 <h2 id="自分で検証する"><a class="anchor" href="#自分で検証する" aria-hidden="true">#</a>自分で検証する</h2>
-<p>表の裏付けとなるファイルはこの記事の横にすべて置いてある。</p>
+<p>表の裏付けになるファイルはこの記事の横にすべて置いてある。</p>
 <ul>
-<li><a href="/blog/assets/agent-apps-memory-cpu/runs.csv">runs.csv</a>：全計測回の中央値・最大メモリ、平均・95パーセンタイルCPU、プロセス数、ロードアベレージ。2回目起動、同日夜にHerdrと並べて再計測したYardlet、および除外した2回も含まれる。除外した2回は、空のホームフォルダで出たmacOSの「Keychain Not Found」ダイアログで止まったものだ（ログインキーチェーンを持つ通常のユーザー環境では出ないため、該当アプリを再計測した）。</li>
-<li><a href="/blog/assets/agent-apps-memory-cpu/fake-codex.py">fake-codex.py</a>と<a href="/blog/assets/agent-apps-memory-cpu/fake-claude.py">fake-claude.py</a>：計測に使った代役スクリプト。Yardletリポジトリの<a href="https://github.com/zzunkie/yardlet/tree/main/scripts/perf-bench">scripts/perf-bench</a>をベースに、他アプリが要求する応答をいくつか足したものだ。</li>
-<li><a href="/blog/assets/agent-apps-memory-cpu/sample-group.swift">sample-group.swift</a>：サンプラー本体。1秒ごとにアプリバンドル配下またはmacOSがアプリへ計上する全プロセスについて、<code>proc_pid_rusage</code>で<code>phys_footprint</code>とCPU時間を取得する。</li>
-<li><a href="/blog/assets/agent-apps-memory-cpu/table.png">表の1枚画像</a>。</li>
+<li><a href="/blog/assets/agent-apps-memory-cpu/runs.csv">runs.csv</a>には、全計測回の中央値・最大メモリ、平均・95パーセンタイルCPU、プロセス数、ロードアベレージをまとめている。2回目起動、同日夜にHerdrと並べて再計測したYardlet、それに除外した2回も含む。除外した2回は、空のホームフォルダで出たmacOSの「Keychain Not Found」ダイアログで止まったものだ（ログインキーチェーンを持つ通常のユーザー環境では出ないため、該当アプリを再計測した）。</li>
+<li><a href="/blog/assets/agent-apps-memory-cpu/fake-codex.py">fake-codex.py</a>と<a href="/blog/assets/agent-apps-memory-cpu/fake-claude.py">fake-claude.py</a>が計測に使った代役スクリプトだ。Yardletリポジトリの<a href="https://github.com/zzunkie/yardlet/tree/main/scripts/perf-bench">scripts/perf-bench</a>をベースに、他アプリが要求する応答をいくつか足している。</li>
+<li><a href="/blog/assets/agent-apps-memory-cpu/sample-group.swift">sample-group.swift</a>がサンプラー本体。1秒ごとにアプリバンドル配下、またはmacOSがアプリへ計上する全プロセスについて、<code>proc_pid_rusage</code>で<code>phys_footprint</code>とCPU時間を取る。</li>
+<li>まとめた<a href="/blog/assets/agent-apps-memory-cpu/table.png">表の1枚画像</a>も置いてある。</li>
 </ul>
-<p>自分のMacで待機計測を再現するには、各リリースをダウンロードしてSHA-256と公証を確認し、<code>HOME</code>と<code>CFFIXED_USER_HOME</code>を空のフォルダへ向け、代役スクリプトを<code>PATH</code>の先頭に置いて起動する。キーチェーンダイアログが出たらキャンセルし、60秒待ってからサンプラーを120秒間回す。</p>
-<p>もし再度計測することがあれば、この記事を書き換えるのではなく新しい日付の別記事として公開する。</p>
+<p>手元のMacで待機計測を再現するには、各リリースをダウンロードしてSHA-256と公証を確認し、<code>HOME</code>と<code>CFFIXED_USER_HOME</code>を空のフォルダへ向け、代役スクリプトを<code>PATH</code>の先頭に置いて起動する。キーチェーンダイアログが出たらキャンセルし、60秒待ってからサンプラーを120秒間回せば同じ条件になる。</p>
+<p>もしもう一度測ることがあれば、この記事を書き換えるのではなく新しい日付の別記事として出す。</p>
 </div>
 </article>
 <footer class="post-end">
 <div class="about">
 <img src="/assets/icon-256.png" alt="" width="44" height="44">
-<div><p><strong><a href="/ja/">Yardlet</a></strong>は、本物のClaude Code、Codex、その他のコーディングエージェントCLIを並べて実行できる、無料・オープンソースのネイティブMacアプリです。各エージェント自身のサインインと履歴をそのまま保ちます。</p>
+<div><p><strong><a href="/ja/">Yardlet</a></strong>は、本物のClaude Code、Codex、その他のコーディングエージェントCLIを並べて動かせる、無料・オープンソースのネイティブMacアプリです。各エージェントのサインインと履歴はそのまま残ります。</p>
 <p class="links"><a class="btn btn-small" href="/ja/#install">Mac版をダウンロード</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">GitHubで見る</a></p></div>
 </div>
 <nav class="post-nav" aria-label="記事ナビゲーション"><a href="./">← 記事一覧</a><a href="what-agent-apps-add.html">コーディングエージェント向けデスクトップアプリはClaude CodeとCodexに何を足しているのか →</a></nav>
@@ -215,7 +215,7 @@
             <a href="/support.html">サポート</a>
             <a href="https://github.com/zzunkie/yardlet">GitHub</a>
           </nav>
-          <p>YardletはMITライセンスで公開している個人のオープンソースプロジェクトです。このサイトではCookie、アナリティクス、サードパーティリクエストを一切使用していません。</p>
+          <p>YardletはMITライセンスで公開している個人のオープンソースプロジェクトです。このサイトではCookie、アナリティクス、サードパーティリクエストを一切使っていません。</p>
         </footer>
       </div>
     </div>

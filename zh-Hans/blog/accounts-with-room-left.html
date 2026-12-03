@@ -42,7 +42,7 @@
 <meta name="twitter:description" content="我的 Claude Code 和 Codex 都有工作和个人两套账号。Yardlet 直接从 CLI 读取每个账号的剩余限额，自动把任务分给余量最充足的那一个，不用每次都来问我。">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/accounts-with-room-left.png">
 <meta name="twitter:image:alt" content="把每个代理任务分配给余量最充足的账号">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hans", "headline": "把每个代理任务分配给余量最充足的账号", "description": "我的 Claude Code 和 Codex 都有工作和个人两套账号。Yardlet 直接从 CLI 读取每个账号的剩余限额，自动把任务分给余量最充足的那一个，不用每次都来问我。", "datePublished": "2026-11-04", "dateModified": "2026-11-04", "wordCount": 977, "url": "https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html", "image": "https://yardlet.app/blog/og/accounts-with-room-left.png", "mainEntityOfPage": "https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hans", "headline": "把每个代理任务分配给余量最充足的账号", "description": "我的 Claude Code 和 Codex 都有工作和个人两套账号。Yardlet 直接从 CLI 读取每个账号的剩余限额，自动把任务分给余量最充足的那一个，不用每次都来问我。", "datePublished": "2026-11-04", "dateModified": "2026-11-04", "wordCount": 976, "url": "https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html", "image": "https://yardlet.app/blog/og/accounts-with-room-left.png", "mainEntityOfPage": "https://yardlet.app/zh-Hans/blog/accounts-with-room-left.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -159,7 +159,7 @@
 <figure class="code"><figcaption><span>Task card</span><button class="copy" type="button" data-label-copy="复制" data-label-copied="已复制" data-label-fallback="选中并复制" hidden>复制</button></figcaption><pre><code>work@example.com · Chosen automatically · 5 hour limit 12% used · Resets 3:00 PM</code></pre></figure>
 <p>账号会在任务启动时一并记录下来，之后恢复会话时继续使用同一个账号。</p>
 <p>定时任务在每次触发前也会先检查一遍。如果原本要用的账号在某个窗口里只剩 10% 或更少，这次运行就会改到余量最多的账号上启动；要是所有账号都快耗尽了，就挑最早重置的那一个。定时任务的运行历史里会注明这次实际用了哪个账号、替代了原本的哪一个。</p>
-<p>自己反复撞限额之后，还顺手补了两个小改进。从 0.11.7 开始，Claude 的限额卡片在额度重置后会直接给出“继续”按钮，回来时不用再手打“continue”。从 0.11.8 开始，在任务运行中途切换账号，会在当前轮次结束后生效，期间新发的消息会直接走新账号；而此前在轮次进行中切换账号会被悄悄忽略。</p>
+<p>自己反复撞限额之后，还顺手补了两个小改进。从 0.11.7 开始，Claude 的限额卡片在额度重置后会直接给出“继续”按钮，回来时不用再手打“continue”。从 0.11.8 开始，在任务运行中途切换账号，会在当前轮次结束后生效，期间新发的消息会直接走新账号；而此前在轮次运行中切换账号会被悄悄忽略。</p>
 <h2 id="哪些代理支持多账号"><a class="anchor" href="#哪些代理支持多账号" aria-hidden="true">#</a>哪些代理支持多账号</h2>
 <ul>
 <li><strong>Claude Code：</strong> 支持，每个账号对应一个 <code>CLAUDE_CONFIG_DIR</code> 目录。Yardlet 创建的账号目录会共享默认目录的对话历史，因此任务换到另一个账号后依然能接着原对话继续。</li>
@@ -168,7 +168,7 @@
 <li><strong>Cursor Agent 和 Antigravity CLI：</strong> 不支持。它们各自把登录态固定存在同一个钥匙串条目里。</li>
 </ul>
 <h2 id="它不会做什么"><a class="anchor" href="#它不会做什么" aria-hidden="true">#</a>它不会做什么</h2>
-<p>每个账号都是我自己在该代理的 CLI 里登录好的。Yardlet 不会创建账号，不会把登录态从一个目录复制到另一个目录，也不会强行迁移正在进行中的轮次。它只决定下一个任务从哪个账号起跑。</p>
+<p>每个账号都是我自己在该代理的 CLI 里登录好的。Yardlet 不会创建账号，不会把登录态从一个目录复制到另一个目录，也不会强行迁移正在运行的轮次。它只决定下一个任务从哪个账号起跑。</p>
 <p>详细规则见 <a href="https://github.com/zzunkie/yardlet/blob/main/docs/NATIVE_SESSION_STORAGE.md">docs/NATIVE_SESSION_STORAGE.md</a>（“Automatic account assignment”一节）和 <a href="https://github.com/zzunkie/yardlet/blob/main/docs/PROVIDER_CONNECTIONS.md">docs/PROVIDER_CONNECTIONS.md</a>。</p>
 </div>
 </article>

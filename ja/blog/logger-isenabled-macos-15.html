@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
-<title>macOS 15に存在しないLoggerシンボルが原因でMacアプリが起動しなかった話 · Yardletブログ</title>
-<meta name="description" content="4日間、YardletはmacOS 15で起動直後に終了していた。SDK上ではLogger.isEnabled(type:)がmacOS 11から利用可能と記されているが、macOS 15.6.1のlibswiftosには存在しなかった。">
+<title>macOS 15に存在しないLoggerシンボルでMacアプリが起動直後に落ちていた話 · Yardletブログ</title>
+<meta name="description" content="4日間、YardletはmacOS 15で起動直後に落ちていた。SDK上ではLogger.isEnabled(type:)がmacOS 11から使えることになっているのに、macOS 15.6.1のlibswiftosには存在しなかった。">
 <link rel="canonical" href="https://yardlet.app/ja/blog/logger-isenabled-macos-15.html">
 <link rel="alternate" hreflang="en" href="https://yardlet.app/blog/logger-isenabled-macos-15.html">
 <link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/logger-isenabled-macos-15.html">
@@ -30,20 +30,20 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:url" content="https://yardlet.app/ja/blog/logger-isenabled-macos-15.html">
-<meta property="og:title" content="macOS 15に存在しないLoggerシンボルが原因でMacアプリが起動しなかった話">
-<meta property="og:description" content="4日間、YardletはmacOS 15で起動直後に終了していた。SDK上ではLogger.isEnabled(type:)がmacOS 11から利用可能と記されているが、macOS 15.6.1のlibswiftosには存在しなかった。">
+<meta property="og:title" content="macOS 15に存在しないLoggerシンボルでMacアプリが起動直後に落ちていた話">
+<meta property="og:description" content="4日間、YardletはmacOS 15で起動直後に落ちていた。SDK上ではLogger.isEnabled(type:)がmacOS 11から使えることになっているのに、macOS 15.6.1のlibswiftosには存在しなかった。">
 <meta property="og:image" content="https://yardlet.app/blog/og/logger-isenabled-macos-15.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="macOS 15に存在しないLoggerシンボルが原因でMacアプリが起動しなかった話">
+<meta property="og:image:alt" content="macOS 15に存在しないLoggerシンボルでMacアプリが起動直後に落ちていた話">
 <meta property="article:published_time" content="2026-11-01">
 <meta property="article:modified_time" content="2026-11-05">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="macOS 15に存在しないLoggerシンボルが原因でMacアプリが起動しなかった話">
-<meta name="twitter:description" content="4日間、YardletはmacOS 15で起動直後に終了していた。SDK上ではLogger.isEnabled(type:)がmacOS 11から利用可能と記されているが、macOS 15.6.1のlibswiftosには存在しなかった。">
+<meta name="twitter:title" content="macOS 15に存在しないLoggerシンボルでMacアプリが起動直後に落ちていた話">
+<meta name="twitter:description" content="4日間、YardletはmacOS 15で起動直後に落ちていた。SDK上ではLogger.isEnabled(type:)がmacOS 11から使えることになっているのに、macOS 15.6.1のlibswiftosには存在しなかった。">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/logger-isenabled-macos-15.png">
-<meta name="twitter:image:alt" content="macOS 15に存在しないLoggerシンボルが原因でMacアプリが起動しなかった話">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ja", "headline": "macOS 15に存在しないLoggerシンボルが原因でMacアプリが起動しなかった話", "description": "4日間、YardletはmacOS 15で起動直後に終了していた。SDK上ではLogger.isEnabled(type:)がmacOS 11から利用可能と記されているが、macOS 15.6.1のlibswiftosには存在しなかった。", "datePublished": "2026-11-01", "dateModified": "2026-11-05", "wordCount": 1533, "url": "https://yardlet.app/ja/blog/logger-isenabled-macos-15.html", "image": "https://yardlet.app/blog/og/logger-isenabled-macos-15.png", "mainEntityOfPage": "https://yardlet.app/ja/blog/logger-isenabled-macos-15.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<meta name="twitter:image:alt" content="macOS 15に存在しないLoggerシンボルでMacアプリが起動直後に落ちていた話">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ja", "headline": "macOS 15に存在しないLoggerシンボルでMacアプリが起動直後に落ちていた話", "description": "4日間、YardletはmacOS 15で起動直後に落ちていた。SDK上ではLogger.isEnabled(type:)がmacOS 11から使えることになっているのに、macOS 15.6.1のlibswiftosには存在しなかった。", "datePublished": "2026-11-01", "dateModified": "2026-11-05", "wordCount": 1516, "url": "https://yardlet.app/ja/blog/logger-isenabled-macos-15.html", "image": "https://yardlet.app/blog/og/logger-isenabled-macos-15.png", "mainEntityOfPage": "https://yardlet.app/ja/blog/logger-isenabled-macos-15.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -70,7 +70,7 @@
             <li><a class="task" href="/ja/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>全アカウントの上限を一望</a></li>
             <li><a class="task" href="/ja/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>連携して動くエージェント</a></li>
             <li><a class="task" href="/ja/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>全エージェント共通の操作</a></li>
-            <li><a class="task" href="/ja/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>あなたの言葉で届く承認</a></li>
+            <li><a class="task" href="/ja/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>自分の言葉で届く承認</a></li>
             <li><a class="task" href="/ja/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>レビューしてマージ</a></li>
             <li><a class="task" href="/ja/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>エージェント用ブラウザ</a></li>
             <li><a class="task" href="/ja/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>全エージェント共通のコネクタ</a></li>
@@ -106,7 +106,7 @@
             <li><a href="/ja/#accounts">全アカウントの上限を一望</a></li>
             <li><a href="/ja/#together">連携して動くエージェント</a></li>
             <li><a href="/ja/#agents">全エージェント共通の操作</a></li>
-            <li><a href="/ja/#approvals">あなたの言葉で届く承認</a></li>
+            <li><a href="/ja/#approvals">自分の言葉で届く承認</a></li>
             <li><a href="/ja/#review">レビューしてマージ</a></li>
             <li><a href="/ja/#browser">エージェント用ブラウザ</a></li>
             <li><a href="/ja/#connectors">全エージェント共通のコネクタ</a></li>
@@ -147,34 +147,34 @@
 <article class="post">
 <header class="post-head">
 <p class="post-meta"><span class="kind">エンジニアリング</span><span><time datetime="2026-11-01">2026年11月1日</time></span><span>読了目安 3分</span></p>
-<h1>macOS 15に存在しないLoggerシンボルが原因でMacアプリが起動しなかった話</h1>
-<p class="dek">4日間、YardletはmacOS 15で起動直後に終了していた。SDK上ではLogger.isEnabled(type:)がmacOS 11から利用可能と記されているが、macOS 15.6.1のlibswiftosには存在しなかった。</p>
+<h1>macOS 15に存在しないLoggerシンボルでMacアプリが起動直後に落ちていた話</h1>
+<p class="dek">4日間、YardletはmacOS 15で起動直後に落ちていた。SDK上ではLogger.isEnabled(type:)がmacOS 11から使えることになっているのに、macOS 15.6.1のlibswiftosには存在しなかった。</p>
 </header>
 <div class="post-body">
-<p>CodexやClaude Codeといったコーディングエージェントを1つのウィンドウで動かせる、無料・オープンソースのMacアプリ<a href="https://github.com/zzunkie/yardlet">Yardlet</a>を作っている。対応環境はmacOS 15以降としている。ところが4日間、YardletはmacOS 15で起動した瞬間に落ちていた。しかも、そのことに気づいていなかった。</p>
+<p>CodexやClaude Codeといったコーディングエージェントを1つのウィンドウで動かせる、無料・オープンソースのMacアプリ<a href="https://github.com/zzunkie/yardlet">Yardlet</a>を作っている。対応環境はmacOS 15以降としていた。ところが4日間、YardletはmacOS 15で起動した瞬間に落ち続けていて、自分はそれにまったく気づいていなかった。</p>
 <h2 id="発覚の経緯"><a class="anchor" href="#発覚の経緯" aria-hidden="true">#</a>発覚の経緯</h2>
-<p>10月31日、性能比較のために会社のMacBookを準備していた。そのMacはまだmacOS 15.6.1だった。Yardletを起動した瞬間、ウィンドウも出ずに終了し、クラッシュレポートだけが残った。最初は会社のMacが古すぎるのかと思った。</p>
+<p>10月31日、性能比較のために会社のMacBookを準備していた。そのMacはまだmacOS 15.6.1だった。Yardletを起動した瞬間、ウィンドウも出ずに終了し、クラッシュレポートだけが残る。最初は会社のMacが古すぎるのかと思った。</p>
 <figure class="code"><figcaption><span>Crash report</span><button class="copy" type="button" data-label-copy="コピー" data-label-copied="コピーしました" data-label-fallback="選択してコピー" hidden>コピー</button></figcaption><pre><code>Termination Reason: DYLD, Symbol missing
 Symbol not found: _$s2os6LoggerV9isEnabled4typeSbSo0a5_log_E2_ta_tF
 Expected in: /usr/lib/swift/libswiftos.dylib</code></pre></figure>
-<p>このシンボルは<code>os</code>モジュールの<code>Logger.isEnabled(type:)</code>である。デバッグログを誰も見ていないときにテキスト選択のデバッグメッセージ生成を省くため、1か所だけ使っていた。</p>
-<p>公開済みの0.11.0、0.11.4、0.11.5のディスクイメージをダウンロードして<code>nm -u</code>で確認したところ、3つともこのシンボルをインポートしていた。最初の公開リリースである0.11.0を出したのは10月27日だ。手元の開発用MacはmacOS 27で動かしているため、まったく踏まなかった。</p>
+<p>このシンボルは<code>os</code>モジュールの<code>Logger.isEnabled(type:)</code>だ。デバッグログを誰も見ていないときにテキスト選択のデバッグメッセージ生成を省くため、1か所だけ使っていた。</p>
+<p>公開済みの0.11.0、0.11.4、0.11.5のディスクイメージをダウンロードして<code>nm -u</code>で確認すると、3つともこのシンボルをインポートしている。最初の公開リリースである0.11.0を出したのは10月27日。手元の開発用MacはmacOS 27で動かしているため、まったく踏まなかった。</p>
 <h2 id="なぜコンパイルが通ったのか"><a class="anchor" href="#なぜコンパイルが通ったのか" aria-hidden="true">#</a>なぜコンパイルが通ったのか</h2>
-<p>デプロイターゲットはmacOS 15に設定しているので、それより新しいAPIを呼べば可用性（availability）エラーになるはずだと思っていた。しかしXcode 27.1のSDKでは、<code>Logger</code>全体がmacOS 11以降で利用可能とされており、<code>isEnabled(type:)</code>自身には個別の可用性注釈がついていない（抜粋）。</p>
+<p>デプロイターゲットはmacOS 15にしているので、それより新しいAPIを呼べば可用性（availability）エラーになるはずだと思っていた。ところがXcode 27.1のSDKでは、<code>Logger</code>全体がmacOS 11以降で利用可能と宣言されており、<code>isEnabled(type:)</code>自身には個別の可用性注釈がついていない（抜粋）。</p>
 <figure class="code"><figcaption><span>Swift</span><button class="copy" type="button" data-label-copy="コピー" data-label-copied="コピーしました" data-label-fallback="選択してコピー" hidden>コピー</button></figcaption><pre><code><span class="hl-a">@available</span>(macOS <span class="hl-n">11.0</span>, iOS <span class="hl-n">14.0</span>, watchOS <span class="hl-n">7.0</span>, tvOS <span class="hl-n">14.0</span>, *)
 <span class="hl-k">public</span> <span class="hl-k">struct</span> <span class="hl-t">Logger</span> : <span class="hl-a">@unchecked</span> <span class="hl-t">Sendable</span> {
   <span class="hl-c">// ...</span>
   <span class="hl-k">public</span> <span class="hl-k">func</span> isEnabled(type: <span class="hl-t">OSLogType</span>) -&gt; <span class="hl-t">Bool</span></code></pre></figure>
-<p>そのため、コンパイラはmacOS 11から存在するものとして扱う。ところがCommand Line Tools付属のmacOS 15.5 SDKの<code>libswiftos.tbd</code>にはこのシンボルが存在せず、27 SDKには存在し、macOS 15.6.1の<code>libswiftos.dylib</code>もこれをエクスポートしていない。macOS 26については未確認だった。</p>
-<aside class="note"><p><strong>2026年11月5日追記:</strong> Apple Developer Technical SupportのQuinn氏がmacOS 26を確認してくれた。26.2にはシンボルがなく26.7.1には存在しており、Appleのバグ記録からすると26.4で追加された可能性が高いという。可用性注釈の不一致についてもバグを起票してくれた。<a href="https://developer.apple.com/forums/thread/855301?answerId=914801022#914801022">Apple Developer Forumsでの回答はこちら</a>。</p></aside>
+<p>そのため、コンパイラはmacOS 11から存在する前提で通してしまう。しかしCommand Line Tools付属のmacOS 15.5 SDKの<code>libswiftos.tbd</code>にはこのシンボルがなく、27 SDKには存在し、macOS 15.6.1の<code>libswiftos.dylib</code>もこれをエクスポートしていない。macOS 26については手元で未確認だった。</p>
+<aside class="note"><p><strong>2026年11月5日追記</strong> Apple Developer Technical SupportのQuinn氏がmacOS 26を確認してくれた。26.2にはシンボルがなく26.7.1には入っており、Appleのバグ記録からすると26.4で追加された可能性が高いそうだ。可用性注釈の不一致についてもバグを起票してくれた。<a href="https://developer.apple.com/forums/thread/855301?answerId=914801022#914801022">Apple Developer Forumsでの回答はこちら</a>。</p></aside>
 <h2 id="修正方法"><a class="anchor" href="#修正方法" aria-hidden="true">#</a>修正方法</h2>
-<p><code>OSLog</code>には独自の<code>isEnabled(type:)</code>があり、これはmacOS 10.12から存在するC関数<code>os_log_type_enabled</code>に結びついている。そこで<code>OSLog</code>ハンドルを保持し、そこから<code>Logger</code>を生成して、有効判定はハンドル側に尋ねる形に改めた。</p>
+<p><code>OSLog</code>には独自の<code>isEnabled(type:)</code>があり、こちらはmacOS 10.12から存在するC関数<code>os_log_type_enabled</code>に結びついている。そこで<code>OSLog</code>ハンドルを保持してそこから<code>Logger</code>を作り、有効判定はハンドル側に聞くように直した。</p>
 <figure class="code"><figcaption><span>Swift</span><button class="copy" type="button" data-label-copy="コピー" data-label-copied="コピーしました" data-label-fallback="選択してコピー" hidden>コピー</button></figcaption><pre><code><span class="hl-k">static</span> <span class="hl-k">let</span> logHandle = <span class="hl-t">OSLog</span>(subsystem: bundleID, category: <span class="hl-s">"conversation-selection"</span>)
 <span class="hl-k">static</span> <span class="hl-k">let</span> log = <span class="hl-t">Logger</span>(logHandle)
 
 <span class="hl-k">guard</span> logHandle.isEnabled(type: .debug) <span class="hl-k">else</span> { <span class="hl-k">return</span> }</code></pre></figure>
 <h2 id="他のインポートもすべて調べる"><a class="anchor" href="#他のインポートもすべて調べる" aria-hidden="true">#</a>他のインポートもすべて調べる</h2>
-<p>次に同じ踏み方をしたくなかった。macOS 15.6.1のMac上で、実行バイナリが弱リンクなしでインポートしているシンボルを列挙し、それぞれのシステムライブラリがその環境で実際にエクスポートしているシンボルと突き合わせた。そのときの簡易スクリプトは次の通り（終了コードのチェックは省いている）。</p>
+<p>二度と同じ地雷は踏みたくなかった。macOS 15.6.1のMac上で、実行バイナリが弱リンクなしでインポートしているシンボルを列挙し、それぞれのシステムライブラリがその環境で実際にエクスポートしているシンボルと突き合わせた。使った簡易スクリプトがこれだ（終了コードのチェックは省いている）。</p>
 <figure class="code"><figcaption><span>check-imports.py</span><button class="copy" type="button" data-label-copy="コピー" data-label-copied="コピーしました" data-label-fallback="選択してコピー" hidden>コピー</button></figcaption><pre><code><span class="hl-k">import</span> re, subprocess, sys
 
 <span class="hl-k">def</span> run(*args):
@@ -201,17 +201,17 @@ wanted = {}
         exported |= set(re.findall(<span class="hl-s">r"(_\S+)"</span>, run(<span class="hl-s">"dyld_info"</span>, <span class="hl-s">"-exports"</span>, library)))
     <span class="hl-k">for</span> symbol <span class="hl-k">in</span> sorted(wanted[short(path)] - exported):
         print(short(path), run(<span class="hl-s">"xcrun"</span>, <span class="hl-s">"swift-demangle"</span>, <span class="hl-s">"--compact"</span>, symbol).strip())</code></pre></figure>
-<p>macOS 15ではSwiftUIがSwiftUICoreを再エクスポートしているため、直接のre-exportも辿るようにしている。0.11.5の強いインポート4,261件に対して、このスクリプトが出力したのは1行だけだった：<code class="long">libswiftos os.Logger.isEnabled(type: __C.os_log_type_t) -&gt; Swift.Bool</code>。</p>
-<p>同じ夜に0.11.6をリリースした。公開前に公証済みのディスクイメージをmacOS 15.6.1のMacへコピーし、4,291件のインポートに対してスクリプトの出力が空であることを確認したうえで、空のホームフォルダで起動して落ちないことを確かめた。</p>
+<p>macOS 15ではSwiftUIがSwiftUICoreを再エクスポートしているため、直接のre-exportも辿るようにした。0.11.5の強いインポート4,261件に対して、出力されたのは1行だけ、<code class="long">libswiftos os.Logger.isEnabled(type: __C.os_log_type_t) -&gt; Swift.Bool</code>だった。</p>
+<p>同じ夜に0.11.6を出した。公開前に公証済みのディスクイメージをmacOS 15.6.1のMacへコピーし、4,291件のインポートに対してスクリプトの出力が空であることを確認したうえで、空のホームフォルダで起動して落ちないところまで見届けた。</p>
 <h2 id="その後変えたこと"><a class="anchor" href="#その後変えたこと" aria-hidden="true">#</a>その後変えたこと</h2>
-<p>現在は毎回のリリース前に、この検査とmacOS 15実機での起動確認を必ず行うようにしている。対応する最古のmacOSでアプリを起動するCIジョブも計画しているが、まだ構築していない。</p>
-<p>デプロイターゲットを設定しておけばコンパイラが守ってくれると思っていた。だがコンパイラが守るのはSDKに書かれた宣言までであり、今回の宣言はmacOS 11だった。</p>
+<p>今は毎回のリリース前に、この検査とmacOS 15実機での起動確認を必ず挟んでいる。対応する最古のmacOSでアプリを起動するCIジョブも作りたいが、まだ手をつけられていない。</p>
+<p>デプロイターゲットを設定しておけばコンパイラが守ってくれると思っていた。だがコンパイラが守れるのはSDKに書かれた宣言までで、今回の宣言はmacOS 11だった。</p>
 </div>
 </article>
 <footer class="post-end">
 <div class="about">
 <img src="/assets/icon-256.png" alt="" width="44" height="44">
-<div><p><strong><a href="/ja/">Yardlet</a></strong>は、本物のClaude Code、Codex、その他のコーディングエージェントCLIを並べて実行できる、無料・オープンソースのネイティブMacアプリです。各エージェント自身のサインインと履歴をそのまま保ちます。</p>
+<div><p><strong><a href="/ja/">Yardlet</a></strong>は、本物のClaude Code、Codex、その他のコーディングエージェントCLIを並べて動かせる、無料・オープンソースのネイティブMacアプリです。各エージェントのサインインと履歴はそのまま残ります。</p>
 <p class="links"><a class="btn btn-small" href="/ja/#install">Mac版をダウンロード</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">GitHubで見る</a></p></div>
 </div>
 <nav class="post-nav" aria-label="記事ナビゲーション"><a href="./">← 記事一覧</a><a href="mcp-server-without-settings.html">エージェントの設定を書き換えずにMCPサーバーを渡す方法 →</a></nav>
@@ -229,7 +229,7 @@ wanted = {}
             <a href="/support.html">サポート</a>
             <a href="https://github.com/zzunkie/yardlet">GitHub</a>
           </nav>
-          <p>YardletはMITライセンスで公開している個人のオープンソースプロジェクトです。このサイトではCookie、アナリティクス、サードパーティリクエストを一切使用していません。</p>
+          <p>YardletはMITライセンスで公開している個人のオープンソースプロジェクトです。このサイトではCookie、アナリティクス、サードパーティリクエストを一切使っていません。</p>
         </footer>
       </div>
     </div>

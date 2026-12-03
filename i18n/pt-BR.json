@@ -1,23 +1,23 @@
 {
   "meta": {
     "title": "Yardlet: ADE leve e não intrusivo para Claude Code e Codex",
-    "description": "O Yardlet é um Agentic Development Environment (ADE) nativo para macOS e multiplexador de agentes de programação que executa Claude Code, Codex e outras CLIs de agentes lado a lado, sem hooks, sem wrappers e sem gravar nada nas configurações deles.",
+    "description": "O Yardlet é um Agentic Development Environment (ADE) nativo para macOS e multiplexador de agentes de programação que roda Claude Code, Codex e outras CLIs de agentes lado a lado, sem hooks, sem wrappers e sem gravar nada nas configurações deles.",
     "og_title": "Yardlet: ADE leve, não intrusivo e versátil",
-    "og_description": "Execute Claude Code, Codex e Antigravity lado a lado em um único app nativo para Mac, sem hooks, sem wrappers e sem gravar nada nas configurações deles. Gratuito e de código aberto.",
+    "og_description": "Rode Claude Code, Codex e Antigravity lado a lado em um único app nativo para Mac, sem hooks, sem wrappers e sem gravar nada nas configurações deles. Gratuito e de código aberto.",
     "og_image_alt": "Yardlet: ADE leve, não intrusivo e versátil. Um app nativo para Mac sem hooks, sem wrappers e sem gravar nada nas configurações dos agentes. Uma tarefa do Codex está aberta na janela."
   },
   "ld": {
-    "description": "Agentic Development Environment (ADE) e multiplexador de agentes de programação leve, não intrusivo e versátil. Um app nativo gratuito e de código aberto para Mac que executa as CLIs reais do Claude Code, Codex e outros agentes de programação lado a lado, cada um com seu próprio login e histórico de sessões, sem hooks, sem wrappers e sem gravar nada nas configurações deles.",
-    "applicationSubCategory": "Agentic Development Environment (ADE), Multiplexador de Agentes de Programação",
+    "description": "Agentic Development Environment (ADE) e multiplexador de agentes de programação leve, não intrusivo e versátil. Um app nativo gratuito e de código aberto para Mac que roda as CLIs reais do Claude Code, Codex e outros agentes de programação lado a lado, cada um com seu próprio login e histórico de sessões, sem hooks, sem wrappers e sem gravar nada nas configurações deles.",
+    "applicationSubCategory": "Agentic Development Environment (ADE), multiplexador de agentes de programação",
     "keywords": "Agentic Development Environment, ADE, multiplexador de agentes de programação, multiplexador de agentes de IA, app Mac para Claude Code, app Mac para Codex, MCP, Git worktree",
     "operatingSystem": "macOS 15 ou posterior, Apple silicon ou Intel",
     "softwareRequirements": "Pelo menos uma CLI de agente instalada e autenticada, como codex ou claude",
     "featureList": [
-      "Executa Claude Code, Codex, OpenCode, Cursor Agent, Antigravity CLI e outras CLIs de agentes lado a lado",
-      "Mantém o login e o histórico de sessões próprios de cada agente",
+      "Roda Claude Code, Codex, OpenCode, Cursor Agent, Antigravity CLI e outras CLIs de agentes lado a lado",
+      "Mantém o login e o histórico de sessões de cada agente",
       "Várias contas por provedor, com limites de sessão e semanais",
       "Novas tarefas na conta com mais folga disponível",
-      "Um Git worktree dedicado para cada tarefa",
+      "Um Git worktree dedicado por tarefa",
       "Diffs, restauração de arquivos, fork, pull requests, terminal e painel de arquivos",
       "Navegador integrado que os agentes podem controlar",
       "Conectores e uma caixa de entrada de e-mail para agentes",
@@ -28,11 +28,11 @@
     "faq": [
       {
         "q": "Quanta memória o Yardlet usa?",
-        "a": "53 MiB em repouso após a primeira abertura e 214 MiB com dez tarefas transmitindo ao mesmo tempo, sem contar as CLIs dos próprios agentes. Medido com o Yardlet 0.11.10 em um MacBook Pro M1 Pro com macOS 15.6 em novembro de 2026."
+        "a": "53 MiB em repouso após a primeira abertura e 214 MiB com dez tarefas em streaming ao mesmo tempo, sem contar as CLIs dos próprios agentes. Medido com o Yardlet 0.11.10 em um MacBook Pro M1 Pro com macOS 15.6 em novembro de 2026."
       },
       {
-        "q": "Posso executar Claude Code e Codex lado a lado no Mac?",
-        "a": "Sim. O Yardlet inicia as CLIs reais deles lado a lado em uma única janela de projetos e tarefas. Cada agente mantém seu próprio loop de agente, login e histórico de sessões."
+        "q": "Posso rodar Claude Code e Codex lado a lado no Mac?",
+        "a": "Sim. O Yardlet inicia as CLIs reais deles lado a lado em uma única janela de projetos e tarefas. Cada agente mantém seu próprio loop, login e histórico de sessões."
       },
       {
         "q": "O Yardlet é um app nativo para Mac?",
@@ -40,19 +40,19 @@
       },
       {
         "q": "Posso usar o Yardlet com meu plano atual do Claude ou ChatGPT?",
-        "a": "Sim. O Yardlet inicia a própria CLI do agente com o login que ela já possui, então o uso conta no plano normalmente, como na CLI. O Yardlet não tem conta, plano nem cobrança própria, e valem os termos de cada agente."
+        "a": "Sim. O Yardlet inicia a própria CLI do agente com o login que ela já tem, então o uso conta no plano normalmente, como na CLI. O Yardlet não tem conta, plano nem cobrança própria, e valem os termos de cada agente."
       },
       {
         "q": "Cada tarefa do Yardlet pode ter seu próprio Git worktree?",
-        "a": "Sim. Em um repositório Git, escolha Novo worktree em vez de Local na tela de nova tarefa, e a tarefa trabalha em um worktree próprio."
+        "a": "Sim. Em um repositório Git, escolha Novo worktree em vez de Local na tela de nova tarefa para que ela rode em um worktree próprio."
       },
       {
         "q": "O que preciso para rodar o Yardlet?",
-        "a": "macOS 15 ou posterior em um Mac com Apple silicon ou Intel e pelo menos uma CLI de agente instalada e autenticada, como codex ou claude. A versão Intel é recente: o navegador integrado não reproduz H.264 nem AAC, e até agora foi testada em um único Mac Intel, um Mac mini 2018 com Intel UHD Graphics 630."
+        "a": "macOS 15 ou posterior em um Mac com Apple silicon ou Intel e pelo menos uma CLI de agente instalada e autenticada, como codex ou claude. A versão Intel é recente: o navegador integrado não reproduz H.264 nem AAC, e por enquanto foi testada em um único Mac Intel, um Mac mini 2018 com Intel UHD Graphics 630."
       },
       {
         "q": "O Yardlet é gratuito?",
-        "a": "Gratuito e de código aberto sob a Licença MIT, sem conta nem assinatura do Yardlet. Você paga apenas pelos planos dos próprios agentes, como já faz hoje."
+        "a": "Gratuito e de código aberto sob a licença MIT, sem conta nem assinatura do Yardlet. Você paga só pelos planos dos próprios agentes, como já faz."
       },
       {
         "q": "O Yardlet funciona no Windows ou Linux?",
@@ -60,11 +60,11 @@
       },
       {
         "q": "Preciso do app do Codex ou do Claude?",
-        "a": "Não. O Yardlet precisa apenas da CLI do agente, autenticada. Se você também usar o app do Codex ou do Claude, a sessão continua em qualquer um dos dois lugares."
+        "a": "Não. O Yardlet precisa apenas da CLI do agente autenticada. Se você também usar o app do Codex ou do Claude, pode continuar a sessão em qualquer um dos dois."
       },
       {
         "q": "O Yardlet compartilha ou faz proxy das minhas contas de IA?",
-        "a": "Cada tarefa executa a própria CLI do agente no seu Mac com o login que essa CLI já tem, pela interface que ela oferece para apps: o app server no Codex, stream JSON no Claude Code e ACP no OpenCode e em outros. O Yardlet não compartilha nem faz proxy de contas, e os agentes falam diretamente com seus provedores."
+        "a": "Cada tarefa roda a própria CLI do agente no seu Mac com o login que essa CLI já tem, pela interface que ela oferece para apps: o app server no Codex, stream JSON no Claude Code e ACP no OpenCode e em outros. O Yardlet não compartilha nem faz proxy de contas, e os agentes falam diretamente com seus provedores."
       },
       {
         "q": "O que acontece se eu parar de usar o Yardlet?",
@@ -76,11 +76,11 @@
       },
       {
         "q": "O que é um Agentic Development Environment (ADE)?",
-        "a": "Um Agentic Development Environment (ADE) é um espaço de trabalho feito para executar e revisar vários agentes de programação em paralelo, em vez de editar arquivos manualmente em uma IDE. O Yardlet é um ADE nativo para macOS que roda a CLI real de cada agente lado a lado em uma única janela com projetos, tarefas, diffs, pull requests, terminais e um navegador integrado."
+        "a": "Um Agentic Development Environment (ADE) é um espaço de trabalho feito para rodar e revisar vários agentes de programação em paralelo, em vez de editar arquivos manualmente em uma IDE. O Yardlet é um ADE nativo para macOS que roda a CLI real de cada agente lado a lado em uma única janela com projetos, tarefas, diffs, pull requests, terminais e um navegador integrado."
       },
       {
         "q": "Qual a diferença entre o Yardlet e um multiplexador de terminal como tmux ou cmux?",
-        "a": "Multiplexadores de terminal dividem e monitoram painéis de terminal via PTYs. O Yardlet fala diretamente com a interface estruturada de cada agente (o app server do Codex, o modo stream JSON do Claude Code e ACP para OpenCode, Cursor Agent, Antigravity CLI e outros), podendo mostrar aprovações, diffs, limites de conta e histórico de sessões sem hooks, wrappers de comando ou leitura de tela do terminal."
+        "a": "Multiplexadores de terminal dividem e monitoram painéis via PTYs. O Yardlet conversa direto com a interface estruturada de cada agente (o app server do Codex, o modo stream JSON do Claude Code e ACP para OpenCode, Cursor Agent, Antigravity CLI e outros). Assim, mostra aprovações, diffs, limites de conta e histórico de sessões sem hooks, wrappers de comando nem scraping de terminal."
       },
       {
         "q": "Posso acompanhar e aprovar tarefas pelo iPhone ou Android?",
@@ -119,7 +119,7 @@
     "nav_source_code": "Código-fonte",
     "nav_support": "Suporte",
     "nav_download": "Baixar",
-    "side_foot_license": "Gratuito e open source, Licença MIT",
+    "side_foot_license": "Gratuito e open source, licença MIT",
     "you_prefix": "Você: ",
     "copy": "Copiar",
     "copied": "Copiado",
@@ -133,7 +133,7 @@
     "what": {
       "ask": "Já uso Codex e Claude Code.\nO que o Yardlet muda?",
       "h1": "ADE leve,\nnão intrusivo e\nversátil.",
-      "lead": "O Yardlet executa Claude Code, Codex e outras CLIs de agentes lado a lado em um único app nativo para Mac, sem hooks, sem wrappers e sem gravar nada nas configurações deles.",
+      "lead": "O Yardlet roda Claude Code, Codex e outras CLIs de agentes lado a lado em um único app nativo para Mac, sem hooks, sem wrappers e sem gravar nada nas configurações deles.",
       "approve_title": "Instalar o Yardlet?",
       "approve_version": "Versão 0.11.24",
       "approve_macos": "macOS 15 ou posterior",
@@ -141,24 +141,24 @@
       "approve_homebrew_sr": "Ou com Homebrew: ",
       "approve_download_btn": "Baixar para Mac",
       "beside_aria": "Dois agentes trabalhando, gravados no Yardlet",
-      "beside_alt": "Uma gravação do Yardlet: o Claude Code descobre por que um teste de checkout é instável, passa a esperar pelo botão Pay em vez de um atraso fixo e passa em 50 execuções, enquanto o Codex planeja e adiciona um botão de modo escuro e relata os arquivos alterados.",
+      "beside_alt": "Uma gravação do Yardlet: o Claude Code descobre por que um teste de checkout falha de forma intermitente, espera o botão Pay em vez de usar um atraso fixo e passa em 50 execuções, enquanto o Codex planeja, adiciona um botão de modo escuro e lista os arquivos alterados.",
       "measured_aria": "Medições",
       "measured_1_dd": "Memória em repouso após a primeira abertura",
-      "measured_2_dd": "Com dez tarefas transmitindo ao mesmo tempo",
+      "measured_2_dd": "Com dez tarefas em streaming ao mesmo tempo",
       "measured_3_dt": "Sem hooks",
       "measured_3_dd": "Sem wrappers e sem gravar nada nas configurações deles",
       "measured_note": "Os números de memória não incluem as CLIs dos próprios agentes e foram medidos com o Yardlet 0.11.10 em um MacBook Pro M1 Pro com macOS 15.6 em novembro de 2026. [Como foi medido](blog:agent-apps-memory-cpu).",
       "about": "O Yardlet é um app nativo gratuito e de código aberto para macOS feito para rodar agentes de programação lado a lado em uma única janela de projetos e tarefas. Ele inicia as CLIs reais do Claude Code, Codex e outros agentes. Cada agente mantém seu próprio loop, login e histórico de sessões; o Yardlet não adiciona nenhuma camada de agente nem grava nada nas configurações deles."
     },
     "agents": {
-      "ask": "Execute tarefas do Codex, Claude Code e OpenCode lado a lado.",
+      "ask": "Rode tarefas do Codex, Claude Code e OpenCode lado a lado.",
       "h2": "Os agentes que você já usa, com os mesmos controles.",
-      "p": "Todos os agentes compartilham a mesma barra lateral, visualização de conversa, compositor e cartões de aprovação. Os controles ficam no mesmo lugar; as opções e os valores vêm de cada agente.",
+      "p": "Todos os agentes compartilham a mesma barra lateral, visualização de conversa, editor de mensagens e cartões de aprovação. Os controles ficam no mesmo lugar; as opções e os valores vêm de cada agente.",
       "rows": [
-        ["Um só compositor", "Escreva a tarefa, anexe arquivos e escolha o modo de permissão no mesmo lugar."],
-        ["Planos", "As etapas do plano são marcadas ao lado da conversa conforme o agente trabalha."],
-        ["Modelo, esforço, conta", "Escolhidos por tarefa, conforme o que o agente oferece. No modo Automático, o compositor informa qual conta foi escolhida e o motivo."],
-        ["Git worktree", "Escolha Novo worktree em vez de Local, e a tarefa trabalha em um Git worktree próprio."],
+        ["Um só editor", "Escreva a tarefa, anexe arquivos e escolha o modo de permissão no mesmo lugar."],
+        ["Planos", "Os passos do plano vão sendo marcados ao lado da conversa enquanto o agente trabalha."],
+        ["Modelo, esforço, conta", "Escolhidos por tarefa, conforme o que o agente oferece. No modo Automático, o editor mostra qual conta foi escolhida e o motivo."],
+        ["Git worktree", "Escolha Novo worktree em vez de Local para que a tarefa rode em um Git worktree próprio."],
         ["Contexto e limites", "Veja quanto contexto uma tarefa já usou e quanto resta em cada conta."],
         ["Uso de tokens", "Tokens do Claude Code e do Codex com o custo equivalente de API, contados no seu Mac."]
       ],
@@ -168,16 +168,16 @@
     "accounts": {
       "ask": "Inicie isso na conta que ainda tiver mais folga.",
       "h2": "Todas as contas, com os limites à vista.",
-      "p": "O Yardlet mostra os limites de sessão e semanais de cada conta, com suporte a várias contas por provedor. No modo Automático, cada nova tarefa ou subagente vai para a conta com mais folga entre as incluídas, e tarefas iniciadas juntas são distribuídas entre elas.",
+      "p": "O Yardlet mostra os limites de sessão e semanais de cada conta, mesmo com várias contas por provedor. No modo Automático, cada nova tarefa ou subagente vai para a conta com mais folga entre as incluídas, e tarefas iniciadas juntas são distribuídas entre elas.",
       "aside": "No blog: [iniciando cada tarefa na conta com folga](blog:accounts-with-room-left).",
-      "beside_aria": "Contas de Harness no Yardlet",
+      "beside_aria": "Contas de harness no Yardlet",
       "beside_pill": "Configurações",
-      "beside_alt": "Configurações, Contas de Harness: duas contas do Codex e duas do Claude Code em uma única lista, cada uma com o saldo restante dos limites de cinco horas e semanal, acima das opções para escolher a conta de novas tarefas, continuar após um limite e mover tarefas para uma conta com folga."
+      "beside_alt": "Configurações, Contas de harness: duas contas do Codex e duas do Claude Code em uma única lista, cada uma com o saldo restante dos limites de cinco horas e semanal, acima das opções para escolher a conta de novas tarefas, continuar após um limite e mover tarefas para uma conta com folga."
     },
     "together": {
       "ask": "Peça ao Codex para revisar o que o Claude Code acabou de escrever.",
       "h2": "Seus agentes passam trabalho uns aos outros.",
-      "p": "Uma tarefa pode ler outra, enviar mensagens enquanto ela trabalha, iniciar uma tarefa filha em qualquer agente e conta, ou rodar um subagente em outro agente e receber a resposta. Trabalho em outro projeto pede sua confirmação primeiro.",
+      "p": "Uma tarefa pode ler outra, enviar mensagens enquanto ela trabalha, iniciar uma tarefa filha em qualquer agente e conta, ou rodar um subagente em outro agente e receber a resposta. Se envolver outro projeto, o Yardlet pede sua confirmação antes.",
       "approvals_h3": "Sua aprovação viaja nas suas próprias palavras.",
       "approvals_p": "Quando um agente repassa sua aprovação a outro, o Yardlet envia suas palavras exatas com o horário em que você as enviou, verifica se elas realmente existem nas suas mensagens daquela tarefa e recusa o envio caso não existam.",
       "aside": "O próprio Yardlet é desenvolvido assim: [uma sessão coordena o resto](blog:one-session-runs-the-rest).",
@@ -194,11 +194,11 @@
       "step4_h3": "Seis das ferramentas de sessão que Codex, Claude Code e agentes ACP recebem",
       "tools": [
         ["read_task", "Lê os últimos turnos de outra tarefa."],
-        ["send_message_to_task", "Envia mensagem a uma tarefa. Se estiver rodando, ela lê sem parar."],
+        ["send_message_to_task", "Envia uma mensagem para outra tarefa. Se ela estiver rodando, lê sem precisar parar."],
         ["create_task", "Inicia uma tarefa vinculada a esta, em qualquer agente e conta."],
         ["run_agent", "Executa um subagente em outro agente e retorna a resposta."],
         ["wait_tasks", "Aguarda até que terminem um turno ou precisem de você."],
-        ["create_scheduled_task", "Coloca uma tarefa em uma programação."]
+        ["create_scheduled_task", "Agenda uma tarefa para rodar periodicamente."]
       ]
     },
     "review": {
@@ -214,17 +214,17 @@
     "browser": {
       "ask": "Entre no painel e colete os números desta semana.",
       "h2": "Um navegador controlado pelos agentes, sem ver suas senhas.",
-      "p": "Os agentes controlam um painel Chromium ao lado da conversa enquanto você acompanha. Eles preenchem um login salvo no cofre do Yardlet apenas no site correspondente, e qualquer etapa que só você pode fazer, como um CAPTCHA, chega até você como uma aba entregue para sua ação.",
+      "p": "Os agentes controlam um painel Chromium ao lado da conversa enquanto você acompanha. Eles preenchem um login salvo no cofre do Yardlet apenas no site correspondente, e qualquer passo que só você pode fazer, como um CAPTCHA, abre para você assumir a aba.",
       "beside_aria": "O que o navegador faz com seus logins",
       "beside_pill": "Navegador",
       "step1_h3": "O que o agente recebe de volta após preencher um login salvo",
-      "step1_before": "Preencheu o usuário e a senha de “Acme dashboard” no formulário em dashboard.acme.dev e enviou. ",
+      "step1_before": "Preencheu o usuário e a senha de \"Acme dashboard\" no formulário em dashboard.acme.dev e enviou. ",
       "step1_mark": "Os valores não são exibidos para você.",
-      "step2_h3": "E depois que você conclui uma etapa entregue pelo agente",
-      "step2_paper": "A pessoa informou que concluiu na aba após 41 segundos. A página está em https://dashboard.acme.dev/reports (“Acme dashboard”).",
+      "step2_h3": "E depois que você conclui um passo entregue pelo agente",
+      "step2_paper": "A pessoa avisou que terminou na aba após 41 segundos. A página está em https://dashboard.acme.dev/reports (\"Acme dashboard\").",
       "cards": [
         ["Códigos e passkeys", "O cofre também preenche códigos de verificação em duas etapas e passkeys."],
-        ["Passar o controle", "O agente entrega a aba para você com o motivo. Conclua a etapa e clique em Concluí, ou recuse."],
+        ["Passar o controle", "O agente passa a aba para você explicando o motivo. Conclua o passo e clique em Concluí, ou recuse."],
         ["Logins que você já tem", "Importe o login de um site de outro navegador no seu Mac."],
         ["Navegador padrão", "Defina o Yardlet como navegador padrão e os links abrem ao lado da tarefa que você está acompanhando."]
       ]
@@ -245,11 +245,11 @@
     "phone": {
       "ask": "Quero acompanhar tarefas e responder aprovações enquanto estou fora.",
       "h2": "Acompanhe tarefas e responda aprovações pelo seu celular Android.",
-      "p": "O app pareia com o seu Mac por código QR. Na mesma rede, conecta diretamente; fora dela, passa pelo relay do Yardlet com criptografia de ponta a ponta, sem que o relay possa ler ou armazenar as mensagens.",
-      "testing": "O app para Android está em testes no Google Play, para Android 10 ou posterior. Entre no grupo de testadores com a conta Google do seu celular, abra o teste no Google Play e instale por lá; o Play mantém o app atualizado. Testadores que instalam assim também ajudam o app a chegar à Play Store.",
+      "p": "O app pareia com o seu Mac por código QR. Na mesma rede, conecta diretamente; fora dela, passa pelo relay do Yardlet com criptografia de ponta a ponta. O relay não consegue ler nem guardar as mensagens.",
+      "testing": "O app para Android está em testes no Google Play, para Android 10 ou posterior. Entre no grupo de testadores com a conta Google do seu celular, abra o teste no Google Play e instale por lá; o Play mantém o app atualizado. Quem instala assim também ajuda o app a chegar à Play Store.",
       "btn_group": "Entrar no grupo de testadores",
       "btn_play": "Depois baixar no Google Play",
-      "apk_alt": "Se preferir não entrar no grupo, ou se seu celular não tiver Google Play, [baixe o APK](android_apk) ou o [build sem serviços do Google Play](android_foss). Para atualizar, instale uma versão mais recente por cima ou acompanhe os lançamentos `android-v` no Obtainium. [Versão 0.3.15](android_release) · checksums e o certificado de assinatura estão na página do lançamento.",
+      "apk_alt": "Se preferir não entrar no grupo, ou se seu celular não tiver Google Play, [baixe o APK](android_apk) ou o [build sem serviços do Google Play](android_foss). Para atualizar, instale a versão mais recente por cima ou acompanhe os lançamentos `android-v` no Obtainium. [Versão 0.3.15](android_release) · checksums e o certificado de assinatura estão na página do lançamento.",
       "pair": "Para parear, abra Configurações › Remoto no Yardlet no seu Mac, ative Permitir conexões remotas, clique em Parear… ao lado de Parear um dispositivo e escaneie o código com o app.",
       "beside_aria": "Como o celular alcança o seu Mac",
       "beside_pill": "Remoto",
@@ -265,33 +265,33 @@
       "ask": "O que eu arrisco ao testar?",
       "h2": "Seus agentes, sessões e dados ficam onde estão.",
       "sessions_dt": "As sessões ficam com o agente",
-      "sessions_dd": "Cada sessão continua armazenada no próprio diretório do agente no seu Mac. Comece uma tarefa no Yardlet, retome no app do Codex ou no Terminal e volte quando quiser.",
+      "sessions_dd": "Cada sessão fica salva no próprio diretório do agente no seu Mac. Comece uma tarefa no Yardlet, retome no app do Codex ou no Terminal e volte quando quiser.",
       "stop_dt": "Pare quando quiser",
       "stop_dd": "O Yardlet entrega ao agente suas ferramentas MCP apenas ao iniciá-lo, e você pode desativá-las. Ele não grava nada nas configurações dos agentes, então basta fechar ou remover o app e tudo volta a ser como era.",
       "privacy_dt": "Nada vai para o desenvolvedor do Yardlet",
       "privacy_dd": "Sem telemetria e sem servidor recebendo o seu trabalho. Os únicos serviços online são a verificação de atualizações e, se você parear um celular ou outro Mac, o relay com criptografia de ponta a ponta.",
       "google_h3": "Como o Yardlet usa dados do Google",
-      "google_p": "Conectar o Google é opcional, e você escolhe quais serviços ativar entre Gmail, Google Calendar e Google Drive. O servidor MCP do próprio Yardlet roda no seu Mac e chama as APIs do Google diretamente, somente quando um agente usa uma dessas ferramentas, passando o resultado apenas para aquele agente. O Yardlet não vende dados do Google, não os usa para anúncios nem para treinar modelos de IA.",
+      "google_p": "Conectar o Google é opcional, e você escolhe quais serviços ativar entre Gmail, Google Calendar e Google Drive. O servidor MCP do próprio Yardlet roda no seu Mac, chama as APIs do Google diretamente só quando um agente usa uma dessas ferramentas e entrega o resultado apenas a esse agente. O Yardlet não vende dados do Google, não os usa para anúncios nem para treinar modelos de IA.",
       "google_summary": "Gmail, Google Calendar e Google Drive",
       "google_rows": [
-        ["Gmail", "Pesquisar, ler, criar rascunhos, enviar e aplicar marcadores em e-mails. Sem acesso total à caixa de correio, portanto mensagens nunca são excluídas definitivamente."],
+        ["Gmail", "Pesquisar, ler, criar rascunhos, enviar e aplicar marcadores em e-mails. Sem acesso total à caixa de entrada, então nenhuma mensagem é apagada definitivamente."],
         ["Google Calendar", "Listar agendas, ler e alterar eventos e verificar horários livres."],
         ["Google Drive", "Ler arquivos e criar ou alterar arquivos próprios."]
       ],
-      "google_aside": "A [política de privacidade](privacy) lista cada permissão solicitada e para onde os dados vão. Enquanto o Google não conclui a revisão do Yardlet, a tela de login exibe um aviso de “app não verificado”. Você também pode entrar usando um app Google OAuth próprio.",
+      "google_aside": "A [política de privacidade](privacy) lista cada permissão solicitada e para onde os dados vão. Enquanto o Google não conclui a revisão do Yardlet, a tela de login exibe um aviso de \"app não verificado\". Você também pode entrar usando um app Google OAuth próprio.",
       "beside_aria": "Para onde vão seus dados",
       "beside_pill": "O que vai para onde",
       "cards": [
         ["Seus provedores de IA", "O que um agente lê, inclusive por meio de um conector, vai para o provedor daquele agente na sua conta. O treinamento segue as configurações daquela conta."],
         ["Serviços que você conecta", "As chamadas saem diretamente do seu Mac para o serviço. Os logins ficam salvos no Keychain do macOS."],
-        ["yardlet.app", "Uma vez por dia, a verificação de atualizações lê `appcast.xml`, enviando apenas as versões do Yardlet e do atualizador, sem perfil do sistema. Desative em Configurações › Geral. As atualizações são baixadas do GitHub Releases."],
+        ["yardlet.app", "Uma vez por dia, a verificação de atualizações lê `appcast.xml` e envia só as versões do Yardlet e do atualizador, sem perfil do sistema. Desative em Configurações › Geral. As atualizações são baixadas do GitHub Releases."],
         ["Relay do Yardlet", "Usado apenas se você parear um celular ou outro Mac fora da sua rede. As mensagens têm criptografia de ponta a ponta; o relay não consegue lê-las nem armazena nenhuma."]
       ],
       "remove_summary": "Remover também os dados do próprio Yardlet",
       "remove_rows": [
         ["~/.yardlet", "Lista de tarefas, rascunhos e estado de leitura"],
         ["~/Library/Application Support/Yardlet", "Perfis do navegador e atualizações preparadas"],
-        ["~/Library/Logs/Yardlet", "O log de travamentos, que não é enviado a lugar nenhum"],
+        ["~/Library/Logs/Yardlet", "O log de travamentos; não é enviado para lugar nenhum"],
         ["Itens do Keychain cujo nome começa com Yardlet", "Logins de conectores, acesso remoto do celular e cofre de senhas, além de `Chromium Safe Storage` caso você não use o próprio Chromium"],
         ["Ajustes do Sistema › Privacidade e Segurança", "Entradas do Yardlet"]
       ],
@@ -307,29 +307,29 @@
       "cards": [
         ["Seus planos", "O uso conta no seu plano do Claude ou ChatGPT, como na CLI. O Yardlet não tem conta, plano nem cobrança própria, e valem os termos de cada agente."],
         ["Requisitos", "macOS 15 ou posterior em Apple silicon ou Intel e pelo menos uma CLI de agente instalada e autenticada, como `codex` ou `claude`."],
-        ["Macs Intel", "A versão Intel é recente: o navegador integrado não reproduz H.264 nem AAC, e até agora foi testada em um único Mac Intel. [Conte para nós](github_bug) como foi a experiência."],
-        ["Suas contas", "Cada tarefa roda a própria CLI do agente com o login que ela já possui: o app server no Codex, stream JSON no Claude Code e ACP nos demais. O Yardlet não compartilha nem faz proxy de contas."],
-        ["Atualizações", "Notarizado pela Apple e atualizado automaticamente com o Sparkle. Instala apenas atualizações assinadas com a chave de lançamento do Yardlet. As mudanças de cada versão estão no [changelog](changelog)."],
+        ["Macs Intel", "A versão Intel é recente: o navegador integrado não reproduz H.264 nem AAC, e por enquanto foi testada em um único Mac Intel. [Conte para a gente](github_bug) como funcionou."],
+        ["Suas contas", "Cada tarefa roda a própria CLI do agente com o login que ela já tem: o app server no Codex, stream JSON no Claude Code e ACP nos demais. O Yardlet não compartilha nem faz proxy de contas."],
+        ["Atualizações", "Notarizado pela Apple, com atualizações automáticas via Sparkle. Instala apenas atualizações assinadas com a chave de lançamento do Yardlet. As mudanças de cada versão estão no [changelog](changelog)."],
         ["App nativo", "Escrito em Swift e SwiftUI. O painel de navegador integrado usa Chromium. Windows e Linux: ainda não."]
       ]
     },
     "footer": {
       "osa_alt": "Em destaque no Open Source Alternatives",
-      "p1": "O Yardlet é um projeto pessoal de código aberto, distribuído sob a Licença MIT. Este site não usa cookies, telemetria nem requisições a terceiros.",
+      "p1": "O Yardlet é um projeto pessoal de código aberto, distribuído sob a licença MIT. Este site não usa cookies, telemetria nem requisições a terceiros.",
       "p2": "Codex, Claude Code e os demais agentes citados pertencem aos seus respectivos proprietários. O Yardlet não é afiliado nem endossado por eles."
     }
   },
   "blog": {
     "title": "Blog do Yardlet",
     "index_page_title": "Blog do Yardlet: notas sobre rodar agentes de programação lado a lado",
-    "index_intro": "Notas sobre a construção do Yardlet, um app para rodar agentes de programação lado a lado: o que quebrou, o que medimos e o que mudamos.",
-    "index_description": "Notas sobre a construção do Yardlet, um app nativo para Mac que executa Claude Code, Codex e outros agentes de programação lado a lado: o que quebrou, o que medimos e o que mudamos.",
+    "index_intro": "Notas sobre o desenvolvimento do Yardlet, um app para rodar agentes de programação lado a lado: o que quebrou, o que medimos e o que mudamos.",
+    "index_description": "Notas sobre o desenvolvimento do Yardlet, um app nativo para Mac que roda Claude Code, Codex e outros agentes de programação lado a lado: o que quebrou, o que medimos e o que mudamos.",
     "subscribe": "Assinar o feed",
     "all_posts": "← Todos os posts",
     "feed": "Feed",
     "kind_default": "Engenharia",
     "min_read": "{n} min de leitura",
-    "about": "**[Yardlet](home)** é um app nativo gratuito e de código aberto para Mac que executa as CLIs reais do Claude Code, Codex e outros agentes de programação lado a lado, cada um com seu próprio login e histórico.",
+    "about": "**[Yardlet](home)** é um app nativo gratuito e de código aberto para Mac que roda as CLIs reais do Claude Code, Codex e outros agentes de programação lado a lado, cada um com seu próprio login e histórico.",
     "download_btn": "Baixar para Mac",
     "github_btn": "Ver no GitHub",
     "posts_nav_aria": "Posts",

@@ -151,7 +151,7 @@
 <p class="dek">Pendant quatre jours, Yardlet quittait dès le lancement sur macOS 15. Le SDK indique Logger.isEnabled(type:) comme disponible depuis macOS 11, mais libswiftos de macOS 15.6.1 ne l'exporte pas.</p>
 </header>
 <div class="post-body">
-<p>Je développe <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, une application Mac gratuite et open source permettant d'exécuter des agents de codage comme Codex et Claude Code dans une seule fenêtre. Elle annonce nécessiter macOS 15 ou ultérieur. Pendant quatre jours, elle a quitté dès le lancement sur macOS 15 sans que je le sache.</p>
+<p>Je développe <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, une application Mac gratuite et open source qui exécute des agents de codage comme Codex et Claude Code dans une seule fenêtre. Elle annonce nécessiter macOS 15 ou ultérieur. Pendant quatre jours, elle a quitté dès le lancement sur macOS 15 sans que je le sache.</p>
 <h2 id="comment-je-l-ai-d-couvert"><a class="anchor" href="#comment-je-l-ai-d-couvert" aria-hidden="true">#</a>Comment je l'ai découvert</h2>
 <p>Le 31 octobre, je préparais mon MacBook d'entreprise pour une comparaison de performances. Ce Mac tourne encore sous macOS 15.6.1. Yardlet a quitté à l'instant même où je l'ai lancé. Aucune fenêtre, seulement un rapport de plantage. Ma première réaction a été de penser que le Mac de l'entreprise était simplement trop ancien.</p>
 <figure class="code"><figcaption><span>Crash report</span><button class="copy" type="button" data-label-copy="Copier" data-label-copied="Copié" data-label-fallback="Sélectionner et copier" hidden>Copier</button></figcaption><pre><code>Termination Reason: DYLD, Symbol missing
@@ -205,7 +205,7 @@ wanted = {}
 <p>La version 0.11.6 est sortie le soir même. Avant de la publier, j'ai copié l'image disque notariée sur le Mac sous macOS 15.6.1. Le script n'a rien signalé pour ses 4 291 imports, et l'application est restée ouverte au lancement dans un dossier personnel vide.</p>
 <h2 id="ce-qui-a-chang"><a class="anchor" href="#ce-qui-a-chang" aria-hidden="true">#</a>Ce qui a changé</h2>
 <p>Désormais, chaque version passe par cette vérification et par un lancement sur ce Mac sous macOS 15 avant d'être publiée. Une tâche CI qui lance l'application sur la plus ancienne version prise en charge de macOS est prévue, mais pas encore mise en place.</p>
-<p>Je considérais la cible de déploiement comme une garantie imposée par le compilateur. En réalité, le compilateur ne fait respecter que ce qu'affirme le SDK — et ici, le SDK affirmait macOS 11.</p>
+<p>Je considérais la cible de déploiement comme une garantie imposée par le compilateur. En réalité, le compilateur ne fait respecter que ce qu'affirme le SDK, et ici, le SDK affirmait macOS 11.</p>
 </div>
 </article>
 <footer class="post-end">

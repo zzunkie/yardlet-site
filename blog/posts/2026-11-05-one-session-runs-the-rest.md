@@ -27,7 +27,7 @@ Last night is a fair sample of a day. Between my "I installed the update" and "a
 
 ## How far to go
 
-Reading his note, the question I actually had was whether to take my hands off further. So I asked a session to count what was still landing on me.
+Reading his note, the question I had was whether to take my hands off further. So I asked a session to count what was still landing on me.
 
 It wasn't approvals. I hadn't approved anything from my phone in two weeks, and that morning no task was waiting for a yes from me. It was reading. I had eleven unread tasks in the sidebar, and seven of them were child tasks. A child task reports to the session that started it before it ends, so by the time I opened one, its result had already reached the coordinator and come back to me in the coordinator's report. I was reading the same result twice.
 

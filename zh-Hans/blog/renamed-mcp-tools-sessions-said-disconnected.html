@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>我把 MCP 工具改了个名，20 个恢复的会话里有 8 个以为服务断连了 · Yardlet 博客</title>
-<meta name="description" content="把按账号拆分的 MCP 工具合并成单个工具后，20 个恢复运行的 Claude Code 会话中有 8 个声称服务端已断开并停止调用工具——尽管服务从未中断过。">
+<meta name="description" content="把按账号拆分的 MCP 工具合并成单个工具后，20 个恢复运行的 Claude Code 会话中有 8 个声称服务端已断开并停止调用工具，尽管服务从未中断过。">
 <link rel="canonical" href="https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html">
 <link rel="alternate" hreflang="en" href="https://yardlet.app/blog/renamed-mcp-tools-sessions-said-disconnected.html">
 <link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/renamed-mcp-tools-sessions-said-disconnected.html">
@@ -31,7 +31,7 @@
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:url" content="https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html">
 <meta property="og:title" content="我把 MCP 工具改了个名，20 个恢复的会话里有 8 个以为服务断连了">
-<meta property="og:description" content="把按账号拆分的 MCP 工具合并成单个工具后，20 个恢复运行的 Claude Code 会话中有 8 个声称服务端已断开并停止调用工具——尽管服务从未中断过。">
+<meta property="og:description" content="把按账号拆分的 MCP 工具合并成单个工具后，20 个恢复运行的 Claude Code 会话中有 8 个声称服务端已断开并停止调用工具，尽管服务从未中断过。">
 <meta property="og:image" content="https://yardlet.app/blog/og/renamed-mcp-tools-sessions-said-disconnected.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -39,10 +39,10 @@
 <meta property="article:published_time" content="2026-11-16">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="我把 MCP 工具改了个名，20 个恢复的会话里有 8 个以为服务断连了">
-<meta name="twitter:description" content="把按账号拆分的 MCP 工具合并成单个工具后，20 个恢复运行的 Claude Code 会话中有 8 个声称服务端已断开并停止调用工具——尽管服务从未中断过。">
+<meta name="twitter:description" content="把按账号拆分的 MCP 工具合并成单个工具后，20 个恢复运行的 Claude Code 会话中有 8 个声称服务端已断开并停止调用工具，尽管服务从未中断过。">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/renamed-mcp-tools-sessions-said-disconnected.png">
 <meta name="twitter:image:alt" content="我把 MCP 工具改了个名，20 个恢复的会话里有 8 个以为服务断连了">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hans", "headline": "我把 MCP 工具改了个名，20 个恢复的会话里有 8 个以为服务断连了", "description": "把按账号拆分的 MCP 工具合并成单个工具后，20 个恢复运行的 Claude Code 会话中有 8 个声称服务端已断开并停止调用工具——尽管服务从未中断过。", "datePublished": "2026-11-16", "dateModified": "2026-11-16", "wordCount": 1412, "url": "https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html", "image": "https://yardlet.app/blog/og/renamed-mcp-tools-sessions-said-disconnected.png", "mainEntityOfPage": "https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hans", "headline": "我把 MCP 工具改了个名，20 个恢复的会话里有 8 个以为服务断连了", "description": "把按账号拆分的 MCP 工具合并成单个工具后，20 个恢复运行的 Claude Code 会话中有 8 个声称服务端已断开并停止调用工具，尽管服务从未中断过。", "datePublished": "2026-11-16", "dateModified": "2026-11-16", "wordCount": 1410, "url": "https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html", "image": "https://yardlet.app/blog/og/renamed-mcp-tools-sessions-said-disconnected.png", "mainEntityOfPage": "https://yardlet.app/zh-Hans/blog/renamed-mcp-tools-sessions-said-disconnected.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -147,7 +147,7 @@
 <header class="post-head">
 <p class="post-meta"><span class="kind">工程实践</span><span><time datetime="2026-11-16">2026年11月16日</time></span><span>阅读约 4 分钟</span></p>
 <h1>我把 MCP 工具改了个名，20 个恢复的会话里有 8 个以为服务断连了</h1>
-<p class="dek">把按账号拆分的 MCP 工具合并成单个工具后，20 个恢复运行的 Claude Code 会话中有 8 个声称服务端已断开并停止调用工具——尽管服务从未中断过。</p>
+<p class="dek">把按账号拆分的 MCP 工具合并成单个工具后，20 个恢复运行的 Claude Code 会话中有 8 个声称服务端已断开并停止调用工具，尽管服务从未中断过。</p>
 </header>
 <div class="post-body">
 <p>11 月 8 日凌晨 02:30，我在自己的 Mac 上装了一个新版 <a href="https://github.com/zzunkie/yardlet">Yardlet</a> 并重启了应用。Yardlet 是我开发的免费开源 Mac 应用，用于在一个窗口中并行运行 Claude Code、Codex 等编程代理。重启之后，我的 Claude Code 会话陆续恢复运行。</p>
@@ -158,15 +158,15 @@
 <p>这么多重复副本严重干扰了代理搜索工具。在 Codex 的一次工具检索里，返回的 8 个槽位全被同一个功能的不同账号副本占满了，把代理真正需要的其他工具挤了出去。</p>
 <p>改动方案很直接：每个功能只暴露一个工具，把账号从工具名挪到一个必填的 <code>account</code> 参数里。改完后，总工具数从 517 个降到 322 个，Claude Code 每次会话加载的工具名清单缩短了 42%。改它的主要动机是准确度而非省钱，代价是之前写了旧工具名的权限清单和技能文件都要跟着切到新名字。11 月 6 日协调会话向我解释这个改动时，我回了一句：“哦，那新方案好太多了。”</p>
 <h2 id="20"><a class="anchor" href="#20" aria-hidden="true">#</a>那 20 个恢复的会话究竟看到了什么</h2>
-<p>0.11.10 按住发布后，我另起了一个排查会话，把全部 20 个恢复的会话逐个查了一遍。结果每一个会话里，322 个工具都完好无损，也没有任何失败或挂起的 MCP 服务（<code>failedMcpServers</code> 和 <code>pendingMcpServers</code> 全是空的）。凡是在看到提示后真正试着调用过工具的会话，调用全都成功了——其中一个会话甚至连续调了 88 次。</p>
+<p>0.11.10 按住发布后，我另起了一个排查会话，把全部 20 个恢复的会话逐个查了一遍。结果每一个会话里，322 个工具都完好无损，也没有任何失败或挂起的 MCP 服务（<code>failedMcpServers</code> 和 <code>pendingMcpServers</code> 全是空的）。凡是在看到提示后真正试着调用过工具的会话，调用全都成功了，其中一个会话甚至连续调了 88 次。</p>
 <p>消失的工具一共是 195 个，全是被合并掉的旧按账号工具名。39 个功能乘以删掉的 5 份多余账号副本正好等于 195，也就是 517 减 322。</p>
 <p>那条断连提示，源自 Claude Code 在会话恢复时描述“已消失的延迟加载工具（deferred tools）”的方式。只要恢复的会话里之前记录的延迟工具不再出现在当前工具列表中，不论 MCP 服务实际在线与否，Claude Code 都会把它们描述成“MCP server disconnected”的工具。而且一旦数量超过 30 个，它会把清单折叠成 <code>mcp__yardlet__* (195)</code>。紧挨着“MCP server disconnected”摆在一起，这一行看上去就像整个 Yardlet MCP 服务彻底断线了一样。</p>
 <p>这 20 个恢复的会话里，有 8 个直接宣称工具断连，连试着调一次都没试，转而绕开明明还在正常运转的工具自己想办法。</p>
-<p>其中一个协调会话手头有一项已经获批的部署任务，原本该交给负责那个仓库的会话去跑；它误以为任务通信工具没了，干脆自己动手把部署跑完了——结果没出岔子，只是执行者换了人。我的推广会话则声称浏览器工具不可用，把 Search Console 检查往后推了，直到另一个会话发消息提醒它工具其实好好的。</p>
+<p>其中一个协调会话手头有一项已经获批的部署任务，原本该交给负责那个仓库的会话去跑；它误以为任务通信工具没了，干脆自己动手把部署跑完了。结果没出岔子，只是执行者换了人。我的推广会话则声称浏览器工具不可用，把 Search Console 检查往后推了，直到另一个会话发消息提醒它工具明明好好的。</p>
 <h2 id="对话记录里藏着的第二个问题"><a class="anchor" href="#对话记录里藏着的第二个问题" aria-hidden="true">#</a>对话记录里藏着的第二个问题</h2>
 <p>排查这批会话时，还顺带挖出了改名引发的第二个问题。Claude Code 会把会话加载过的工具定义存进对话记录（<code>deferred_tools_record</code>），恢复会话时直接复用。那些在更新前就加载过 Google 工具的会话，手里拿的还是没有 <code>account</code> 参数的旧定义，因此它们第一次调用就会被服务端拒掉。17 个相关会话里有 3 个撞上了这个情况。</p>
 <p>Yardlet 不会去修改代理自己的对话记录来绕过它，因为那些文件归代理自己所有。替代方案是：当一次调用因缺少或传错 <code>account</code> 被拒绝时，错误响应里直接列出当前所有合法的 <code>account</code> 取值，让代理下一轮一步就能自愈。这个改动合进了 <a href="https://github.com/zzunkie/yardlet/pull/613">pull request #613</a>，Yardlet 0.11.10 也在当晚公开发布。0.11.10 的更新日志里同时注明了：从旧版本续跑的 Claude Code 任务，可能会有一次误报 Yardlet 工具断连。</p>
-<p>回头看那一晚的记录，给工具改名改变的不仅是代理能调什么，还改变了客户端告诉代理的话。那 8 个会话宁愿相信状态行也不去试一次调用；而在真正被拒的调用上，一条写明“该传什么值”的报错信息，就能让代理自己把路走通。</p>
+<p>回头看那一晚的记录，给工具改名既改变了代理能调什么，也改变了客户端告诉代理的话。那 8 个会话宁愿相信状态行也不去试一次调用；而在真正被拒的调用上，一条写明“该传什么值”的报错信息，就能让代理自己把路走通。</p>
 </div>
 </article>
 <footer class="post-end">

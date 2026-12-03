@@ -16,7 +16,7 @@ Huit applications, chacune dans sa dernière version publique au 9 novembre (pou
 
 Tout s'est exécuté sur un seul MacBook Pro (M1 Pro, 16 Go) sous macOS 15.6.1, avec Docker Desktop lancé comme à son habitude sur cette machine. Chaque application démarrait dans un dossier personnel neuf et vide, sans réglages enregistrés ni connexion. Les commandes `claude` et `codex` étaient remplacées par des doublures : de petits scripts qui répondent comme les véritables CLI sans appeler de modèle, de sorte que rien ne quittait la machine et que chaque application recevait le même type de flux au même rythme, environ 30 fragments par seconde.
 
-La mémoire correspond à la somme de `phys_footprint` — le chiffre affiché sous « Mémoire » par le Moniteur d'activité — pour tous les processus que macOS impute à l'application : ses propres processus, les moteurs de rendu web, les processus GPU, les services système WebKit utilisés par ses vues web, ainsi que les shells et serveurs qu'elle démarre. Herdr exécute ses agents via un serveur distinct, herdr-core, que macOS n'impute pas à l'application ; je l'ai donc additionné au total de Herdr. Les CLI d'agents factices sont exclus de tous les totaux. Le CPU correspond à la moyenne sur la période d'échantillonnage, relevée une fois par seconde ; 100 % représente un cœur complet.
+La mémoire correspond à la somme de `phys_footprint` (le chiffre affiché sous « Mémoire » par le Moniteur d'activité) pour tous les processus que macOS impute à l'application : ses propres processus, les moteurs de rendu web, les processus GPU, les services système WebKit utilisés par ses vues web, et les shells et serveurs qu'elle démarre. Herdr exécute ses agents via un serveur distinct, herdr-core, que macOS n'impute pas à l'application ; je l'ai donc additionné au total de Herdr. Les CLI d'agents factices sont exclus de tous les totaux. Le CPU correspond à la moyenne sur la période d'échantillonnage, relevée une fois par seconde ; 100 % représente un cœur complet.
 
 ## Au repos, au premier lancement
 
@@ -33,7 +33,7 @@ Chaque application a été ouverte pour la première fois, laissée tranquille 6
 | Paseo 0.15.3 | 537 MiB | 6,1 % | Configuration |
 | Orca 1.4.254 | 675 MiB | 17,2 % | Intégration |
 
-Il s'agit du coût du premier écran de chaque application — ce que voit un nouvel utilisateur — et non d'une application connectée avec de vrais projets. Conductor et Superset exigent un compte pour aller plus loin. cmux lit une vidéo de bienvenue au premier lancement ; au second lancement, sans elle, cmux consommait 168 MiB et 2,9 %.
+Il s'agit du coût du premier écran de chaque application (ce que voit un nouvel utilisateur), et non d'une application connectée avec de vrais projets. Conductor et Superset exigent un compte pour aller plus loin. cmux lit une vidéo de bienvenue au premier lancement ; au second lancement, sans elle, cmux consommait 168 MiB et 2,9 %.
 
 ## En charge
 
@@ -41,7 +41,7 @@ Les scénarios en charge nécessitent une vue de conversation qui accepte l'agen
 
 - **Dix tâches en streaming :** dix tâches, chacune dotée d'un long historique au départ, streament simultanément pendant environ six minutes et demie ; cinq minutes échantillonnées.
 - **Basculement entre tâches longues :** avec cet historique, la tâche suivante s'ouvre toutes les 10 secondes puis défile vers le haut et vers le bas, pendant cinq minutes.
-- **Vingt onglets de navigateur :** vingt vraies pages publiques (dépôts, pull requests et issues GitHub ; documentations d'Apple, Python, MDN, React, Tailwind, Next.js, Kubernetes et TypeScript ; deux articles Wikipédia, Stack Overflow, Hacker News, Reddit, ainsi que les pages Vercel, Figma et MacBook Pro) ouvertes dans le navigateur intégré ; une minute de stabilisation, puis deux minutes échantillonnées.
+- **Vingt onglets de navigateur :** vingt vraies pages publiques (dépôts, pull requests et issues GitHub ; documentations d'Apple, Python, MDN, React, Tailwind, Next.js, Kubernetes et TypeScript ; deux articles Wikipédia, Stack Overflow, Hacker News, Reddit et les pages Vercel, Figma et MacBook Pro) ouvertes dans le navigateur intégré ; une minute de stabilisation, puis deux minutes échantillonnées.
 - **Session d'une heure :** dans cet état, avec les vingt onglets toujours ouverts, trois tâches reçoivent un nouveau tour de streaming de deux minutes toutes les 5 minutes, le navigateur passe à l'onglet suivant toutes les 30 secondes et, entre-temps, la tâche suivante s'ouvre et défile toutes les 10 secondes.
 
 | Scénario | Yardlet 0.11.10 | T3 Code 0.1.7 | Paseo 0.15.3 |
@@ -52,7 +52,7 @@ Les scénarios en charge nécessitent une vue de conversation qui accepte l'agen
 | Une heure, mémoire début → fin | 1 793 → 1 847 MiB | 798 → 908 MiB | 4 361 → 4 362 MiB |
 | Une heure, CPU | 16 % | 16 % | 100 % |
 
-La mémoire sur les trois premières lignes est la médiane sur la période d'échantillonnage. Les lignes d'une heure donnent la mémoire de la première et de la dernière minute ainsi que le CPU moyen. Yardlet a tourné deux heures : sa première heure figure dans le tableau, et il a terminé la deuxième à 1 904 MiB. Yardlet comptait un processus dans les deux premiers scénarios et 27 dans celui du navigateur ; Paseo en comptait 56 dans ce dernier.
+La mémoire sur les trois premières lignes est la médiane sur la période d'échantillonnage. Les lignes d'une heure donnent la mémoire de la première et de la dernière minute et le CPU moyen. Yardlet a tourné deux heures : sa première heure figure dans le tableau, et il a terminé la deuxième à 1 904 MiB. Yardlet comptait un processus dans les deux premiers scénarios et 27 dans celui du navigateur ; Paseo en comptait 56 dans ce dernier.
 
 T3 Code ne dispose pas de navigateur intégré ; sa session d'une heure ne comporte donc aucun onglet, alors que celles de Yardlet et de Paseo en contiennent vingt. Sa consommation mémoire plus faible sur cette ligne n'est pas directement comparable à celle de Yardlet ; pour le navigateur, la comparaison pertinente oppose Yardlet à Paseo. T3 Code a également utilisé la doublure Claude Code, car son chemin Codex exige une connexion ChatGPT ; Yardlet et Paseo ont utilisé la doublure Codex.
 
@@ -75,11 +75,11 @@ Herdr, cmux et Orca n'ont été mesurés qu'au repos cette fois-ci. Ils affichen
 
 Tout ce qui sous-tend les tableaux accompagne cet article :
 
-- [runs.csv](/blog/assets/agent-apps-memory-cpu/runs.csv) : chaque exécution, avec la mémoire médiane et maximale, le CPU moyen et au 95e percentile, le nombre de processus et la charge moyenne. Le fichier inclut les seconds lancements, Yardlet mesuré une nouvelle fois à côté de Herdr plus tard dans la soirée, ainsi que deux passes que j'ai écartées. Ces deux passes s'étaient arrêtées sur une boîte de dialogue macOS « Trousseau introuvable » provoquée par un dossier personnel vide et qu'un utilisateur disposant d'un trousseau de session ne voit jamais ; j'ai donc remesuré ces applications.
+- [runs.csv](/blog/assets/agent-apps-memory-cpu/runs.csv) : chaque exécution, avec la mémoire médiane et maximale, le CPU moyen et au 95e percentile, le nombre de processus et la charge moyenne. Le fichier inclut les seconds lancements, Yardlet mesuré une nouvelle fois à côté de Herdr plus tard dans la soirée, et deux passes que j'ai écartées. Ces deux passes s'étaient arrêtées sur une boîte de dialogue macOS « Trousseau introuvable » provoquée par un dossier personnel vide et qu'un utilisateur disposant d'un trousseau de session ne voit jamais ; j'ai donc remesuré ces applications.
 - [fake-codex.py](/blog/assets/agent-apps-memory-cpu/fake-codex.py) et [fake-claude.py](/blog/assets/agent-apps-memory-cpu/fake-claude.py) : les doublures telles que je les ai utilisées. Elles dérivent de celles présentes dans [scripts/perf-bench](https://github.com/zzunkie/yardlet/tree/main/scripts/perf-bench) du dépôt Yardlet, enrichies de quelques réponses supplémentaires attendues par les applications.
 - [sample-group.swift](/blog/assets/agent-apps-memory-cpu/sample-group.swift) : l'échantillonneur. Une fois par seconde, il lit `phys_footprint` et le temps CPU via `proc_pid_rusage` pour chaque processus appartenant au bundle de l'application ou imputé à celle-ci par macOS.
 - [Le tableau en une seule image](/blog/assets/agent-apps-memory-cpu/table.png).
 
-Pour reproduire les mesures au repos sur votre propre Mac, téléchargez chaque version et vérifiez son SHA-256 ainsi que sa notarisation, lancez-la avec `HOME` et `CFFIXED_USER_HOME` pointant vers un dossier vide et les doublures en tête du `PATH`, annulez la boîte de dialogue du trousseau si elle apparaît, attendez 60 secondes, puis exécutez l'échantillonneur pendant 120 secondes.
+Pour reproduire les mesures au repos sur votre propre Mac, téléchargez chaque version et vérifiez son SHA-256 et sa notarisation, lancez-la avec `HOME` et `CFFIXED_USER_HOME` pointant vers un dossier vide et les doublures en tête du `PATH`, annulez la boîte de dialogue du trousseau si elle apparaît, attendez 60 secondes, puis exécutez l'échantillonneur pendant 120 secondes.
 
 Si je refais cette campagne, elle fera l'objet d'un nouvel article daté plutôt que d'une modification de celui-ci.

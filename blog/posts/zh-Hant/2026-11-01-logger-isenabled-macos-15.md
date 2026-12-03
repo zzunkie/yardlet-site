@@ -3,7 +3,7 @@ title: "macOS 15 缺少一個 Logger 符號，讓我的 Mac 應用程式無法�
 slug: logger-isenabled-macos-15
 date: 2026-11-01
 updated: 2026-11-05
-description: "Yardlet 在 macOS 15 上連續四天一啟動就閃退。SDK 將 Logger.isEnabled(type:) 標記為自 macOS 11 起可用，但 macOS 15.6.1 的 libswiftos 裡其實沒有這個符號。"
+description: "Yardlet 在 macOS 15 上連續四天一啟動就閃退。SDK 將 Logger.isEnabled(type:) 標記為自 macOS 11 起可用，但 macOS 15.6.1 的 libswiftos 裡並沒有這個符號。"
 ---
 
 我開發了 [Yardlet](https://github.com/zzunkie/yardlet)，這是一款免費、開源的 Mac 應用程式，可以在單一視窗中並行執行 Codex 與 Claude Code 等編碼代理。它的系統需求寫著需要 macOS 15 或以上版本。但它卻在 macOS 15 上連續四天一啟動就退出，而我完全不知道。
@@ -50,7 +50,7 @@ guard logHandle.isEnabled(type: .debug) else { return }
 
 ## 檢查其他匯入符號
 
-我不想再用同樣的方式踩到下一個地雷。我在那台 macOS 15.6.1 的 Mac 上列出了執行檔所有非弱連結（non-weak）的匯入符號，並逐一比對當地系統函式庫實際匯出的符號清單。這是腳本的粗略版本（未檢查結束碼）：
+我不想再用同樣的方式踩到下一個地雷。我在那台 macOS 15.6.1 的 Mac 上列出了執行檔所有非弱連結（non-weak）的匯入符號，並逐一比對本機系統函式庫實際匯出的符號清單。這是腳本的粗略版本（未檢查結束碼）：
 
 ```python check-imports.py
 import re, subprocess, sys
@@ -89,4 +89,4 @@ for line in run("dyld_info", "-dependents", binary).splitlines():
 
 現在每個版本在發布前都會跑過這項檢查，並在那台 macOS 15 的 Mac 上實際啟動一次。在最舊支援的 macOS 版本上自動啟動應用程式的 CI 作業已經排進計畫，只是還沒建好。
 
-我一直以為 deployment target 會由編譯器替我嚴格把關。實際上，它只會按照 SDK 裡寫的標註來把關，而在這個案例中，SDK 寫的是 macOS 11。
+我一直以為設好 deployment target，編譯器就會替我嚴格把關。編譯器只會按照 SDK 裡寫的標註來檢查，而這次 SDK 寫的是 macOS 11。

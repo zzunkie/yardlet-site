@@ -25,7 +25,7 @@ work@example.com · Chosen automatically · 5 hour limit 12% used · Resets 3:00
 
 定时任务在每次触发前也会先检查一遍。如果原本要用的账号在某个窗口里只剩 10% 或更少，这次运行就会改到余量最多的账号上启动；要是所有账号都快耗尽了，就挑最早重置的那一个。定时任务的运行历史里会注明这次实际用了哪个账号、替代了原本的哪一个。
 
-自己反复撞限额之后，还顺手补了两个小改进。从 0.11.7 开始，Claude 的限额卡片在额度重置后会直接给出“继续”按钮，回来时不用再手打“continue”。从 0.11.8 开始，在任务运行中途切换账号，会在当前轮次结束后生效，期间新发的消息会直接走新账号；而此前在轮次进行中切换账号会被悄悄忽略。
+自己反复撞限额之后，还顺手补了两个小改进。从 0.11.7 开始，Claude 的限额卡片在额度重置后会直接给出“继续”按钮，回来时不用再手打“continue”。从 0.11.8 开始，在任务运行中途切换账号，会在当前轮次结束后生效，期间新发的消息会直接走新账号；而此前在轮次运行中切换账号会被悄悄忽略。
 
 ## 哪些代理支持多账号
 
@@ -36,6 +36,6 @@ work@example.com · Chosen automatically · 5 hour limit 12% used · Resets 3:00
 
 ## 它不会做什么
 
-每个账号都是我自己在该代理的 CLI 里登录好的。Yardlet 不会创建账号，不会把登录态从一个目录复制到另一个目录，也不会强行迁移正在进行中的轮次。它只决定下一个任务从哪个账号起跑。
+每个账号都是我自己在该代理的 CLI 里登录好的。Yardlet 不会创建账号，不会把登录态从一个目录复制到另一个目录，也不会强行迁移正在运行的轮次。它只决定下一个任务从哪个账号起跑。
 
 详细规则见 [docs/NATIVE_SESSION_STORAGE.md](https://github.com/zzunkie/yardlet/blob/main/docs/NATIVE_SESSION_STORAGE.md)（“Automatic account assignment”一节）和 [docs/PROVIDER_CONNECTIONS.md](https://github.com/zzunkie/yardlet/blob/main/docs/PROVIDER_CONNECTIONS.md)。

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Yardlet 部落格：並行執行編碼代理的工程筆記</title>
-<meta name="description" content="打造 Yardlet（一款在 Mac 上並行執行 Claude Code、Codex 與其他編碼代理的原生應用程式）的工程筆記：踩過的坑、量測數據與實作決策。">
+<meta name="description" content="開發 Yardlet（在 Mac 上並行執行 Claude Code、Codex 與其他編碼代理的原生應用程式）的工程筆記：踩過的坑、量測數據與實作決策。">
 <link rel="canonical" href="https://yardlet.app/zh-Hant/blog/">
 <link rel="alternate" hreflang="en" href="https://yardlet.app/blog/">
 <link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/">
@@ -21,12 +21,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yardlet">
 <meta property="og:title" content="Yardlet 部落格">
-<meta property="og:description" content="打造 Yardlet（一款在 Mac 上並行執行 Claude Code、Codex 與其他編碼代理的原生應用程式）的工程筆記：踩過的坑、量測數據與實作決策。">
+<meta property="og:description" content="開發 Yardlet（在 Mac 上並行執行 Claude Code、Codex 與其他編碼代理的原生應用程式）的工程筆記：踩過的坑、量測數據與實作決策。">
 <meta property="og:url" content="https://yardlet.app/zh-Hant/blog/">
 <meta property="og:image" content="https://yardlet.app/screens/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Yardlet 部落格">
-<meta name="twitter:description" content="打造 Yardlet（一款在 Mac 上並行執行 Claude Code、Codex 與其他編碼代理的原生應用程式）的工程筆記：踩過的坑、量測數據與實作決策。">
+<meta name="twitter:description" content="開發 Yardlet（在 Mac 上並行執行 Claude Code、Codex 與其他編碼代理的原生應用程式）的工程筆記：踩過的坑、量測數據與實作決策。">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -129,7 +129,7 @@
 <main class="doc blog" id="main">
 <header class="blog-head">
 <h1>Yardlet 部落格</h1>
-<p>打造 Yardlet（一款並行執行多個編碼代理的應用程式）過程中的工程筆記：遇到什麼問題、量測了什麼數據，以及我們做了哪些調整。</p>
+<p>開發 Yardlet（並行執行多個編碼代理的應用程式）的工程筆記：遇到什麼問題、量測了哪些數據，以及實際做了哪些調整。</p>
 <p class="feed"><a href="feed.xml">訂閱 Feed</a></p>
 </header>
 <ul class="post-list">
@@ -171,7 +171,7 @@
 <p>Yardlet 以單一工作階段為單位，將內建的 MCP 伺服器交給 Codex、Claude Code 與 ACP 代理：前者透過啟動參數，後者透過請求欄位。全程不會寫入任何代理設定檔。</p></li>
 <li><p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-11-01">2026年11月1日</time></span><span>閱讀約 3 分鐘</span></p>
 <h2><a href="logger-isenabled-macos-15.html">macOS 15 缺少一個 Logger 符號，讓我的 Mac 應用程式無法啟動</a></h2>
-<p>Yardlet 在 macOS 15 上連續四天一啟動就閃退。SDK 將 Logger.isEnabled(type:) 標記為自 macOS 11 起可用，但 macOS 15.6.1 的 libswiftos 裡其實沒有這個符號。</p></li>
+<p>Yardlet 在 macOS 15 上連續四天一啟動就閃退。SDK 將 Logger.isEnabled(type:) 標記為自 macOS 11 起可用，但 macOS 15.6.1 的 libswiftos 裡並沒有這個符號。</p></li>
 </ul>
 </main>
 

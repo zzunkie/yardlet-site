@@ -6,11 +6,11 @@ updated: 2026-11-05
 description: "Vier Tage lang beendete sich Yardlet unter macOS 15 direkt beim Start. Das SDK markiert Logger.isEnabled(type:) als verfügbar ab macOS 11, doch die libswiftos von macOS 15.6.1 enthält es nicht."
 ---
 
-Ich entwickle [Yardlet](https://github.com/zzunkie/yardlet), eine kostenlose, quelloffene Mac-App, mit der Coding-Agents wie Codex und Claude Code in einem Fenster laufen. Als Voraussetzung steht dort macOS 15 oder neuer. Vier Tage lang stürzte die App unter macOS 15 direkt beim Start ab – und ich habe es nicht bemerkt.
+Ich entwickle [Yardlet](https://github.com/zzunkie/yardlet), eine kostenlose, quelloffene Mac-App, mit der Coding-Agents wie Codex und Claude Code in einem Fenster laufen. Als Voraussetzung steht dort macOS 15 oder neuer. Vier Tage lang stürzte die App unter macOS 15 direkt beim Start ab, ohne dass ich es bemerkte.
 
 ## Wie ich es herausfand
 
-Am 31. Oktober machte ich mein Firmen-MacBook für einen Performance-Vergleich bereit. Auf diesem Mac läuft noch macOS 15.6.1. Yardlet beendete sich im selben Moment, in dem es startete. Kein Fenster, nur ein Absturzbericht. Mein erster Gedanke war, dass der Firmen-Mac schlicht zu alt sei.
+Am 31. Oktober bereitete ich mein Firmen-MacBook für einen Performance-Vergleich vor. Auf diesem Mac läuft noch macOS 15.6.1. Yardlet beendete sich im selben Moment, in dem es startete. Kein Fenster, nur ein Absturzbericht. Mein erster Gedanke war, dass der Firmen-Mac schlicht zu alt sei.
 
 ```text Crash report
 Termination Reason: DYLD, Symbol missing
@@ -33,13 +33,13 @@ public struct Logger : @unchecked Sendable {
   public func isEnabled(type: OSLogType) -> Bool
 ```
 
-Der Compiler geht also davon aus, dass die Methode seit macOS 11 existiert. Das macOS-15.5-SDK der Command Line Tools enthält dieses Symbol jedoch nicht in `libswiftos.tbd`, das 27er-SDK hingegen schon, und `libswiftos.dylib` unter macOS 15.6.1 exportiert es nicht. macOS 26 habe ich nicht geprüft.
+Der Compiler geht also davon aus, dass die Methode seit macOS 11 existiert. Im macOS-15.5-SDK der Command Line Tools fehlt dieses Symbol jedoch in `libswiftos.tbd`, im 27er-SDK ist es vorhanden, und `libswiftos.dylib` unter macOS 15.6.1 exportiert es nicht. macOS 26 habe ich nicht geprüft.
 
 > **Update, 5. November:** Quinn vom Apple Developer Technical Support hat inzwischen macOS 26 geprüft. Unter 26.2 fehlt das Symbol, unter 26.7.1 ist es vorhanden, und Apples Bug-Einträge deuten darauf hin, dass es mit 26.4 eingeführt wurde. Er hat außerdem einen Bug-Report zur falschen Availability-Angabe angelegt. [Seine Antwort im Apple Developer Forum](https://developer.apple.com/forums/thread/855301?answerId=914801022#914801022).
 
 ## Der Fix
 
-`OSLog` besitzt ein eigenes `isEnabled(type:)`, das auf die C-Funktion `os_log_type_enabled` verweist, die seit macOS 10.12 vorhanden ist. Ich halte also ein `OSLog`-Handle, erzeuge daraus den `Logger` und frage das Handle ab:
+`OSLog` hat ein eigenes `isEnabled(type:)`, das die C-Funktion `os_log_type_enabled` aufruft, die seit macOS 10.12 existiert. Ich halte also ein `OSLog`-Handle, erzeuge daraus den `Logger` und frage das Handle ab:
 
 ```swift
 static let logHandle = OSLog(subsystem: bundleID, category: "conversation-selection")
@@ -87,6 +87,6 @@ Es folgt direkten Re-Exporten, da SwiftUI unter macOS 15 `SwiftUICore` re-export
 
 ## Was sich geändert hat
 
-Jetzt durchläuft jedes Release vor der Veröffentlichung diese Prüfung sowie einen Starttest auf jenem macOS-15-Mac. Ein CI-Job, der die App auf der ältesten unterstützten macOS-Version startet, ist geplant, aber noch nicht eingerichtet.
+Jetzt durchläuft jedes Release vor der Veröffentlichung diese Prüfung sowie einen Starttest auf diesem macOS-15-Mac. Ein CI-Job, der die App auf der ältesten unterstützten macOS-Version startet, ist geplant, aber noch nicht eingerichtet.
 
-Ich hatte das Deployment-Target für etwas gehalten, an das mich der Compiler verlässlich bindet. Tatsächlich bindet er mich nur an das, was im SDK steht – und dort stand macOS 11.
+Ich hatte das Deployment-Target für etwas gehalten, an das mich der Compiler verlässlich bindet. Tatsächlich bindet er mich nur an das, was im SDK steht, und dort stand macOS 11.

@@ -49,7 +49,7 @@ Les benchmarks récents montrent d'ailleurs qu'il n'existe pas un unique « meil
 
 La couche 3 est la plus dense et la plus mouvante de toute la pile. Presque personne n'entraîne un modèle de couche 1, et relativement peu d'équipes maintiennent un runtime CLI de couche 2. La couche 3, en revanche, se compose surtout de Markdown brut, de scripts et de hooks ; les développeurs publient donc chaque semaine sur GitHub de nouveaux packs de skills, boucles de relecture et dispositifs multi-agents en les appelant « mon harness ».
 
-Aujourd'hui, lorsqu'on parle de « harness engineering », on désigne le plus souvent la couche 3. Pourtant, classer cette couche par type de fichier masque l'essentiel. Il est bien plus éclairant de la découper selon **le problème résolu et sa durée de vie** :
+Aujourd'hui, lorsqu'on parle de « harness engineering », on désigne le plus souvent la couche 3. Pourtant, classer cette couche par type de fichier passe à côté du vrai sujet. Il vaut mieux la découper selon **le problème résolu et sa durée de vie** :
 
 | Type en couche 3 | Problème résolu | Exemples | Durée de vie |
 | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ Si ces frontières deviennent plus faciles à nommer, c'est aussi parce que plus
 
 - **MCP (Model Context Protocol)** traverse les couches 2, 3 et 4. À la manière de LSP pour les éditeurs, il n'appartient plus à aucun harness en particulier. Les runtimes de couche 2 le parlent nativement, les workflows de couche 3 appellent ses outils, et les espaces de couche 4 peuvent attacher des serveurs MCP partagés à tous les CLI.
 - **ACP (Agent Client Protocol)** vise la frontière entre la couche 2 et la couche 4. Cinq des dix harnesses intégrés dans Yardlet (OpenCode, Antigravity CLI, Kimi Code, Grok Build et Hermes Agent) parlent déjà ACP, tandis que d'autres conservent leurs propres transports (`app-server`, `stream-json`, MSP, RPC). À mesure qu'ACP mûrit, le coût d'adaptation pour prendre en charge plusieurs harnesses en couche 4 diminue.
-- **`AGENTS.md` et `SKILL.md`** ne sont pas des protocoles réseau, mais jouent un rôle analogue en couche 3 en permettant aux instructions de dépôt et aux skills réutilisables de circuler d'un CLI à l'autre sans être réécrits pour chacun.
+- **`AGENTS.md` et `SKILL.md`** ne sont pas des protocoles réseau, mais jouent un rôle analogue en couche 3 : grâce à eux, les instructions de dépôt et les skills réutilisables passent d'un CLI à l'autre sans être réécrits pour chacun.
 
 À mesure que ces standards transversaux se stabilisent, remplacer une couche sans toucher aux autres devient beaucoup plus simple.
 
@@ -84,7 +84,7 @@ Un schéma propre donne l'impression d'une pile bien ordonnée, mais les outils 
 
 **Les couches 2 et 3 tirent sans cesse l'une sur l'autre.** Des mécanismes nés sous forme de plugins ou de contournements de prompt en couche 3 (fichiers mémoire, chargement de skills, délégation à des sous-agents, recherche d'outils, hooks de cycle de vie) finissent régulièrement absorbés en couche 2 comme fonctionnalités intégrées au CLI. En parallèle, de lourds plugins de couche 3 utilisent des hooks et des instructions injectées pour remplacer la boucle par défaut de la couche 2, si bien qu'une mise à jour mineure du CLI peut casser toute une installation de couche 3 du jour au lendemain.
 
-**Les outils de couche 4 descendent souvent dans les couches 2 et 3.** Pour suivre l'état des sessions, déclencher des notifications ou imposer des choix dans le workflow, beaucoup d'espaces de travail externes écrivent des hooks dans `~/.claude/settings.json`, déposent des fichiers de skills globaux dans le dossier de configuration d'un harness ou modifient des fichiers MCP partagés. Dès qu'une application de couche 4 modifie vos fichiers des couches 2 et 3, elle commence à se comporter comme un sub-harness, entre en conflit avec les règles que vous avez déjà écrites et laisse des traces derrière elle si vous essayez un autre outil.
+**Les outils de couche 4 descendent souvent dans les couches 2 et 3.** Pour suivre l'état des sessions, déclencher des notifications ou imposer des choix dans le workflow, beaucoup d'espaces de travail externes écrivent des hooks dans `~/.claude/settings.json`, déposent des fichiers de skills globaux dans le dossier de configuration d'un harness ou modifient des fichiers MCP partagés. Dès qu'une application de couche 4 modifie vos fichiers des couches 2 et 3, elle se comporte comme un sub-harness, entre en conflit avec les règles que vous avez déjà écrites et laisse des traces derrière elle si vous essayez un autre outil.
 
 ## À quoi sert vraiment la couche 4 (et comment cela a façonné Yardlet)
 

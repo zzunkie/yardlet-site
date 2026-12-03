@@ -34,7 +34,9 @@ Claude Code writes one transcript line per content block of a response, and ever
 
 A forked or branched conversation copies earlier responses into a new file. Our first idea was to recognize copies by the file's creation time, which did not work. Among the files from the last 3 days, 94 of 222 had a first response older than the file's creation time for reasons such as account folders being tidied up. Instead, we keep the last 14 days of response ids in a small SQLite file, and an id seen again adds only output not counted yet. The same id showed up in two files 152 times out of about 79,000.
 
-Codex writes running totals, so each count is the difference from the one before, and a Codex subagent's file first replays its parent's history, which we skip. ## Reading plan limits
+Codex writes running totals, so each count is the difference from the one before, and a Codex subagent's file first replays its parent's history, which we skip.
+
+## Reading plan limits
 
 We never estimate plan limits from local tokens and show only the limit readings the provider itself returns. Our "runs out in" time comes from two of the provider's own readings of the same window at least 15 minutes apart within the last hour. Reading the limits every 5 minutes while Home was open started three accounts' CLIs 36 times an hour, so we changed that to every 15 minutes.
 

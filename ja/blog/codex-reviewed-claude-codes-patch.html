@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Claude CodeのパッチをCodexに3回レビューさせた結果：本物のリグレッション2件と誤指摘1件 · Yardletブログ</title>
-<meta name="description" content="swift-winrtへ5行の修正を送る前、Claude Codeが書いたパッチをCodexに3回レビューさせた。2件は本物のリグレッションだった。3件目は誤りで、それを追ったせいで不要な変更を2つ入れる羽目になった。">
+<title>Claude CodeのパッチをCodexに3回レビューさせた結果、本物のリグレッション2件と誤指摘1件 · Yardletブログ</title>
+<meta name="description" content="swift-winrtへ5行の修正を送る前、Claude Codeが書いたパッチをCodexに3回レビューさせた。2件は本物のリグレッションだった。3件目は誤指摘で、裏取りを追ったせいで不要な変更を2つ入れてしまった。">
 <link rel="canonical" href="https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html">
 <link rel="alternate" hreflang="en" href="https://yardlet.app/blog/codex-reviewed-claude-codes-patch.html">
 <link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html">
@@ -30,19 +30,19 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:url" content="https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html">
-<meta property="og:title" content="Claude CodeのパッチをCodexに3回レビューさせた結果：本物のリグレッション2件と誤指摘1件">
-<meta property="og:description" content="swift-winrtへ5行の修正を送る前、Claude Codeが書いたパッチをCodexに3回レビューさせた。2件は本物のリグレッションだった。3件目は誤りで、それを追ったせいで不要な変更を2つ入れる羽目になった。">
+<meta property="og:title" content="Claude CodeのパッチをCodexに3回レビューさせた結果、本物のリグレッション2件と誤指摘1件">
+<meta property="og:description" content="swift-winrtへ5行の修正を送る前、Claude Codeが書いたパッチをCodexに3回レビューさせた。2件は本物のリグレッションだった。3件目は誤指摘で、裏取りを追ったせいで不要な変更を2つ入れてしまった。">
 <meta property="og:image" content="https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Claude CodeのパッチをCodexに3回レビューさせた結果：本物のリグレッション2件と誤指摘1件">
+<meta property="og:image:alt" content="Claude CodeのパッチをCodexに3回レビューさせた結果、本物のリグレッション2件と誤指摘1件">
 <meta property="article:published_time" content="2026-11-08">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Claude CodeのパッチをCodexに3回レビューさせた結果：本物のリグレッション2件と誤指摘1件">
-<meta name="twitter:description" content="swift-winrtへ5行の修正を送る前、Claude Codeが書いたパッチをCodexに3回レビューさせた。2件は本物のリグレッションだった。3件目は誤りで、それを追ったせいで不要な変更を2つ入れる羽目になった。">
+<meta name="twitter:title" content="Claude CodeのパッチをCodexに3回レビューさせた結果、本物のリグレッション2件と誤指摘1件">
+<meta name="twitter:description" content="swift-winrtへ5行の修正を送る前、Claude Codeが書いたパッチをCodexに3回レビューさせた。2件は本物のリグレッションだった。3件目は誤指摘で、裏取りを追ったせいで不要な変更を2つ入れてしまった。">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png">
-<meta name="twitter:image:alt" content="Claude CodeのパッチをCodexに3回レビューさせた結果：本物のリグレッション2件と誤指摘1件">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ja", "headline": "Claude CodeのパッチをCodexに3回レビューさせた結果：本物のリグレッション2件と誤指摘1件", "description": "swift-winrtへ5行の修正を送る前、Claude Codeが書いたパッチをCodexに3回レビューさせた。2件は本物のリグレッションだった。3件目は誤りで、それを追ったせいで不要な変更を2つ入れる羽目になった。", "datePublished": "2026-11-08", "dateModified": "2026-11-08", "wordCount": 2340, "url": "https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html", "image": "https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png", "mainEntityOfPage": "https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<meta name="twitter:image:alt" content="Claude CodeのパッチをCodexに3回レビューさせた結果、本物のリグレッション2件と誤指摘1件">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ja", "headline": "Claude CodeのパッチをCodexに3回レビューさせた結果、本物のリグレッション2件と誤指摘1件", "description": "swift-winrtへ5行の修正を送る前、Claude Codeが書いたパッチをCodexに3回レビューさせた。2件は本物のリグレッションだった。3件目は誤指摘で、裏取りを追ったせいで不要な変更を2つ入れてしまった。", "datePublished": "2026-11-08", "dateModified": "2026-11-08", "wordCount": 2311, "url": "https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html", "image": "https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png", "mainEntityOfPage": "https://yardlet.app/ja/blog/codex-reviewed-claude-codes-patch.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -69,7 +69,7 @@
             <li><a class="task" href="/ja/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>全アカウントの上限を一望</a></li>
             <li><a class="task" href="/ja/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>連携して動くエージェント</a></li>
             <li><a class="task" href="/ja/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>全エージェント共通の操作</a></li>
-            <li><a class="task" href="/ja/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>あなたの言葉で届く承認</a></li>
+            <li><a class="task" href="/ja/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>自分の言葉で届く承認</a></li>
             <li><a class="task" href="/ja/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>レビューしてマージ</a></li>
             <li><a class="task" href="/ja/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>エージェント用ブラウザ</a></li>
             <li><a class="task" href="/ja/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>全エージェント共通のコネクタ</a></li>
@@ -105,7 +105,7 @@
             <li><a href="/ja/#accounts">全アカウントの上限を一望</a></li>
             <li><a href="/ja/#together">連携して動くエージェント</a></li>
             <li><a href="/ja/#agents">全エージェント共通の操作</a></li>
-            <li><a href="/ja/#approvals">あなたの言葉で届く承認</a></li>
+            <li><a href="/ja/#approvals">自分の言葉で届く承認</a></li>
             <li><a href="/ja/#review">レビューしてマージ</a></li>
             <li><a href="/ja/#browser">エージェント用ブラウザ</a></li>
             <li><a href="/ja/#connectors">全エージェント共通のコネクタ</a></li>
@@ -146,45 +146,45 @@
 <article class="post">
 <header class="post-head">
 <p class="post-meta"><span class="kind">エンジニアリング</span><span><time datetime="2026-11-08">2026年11月8日</time></span><span>読了目安 6分</span></p>
-<h1>Claude CodeのパッチをCodexに3回レビューさせた結果：本物のリグレッション2件と誤指摘1件</h1>
-<p class="dek">swift-winrtへ5行の修正を送る前、Claude Codeが書いたパッチをCodexに3回レビューさせた。2件は本物のリグレッションだった。3件目は誤りで、それを追ったせいで不要な変更を2つ入れる羽目になった。</p>
+<h1>Claude CodeのパッチをCodexに3回レビューさせた結果、本物のリグレッション2件と誤指摘1件</h1>
+<p class="dek">swift-winrtへ5行の修正を送る前、Claude Codeが書いたパッチをCodexに3回レビューさせた。2件は本物のリグレッションだった。3件目は誤指摘で、裏取りを追ったせいで不要な変更を2つ入れてしまった。</p>
 </header>
 <div class="post-body">
 <p>CodexやClaude Codeといったコーディングエージェントを1つのウィンドウで動かせる、無料・オープンソースのMacアプリ<a href="https://github.com/zzunkie/yardlet">Yardlet</a>を作っている。その週の自分の運用を一言で言えば「Claude Codeが書いて、Codexがレビューする」だった。別のモデルに見せると、最初のモデルが見過ごした綻びを拾ってくれる。</p>
 <p>10月31日、WinRT向けSwiftプロジェクションである<a href="https://github.com/thebrowsercompany/swift-winrt">swift-winrt</a>の上に、SwiftとWinUI 3でWindows版Yardletを試作していた。</p>
 <h2 id="navigationview-menuitems"><a class="anchor" href="#navigationview-menuitems" aria-hidden="true">#</a><code>NavigationView.MenuItems</code>のバグ</h2>
-<p>Windows App SDK 1.7.250909003上のWinUI 3アプリで、プロジェクション経由で追加した項目を<code>NavigationView.MenuItems</code>の<code>IVector&lt;Object&gt;.IndexOf</code>が見つけられなかった。直前に<code>GetAt</code>が返した値そのものを渡しても見つからない。一方、<code>UIElementCollection</code>の<code>IndexOf</code>は正しく要素を見つけられた。</p>
-<p>原因はswift-winrtのサポートコードにあった。WinRT APIが<code>Object</code>を受け取る箇所へプロジェクション済みのランタイムクラスを渡すと、その変換用に作られたSwift実装ラッパーが呼び出し先へ渡され、オブジェクト本体が渡らなかった。そのラッパーは<code>IUnknown</code>への<code>QueryInterface</code>に自分自身を返すため、変換のたびに異なるCOMアイデンティティを持ってしまい、COMアイデンティティで比較するネイティブコードが一致とみなせなかったのだ。</p>
-<p>Claude Codeが書いた修正は5行だった。<code>AnyWrapper.toABI</code>が<code>WinRTClass</code>を<code>_getABI()</code>の返す<code>IInspectable</code>ポインタとしてそのまま渡すようにした。さらにリポジトリの流儀に沿ったテストも追加した。テストだけ入れた状態では111件中2件が落ち、修正を入れると全件通った。</p>
+<p>Windows App SDK 1.7.250909003上のWinUI 3アプリで、プロジェクション経由で追加した項目を<code>NavigationView.MenuItems</code>の<code>IVector&lt;Object&gt;.IndexOf</code>が見つけられなかった。直前に<code>GetAt</code>が返した値そのものを渡しても見つからない。ところが<code>UIElementCollection</code>の<code>IndexOf</code>は正しく要素を見つけられる。</p>
+<p>原因はswift-winrtのサポートコードにあった。WinRT APIが<code>Object</code>を受け取る箇所へプロジェクション済みのランタイムクラスを渡すと、その変換用に作られたSwift実装ラッパーが呼び出し先へ渡り、オブジェクト本体が渡らなかった。そのラッパーは<code>IUnknown</code>への<code>QueryInterface</code>に自分自身を返すので、変換のたびに異なるCOMアイデンティティを持ってしまい、COMアイデンティティで比較するネイティブコードが一致とみなせなかったのだ。</p>
+<p>Claude Codeが書いた修正は5行だった。<code>AnyWrapper.toABI</code>が<code>WinRTClass</code>を<code>_getABI()</code>の返す<code>IInspectable</code>ポインタとしてそのまま渡すようにし、リポジトリの流儀に沿ったテストも足した。テストだけ入れた状態では111件中2件が落ち、修正を入れると全件通った。</p>
 <h2 id="なぜ二度目のレビューを入れたか"><a class="anchor" href="#なぜ二度目のレビューを入れたか" aria-hidden="true">#</a>なぜ二度目のレビューを入れたか</h2>
-<p>このパッチは他人のプロジェクトへ送るものだった。その晩セッションへ送ったメモはこうだった（韓国語からの訳）。「外部に出すものだから、送る前にもう一度きちんと確認しよう」。</p>
-<p>レビュー役に選んだのは、修正を書いていないCodex（GPT-6 Astra、推論強度extra-high）だ。Claude CodeのタスクからYardletの<code>run_agent</code>ツールでサブエージェントとして起動し、同じ会話に回答を戻させた。渡したのはベースコミット、差分、プルリクエスト本文の下書き、そして「テストのみ」と「修正込み」の2つのテスト結果だけで、実装側の結論は渡さなかった。毎回Codexはソースを読んだうえで、Windowsテスト自体は自分で再実行していないと明記して返してきた。</p>
-<h2 id="1-composable-getruntimeclassname"><a class="anchor" href="#1-composable-getruntimeclassname" aria-hidden="true">#</a>1回目：composableサブクラスでの<code>GetRuntimeClassName</code></h2>
+<p>このパッチは他人のプロジェクトへ送るものだった。その晩セッションへ送ったメモはこうだ（韓国語からの訳）。「外部に出すものだから、送る前にもう一度きちんと確認しよう」。</p>
+<p>レビュー役に選んだのは、修正を書いていないCodex（GPT-6 Astra、推論強度extra-high）だ。Claude CodeのタスクからYardletの<code>run_agent</code>ツールでサブエージェントとして起動し、同じ会話に回答を返させた。渡したのはベースコミット、差分、プルリクエスト本文の下書き、それと「テストのみ」「修正込み」の2つのテスト結果だけで、実装側の結論は渡さなかった。毎回Codexはソースを読んだうえで、Windowsテスト自体は自分で再実行していないと断って返してきた。</p>
+<h2 id="1-composable-getruntimeclassname"><a class="anchor" href="#1-composable-getruntimeclassname" aria-hidden="true">#</a>1回目、composableサブクラスでの<code>GetRuntimeClassName</code></h2>
 <p>最初のレビューは14:05 UTCに戻り、ブロッキング指摘が1件ついた。</p>
-<p>overridesインターフェースを持たないcomposableクラスのSwiftサブクラス（テストコンポーネントの<code>BaseNoOverrides</code>など）では、新しい経路を通るオブジェクトが<code class="long">WinRTClassWeakReference&lt;BaseNoOverrides&gt;</code>になる。共有<code>IInspectable</code> vtableの<code>GetRuntimeClassName</code>はこれを<code>WinRTClass</code>へキャストしようとして失敗し、本来のWinRTクラス名ではなく<code class="long">WinRTClassWeakReference&lt;…&gt;</code>を返してしまう。変更前の古いラッパーは実体のサブクラスを保持していたため正しい名前を返せていた。ランタイムクラス名で型やXAMLメタデータを引くコードが壊れる。</p>
-<p>このケースのテストを書いたところ、修正前のCIで落ち、修正後に通った。vtableの<code>GetRuntimeClassName</code>は弱参照の中身を辿るように改めた。</p>
-<h2 id="2-resolve"><a class="anchor" href="#2-resolve" aria-hidden="true">#</a>2回目：<code>Resolve</code>でのアクセス違反</h2>
+<p>overridesインターフェースを持たないcomposableクラスのSwiftサブクラス（テストコンポーネントの<code>BaseNoOverrides</code>など）では、新しい経路を通るオブジェクトが<code class="long">WinRTClassWeakReference&lt;BaseNoOverrides&gt;</code>になる。共有<code>IInspectable</code> vtableの<code>GetRuntimeClassName</code>はこれを<code>WinRTClass</code>へキャストしようとして失敗し、本来のWinRTクラス名ではなく<code class="long">WinRTClassWeakReference&lt;…&gt;</code>を返してしまう。変更前の古いラッパーは実体のサブクラスを持っていたので正しい名前を返せていた。ランタイムクラス名で型やXAMLメタデータを引くコードが壊れる。</p>
+<p>このケースのテストを書いたところ、修正前のCIで落ち、修正後に通った。vtableの<code>GetRuntimeClassName</code>は弱参照の中身を辿るように直した。</p>
+<h2 id="2-resolve"><a class="anchor" href="#2-resolve" aria-hidden="true">#</a>2回目、<code>Resolve</code>でのアクセス違反</h2>
 <p>14:57 UTCの2回目レビューで、もう1件のブロッキング問題が見つかった。</p>
 <p>サポートコードの弱参照にある<code>Resolve</code>が、<code>toABI</code>から受け取ったポインタを静的関数<code class="long">AnyWrapper.queryInterface</code>へ渡していた。この関数はそのポインタをSwiftラッパーとして解釈する。1回目の修正後、そのポインタはネイティブのWinRTオブジェクトになり得るため、そのようなメモリレイアウトを持たない。</p>
-<p>実際に再現した。<code>toABI</code>と<code>GetRuntimeClassName</code>の変更だけを入れてこちらを入れずに実行すると、テストプロセスは<code class="long">testResolveProjectedClass</code>開始直後にテスト結果サマリすら出さず、<code>0xC0000005</code>（アクセス違反）で落ちた。<code>Resolve</code>は<code>toABI</code>が返すポインタ自身のvtable経由で<code>QueryInterface</code>を呼ぶように修正し、テストコンポーネントに新しい<code>ReferenceTarget</code>ランタイムクラスを加えて検証した。</p>
-<h2 id="3-getweakreference"><a class="anchor" href="#3-getweakreference" aria-hidden="true">#</a>3回目：<code>GetWeakReference</code>に対する誤指摘</h2>
-<p>15:27 UTCの3回目レビューでは、3件目のブロッキング主張が上がった。<code>GetWeakReference</code>がSwift独自インターフェースに対する<code>QueryInterface</code>でオブジェクトをアンラップしているため、今回の変更で失敗するはずであり、「全テスト通過」という結果はこの経路に関して正しくないのではないか、というものだった。</p>
-<p>コードとCIで確認した結果、この主張は誤りだと分かり却下した。しかし裏取りを追う過程で不要な変更が2つ入ってしまい、両方とも差し戻すことになった。</p>
+<p>実際に再現した。<code>toABI</code>と<code>GetRuntimeClassName</code>の変更だけを入れてこちらを入れずに走らせると、テストプロセスは<code class="long">testResolveProjectedClass</code>開始直後にテスト結果サマリすら出さず、<code>0xC0000005</code>（アクセス違反）で落ちた。<code>Resolve</code>は<code>toABI</code>が返すポインタ自身のvtable経由で<code>QueryInterface</code>を呼ぶように直し、テストコンポーネントに新しい<code>ReferenceTarget</code>ランタイムクラスを加えて検証した。</p>
+<h2 id="3-getweakreference"><a class="anchor" href="#3-getweakreference" aria-hidden="true">#</a>3回目、<code>GetWeakReference</code>に対する誤指摘</h2>
+<p>15:27 UTCの3回目レビューでは、3件目のブロッキング主張が上がった。<code>GetWeakReference</code>がSwift独自インターフェースに対する<code>QueryInterface</code>でオブジェクトをアンラップしているため今回の変更で失敗するはずであり、「全テスト通過」という結果はこの経路に関して怪しいのではないか、という指摘だった。</p>
+<p>コードとCIで確認すると、これは誤りだと分かり却下した。ただ裏取りを追う途中で不要な変更が2つ入ってしまい、両方とも差し戻す羽目になった。</p>
 <h2 id="現在の状況"><a class="anchor" href="#現在の状況" aria-hidden="true">#</a>現在の状況</h2>
-<p>プルリクエストは同日17:33 UTCに提出した：<a href="https://github.com/thebrowsercompany/swift-winrt/pull/272">"Pass projected runtime classes as themselves where WinRT takes an Object"</a>。当初5行だったパッチは16ファイル、+179 −6に膨らんだが、大半はテストと再生成されたテストバインディングだ。GitHub ActionsのWindowsランナーでは、Swift 6.2のデバッグビルドとSwift 6.4.1のリリースビルドの両方で112テスト中1件スキップ・失敗ゼロで通っている（<code>main</code>は110テスト）。</p>
-<p>プルリクエストには挙動変更も明記している。Swiftサブクラスではないプロジェクション済みオブジェクトでは、<code>Object</code>引数にWinRTオブジェクト本体が渡るようになるため、読み戻すと別のSwiftインスタンスになる（<code>===</code>はfalse）。一方、<code>==</code>はCOMアイデンティティを比較する。</p>
-<p>Yardlet側に持っていたパッチもレビュー済みの版へ差し替えた。11月8日時点でこのプルリクエストにコメントやレビューはまだなく、静的スキャンのみ実行されており、ビルド・テストワークフローはフォーク上では動いていない。</p>
+<p>同日17:33 UTCにプルリクエスト<a href="https://github.com/thebrowsercompany/swift-winrt/pull/272">"Pass projected runtime classes as themselves where WinRT takes an Object"</a>を提出した。当初5行だったパッチは16ファイル、+179 −6に膨らんだが、大半はテストと再生成されたテストバインディングだ。GitHub ActionsのWindowsランナーでは、Swift 6.2のデバッグビルドとSwift 6.4.1のリリースビルドの両方で112テスト中1件スキップ・失敗ゼロで通っている（<code>main</code>は110テスト）。</p>
+<p>プルリクエストには挙動変更も明記した。Swiftサブクラスではないプロジェクション済みオブジェクトでは、<code>Object</code>引数にWinRTオブジェクト本体が渡るようになるため、読み戻すと別のSwiftインスタンスになる（<code>===</code>はfalse）。一方、<code>==</code>はCOMアイデンティティを比較する。</p>
+<p>Yardlet側に持っていたパッチもレビュー済みの版へ差し替えた。11月8日時点でこのプルリクエストにコメントやレビューはまだなく、静的スキャンだけ走っており、ビルド・テストワークフローはフォーク上では動いていない。</p>
 <h2 id="今やっている運用"><a class="anchor" href="#今やっている運用" aria-hidden="true">#</a>今やっている運用</h2>
-<p>変更を書いた当のエージェントにもう一度確認させても、自分の前提をなぞり直しがちだ。2つ目のエージェントはコードと結果だけから入り、実装セッションも通過したテストスイートも見落とした2つの本物のバグ（うち1つはクラッシュ）を見つけた。</p>
-<p>そのため、レビュー役のエージェントには差分とテスト結果だけ渡し、こちらの結論は渡さない。同時に、レビュー役は正しいときと同じ自信たっぷりの口調で間違えることもある。ブロッキング指摘はすべて、受け入れる前にも却下する前にも再現確認かCIでの検証を挟む。3回目の誤指摘ではそれでも時間と2つの差し戻しを費やした。</p>
+<p>変更を書いた当のエージェントにもう一度確認させても、自分の前提をなぞり直しがちだ。2つ目のエージェントはコードと結果だけから入り、実装セッションも通過したテストスイートも見落とした2つの本物のバグ（うち1つはクラッシュ）を拾った。</p>
+<p>そのため、レビュー役のエージェントには差分とテスト結果だけ渡し、こちらの結論は渡さない。同時に、レビュー役は正しいときと同じ自信たっぷりの口調で外すこともある。ブロッキング指摘はすべて、受け入れる前にも却下する前にも再現確認かCIでの検証を挟む。3回目の誤指摘ではそれでも時間と2つの差し戻しを取られた。</p>
 <h2 id="実行の仕組み"><a class="anchor" href="#実行の仕組み" aria-hidden="true">#</a>実行の仕組み</h2>
-<p>Yardletでは両方のエージェントがそれぞれの既存サインインのまま本物のCLIとして動く。Claude Codeのタスクから<code>run_agent</code>でCodexをサブエージェント実行して同じ会話へ結果を受け取ることも、分割ビューで2つのタスクを並べることもできる。Gitリポジトリではタスクごとに専用worktreeで始められる。セットアップは<a href="https://github.com/zzunkie/yardlet">README</a>を参照するか、<code class="long">brew install --cask zzunkie/tap/yardlet</code>でインストールできる。</p>
+<p>Yardletでは両方のエージェントがそれぞれの既存サインインのまま本物のCLIとして動く。Claude Codeのタスクから<code>run_agent</code>でCodexをサブエージェント実行して同じ会話へ結果を受け取ることも、分割ビューで2つのタスクを並べることもできる。Gitリポジトリならタスクごとに専用worktreeで始められる。セットアップは<a href="https://github.com/zzunkie/yardlet">README</a>を見るか、<code class="long">brew install --cask zzunkie/tap/yardlet</code>で入れられる。</p>
 </div>
 </article>
 <footer class="post-end">
 <div class="about">
 <img src="/assets/icon-256.png" alt="" width="44" height="44">
-<div><p><strong><a href="/ja/">Yardlet</a></strong>は、本物のClaude Code、Codex、その他のコーディングエージェントCLIを並べて実行できる、無料・オープンソースのネイティブMacアプリです。各エージェント自身のサインインと履歴をそのまま保ちます。</p>
+<div><p><strong><a href="/ja/">Yardlet</a></strong>は、本物のClaude Code、Codex、その他のコーディングエージェントCLIを並べて動かせる、無料・オープンソースのネイティブMacアプリです。各エージェントのサインインと履歴はそのまま残ります。</p>
 <p class="links"><a class="btn btn-small" href="/ja/#install">Mac版をダウンロード</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">GitHubで見る</a></p></div>
 </div>
 <nav class="post-nav" aria-label="記事ナビゲーション"><a href="./">← 記事一覧</a><a href="agent-apps-memory-cpu.html">1台のMacで計測したコーディングエージェントアプリ8種のメモリとCPU →</a></nav>
@@ -202,7 +202,7 @@
             <a href="/support.html">サポート</a>
             <a href="https://github.com/zzunkie/yardlet">GitHub</a>
           </nav>
-          <p>YardletはMITライセンスで公開している個人のオープンソースプロジェクトです。このサイトではCookie、アナリティクス、サードパーティリクエストを一切使用していません。</p>
+          <p>YardletはMITライセンスで公開している個人のオープンソースプロジェクトです。このサイトではCookie、アナリティクス、サードパーティリクエストを一切使っていません。</p>
         </footer>
       </div>
     </div>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; media-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Yardlet: Claude CodeとCodexのための軽量・非侵襲ADE</title>
-<meta name="description" content="Yardletは、Claude CodeやCodexなどのコーディングエージェントCLIを並べて動かせるネイティブmacOS向けADE（Agentic Development Environment）・エージェントマルチプレクサです。フック不要、ラッパー不要で、各エージェントの設定ファイルには一切書き込みません。">
+<meta name="description" content="Claude CodeやCodexなどのコーディングエージェントCLIを並べて動かせる、ネイティブmacOS向けのADE（Agentic Development Environment）・エージェントマルチプレクサです。フックもラッパーも不要で、各エージェントの設定ファイルには一切書き込みません。">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191a1c" media="(prefers-color-scheme: dark)">
@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://yardlet.app/screens/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Yardlet：軽量・非侵襲で多機能なADE。フック不要、ラッパー不要、エージェント設定への書き込みなしのネイティブMacアプリ。ウィンドウ内でCodexのタスクが開いています。">
+<meta property="og:image:alt" content="Yardletの画面。フックやラッパーを使わずエージェント設定にも書き込まない、軽量・非侵襲で多機能なネイティブMac向けADE。ウィンドウ内でCodexのタスクが開いています。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Yardlet: 軽量・非侵襲で多機能なADE">
 <meta name="twitter:description" content="Claude Code、Codex、Antigravityを1つのネイティブMacアプリで並列実行。フック不要、ラッパー不要、エージェント設定への書き込みなし。無料・オープンソース。">
@@ -40,7 +40,7 @@
   "name": "Yardlet",
   "inLanguage": "ja",
   "url": "https://yardlet.app/ja/",
-  "description": "軽量・非侵襲で多機能なADE（Agentic Development Environment）・コーディングエージェントマルチプレクサ。本物のClaude Code、Codex、その他のコーディングエージェントCLIを並べて実行できる、無料・オープンソースのネイティブMacアプリです。各エージェント自身のサインインとセッション履歴をそのまま保ち、フックもラッパーも設定ファイルへの書き込みも一切ありません。",
+  "description": "軽量・非侵襲で多機能なADE（Agentic Development Environment）・コーディングエージェントマルチプレクサ。本物のClaude Code、Codex、その他のコーディングエージェントCLIを並べて動かせる、無料・オープンソースのネイティブMacアプリです。各エージェントのサインインやセッション履歴はそのまま残り、フックもラッパーも設定ファイルへの書き込みもありません。",
   "applicationCategory": "DeveloperApplication",
   "applicationSubCategory": "Agentic Development Environment (ADE), コーディングエージェントマルチプレクサ",
   "keywords": "Agentic Development Environment, ADE, コーディングエージェントマルチプレクサ, AIエージェントマルチプレクサ, Claude Code Macアプリ, Codex Macアプリ, MCP, Git worktree",
@@ -53,16 +53,16 @@
   "downloadUrl": "https://dl.yardlet.app/site/arm64",
   "featureList": [
     "Claude Code、Codex、OpenCode、Cursor Agent、Antigravity CLIなどのエージェントCLIを並べて実行",
-    "各エージェント自身のサインインとセッション履歴をそのまま保持",
+    "各エージェントのサインインとセッション履歴をそのまま保持",
     "プロバイダごとに複数アカウントを管理し、セッション上限と週間上限を表示",
-    "残りの余裕が最も多いアカウントで新しいタスクを開始",
+    "残り枠が最も多いアカウントで新しいタスクを開始",
     "タスクごとに専用のGit worktreeを作成",
     "差分表示、ファイル復元、フォーク、プルリクエスト、ターミナル、ファイルペイン",
     "エージェントが操作できる内蔵ブラウザ",
     "各種コネクタとエージェント向けメールボックス",
-    "他のタスクの閲覧・メッセージ送信・起動を行うタスク間連携",
+    "別タスクの閲覧・メッセージ送信・起動を行うタスク間連携",
     "スケジュールタスク",
-    "外出先から承認への応答やタスクの開始ができるiOS（App Store）およびAndroidコンパニオンアプリ"
+    "外出先から承認やタスク開始ができるiOS（App Store）およびAndroidコンパニオンアプリ"
   ],
   "license": "https://opensource.org/licenses/MIT",
   "isAccessibleForFree": true,
@@ -100,7 +100,7 @@
       "name": "Yardletのメモリ使用量はどれくらいですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "初回起動後の待機時で53 MiB、10個のタスクを同時にストリーミング実行している状態で214 MiBです（各エージェントCLI自体のメモリは含みません）。2026年11月にmacOS 15.6搭載のM1 Pro MacBook ProでYardlet 0.11.10を用いて計測しました。"
+        "text": "初回起動後の待機時で53 MiB、10個のタスクを同時にストリーミング実行している状態で214 MiBです（各エージェントCLI自体のメモリは含みません）。2026年11月にmacOS 15.6搭載のM1 Pro MacBook ProでYardlet 0.11.10を計測した値です。"
       }
     },
     {
@@ -108,7 +108,7 @@
       "name": "MacでClaude CodeとCodexを並べて動かせますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。Yardletは本物のCLIをプロジェクトとタスクをまとめた1つのウィンドウ内で並べて起動します。各エージェント自身のエージェントループ、サインイン、セッション履歴がそのまま保たれます。"
+        "text": "はい。プロジェクトとタスクをまとめた1つのウィンドウ内で、本物のCLIをそのまま並べて起動します。各エージェント自身のループ、サインイン、セッション履歴はすべてそのまま残ります。"
       }
     },
     {
@@ -116,7 +116,7 @@
       "name": "YardletはネイティブのMacアプリですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。YardletはSwiftとSwiftUIで書かれたネイティブmacOSアプリです。内蔵ブラウザパネルにはChromiumを使用しています。"
+        "text": "はい。SwiftとSwiftUIで書いたネイティブmacOSアプリです。内蔵ブラウザパネルにはChromiumを使っています。"
       }
     },
     {
@@ -124,7 +124,7 @@
       "name": "既存のClaudeやChatGPTのプランでYardletを使えますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。Yardletは各エージェントCLIを既存のサインイン状態のまま起動するため、利用量はCLI単体で使うときと同じようにそのプランに計上されます。Yardlet独自のアカウントやプラン、料金はなく、各エージェントの規約が適用されます。"
+        "text": "はい。各エージェントCLIを既存のサインイン状態のまま起動するため、利用量はCLI単体で使うときと同じようにそのプランへ計上されます。Yardlet独自のアカウントやプラン、料金はなく、各エージェントの規約がそのまま適用されます。"
       }
     },
     {
@@ -132,7 +132,7 @@
       "name": "Yardletのタスクごとに専用のGit worktreeを使えますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。Gitリポジトリ内で新規タスク画面からLocalではなくNew worktreeを選ぶと、そのタスク専用のworktreeで作業が行われます。"
+        "text": "はい。Gitリポジトリ内で新規タスク画面からLocalではなくNew worktreeを選ぶと、そのタスク専用のworktreeで作業します。"
       }
     },
     {
@@ -140,7 +140,7 @@
       "name": "Yardletを動かすには何が必要ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "AppleシリコンまたはIntel搭載のMac上のmacOS 15以降と、codexやclaudeなどサインイン済みのエージェントCLIが1つ以上必要です。Intel版は新しく追加されたビルドで、内蔵ブラウザではH.264とAACを再生できず、これまでの動作確認はIntel UHD Graphics 630搭載の2018年製Mac mini 1台のみです。"
+        "text": "AppleシリコンまたはIntel搭載Mac上のmacOS 15以降と、codexやclaudeなどサインイン済みのエージェントCLIが1つ以上必要です。Intel版は新しく追加したビルドで、内蔵ブラウザではH.264とAACを再生できず、動作確認も今のところIntel UHD Graphics 630搭載の2018年製Mac mini 1台のみです。"
       }
     },
     {
@@ -148,7 +148,7 @@
       "name": "Yardletは無料ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "MITライセンスの無料・オープンソースソフトウェアです。Yardletのアカウントやサブスクリプションはありません。お支払いいただくのは、これまで通り各エージェントのプラン料金のみです。"
+        "text": "MITライセンスの無料・オープンソースソフトウェアです。Yardletのアカウントやサブスクリプションはありません。かかるのはこれまで通り各エージェントのプラン料金だけです。"
       }
     },
     {
@@ -156,7 +156,7 @@
       "name": "YardletはWindowsやLinuxでも動きますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "まだ対応していません。現時点ではmacOSのみ対応しています。"
+        "text": "まだ対応していません。今のところmacOSのみです。"
       }
     },
     {
@@ -164,7 +164,7 @@
       "name": "CodexアプリやClaudeアプリも必要ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "不要です。必要なのはサインイン済みのエージェントCLIだけです。CodexアプリやClaudeアプリを併用している場合でも、セッションはどちら側でもそのまま続けられます。"
+        "text": "不要です。必要なのはサインイン済みのエージェントCLIだけです。CodexアプリやClaudeアプリを併用している場合も、セッションはどちら側でもそのまま続けられます。"
       }
     },
     {
@@ -172,7 +172,7 @@
       "name": "YardletはAIアカウントを共有したりプロキシしたりしますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "いいえ。各タスクはあなたのMac上でエージェント自身のCLIを既存のサインイン状態のまま起動し、各CLIがアプリ向けに提供しているインターフェース（Codexのapp server、Claude Codeのstream JSON、OpenCodeなどのACP）を通じてやり取りします。Yardletがアカウントを共有・プロキシすることはなく、エージェントはプロバイダと直接通信します。"
+        "text": "いいえ。各タスクは手元のMac上でエージェント自身のCLIを既存のサインイン状態のまま起動し、各CLIが用意しているアプリ向けインターフェース（Codexのapp server、Claude Codeのstream JSON、OpenCodeなどのACP）を通じてやり取りします。Yardletがアカウントを共有・プロキシすることはなく、エージェントはプロバイダと直接通信します。"
       }
     },
     {
@@ -180,15 +180,15 @@
       "name": "Yardletを使うのをやめたらどうなりますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yardletを終了するか削除するだけです。エージェントの設定ファイルには何も書き込まないため、各エージェント、サインイン状態、セッション履歴はすべて元のまま残ります。"
+        "text": "終了するか削除するだけです。エージェントの設定ファイルには何も書かないため、各エージェントもサインイン状態もセッション履歴もすべて元のまま残ります。"
       }
     },
     {
       "@type": "Question",
-      "name": "Yardletのアップデートはどのように行われますか？",
+      "name": "Yardletはどうアップデートされますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "YardletはAppleの公証（notarization）を受けており、Sparkleで自動アップデートします。Yardletのリリース鍵で署名されたアップデートのみをインストールします。"
+        "text": "Appleの公証（notarization）を受けており、Sparkleで自動アップデートします。Yardletのリリース鍵で署名されたアップデートだけをインストールします。"
       }
     },
     {
@@ -196,7 +196,7 @@
       "name": "ADE（Agentic Development Environment）とは何ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ADE（Agentic Development Environment）とは、IDEでファイルを手作業で編集するのではなく、複数のコーディングエージェントを並列に動かしてレビューするために作られた作業環境です。Yardletは、各エージェントの本物のCLIをプロジェクト、タスク、差分、プルリクエスト、ターミナル、内蔵ブラウザと一緒に1つのウィンドウで扱えるネイティブmacOS向けADEです。"
+        "text": "ADE（Agentic Development Environment）とは、IDEでファイルを手作業で編集するのではなく、複数のコーディングエージェントを並列に動かしてレビューするための作業環境です。Yardletは、各エージェントの本物のCLIをプロジェクト、タスク、差分、プルリクエスト、ターミナル、内蔵ブラウザと一緒に1つのウィンドウで扱えるネイティブmacOS向けADEです。"
       }
     },
     {
@@ -204,7 +204,7 @@
       "name": "tmuxやcmuxのようなターミナルマルチプレクサとはどう違いますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ターミナルマルチプレクサはPTY経由でターミナルペインを分割・監視します。一方、Yardletは各エージェント自身の構造化インターフェース（Codexのapp server、Claude Codeのstream JSONモード、OpenCode・Cursor Agent・Antigravity CLIなどのACP）と直接やり取りします。そのため、フックやコマンドラッパー、画面出力のスクレイピングなしで、承認カード、差分、アカウント上限、セッション履歴を表示できます。"
+        "text": "ターミナルマルチプレクサはPTY経由でターミナルペインを分割・監視します。一方Yardletは、各エージェント自身の構造化インターフェース（Codexのapp server、Claude Codeのstream JSONモード、OpenCode・Cursor Agent・Antigravity CLIなどのACP）と直接やり取りします。フックやコマンドラッパー、画面出力のスクレイピングなしで、承認カード、差分、アカウント上限、セッション履歴を表示できるのが違いです。"
       }
     },
     {
@@ -212,7 +212,7 @@
       "name": "iPhoneやAndroidスマートフォンからタスクの状況確認や承認ができますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。Yardlet RemoteがiOSのApp Store、およびAndroidのAPKまたはGoogle Playテストビルドとして利用できます。QRコードまたは任意のサインインでMacとペアリングすれば、ローカルネットワーク経由またはエンドツーエンド暗号化リレー経由で、タスクの確認、承認への応答、新しいタスクの開始ができます。"
+        "text": "はい。Yardlet RemoteがiOSのApp Store、およびAndroidのAPKまたはGoogle Playテストビルドとして使えます。QRコードか任意のサインインでMacとペアリングすれば、ローカルネットワーク経由でもエンドツーエンド暗号化リレー経由でも、タスクの確認、承認への応答、新しいタスクの開始ができます。"
       }
     }
   ]
@@ -319,8 +319,8 @@
           <div class="talk">
             <p class="ask"><span class="sr-only">あなた: </span>すでにCodexとClaude Codeを使っています。<br> Yardletを入れると何が変わりますか？</p>
             <div class="reply">
-            <h1 id="what-title">軽量で、<br> 邪魔せず、<br> 多機能なADE。</h1>
-            <p class="lead">Yardletは、Claude CodeやCodexなどのエージェントCLIを1つのネイティブMacアプリ内で並べて実行します。フックもラッパーも不要で、各エージェントの設定には一切書き込みません。</p>
+            <h1 id="what-title">軽くて、<br> 邪魔にならず、<br> 多機能なADE。</h1>
+            <p class="lead">Claude CodeやCodexなどのエージェントCLIを、1つのネイティブMacアプリで並べて動かせます。フックもラッパーも不要で、各エージェントの設定には一切書き込みません。</p>
             <div class="approve-box">
             <section class="approve" aria-labelledby="get-title">
               <div class="approve-head">
@@ -374,9 +374,9 @@
                 <div><dt>214<small>MiB</small></dt><dd>10タスク同時ストリーミング時</dd></div>
                 <div><dt>フック不要</dt><dd>ラッパー不要、エージェント設定への書き込みもなし</dd></div>
               </dl>
-              <p class="note">メモリ使用量には各エージェントCLI自体の分を含みません。2026年11月にmacOS 15.6搭載のM1 Pro MacBook ProでYardlet 0.11.10を用いて計測しました。<a href="/ja/blog/agent-apps-memory-cpu.html">計測方法</a>。</p>
+              <p class="note">メモリ使用量には各エージェントCLI自体の分を含みません。2026年11月にmacOS 15.6搭載のM1 Pro MacBook ProでYardlet 0.11.10を計測しました。<a href="/ja/blog/agent-apps-memory-cpu.html">計測方法</a>。</p>
             </section>
-            <p class="about">Yardletは、プロジェクトとタスクをまとめた1つのウィンドウでコーディングエージェントを並列実行できる、無料・オープンソースのネイティブmacOSアプリです。Claude Code、Codexなどの本物のCLIをそのまま起動します。各エージェント自身のエージェントループ、サインイン、セッション履歴はそのまま保たれ、Yardletが独自のエージェント層を挟んだり、設定ファイルに書き込んだりすることはありません。</p>
+            <p class="about">Yardletは、プロジェクトとタスクを1つのウィンドウにまとめ、複数のコーディングエージェントを並列に動かせる無料・オープンソースのネイティブmacOSアプリです。Claude CodeやCodexなどの本物のCLIをそのまま起動します。各エージェントのループも、サインインも、セッション履歴もそのまま。独自のエージェント層を挟んだり、設定ファイルへ書き込んだりすることはありません。</p>
           </div>
         </article>
 
@@ -384,15 +384,15 @@
           <div class="talk">
             <p class="ask"><span class="sr-only">あなた: </span>Codex、Claude Code、OpenCodeのタスクを並べて動かしたい。</p>
             <div class="reply">
-            <h2 id="agents-title">普段使っているエージェントを、同じ操作感で。</h2>
-            <p>どのエージェントでも同じサイドバー、会話ビュー、コンポーザー、承認カードを使えます。操作の位置は統一され、選択肢と値は各エージェント自身のものがそのまま出ます。</p>
+            <h2 id="agents-title">普段のエージェントを、同じ操作感で。</h2>
+            <p>どのエージェントでも、サイドバー、会話ビュー、コンポーザー、承認カードはすべて共通です。操作する場所は変わらないまま、選択肢や値には各エージェント本来のものがそのまま出ます。</p>
             <dl class="rows apart">
-              <div><dt>共通のコンポーザー</dt><dd>タスクの入力、ファイルの添付、権限モードの選択をすべて同じ場所で行えます。</dd></div>
-              <div><dt>プラン表示</dt><dd>エージェントが作業を進めるにつれて、会話の横でプランの各ステップにチェックが入ります。</dd></div>
-              <div><dt>モデル・推論強度・アカウント</dt><dd>タスクごとにそのエージェントが提供する選択肢から指定できます。自動選択（Automatic）では、どのアカウントをなぜ選んだかもコンポーザーに表示されます。</dd></div>
+              <div><dt>共通コンポーザー</dt><dd>タスクの入力、ファイル添付、権限モードの選択をすべて同じ場所で操作できます。</dd></div>
+              <div><dt>プラン表示</dt><dd>作業が進むにつれて、会話の横でプランの各ステップにチェックが入っていきます。</dd></div>
+              <div><dt>モデル・推論強度・アカウント</dt><dd>そのエージェントにある選択肢からタスクごとに選べます。自動選択（Automatic）では、どのアカウントをなぜ選んだかもコンポーザーに表示されます。</dd></div>
               <div><dt>Git worktree</dt><dd>Localの代わりにNew worktreeを選ぶだけで、そのタスク専用のGit worktreeで作業します。</dd></div>
-              <div><dt>コンテキストと上限</dt><dd>タスクが消費したコンテキスト量と、各アカウントの残り枠を確認できます。</dd></div>
-              <div><dt>トークン使用量</dt><dd>Claude CodeとCodexのトークン数とAPI換算コストを、あなたのMac上で集計します。</dd></div>
+              <div><dt>コンテキストと上限</dt><dd>タスクが使ったコンテキスト量と、各アカウントの残り枠をひと目で確認できます。</dd></div>
+              <div><dt>トークン使用量</dt><dd>Claude CodeとCodexのトークン数とAPI換算コストを、手元のMac上で集計します。</dd></div>
             </dl>
             </div>
           </div>
@@ -419,8 +419,8 @@
           <div class="talk">
             <p class="ask"><span class="sr-only">あなた: </span>一番余裕のあるアカウントでこのタスクを始めてほしい。</p>
             <div class="reply">
-            <h2 id="accounts-title">すべてのアカウントと残り上限をひと目で。</h2>
-            <p>プロバイダごとに複数のアカウントを登録でき、それぞれのセッション上限と週間上限を一覧表示します。自動選択（Automatic）にすると、新しいタスクやサブエージェントは対象アカウントの中で最も余裕のあるもので起動し、同時に始めたタスクも自動で分散されます。</p>
+            <h2 id="accounts-title">全アカウントの残り上限をひと目で。</h2>
+            <p>プロバイダごとに複数のアカウントを登録し、それぞれのセッション上限と週間上限を並べて見られます。自動選択（Automatic）にしておけば、新しいタスクやサブエージェントは対象アカウントの中で最も余裕のあるもので起動し、同時に始めたタスクも自動で分散されます。</p>
             <p class="aside-line">ブログより：<a href="/ja/blog/accounts-with-room-left.html">余裕のあるアカウントで各タスクを開始する</a>。</p>
             </div>
           </div>
@@ -440,19 +440,19 @@
             <p class="ask"><span class="sr-only">あなた: </span>Claude Codeが書いたばかりのコードをCodexにレビューさせて。</p>
             <div class="reply">
             <h2 id="together-title">エージェント同士で仕事を受け渡す。</h2>
-            <p>あるタスクから別のタスクの履歴を読んだり、作業中のタスクにメッセージを送ったり、好きなエージェントとアカウントで子タスクを起動したり、別のエージェントをサブエージェントとして実行して結果を受け取ったりできます。別プロジェクトにまたがる操作は、実行前に必ずあなたへ確認します。</p>
+            <p>あるタスクから別タスクの履歴を読んだり、実行中のタスクにメッセージを送ったりできます。好きなエージェントとアカウントで子タスクを起動したり、別のエージェントをサブエージェントとして動かして結果を受け取ったりすることもできます。別プロジェクトにまたがる操作だけは、実行前に必ず確認が入ります。</p>
             <section id="approvals" aria-labelledby="approvals-title">
-              <h3 class="sub" id="approvals-title">承認は、あなたの言葉のまま届きます。</h3>
-              <p>あるエージェントが別のエージェントへあなたの承認を引き継ぐとき、Yardletはあなたが実際に送った言葉を送信時刻付きで添えます。その文言がそのタスク内のあなたのメッセージに本当に含まれているかを検証し、一致しなければ送信を拒否します。</p>
+              <h3 class="sub" id="approvals-title">承認は、自分の言葉のまま届く。</h3>
+              <p>あるエージェントが別のエージェントへ承認を引き継ぐとき、Yardletは本人が実際に送った言葉を送信時刻付きで添えます。その文言がそのタスク内の本人メッセージに本当に含まれているかを検証し、一致しなければ送信を拒否します。</p>
             </section>
-            <p class="aside-line">Yardlet自体もこの仕組みで作られています：<a href="/ja/blog/one-session-runs-the-rest.html">1つのセッションが残りを動かす</a>。</p>
+            <p class="aside-line">Yardlet自体もこの仕組みで作っています：<a href="/ja/blog/one-session-runs-the-rest.html">1つのセッションが残りを動かす</a>。</p>
             </div>
           </div>
           <section class="beside" aria-label="あるタスクから別のタスクへ送られる内容"><div class="beside-in">
             <div class="beside-bar"><p class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>タスク間連携</p></div>
             <div class="beside-body rail">
               <div class="step">
-                <h3>最初のタスクでのあなたの指示</h3>
+                <h3>最初のタスクでの指示</h3>
                 <p class="ask">デプロイタスクに伝えて：チェックが通ったらそのまま出して。</p>
               </div>
               <div class="step">
@@ -465,17 +465,17 @@ Yardletはタスク 5C0A5E00-0000-0000-0000-000000000001 の本人メッセー�
 <span class="q">&gt; チェックが通ったらそのまま出して</span></code></pre>
               </div>
               <div class="step">
-                <h3>あなたが打っていない言葉を引用しようとした場合</h3>
-                <pre class="paper"><code>送信されませんでした：このタスク内の本人のメッセージに「今すぐ本番へデプロイして」は含まれていません。</code></pre>
+                <h3>打っていない言葉を引用しようとした場合</h3>
+                <pre class="paper"><code>送信を拒否しました：このタスク内の本人メッセージに「今すぐ本番へデプロイして」は含まれていません。</code></pre>
               </div>
               <div class="step">
                 <h3>Codex、Claude Code、ACPエージェントが使える主なセッションツール6つ</h3>
                 <dl class="card tools">
                   <div><dt><code>read_task</code></dt><dd>別タスクの直近のやり取りを読み取ります。</dd></div>
                   <div><dt><code>send_message_to_task</code></dt><dd>タスクにメッセージを送ります。実行中でも止めずに読み込みます。</dd></div>
-                  <div><dt><code>create_task</code></dt><dd>このタスク配下に、任意のエージェントとアカウントで新しいタスクを起動します。</dd></div>
+                  <div><dt><code>create_task</code></dt><dd>このタスク配下に、好きなエージェントとアカウントで新しいタスクを起動します。</dd></div>
                   <div><dt><code>run_agent</code></dt><dd>別のエージェントでサブエージェントを実行し、回答を受け取ります。</dd></div>
-                  <div><dt><code>wait_tasks</code></dt><dd>対象タスクのターン終了やユーザー確認待ちまで待機します。</dd></div>
+                  <div><dt><code>wait_tasks</code></dt><dd>対象タスクのターン終了や確認待ちになるまで待機します。</dd></div>
                   <div><dt><code>create_scheduled_task</code></dt><dd>定期実行や予約実行のスケジュールを登録します。</dd></div>
                 </dl>
               </div>
@@ -488,7 +488,7 @@ Yardletはタスク 5C0A5E00-0000-0000-0000-000000000001 の本人メッセー�
             <p class="ask"><span class="sr-only">あなた: </span>変更内容を見せて、そのままマージして。</p>
             <div class="reply">
             <h2 id="review-title">会話の横でレビューして、そのままマージ。</h2>
-            <p>直前ターンの差分、ファイル復元、フォーク、ターミナル、ファイルペインが会話の横に並びます。プルリクエストカードはあなたの<code>gh</code>経由でチェック状況を追い、失敗時はFix CIを提案し、準備が整えばそのままマージできます。</p>
+            <p>直前ターンの差分、ファイル復元、フォーク、ターミナル、ファイルペインが会話の横に並びます。プルリクエストカードはお使いの<code>gh</code>経由でチェック状況を追い、失敗すればFix CIを提案。準備が整ったらそのままマージできます。</p>
             </div>
           </div>
           <section class="beside" aria-label="Yardletのレビューパネル"><div class="beside-in">
@@ -510,8 +510,8 @@ Yardletはタスク 5C0A5E00-0000-0000-0000-000000000001 の本人メッセー�
           <div class="talk">
             <p class="ask"><span class="sr-only">あなた: </span>ダッシュボードにログインして今週の数字を取ってきて。</p>
             <div class="reply">
-            <h2 id="browser-title">パスワードを見せずに、エージェントへブラウザを任せる。</h2>
-            <p>会話の横にあるChromiumパネルを、あなたが見守る中でエージェントが操作します。Yardletのボールトに保存したログイン情報は該当サイトにのみ自動入力され、CAPTCHAのように人間にしかできない手順はタブごとあなたに引き渡されます。</p>
+            <h2 id="browser-title">パスワードを見せずに、ブラウザを任せる。</h2>
+            <p>会話の横にあるChromiumパネルを、見守りながらエージェントに操作させられます。Yardletのボールトに保存したログイン情報は該当サイトにだけ自動入力され、CAPTCHAのように人間にしかできない手順はタブごと手元へ引き渡されます。</p>
             </div>
           </div>
           <section class="beside" aria-label="ブラウザがログイン情報を扱う仕組み"><div class="beside-in">
@@ -519,17 +519,17 @@ Yardletはタスク 5C0A5E00-0000-0000-0000-000000000001 の本人メッセー�
             <div class="beside-body rail">
               <div class="step">
                 <h3>保存済みログインを自動入力したあと、エージェントに返る内容</h3>
-                <pre class="paper"><code>「Acme dashboard」のユーザー名とパスワードを dashboard.acme.dev のフォームに入力して送信しました。<mark>実際の値はあなたには表示されません。</mark></code></pre>
+                <pre class="paper"><code>「Acme dashboard」のユーザー名とパスワードを dashboard.acme.dev のフォームに入力して送信しました。<mark>実際の値は表示されません。</mark></code></pre>
               </div>
               <div class="step">
-                <h3>引き渡された手順をあなたが完了したあと</h3>
+                <h3>引き渡された手順を終えたあと</h3>
                 <pre class="paper"><code>41秒後、本人がタブでの操作完了を通知しました。現在のページは https://dashboard.acme.dev/reports（「Acme dashboard」）です。</code></pre>
               </div>
               <dl class="card">
-                <div><dt>認証コードとパスキー</dt><dd>ボールトは2段階認証コードやパスキーの入力にも対応しています。</dd></div>
-                <div><dt>操作の引き渡し</dt><dd>エージェントは理由を添えてタブをあなたに渡します。操作を終えて完了を押すか、そのまま断れます。</dd></div>
+                <div><dt>認証コードとパスキー</dt><dd>2段階認証コードやパスキーの入力にも対応しています。</dd></div>
+                <div><dt>操作の引き渡し</dt><dd>理由を添えてタブが引き渡されます。操作を終えて完了を押すか、そのまま断れます。</dd></div>
                 <div><dt>既存のログイン情報</dt><dd>Mac上の別ブラウザからサイトごとのログイン情報を取り込めます。</dd></div>
-                <div><dt>デフォルトブラウザ</dt><dd>Yardletをデフォルトブラウザに設定すると、開いたリンクが今見ているタスクの横に表示されます。</dd></div>
+                <div><dt>デフォルトブラウザ</dt><dd>Yardletをデフォルトブラウザにしておくと、開いたリンクが今見ているタスクの横で開きます。</dd></div>
               </dl>
             </div>
           </div></section>
@@ -539,11 +539,11 @@ Yardletはタスク 5C0A5E00-0000-0000-0000-000000000001 の本人メッセー�
           <div class="talk">
             <p class="ask"><span class="sr-only">あなた: </span>カレンダーとSlackを確認して、Gmailに返信の下書きを作って。</p>
             <div class="reply">
-            <h2 id="connectors-title">ツール連携は一度だけ。すべてのエージェントで使えます。</h2>
-            <p>Gmail、Google Calendar、Google Drive、さらにAppleのカレンダー・リマインダー・連絡先は、Mac上で動くYardlet内蔵のMCPサーバー経由で利用できます。GitHubやSlackなど多数のリモートMCPサービスも一度のサインインで連携でき、タスクごとに個別にオフにできます。</p>
+            <h2 id="connectors-title">連携は一度だけ。どのエージェントからも使える。</h2>
+            <p>Gmail、Google Calendar、Google Driveに加え、Appleのカレンダー・リマインダー・連絡先も、Mac上で動くYardlet内蔵のMCPサーバー経由で使えます。GitHubやSlackなど多くのリモートMCPサービスも一度サインインするだけで連携でき、不要なものはタスクごとにオフにできます。</p>
             <dl class="rows apart">
-              <div id="mail"><dt>メールボックス</dt><dd>Gmail、Outlook Mail、IMAPの受信トレイをタスクの横に置けます。エージェントがスレッドを読んで下書きを作り、送信前には必ずあなたの承認を通ります。</dd></div>
-              <div id="personal-agents"><dt>パーソナルエージェント</dt><dd>既存のChatGPT dotsと、コーディングタスクの横でそのまま会話できます。</dd></div>
+              <div id="mail"><dt>メールボックス</dt><dd>Gmail、Outlook Mail、IMAPの受信トレイをタスクの横に置けます。エージェントがスレッドを読んで下書きを作り、送信前には必ず承認を通ります。</dd></div>
+              <div id="personal-agents"><dt>パーソナルエージェント</dt><dd>既存のChatGPT dotsとも、コーディングタスクの横でそのままやり取りできます。</dd></div>
             </dl>
             <p class="aside-line"><a href="/ja/blog/mcp-server-without-settings.html">エージェントの設定を変えずにMCPツールを渡す仕組み</a>。</p>
             </div>
@@ -563,15 +563,15 @@ Yardletはタスク 5C0A5E00-0000-0000-0000-000000000001 の本人メッセー�
           <div class="talk">
             <p class="ask"><span class="sr-only">あなた: </span>外出中でもタスクの進捗を見たり承認したりしたい。</p>
             <div class="reply">
-            <h2 id="phone-title">Androidスマートフォンからタスク確認と承認を。</h2>
-            <p>アプリはQRコードでMacとペアリングします。同じネットワーク上では直接接続し、外出先ではYardletのリレーを経由します。通信はエンドツーエンドで暗号化されており、リレーがメッセージを読んだり保存したりすることはできません。</p>
-            <p>AndroidアプリはAndroid 10以降を対象にGoogle Playでテスト公開中です。スマートフォンで使っているGoogleアカウントでテスターグループに参加したあと、Google Playのテストページを開いてインストールしてください。アップデートもGoogle Playから自動で届きます。この方法でテスト参加いただくと、Playストアの一般公開にもつながります。</p>
+            <h2 id="phone-title">Androidスマートフォンから状況確認と承認を。</h2>
+            <p>QRコードでMacとペアリングして使います。同じネットワーク内では直接つながり、外出先からはYardletのリレーを経由します。通信はエンドツーエンドで暗号化されるため、リレーがメッセージを読んだり保存したりすることはありません。</p>
+            <p>Androidアプリ（Android 10以降対応）はGoogle Playでテスト公開中です。スマートフォンで使っているGoogleアカウントでテスターグループに参加したあと、Google Playのテストページからインストールしてください。アップデートもGoogle Play経由で自動で届きます。この手順でテスト参加してもらえると、Playストアでの一般公開にもつながります。</p>
             <p class="phone-get">
               <a class="btn" href="https://groups.google.com/g/yardlet-testers">テスターグループに参加</a>
               <a class="btn btn-quiet" href="https://play.google.com/apps/testing/com.zzunkie.yardlet.remote">Google Playで入手</a>
             </p>
             <p class="approve-alt">グループ参加を控えたい場合やGoogle Playのない端末では、<a href="https://github.com/zzunkie/yardlet/releases/download/android-v0.3.15/yardlet-remote-0.3.15.apk">APKをダウンロード</a>するか、<a href="https://github.com/zzunkie/yardlet/releases/download/android-v0.3.15/yardlet-remote-0.3.15-foss.apk">Google Play開発者サービス不要のビルド</a>をご利用ください。更新は新しい版を上書きインストールするか、Obtainiumで<code>android-v</code>リリースを追跡できます。<a href="https://github.com/zzunkie/yardlet/releases/tag/android-v0.3.15">バージョン 0.3.15</a> · チェックサムと署名証明書はリリースページに記載しています。</p>
-            <p>ペアリングするには、Mac側Yardletの「Settings › Remote」で「Allow remote connections」をオンにし、「Pair a device」横の「Pair…」をクリックして、表示されたQRコードをアプリで読み取ります。</p>
+            <p>ペアリングするには、Mac側Yardletの「Settings › Remote」で「Allow remote connections」をオンにし、「Pair a device」横の「Pair…」をクリックして、表示されたQRコードをアプリで読み取ってください。</p>
             </div>
           </div>
           <section class="beside" aria-label="スマートフォンがMacに接続する経路"><div class="beside-in">
@@ -580,16 +580,16 @@ Yardletはタスク 5C0A5E00-0000-0000-0000-000000000001 の本人メッセー�
               <div class="route">
                 <h3>同じネットワーク内</h3>
                 <div class="hops">
-                  <span class="node"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg><b>スマートフォン</b></span><span class="wire"></span><span class="node"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.25" y="2.75" width="11.5" height="7.75" rx="1.25"/><path d="M1.25 13.25h13.5"/></svg><b>あなたのMac</b></span>
+                  <span class="node"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg><b>スマートフォン</b></span><span class="wire"></span><span class="node"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.25" y="2.75" width="11.5" height="7.75" rx="1.25"/><path d="M1.25 13.25h13.5"/></svg><b>お使いのMac</b></span>
                 </div>
                 <p>直接接続します。</p>
               </div>
               <div class="route">
                 <h3>外出先から</h3>
                 <div class="hops">
-                  <span class="node"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg><b>スマートフォン</b></span><span class="wire"></span><span class="node blind"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.75 12.25a3 3 0 0 1-.3-5.98 3.75 3.75 0 0 1 7.2.78 2.6 2.6 0 0 1-.15 5.2z"/></svg><b>Yardletのリレー</b></span><span class="wire"></span><span class="node"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.25" y="2.75" width="11.5" height="7.75" rx="1.25"/><path d="M1.25 13.25h13.5"/></svg><b>あなたのMac</b></span>
+                  <span class="node"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg><b>スマートフォン</b></span><span class="wire"></span><span class="node blind"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.75 12.25a3 3 0 0 1-.3-5.98 3.75 3.75 0 0 1 7.2.78 2.6 2.6 0 0 1-.15 5.2z"/></svg><b>Yardletのリレー</b></span><span class="wire"></span><span class="node"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.25" y="2.75" width="11.5" height="7.75" rx="1.25"/><path d="M1.25 13.25h13.5"/></svg><b>お使いのMac</b></span>
                 </div>
-                <p>スマートフォンとMacの間でエンドツーエンド暗号化されます。リレーはメッセージを読めず、保存もしません。</p>
+                <p>スマートフォンとMacの間でエンドツーエンド暗号化されます。リレーは内容を読めず、保存もしません。</p>
               </div>
             </div>
           </div></section>
@@ -599,15 +599,15 @@ Yardletはタスク 5C0A5E00-0000-0000-0000-000000000001 の本人メッセー�
           <div class="talk">
             <p class="ask"><span class="sr-only">あなた: </span>試すことで何かリスクはありますか？</p>
             <div class="reply">
-            <h2 id="trust-title">エージェントもセッションもデータも、そのまま元の場所に。</h2>
+            <h2 id="trust-title">エージェントも、セッションも、データも元の場所に。</h2>
             <dl class="rows apart">
-              <div id="sessions"><dt>セッションはエージェント側に残る</dt><dd>すべてのセッションはMac上の各エージェント自身の保存領域に残ります。Yardletで始めたタスクをCodexアプリやターミナルで再開し、また戻すこともいつでもできます。</dd></div>
-              <div id="stop"><dt>いつでもやめられる</dt><dd>Yardletは起動時に自身のMCPツールをエージェントへ渡すだけで、オフにもできます。各エージェントの設定ファイルには一切書き込まないため、終了・削除すればすべて元の状態です。</dd></div>
-              <div id="privacy"><dt>Yardlet開発者には何も送られない</dt><dd>アナリティクスはなく、作業内容を受け取るサーバーもありません。通信が発生するのはアップデート確認と、スマートフォンや別のMacをペアリングした場合のエンドツーエンド暗号化リレーだけです。</dd></div>
+              <div id="sessions"><dt>セッションはエージェント側に残る</dt><dd>すべてのセッションはMac上の各エージェント自身の保存領域に残ります。Yardletで始めたタスクをCodexアプリやターミナルで再開し、また戻すことも自由です。</dd></div>
+              <div id="stop"><dt>いつでもやめられる</dt><dd>Yardletが渡すのは起動時のMCPツールだけで、それもオフにできます。各エージェントの設定ファイルには一切書き込まないため、終了や削除をするだけで元の状態に戻ります。</dd></div>
+              <div id="privacy"><dt>Yardlet開発者には何も送られない</dt><dd>アナリティクスはなく、作業内容を受け取るサーバーもありません。外と通信するのはアップデート確認と、スマートフォンや別のMacをペアリングしたときのエンドツーエンド暗号化リレーだけです。</dd></div>
             </dl>
             <section class="google" id="google" aria-labelledby="google-title">
               <h3 class="sub" id="google-title">YardletにおけるGoogleデータの扱い</h3>
-              <p>Google連携は任意で、Gmail、Google Calendar、Google Driveのどれを有効にするか個別に選べます。Yardlet内蔵のMCPサーバーはあなたのMac上で動作し、エージェントがそのツールを使ったときだけGoogleのAPIを直接呼び出し、結果はそのエージェントにだけ返します。YardletがGoogleのデータを販売したり、広告やAIモデルの学習に利用したりすることはありません。</p>
+              <p>Google連携は任意で、Gmail、Google Calendar、Google Driveのどれを有効にするか個別に選べます。Yardlet内蔵のMCPサーバーは手元のMac上で動き、エージェントがそのツールを呼んだときだけGoogleのAPIへ直接アクセスして、結果はそのエージェントだけに返します。Googleのデータを販売したり、広告やAIモデルの学習に使ったりすることはありません。</p>
               <details class="work">
               <summary><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4h8.25M5.5 8h8.25M5.5 12h8.25M2.5 4h.01M2.5 8h.01M2.5 12h.01"/></svg><span>Gmail、Google Calendar、Google Drive</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m6.25 4.5 3.5 3.5-3.5 3.5"/></svg></summary>
               <div class="work-body">
@@ -618,7 +618,7 @@ Yardletはタスク 5C0A5E00-0000-0000-0000-000000000001 の本人メッセー�
                 </dl>
               </div>
             </details>
-              <p class="aside-line">要求する権限とデータの送信先はすべて<a href="/privacy.html">プライバシーポリシー</a>に記載しています。GoogleによるYardletの審査が完了するまでは、サインイン画面に「未確認のアプリ」という警告が表示されます。ご自身のGoogle OAuthアプリを使ってサインインすることも可能です。</p>
+              <p class="aside-line">要求する権限とデータの送信先はすべて<a href="/privacy.html">プライバシーポリシー</a>に記載しています。Googleの審査が終わるまではサインイン画面に「未確認のアプリ」と警告が出ますが、ご自身のGoogle OAuthアプリを使ってサインインもできます。</p>
             </section>
             </div>
           </div>
@@ -626,10 +626,10 @@ Yardletはタスク 5C0A5E00-0000-0000-0000-000000000001 の本人メッセー�
             <div class="beside-bar"><p class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>データの行き先</p></div>
             <div class="beside-body rail">
               <dl class="card">
-                <div><dt>各AIプロバイダ</dt><dd>コネクタ経由で読んだ内容を含め、エージェントが読み込んだ情報は、あなたのアカウントとしてそのエージェントのプロバイダへ送信されます。学習への利用可否はそのアカウントの設定に従います。</dd></div>
-                <div><dt>連携する各サービス</dt><dd>呼び出しはあなたのMacから各サービスへ直接送られます。サインイン情報はmacOSのキーチェーンに保存されます。</dd></div>
-                <div><dt>yardlet.app</dt><dd>1日1回、アップデート確認のため<code>appcast.xml</code>を取得します。送信されるのはYardlet本体とアップデータのバージョン番号のみで、システムプロファイルは送りません。「Settings › General」でオフにできます。更新本体はGitHub Releasesからダウンロードされます。</dd></div>
-                <div><dt>Yardletのリレー</dt><dd>スマートフォンや別のMacをペアリングし、ローカルネットワーク外から接続したときだけ使われます。メッセージはエンドツーエンド暗号化され、リレーは内容を読めず保存もしません。</dd></div>
+                <div><dt>各AIプロバイダ</dt><dd>コネクタ経由で読んだ内容を含め、エージェントが読み込んだ情報は、お使いのアカウントとしてそのプロバイダへ送られます。学習への利用可否はそのアカウントの設定に従います。</dd></div>
+                <div><dt>連携する各サービス</dt><dd>リクエストは手元のMacから各サービスへ直接送られます。サインイン情報はmacOSのキーチェーンに保存されます。</dd></div>
+                <div><dt>yardlet.app</dt><dd>1日1回、アップデート確認のため<code>appcast.xml</code>を取得します。送るのはYardlet本体とアップデータのバージョン番号だけで、システムプロファイルは送りません。「Settings › General」でオフにできます。更新本体はGitHub Releasesからダウンロードされます。</dd></div>
+                <div><dt>Yardletのリレー</dt><dd>スマートフォンや別のMacをペアリングし、ローカルネットワーク外から繋いだときだけ使われます。通信はエンドツーエンド暗号化され、リレーは内容を読めず保存もしません。</dd></div>
               </dl>
               <details class="work">
               <summary><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4h8.25M5.5 8h8.25M5.5 12h8.25M2.5 4h.01M2.5 8h.01M2.5 12h.01"/></svg><span>Yardlet自身のデータもきれいに消すには</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m6.25 4.5 3.5 3.5-3.5 3.5"/></svg></summary>
@@ -669,19 +669,19 @@ Yardletはタスク 5C0A5E00-0000-0000-0000-000000000001 の本人メッセー�
               </div>
             </section>
             </div>
-            <p class="aside-line">無料・オープンソースで、Yardletのアカウント登録は不要です。各エージェントのサインインもそのまま使えます。<a href="https://github.com/zzunkie/yardlet#development">ソースからビルド</a>することもできます。</p>
+            <p class="aside-line">無料・オープンソースで、Yardletのアカウント登録は要りません。各エージェントのサインインもそのまま使えます。<a href="https://github.com/zzunkie/yardlet#development">ソースからビルド</a>もできます。</p>
             </div>
           </div>
           <section class="beside" aria-label="インストール前に知っておきたいこと"><div class="beside-in">
             <div class="beside-bar"><p class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>事前に確認</p></div>
             <div class="beside-body rail">
               <dl class="card">
-                <div><dt>お使いのプラン</dt><dd>利用量はCLIと同じように既存のClaudeやChatGPTのプランに計上されます。Yardlet独自のアカウント・プラン・料金はなく、各エージェントの規約が適用されます。</dd></div>
-                <div><dt>動作環境</dt><dd>AppleシリコンまたはIntel搭載のMac上のmacOS 15以降、および<code>codex</code>や<code>claude</code>などサインイン済みのエージェントCLIが1つ以上必要です。</dd></div>
-                <div><dt>Intel Mac</dt><dd>Intel版は新しいビルドです。内蔵ブラウザでH.264とAACは再生できず、これまでに試したIntel Macは1台だけです。動作状況をぜひ<a href="https://github.com/zzunkie/yardlet/issues/new?template=bug_report.yml">お知らせください</a>。</dd></div>
+                <div><dt>お使いのプラン</dt><dd>利用量はCLIと同じように既存のClaudeやChatGPTのプランへ計上されます。Yardlet独自のアカウント・プラン・料金はなく、各エージェントの規約がそのまま適用されます。</dd></div>
+                <div><dt>動作環境</dt><dd>AppleシリコンまたはIntel搭載Mac上のmacOS 15以降、および<code>codex</code>や<code>claude</code>などサインイン済みのエージェントCLIが1つ以上必要です。</dd></div>
+                <div><dt>Intel Mac</dt><dd>Intel版は新しいビルドです。内蔵ブラウザではH.264とAACを再生できず、これまでに試したIntel Macは1台だけです。動作状況をぜひ<a href="https://github.com/zzunkie/yardlet/issues/new?template=bug_report.yml">お知らせください</a>。</dd></div>
                 <div><dt>アカウントの扱い</dt><dd>各タスクは既存のサインイン状態のまま本物のCLIを起動します（Codexはapp server、Claude Codeはstream JSON、その他はACP）。Yardletがアカウントを共有・プロキシすることはありません。</dd></div>
-                <div><dt>アップデート</dt><dd>Appleの公証を受けており、Sparkleで自動更新されます。Yardletのリリース鍵で署名されたアップデートのみをインストールします。各バージョンの変更内容は<a href="/changelog.html">変更履歴</a>にまとめています。</dd></div>
-                <div><dt>ネイティブアプリ</dt><dd>SwiftとSwiftUIで開発しています。内蔵ブラウザパネルはChromiumです。Windows版・Linux版はまだありません。</dd></div>
+                <div><dt>アップデート</dt><dd>Appleの公証を受けており、Sparkleで自動更新します。Yardletのリリース鍵で署名されたアップデートだけをインストールします。各バージョンの変更内容は<a href="/changelog.html">変更履歴</a>にまとめています。</dd></div>
+                <div><dt>ネイティブアプリ</dt><dd>SwiftとSwiftUIで書いています。内蔵ブラウザパネルはChromiumです。Windows版・Linux版はまだありません。</dd></div>
               </dl>
             </div>
           </div></section>
@@ -697,7 +697,7 @@ Yardletはタスク 5C0A5E00-0000-0000-0000-000000000001 の本人メッセー�
             <a href="/support.html">サポート</a>
           </nav>
           <p class="foot-badge"><a href="https://www.opensourcealternatives.to"><img src="/assets/badge-osa.svg" alt="Open Source Alternatives掲載" width="270" height="20"></a></p>
-          <p>YardletはMITライセンスで公開している個人のオープンソースプロジェクトです。このサイトではCookie、アナリティクス、サードパーティリクエストを一切使用していません。</p>
+          <p>YardletはMITライセンスで公開している個人のオープンソースプロジェクトです。このサイトではCookie、アナリティクス、サードパーティリクエストを一切使っていません。</p>
           <p>ここに記載されているCodex、Claude Codeその他のエージェントは各所有者に帰属します。Yardletはこれらと提携・推奨関係にはありません。</p>
         </footer>
       </main>

@@ -21,7 +21,7 @@ Le correctif écrit par Claude Code tenait en cinq lignes : `AnyWrapper.toABI` p
 
 Le correctif était destiné au projet de quelqu'un d'autre. Mon message à la session ce soir-là, traduit du coréen : « C'est un projet externe, vérifions-le sérieusement une fois de plus avant de l'envoyer. »
 
-Le relecteur était Codex (GPT-6 Astra avec un niveau de raisonnement très élevé), qui n'avait pas écrit le correctif. Depuis la tâche Claude Code, l'outil `run_agent` de Yardlet l'a exécuté en sous-agent et a renvoyé sa réponse dans la même conversation. Il a reçu le commit de base, le diff, le brouillon de la pull request et les deux résultats de tests — tests seuls et tests avec le correctif —, mais pas la conclusion de l'auteur. À chaque passe, Codex a précisé qu'il avait lu les sources sans relancer lui-même les tests Windows.
+Le relecteur était Codex (GPT-6 Astra avec un niveau de raisonnement très élevé), qui n'avait pas écrit le correctif. Depuis la tâche Claude Code, l'outil `run_agent` de Yardlet l'a exécuté en sous-agent et a renvoyé sa réponse dans la même conversation. Il a reçu le commit de base, le diff, le brouillon de la pull request et les deux résultats de tests (tests seuls et tests avec le correctif), mais pas la conclusion de l'auteur. À chaque passe, Codex a précisé qu'il avait lu les sources sans relancer lui-même les tests Windows.
 
 ## Passe 1 : `GetRuntimeClassName` sur une sous-classe composable
 
@@ -37,7 +37,7 @@ La deuxième relecture, à 14 h 57 UTC, a mis au jour un second problème bloqua
 
 `Resolve`, dans la référence faible du code de support, transmettait le pointeur renvoyé par `toABI` à la méthode statique `AnyWrapper.queryInterface`, qui interprète ce pointeur comme un wrapper Swift. Après le premier changement, ce pointeur peut désigner l'objet WinRT natif, qui n'a pas cette disposition mémoire.
 
-Le problème s'est reproduit. Avec les changements de `toABI` et `GetRuntimeClassName`, mais sans celui-ci, le processus de test se termine avec le code `0xC0000005` — une violation d'accès — juste après le début de `testResolveProjectedClass`, sans même afficher le résumé des tests. `Resolve` appelle désormais `QueryInterface` via la vtable du pointeur renvoyé par `toABI`, et une nouvelle classe runtime `ReferenceTarget` dans le composant de test couvre ce cas.
+Le problème s'est reproduit. Avec les changements de `toABI` et `GetRuntimeClassName`, mais sans celui-ci, le processus de test se termine avec le code `0xC0000005` (une violation d'accès) juste après le début de `testResolveProjectedClass`, sans même afficher le résumé des tests. `Resolve` appelle désormais `QueryInterface` via la vtable du pointeur renvoyé par `toABI`, et une nouvelle classe runtime `ReferenceTarget` dans le composant de test couvre ce cas.
 
 ## Passe 3 : une fausse alerte sur `GetWeakReference`
 
@@ -55,7 +55,7 @@ La copie locale du correctif dans Yardlet a été remplacée par la version relu
 
 ## Ce que je fais désormais
 
-Demander à l'agent qui a écrit une modification de la revérifier a tendance à lui faire vérifier ses propres hypothèses. Le second agent est reparti du code et des résultats, et a repéré deux vrais bogues — dont un plantage — que la session auteure et une suite de tests au vert avaient manqués.
+Demander à l'agent qui a écrit une modification de la revérifier a tendance à lui faire vérifier ses propres hypothèses. Le second agent est reparti du code et des résultats, et a repéré deux vrais bogues (dont un plantage) que la session auteure et une suite de tests au vert avaient manqués.
 
 Un agent relecteur reçoit donc le diff et les résultats de tests, sans ma conclusion. Et un relecteur peut se tromper avec la même assurance que lorsqu'il a raison : chaque point bloquant fait l'objet d'une reproduction ou d'une vérification en CI avant d'être accepté ou rejeté. La fausse alerte de la troisième passe a tout de même coûté du temps et deux changements qu'il a fallu défaire.
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Claude Codeのタスクを別アカウントへ移すとかかるコスト · Yardletブログ</title>
-<meta name="description" content="タスクを別アカウントへ移すとプロンプトキャッシュが引き継がれず、次のリクエストで会話全体を書き直すことになる。自分の会話ログ381,700リクエストを計測した結果を受け、Yardletはコストがかからないときか、上限で止まったときだけタスクを移すようにした。">
+<meta name="description" content="タスクを別アカウントへ移すとプロンプトキャッシュが引き継がれず、次のリクエストで会話全体を書き直すことになる。自分の会話ログ381,700リクエストを集計した結果を受け、Yardletは追加コストがかからないときか上限で止まったときだけタスクを移すようにした。">
 <link rel="canonical" href="https://yardlet.app/ja/blog/moving-a-task-costs-its-cache.html">
 <link rel="alternate" hreflang="en" href="https://yardlet.app/blog/moving-a-task-costs-its-cache.html">
 <link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/moving-a-task-costs-its-cache.html">
@@ -31,7 +31,7 @@
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:url" content="https://yardlet.app/ja/blog/moving-a-task-costs-its-cache.html">
 <meta property="og:title" content="Claude Codeのタスクを別アカウントへ移すとかかるコスト">
-<meta property="og:description" content="タスクを別アカウントへ移すとプロンプトキャッシュが引き継がれず、次のリクエストで会話全体を書き直すことになる。自分の会話ログ381,700リクエストを計測した結果を受け、Yardletはコストがかからないときか、上限で止まったときだけタスクを移すようにした。">
+<meta property="og:description" content="タスクを別アカウントへ移すとプロンプトキャッシュが引き継がれず、次のリクエストで会話全体を書き直すことになる。自分の会話ログ381,700リクエストを集計した結果を受け、Yardletは追加コストがかからないときか上限で止まったときだけタスクを移すようにした。">
 <meta property="og:image" content="https://yardlet.app/blog/og/moving-a-task-costs-its-cache.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -39,10 +39,10 @@
 <meta property="article:published_time" content="2026-11-05">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Claude Codeのタスクを別アカウントへ移すとかかるコスト">
-<meta name="twitter:description" content="タスクを別アカウントへ移すとプロンプトキャッシュが引き継がれず、次のリクエストで会話全体を書き直すことになる。自分の会話ログ381,700リクエストを計測した結果を受け、Yardletはコストがかからないときか、上限で止まったときだけタスクを移すようにした。">
+<meta name="twitter:description" content="タスクを別アカウントへ移すとプロンプトキャッシュが引き継がれず、次のリクエストで会話全体を書き直すことになる。自分の会話ログ381,700リクエストを集計した結果を受け、Yardletは追加コストがかからないときか上限で止まったときだけタスクを移すようにした。">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/moving-a-task-costs-its-cache.png">
 <meta name="twitter:image:alt" content="Claude Codeのタスクを別アカウントへ移すとかかるコスト">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ja", "headline": "Claude Codeのタスクを別アカウントへ移すとかかるコスト", "description": "タスクを別アカウントへ移すとプロンプトキャッシュが引き継がれず、次のリクエストで会話全体を書き直すことになる。自分の会話ログ381,700リクエストを計測した結果を受け、Yardletはコストがかからないときか、上限で止まったときだけタスクを移すようにした。", "datePublished": "2026-11-05", "dateModified": "2026-11-05", "wordCount": 2768, "url": "https://yardlet.app/ja/blog/moving-a-task-costs-its-cache.html", "image": "https://yardlet.app/blog/og/moving-a-task-costs-its-cache.png", "mainEntityOfPage": "https://yardlet.app/ja/blog/moving-a-task-costs-its-cache.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ja", "headline": "Claude Codeのタスクを別アカウントへ移すとかかるコスト", "description": "タスクを別アカウントへ移すとプロンプトキャッシュが引き継がれず、次のリクエストで会話全体を書き直すことになる。自分の会話ログ381,700リクエストを集計した結果を受け、Yardletは追加コストがかからないときか上限で止まったときだけタスクを移すようにした。", "datePublished": "2026-11-05", "dateModified": "2026-11-05", "wordCount": 2746, "url": "https://yardlet.app/ja/blog/moving-a-task-costs-its-cache.html", "image": "https://yardlet.app/blog/og/moving-a-task-costs-its-cache.png", "mainEntityOfPage": "https://yardlet.app/ja/blog/moving-a-task-costs-its-cache.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -69,7 +69,7 @@
             <li><a class="task" href="/ja/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>全アカウントの上限を一望</a></li>
             <li><a class="task" href="/ja/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>連携して動くエージェント</a></li>
             <li><a class="task" href="/ja/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>全エージェント共通の操作</a></li>
-            <li><a class="task" href="/ja/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>あなたの言葉で届く承認</a></li>
+            <li><a class="task" href="/ja/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>自分の言葉で届く承認</a></li>
             <li><a class="task" href="/ja/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>レビューしてマージ</a></li>
             <li><a class="task" href="/ja/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>エージェント用ブラウザ</a></li>
             <li><a class="task" href="/ja/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>全エージェント共通のコネクタ</a></li>
@@ -105,7 +105,7 @@
             <li><a href="/ja/#accounts">全アカウントの上限を一望</a></li>
             <li><a href="/ja/#together">連携して動くエージェント</a></li>
             <li><a href="/ja/#agents">全エージェント共通の操作</a></li>
-            <li><a href="/ja/#approvals">あなたの言葉で届く承認</a></li>
+            <li><a href="/ja/#approvals">自分の言葉で届く承認</a></li>
             <li><a href="/ja/#review">レビューしてマージ</a></li>
             <li><a href="/ja/#browser">エージェント用ブラウザ</a></li>
             <li><a href="/ja/#connectors">全エージェント共通のコネクタ</a></li>
@@ -147,52 +147,52 @@
 <header class="post-head">
 <p class="post-meta"><span class="kind">エンジニアリング</span><span><time datetime="2026-11-05">2026年11月5日</time></span><span>読了目安 6分</span></p>
 <h1>Claude Codeのタスクを別アカウントへ移すとかかるコスト</h1>
-<p class="dek">タスクを別アカウントへ移すとプロンプトキャッシュが引き継がれず、次のリクエストで会話全体を書き直すことになる。自分の会話ログ381,700リクエストを計測した結果を受け、Yardletはコストがかからないときか、上限で止まったときだけタスクを移すようにした。</p>
+<p class="dek">タスクを別アカウントへ移すとプロンプトキャッシュが引き継がれず、次のリクエストで会話全体を書き直すことになる。自分の会話ログ381,700リクエストを集計した結果を受け、Yardletは追加コストがかからないときか上限で止まったときだけタスクを移すようにした。</p>
 </header>
 <div class="post-body">
 <p>CodexやClaude Codeといったコーディングエージェントを1つのウィンドウで動かせる、無料・オープンソースのMacアプリ<a href="https://github.com/zzunkie/yardlet">Yardlet</a>を作っている。</p>
-<p><a href="/ja/blog/accounts-with-room-left.html">前回の記事</a>で、Yardletは新しいタスクを余裕のあるアカウントで始めると書いた。そのとき触れなかったのが、既存のClaude Codeタスクを引き継ぐスケジュール実行の挙動だ。タスクのアカウントの残り枠がいずれかのウィンドウで10%以下になっていれば、まず別アカウントへ移してから実行していた。YardletのアカウントフォルダはClaude Codeの会話履歴を共有しているため、移しても会話はそのまま続く。移動のコストはゼロだと思い込んでいた。違った。このルールを残す前に、実際にいくらかかるのか確かめたかった。</p>
+<p><a href="/ja/blog/accounts-with-room-left.html">前回の記事</a>で、Yardletは新しいタスクを余裕のあるアカウントで始めると書いた。そのとき省いたのが、既存のClaude Codeタスクを引き継ぐスケジュール実行の動きだ。タスクのアカウントの残り枠がいずれかのウィンドウで10%以下になっていれば、先に別アカウントへ移してから実行していた。YardletのアカウントフォルダはClaude Codeの会話履歴を共有するので、移しても会話は途切れない。移動のコストはタダだと思い込んでいた。違った。このルールを残す前に、実際にいくらかかっているのか確かめてみることにした。</p>
 <h2 id="キャッシュは引き継がれない"><a class="anchor" href="#キャッシュは引き継がれない" aria-hidden="true">#</a>キャッシュは引き継がれない</h2>
-<p>Claude Codeはプロンプトキャッシュ付きでリクエストを送る。手元のログを見る限り、10月中旬以降メインの会話は有効期限1時間のキャッシュを使い、サブエージェントは5分のキャッシュを使っている。キャッシュはそれを書き込んだワークスペースに紐づくため、別アカウントが書いたキャッシュは読めない。タスクを移すと、新しいアカウントでの最初のリクエストで会話全体がキャッシュへ書き直される。</p>
-<p>Opus 5.5では、入力が100万トークンあたり$4、1時間キャッシュの書き込みはその2倍、キャッシュ読み込みは20分の1の$0.20だ。同じトークンでも書き込みは読み込みの約40倍のコストがかかる。移動をまたいで生き残る部分も1つある。Claude Codeはシステムプロンプトの先頭ブロックにグローバルキャッシュスコープを付けており、そのブロックだけは新しいアカウントでもキャッシュから読まれる。調べた移動事例では26,000〜41,000トークンだったので、以下では30,000トークンとして計算する。それより後ろはすべて書き直しになる。</p>
-<p>つまりタスクを1回移すコストはおおよそ <code class="long">(context - 30,000) × $7.80 per million tokens</code> になる。</p>
+<p>Claude Codeはプロンプトキャッシュ付きでリクエストを送る。手元のログを見る限り、10月中旬以降メインの会話は有効期限1時間のキャッシュ、サブエージェントは5分のキャッシュを使っている。キャッシュは書き込んだワークスペースに紐づくため、別アカウントが書いたキャッシュは読めない。タスクを移すと、新しいアカウントでの最初のリクエストで会話全体がキャッシュへ書き直される。</p>
+<p>Opus 5.5では、入力が100万トークンあたり$4、1時間キャッシュの書き込みはその2倍、キャッシュ読み込みは20分の1の$0.20だ。同じトークンでも書き込みは読み込みの約40倍かかる。移動をまたいで生き残る部分も1つだけある。Claude Codeはシステムプロンプトの先頭ブロックにグローバルキャッシュスコープを付けており、そこだけは新しいアカウントでもキャッシュから読まれる。調べた移動事例では26,000〜41,000トークンだったので、以下では30,000トークンとして計算する。それより後ろは全部書き直しになる。</p>
+<p>つまりタスクを1回移すコストはおおよそ <code class="long">(context - 30,000) × $7.80 per million tokens</code> だ。</p>
 <ul>
-<li>コンテキスト100,000トークン：約$0.55</li>
-<li>300,000トークン：約$2.10</li>
-<li>500,000トークン：約$3.70</li>
-<li>900,000トークン：約$6.80</li>
+<li>コンテキスト100,000トークンで約$0.55</li>
+<li>300,000トークンで約$2.10</li>
+<li>500,000トークンで約$3.70</li>
+<li>900,000トークンで約$6.80</li>
 </ul>
-<p>調べたタスクでは、この1回のリクエストだけで普段のリクエスト約30回分のコストに相当した。</p>
-<h2 id="381-700"><a class="anchor" href="#381-700" aria-hidden="true">#</a>381,700リクエストが示した実態</h2>
-<p>Claude Codeはすべての会話を<code>~/.claude/projects</code>配下にJSONL形式で保存しており、アシスタント側の各行に<code>message.usage</code>（入力トークン、有効期限別のキャッシュ書き込み、キャッシュ読み込み、出力）が入っている。10月上旬以降はほとんどの行に、キャッシュを読めなかった理由を示すAPI側のフィールド<code>cache_miss_reason</code>も含まれている。1時間以内に<code class="long">previous_message_not_found</code>が出ていればアカウント変更とみなした。10月1日以降に更新された全会話ファイルを読み、重複を除いた3,472ファイル・381,700リクエストを集計した。モデルターンは一切動かさず、サインインにも触れていない。</p>
-<p>メインの会話のみを対象に、キャッシュ喪失を次のように定義した。直前のリクエストが30,000トークン以上のコンテキストを持ち、今回のリクエストがその半分未満しかキャッシュから読めず、モデルは同一で、コンテキスト自体が縮んでいないこと。失われたトークン数は「今回の書き込み量」と「前回のキャッシュ量」の小さい方とし、追加コストはそのトークン数に書き込み単価と読み込み単価の差を掛けて算出した。</p>
+<p>調べたタスクでは、この1回のリクエストだけで普段のリクエスト約30回分のコストに相当していた。</p>
+<h2 id="381-700"><a class="anchor" href="#381-700" aria-hidden="true">#</a>381,700リクエストを集計して見えた実態</h2>
+<p>Claude Codeはすべての会話を<code>~/.claude/projects</code>配下にJSONL形式で保存しており、アシスタント側の各行に<code>message.usage</code>（入力トークン、有効期限別のキャッシュ書き込み、キャッシュ読み込み、出力）が入っている。10月上旬以降はほとんどの行に、キャッシュを読めなかった理由を表すAPI側のフィールド<code>cache_miss_reason</code>も含まれている。1時間以内に<code class="long">previous_message_not_found</code>が出ていればアカウント変更とみなした。10月1日以降に更新された全会話ファイルを読み込み、重複を除いた3,472ファイル・381,700リクエストを集計した。モデルターンは動かさず、サインインにも触れていない。</p>
+<p>メインの会話だけを対象に、キャッシュ喪失をこう定義した。直前のリクエストが30,000トークン以上のコンテキストを持ち、今回のリクエストがその半分未満しかキャッシュから読めず、モデルは同一で、コンテキスト自体が縮んでいないこと。失われたトークン数は「今回の書き込み量」と「前回のキャッシュ量」の小さい方を取り、追加コストはそのトークン数に書き込み単価と読み込み単価の差を掛けて出した。</p>
 <ul>
-<li>アカウント間の移動：44回、API換算で$164。5週間の合計$41,099の0.4%。</li>
-<li>タスクを1時間以上放置したことによる自然な期限切れ：$5,632、全体の13.7%。</li>
-<li>同じアカウントでのCLI再起動はキャッシュを維持する。前回リクエストから1時間以内の再起動460回のうち、374回は何事もなかったかのようにキャッシュを読んだ。残りのうち18回はアカウント変更、67回はシステムプロンプト・メッセージ・ツールの変更による失効だった。</li>
+<li>アカウント間の移動は44回、API換算で$164。5週間の合計$41,099の0.4%にあたる。</li>
+<li>タスクを1時間以上放置したことによる自然な期限切れは$5,632、全体の13.7%。</li>
+<li>同じアカウントでのCLI再起動はキャッシュを保つ。前回リクエストから1時間以内の再起動460回のうち、374回は何事もなかったかのようにキャッシュを読んだ。残りのうち18回はアカウント変更、67回はシステムプロンプトやメッセージ、ツールの変更による失効だった。</li>
 </ul>
-<p>Yardlet自身が記録していた移動はスケジュール実行による6回だけで、そのうち3回は5〜9時間放置されたタスクだったため、移動前からキャッシュは切れていた。残る41回は診断フィールドから見つけたものだ。記録にあった中の1件が、まさに懸念していたケースだった。11月2日の夜11時25分、スケジュール実行が直前リクエストから2.4分後のタスクを引き継いで別アカウントへ移し、次のリクエストで390,000トークンを書き込んで$3.02を消費した。そのタスクの通常リクエスト33回分に当たる。</p>
-<p>上限到達に続く移動15回のうち、8回は15〜50分後にリセットを控えていた。待っていればキャッシュを保てたケースだ。残り7回はリセットが何時間も先、あるいは週間上限だった。新しいアカウントで書き込みコストはかかるが、元のアカウントで待っても1時間が過ぎてキャッシュは切れるため、移動によって損した分はない。</p>
-<p>同じ期間にClaude Codeの自動コンパクションは167回発生し、コンテキストの中央値を970,000トークンから90,000トークンへ縮めていた。コンパクション直後の最初のリクエストはどのアカウントでもキャッシュを新しく書き直す。つまりコンパクション直後なら追加コストなしで移動できるのだが、Yardletはまだこれを活用していない。コンパクションはターン内で起き、移動はターン途中に割り込まないためだ。なお、ターン終了まで待つこと自体は助けにならない。キャッシュ期限はターン終了ではなく直前のリクエスト時刻から数えられる。</p>
+<p>Yardlet自身が記録していた移動はスケジュール実行による6回だけで、そのうち3回は5〜9時間放置されたタスクだったから、移す前からキャッシュは切れていた。残る41回は診断フィールドから拾ったものだ。記録の中に1件、まさに恐れていたケースがあった。11月2日の夜11時25分、スケジュール実行が直前リクエストから2.4分後のタスクを引き継いで別アカウントへ移し、次のリクエストで390,000トークンを書き込んで$3.02を消費していた。そのタスクの通常リクエスト33回分になる。</p>
+<p>上限到達に続く移動15回のうち、8回は15〜50分後にリセットを控えていた。待っていればキャッシュを守れたケースだ。残り7回はリセットが何時間も先、あるいは週間上限だった。新しいアカウントで書き込みコストはかかるが、元のアカウントで待っても1時間が過ぎてキャッシュは切れるので、移動による損はない。</p>
+<p>同じ期間にClaude Codeの自動コンパクションは167回起き、コンテキストの中央値を970,000トークンから90,000トークンへ縮めていた。コンパクション直後の最初のリクエストはどのアカウントでもキャッシュを書き直す。つまりコンパクション直後なら追加コストなしで移せるのだが、Yardletはまだこれを活かしていない。コンパクションはターン内で起き、移動はターン途中に割り込まないためだ。なお、ターン終了まで待っても助けにはならない。キャッシュ期限はターン終了ではなく直前のリクエスト時刻から数えられる。</p>
 <h2 id="yardlet"><a class="anchor" href="#yardlet" aria-hidden="true">#</a>今のYardletの挙動</h2>
-<p>Settings › Accountsにあるスイッチ「Move tasks to an account with room」（既定オン）は、コストがかからないときか、元のアカウントで続行できないときだけClaude Codeタスクを移すようにした。</p>
+<p>Settings › Accountsにあるスイッチ「Move tasks to an account with room」（既定オン）は、コストがかからないときか、元のアカウントで続けられないときだけClaude Codeタスクを移すように変えた。</p>
 <ul>
 <li>残り枠が少ないアカウントにある待機中タスクは、直前リクエストから1時間経ってキャッシュが切れたあと、CLIを起動せずに別アカウントへ移す。</li>
-<li>上限で止まったタスクは余裕のあるアカウントへ移して続行する。ただし、当日中かつキャッシュ期限前にリセットされる場合は移さず、リセット時刻まで待って同じアカウントで再開する。自分でResume待機をセットしたカードもそのまま元のアカウントに留める。</li>
-<li>キャッシュがまだ生きているタスクは、上限で止まるか1時間経つまで移さない。そのタスクを引き継ぐスケジュール実行も、アカウントを変えずにそのまま実行する。</li>
+<li>上限で止まったタスクは余裕のあるアカウントへ移して続行する。ただし、当日中かつキャッシュ期限前にリセットされるなら移さず、リセット時刻まで待って同じアカウントで再開する。自分でResume待機をセットしたカードもそのまま元のアカウントに残す。</li>
+<li>キャッシュがまだ生きているタスクは、上限で止まるか1時間経つまで移さない。そのタスクを引き継ぐスケジュール実行も、アカウントを変えずにそのまま走らせる。</li>
 </ul>
-<p>実行中のターンに割り込んで移動することはない。すぐ隣にある2つ目のスイッチ「Continue automatically at usage limit」も既定オンにした。当日中にリセットされる上限で止まったClaude Codeタスクは、カードのスイッチを人間が押すのを待たず、ターミナル版CLIと同じくリセット時刻に自動で再開する。この2つが噛み合うことで、キャッシュ期限より先にリセットが来るタスクはその場で待ち、リセットが期限より先のタスクはすぐ余裕のあるアカウントへ移る。</p>
+<p>実行中のターンに割り込んで移すことはない。すぐ隣にある2つ目のスイッチ「Continue automatically at usage limit」も既定オンにした。当日中にリセットされる上限で止まったClaude Codeタスクは、カードのスイッチを人間が押すのを待たず、ターミナル版CLIと同じくリセット時刻に自動で再開する。この2つを組み合わせることで、キャッシュ期限より先にリセットが来るタスクはその場で待ち、リセットが期限より先のタスクはすぐ余裕のあるアカウントへ移るようになった。</p>
 <p>この変更は<code>main</code>に入っており、次のリリースで反映される。</p>
 <h2 id="この計測からは言えないこと"><a class="anchor" href="#この計測からは言えないこと" aria-hidden="true">#</a>この計測からは言えないこと</h2>
-<p>金額はすべてAPI単価に換算した目安だ。サブスクリプションではトークン単位の課金はなく、代わりに上限ウィンドウの一部を消費する。大まかな見積もりでは、500,000トークンの移動は5時間枠の1%未満、週間枠ではさらにごくわずかだ。</p>
-<p>ログにない41回の移動は診断フィールドからの推定なので、サーバー側でキャッシュが早めに破棄された場合も同じ形に見える。また、YardletはCodexのタスクをアカウント間で移動しないため、Codexについては計測していない。</p>
+<p>金額はすべてAPI単価に換算した目安だ。サブスクリプションではトークン単位の課金はなく、代わりに上限ウィンドウの一部を消費する。ざっくり見積もると、500,000トークンの移動は5時間枠の1%未満、週間枠ではさらにごくわずかだ。</p>
+<p>ログにない41回の移動は診断フィールドからの推定なので、サーバー側でキャッシュが早めに破棄された場合も同じ形に見える。また、YardletはCodexのタスクをアカウント間で移動しないため、Codexは測っていない。</p>
 <p>仕様の詳細は<a href="https://github.com/zzunkie/yardlet/blob/main/docs/PROVIDER_CONNECTIONS.md">docs/PROVIDER_CONNECTIONS.md</a>（「Moving tasks to an account with room」）にまとめている。</p>
 </div>
 </article>
 <footer class="post-end">
 <div class="about">
 <img src="/assets/icon-256.png" alt="" width="44" height="44">
-<div><p><strong><a href="/ja/">Yardlet</a></strong>は、本物のClaude Code、Codex、その他のコーディングエージェントCLIを並べて実行できる、無料・オープンソースのネイティブMacアプリです。各エージェント自身のサインインと履歴をそのまま保ちます。</p>
+<div><p><strong><a href="/ja/">Yardlet</a></strong>は、本物のClaude Code、Codex、その他のコーディングエージェントCLIを並べて動かせる、無料・オープンソースのネイティブMacアプリです。各エージェントのサインインと履歴はそのまま残ります。</p>
 <p class="links"><a class="btn btn-small" href="/ja/#install">Mac版をダウンロード</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">GitHubで見る</a></p></div>
 </div>
 <nav class="post-nav" aria-label="記事ナビゲーション"><a href="./">← 記事一覧</a><a href="one-session-runs-the-rest.html">自分が話すのは1つのセッションだけ、残りはそれが動かす →</a></nav>
@@ -210,7 +210,7 @@
             <a href="/support.html">サポート</a>
             <a href="https://github.com/zzunkie/yardlet">GitHub</a>
           </nav>
-          <p>YardletはMITライセンスで公開している個人のオープンソースプロジェクトです。このサイトではCookie、アナリティクス、サードパーティリクエストを一切使用していません。</p>
+          <p>YardletはMITライセンスで公開している個人のオープンソースプロジェクトです。このサイトではCookie、アナリティクス、サードパーティリクエストを一切使っていません。</p>
         </footer>
       </div>
     </div>

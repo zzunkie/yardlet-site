@@ -42,7 +42,7 @@
 <meta name="twitter:description" content="任务换到另一个账号时会丢掉原有的提示词缓存，下一次请求必须把整段对话重新写入缓存。我用自己对话记录里的 381,700 次请求测了一遍；现在 Yardlet 只在零额外代价、或已被限额拦住时才会迁移任务。">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/moving-a-task-costs-its-cache.png">
 <meta name="twitter:image:alt" content="把一个 Claude Code 任务迁到另一个账号，到底要花多少代价">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hans", "headline": "把一个 Claude Code 任务迁到另一个账号，到底要花多少代价", "description": "任务换到另一个账号时会丢掉原有的提示词缓存，下一次请求必须把整段对话重新写入缓存。我用自己对话记录里的 381,700 次请求测了一遍；现在 Yardlet 只在零额外代价、或已被限额拦住时才会迁移任务。", "datePublished": "2026-11-05", "dateModified": "2026-11-05", "wordCount": 2007, "url": "https://yardlet.app/zh-Hans/blog/moving-a-task-costs-its-cache.html", "image": "https://yardlet.app/blog/og/moving-a-task-costs-its-cache.png", "mainEntityOfPage": "https://yardlet.app/zh-Hans/blog/moving-a-task-costs-its-cache.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hans", "headline": "把一个 Claude Code 任务迁到另一个账号，到底要花多少代价", "description": "任务换到另一个账号时会丢掉原有的提示词缓存，下一次请求必须把整段对话重新写入缓存。我用自己对话记录里的 381,700 次请求测了一遍；现在 Yardlet 只在零额外代价、或已被限额拦住时才会迁移任务。", "datePublished": "2026-11-05", "dateModified": "2026-11-05", "wordCount": 2008, "url": "https://yardlet.app/zh-Hans/blog/moving-a-task-costs-its-cache.html", "image": "https://yardlet.app/blog/og/moving-a-task-costs-its-cache.png", "mainEntityOfPage": "https://yardlet.app/zh-Hans/blog/moving-a-task-costs-its-cache.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -151,7 +151,7 @@
 </header>
 <div class="post-body">
 <p>我开发了 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>，一款免费开源的 Mac 应用，用于在一个窗口中并行运行 Codex、Claude Code 等编程代理。</p>
-<p>在<a href="/zh-Hans/blog/accounts-with-room-left.html">上一篇文章</a>里，我写到 Yardlet 会把每个新任务分配给余量最充足的账号。当时没提的是，对于继续某个已有 Claude Code 任务的定时运行，它之前做了一件额外的事：只要该任务所在账号的某个窗口剩余额度不到 10%，就会先把任务迁到另一个账号再继续。因为 Yardlet 的各账号目录共享 Claude Code 的历史记录，迁移后对话不会丢。我原本以为这种迁移是免费的。其实并不是，在决定要不要保留这条规则之前，我想先算清楚代价到底有多大。</p>
+<p>在<a href="/zh-Hans/blog/accounts-with-room-left.html">上一篇文章</a>里，我写到 Yardlet 会把每个新任务分配给余量最充足的账号。当时没提的是，对于继续某个已有 Claude Code 任务的定时运行，它之前做了一件额外的事：只要该任务所在账号的某个窗口剩余额度不到 10%，就会先把任务迁到另一个账号再继续。因为 Yardlet 的各账号目录共享 Claude Code 的历史记录，迁移后对话不会丢。我原本以为这种迁移是免费的。事实并非如此，在决定要不要保留这条规则之前，我想先算清楚代价到底有多大。</p>
 <h2 id="缓存带不走"><a class="anchor" href="#缓存带不走" aria-hidden="true">#</a>缓存带不走</h2>
 <p>Claude Code 发请求时会用到提示词缓存（prompt cache）。从我的对话记录来看，自 10 月中旬起，主对话使用的是 1 小时有效期的缓存，子代理则使用 5 分钟缓存。缓存归属于写入它的工作区，因此一个账号无法读取另一个账号写入的缓存。任务一旦换号，新账号上的第一次请求就得把整段对话重新写入缓存。</p>
 <p>以 Opus 5.5 为例：普通输入是每百万 Token 4 美元，1 小时缓存写入是它的两倍（8 美元），缓存读取则是它的二十分之一（0.20 美元）。同样的 Token，重新写入一次的开销大约是读取的 40 倍。迁移时只有一小部分能幸存下来：Claude Code 会把系统提示词的第一块标成全局缓存作用域，换号后这一块依然能命中缓存。在我检查的迁移记录里，这一块大约在 26,000 到 41,000 Token 之间，下面按 30,000 估算。其余所有内容都要重写一遍。</p>
@@ -171,9 +171,9 @@
 <li>因任务闲置超过一小时导致缓存自然过期：$5,632，占比 13.7%。</li>
 <li>同账号下重启 CLI 不会丢缓存。在上次请求后 1 小时内发生的 460 次重启里，有 374 次直接命中缓存、毫无影响；18 次是换号所致；另外 67 次是因为系统提示词、消息或工具列表发生了变化。</li>
 </ul>
-<p>Yardlet 自己日志里记下的迁移其实只有 6 次（全是定时运行触发的），其中 3 次的任务本来就已经闲置了 5 到 9 小时，迁之前缓存早就过期了。另外 41 次是我从诊断字段里翻出来的。日志里记下的一次，正好撞上了我最担心的场景：11 月 2 日晚上 11:25，一个定时运行在任务上次请求刚过去 2.4 分钟时接手并把它迁走了，结果下一次请求重写了 390,000 Token，折合 $3.02，相当于该任务平时一次请求的 33 倍。</p>
-<p>在因触及限额而发生的 15 次迁移中，有 8 次原本再等 15 到 50 分钟就会重置额度——等一等就能保住缓存。另外 7 次面对的是几个小时后的重置或周限额：虽然新账号依然要付一次缓存写入，但留在旧账号干等也会超过 1 小时、缓存照样过期，所以这 7 次迁移并没有损失任何本可保住的东西。</p>
-<p>这几周里 Claude Code 的自动上下文压缩触发了 167 次，把上下文中位数从 970,000 Token 压到了 90,000；压缩后的第一次请求无论在哪个账号上本来就要重写缓存。理论上，刚压缩完的任务可以零代价换号，不过 Yardlet 目前还没利用这一点：压缩发生在轮次内部，而迁移从不打断正在进行的轮次。至于等当前轮次结束再迁，并没有帮助——缓存有效期是从上一次请求开始算的，不是从轮次结束算的。</p>
+<p>Yardlet 自己日志里记下的迁移只有 6 次（全是定时运行触发的），其中 3 次的任务本来就已经闲置了 5 到 9 小时，迁之前缓存早就过期了。另外 41 次是我从诊断字段里翻出来的。日志里记下的一次，正好撞上了我最担心的场景：11 月 2 日晚上 11:25，一个定时运行在任务上次请求刚过去 2.4 分钟时接手并把它迁走了，结果下一次请求重写了 390,000 Token，折合 $3.02，相当于该任务平时一次请求的 33 倍。</p>
+<p>在因触及限额而发生的 15 次迁移中，有 8 次原本再等 15 到 50 分钟就会重置额度，等一等就能保住缓存。另外 7 次面对的是几个小时后的重置或周限额：虽然新账号依然要付一次缓存写入，但留在旧账号干等也会超过 1 小时、缓存照样过期，所以这 7 次迁移并没有损失任何本可保住的东西。</p>
+<p>这几周里 Claude Code 的自动上下文压缩触发了 167 次，把上下文中位数从 970,000 Token 压到了 90,000；压缩后的第一次请求无论在哪个账号上本来就要重写缓存。理论上，刚压缩完的任务可以零代价换号，不过 Yardlet 目前还没利用这一点：压缩发生在轮次内部，而迁移从不打断正在运行的轮次。至于等当前轮次结束再迁，并没有帮助，因为缓存有效期是从上一次请求开始算的，不是从轮次结束算的。</p>
 <h2 id="yardlet"><a class="anchor" href="#yardlet" aria-hidden="true">#</a>Yardlet 现在的做法</h2>
 <p>“设置 › 账号”里多了一个默认开启的开关“将任务迁移到有余量的账号”，现在它只在“不产生额外代价”或“原账号已经跑不下去”时才会迁移 Claude Code 任务：</p>
 <ul>

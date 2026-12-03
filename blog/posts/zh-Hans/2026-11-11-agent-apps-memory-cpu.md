@@ -59,7 +59,7 @@ T3 Code 没有内置浏览器，因此它的一小时会话里没有任何网页
 ## Yardlet 表现更差的地方
 
 - 静置时，Superset 登录页的 CPU 占用比 Yardlet 更低：0.16% 对 0.48%。
-- 在这批应用里，Yardlet 是唯一一款启动时就会拉起代理 CLI 的——它会启动一个 Codex app-server 读取账号信息。这次测试里跑的是替身脚本且未计入总内存，真实环境下它会增加额外内存开销。
+- 在这批应用里，Yardlet 是唯一一款启动时就会拉起代理 CLI 的：它会启动一个 Codex app-server 读取账号信息。这次测试里跑的是替身脚本且未计入总内存，真实环境下它会增加额外内存开销。
 - 打开二十个标签页让 Yardlet 吃掉了 2.5 GB 内存，大头都在浏览器的网页渲染进程里。虽然比同页面下 Paseo 的 4.2 GB 少，但已经是 Yardlet 在这篇文章里最高的数字。我这次没测 Yardlet 不开标签页的一小时会话，所以表格无法告诉你如果完全不用浏览器，它跑一小时会占多少内存。
 - 在两小时会话期间，Yardlet 的主线程出现 264 次耗时达到或超过 0.25 秒的卡顿，其中 122 次发生在第一小时；中位数为 0.28 秒，最长一次 0.44 秒。这些卡顿是 Yardlet 自己记录的，其他应用没有同类日志，所以无法横向对比。
 
@@ -75,7 +75,7 @@ Herdr、cmux 和 Orca 这次只测了静置状态。它们都是在终端里展�
 
 表格背后的全部材料都附在本文旁边：
 
-- [runs.csv](/blog/assets/agent-apps-memory-cpu/runs.csv)：每一轮运行的详细数据，含内存的中位数与峰值、CPU 的均值与 P95、进程数以及系统负载均值。其中也保留了第二次启动的数据、当晚晚些时候 Yardlet 与 Herdr 同场复测的数据，以及被剔除的两轮——那两轮卡在了空白主目录触发的 macOS“Keychain Not Found”弹窗上（正常有登录钥匙串的用户不会遇到），于是我重新测了那两款应用。
+- [runs.csv](/blog/assets/agent-apps-memory-cpu/runs.csv)：每一轮运行的详细数据，含内存的中位数与峰值、CPU 的均值与 P95、进程数以及系统负载均值。其中也保留了第二次启动的数据、当晚晚些时候 Yardlet 与 Herdr 同场复测的数据，以及被剔除的两轮：那两轮卡在了空白主目录触发的 macOS“Keychain Not Found”弹窗上（正常有登录钥匙串的用户不会遇到），于是我重新测了那两款应用。
 - [fake-codex.py](/blog/assets/agent-apps-memory-cpu/fake-codex.py) 与 [fake-claude.py](/blog/assets/agent-apps-memory-cpu/fake-claude.py)：测试所用的替身脚本。它们基于 Yardlet 仓库里的 [scripts/perf-bench](https://github.com/zzunkie/yardlet/tree/main/scripts/perf-bench) 扩展而来，补了几个被测应用会查询的响应。
 - [sample-group.swift](/blog/assets/agent-apps-memory-cpu/sample-group.swift)：采样器，每秒用 `proc_pid_rusage` 读取应用包下及被 macOS 计入该应用名下的所有进程的 `phys_footprint` 和 CPU 时间。
 - [汇总表格图片版](/blog/assets/agent-apps-memory-cpu/table.png)。

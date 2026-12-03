@@ -42,7 +42,7 @@
 <meta name="twitter:description" content="在把一個五行修正送往 swift-winrt 之前，我讓 Codex 三度審查 Claude Code 寫的修補。其中兩項是真正的迴歸缺陷，第三項則是誤判，追查它白白多了兩次不必要的改動。">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png">
 <meta name="twitter:image:alt" content="Codex 三度審查 Claude Code 的修補：抓出兩個真正的迴歸問題，也有一次誤判">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hant", "headline": "Codex 三度審查 Claude Code 的修補：抓出兩個真正的迴歸問題，也有一次誤判", "description": "在把一個五行修正送往 swift-winrt 之前，我讓 Codex 三度審查 Claude Code 寫的修補。其中兩項是真正的迴歸缺陷，第三項則是誤判，追查它白白多了兩次不必要的改動。", "datePublished": "2026-11-08", "dateModified": "2026-11-08", "wordCount": 1706, "url": "https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html", "image": "https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png", "mainEntityOfPage": "https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hant", "headline": "Codex 三度審查 Claude Code 的修補：抓出兩個真正的迴歸問題，也有一次誤判", "description": "在把一個五行修正送往 swift-winrt 之前，我讓 Codex 三度審查 Claude Code 寫的修補。其中兩項是真正的迴歸缺陷，第三項則是誤判，追查它白白多了兩次不必要的改動。", "datePublished": "2026-11-08", "dateModified": "2026-11-08", "wordCount": 1707, "url": "https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html", "image": "https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png", "mainEntityOfPage": "https://yardlet.app/zh-Hant/blog/codex-reviewed-claude-codes-patch.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -150,23 +150,23 @@
 <p class="dek">在把一個五行修正送往 swift-winrt 之前，我讓 Codex 三度審查 Claude Code 寫的修補。其中兩項是真正的迴歸缺陷，第三項則是誤判，追查它白白多了兩次不必要的改動。</p>
 </header>
 <div class="post-body">
-<p>我開發了 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>，這是一款免費、開源的 Mac 應用程式，可以在單一視窗中並行執行 Claude Code 與 Codex 等編碼代理。我那一週的工作配置，用當時的話說就是「Claude Code 寫、Codex 審」。第二個模型能抓出第一個模型輕易帶過的問題。</p>
+<p>我開發了 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>，這是一款免費、開源的 Mac 應用程式，可以在單一視窗中並行執行 Claude Code 與 Codex 等編碼代理。我那一週的工作模式，用當時的話說就是「Claude Code 寫、Codex 審」。第二個模型能抓出第一個模型輕易帶過的問題。</p>
 <p>10 月 31 日，我正在嘗試用 Swift 與 WinUI 3 打造 Windows 版 Yardlet，底層採用 WinRT 的 Swift 投影套件 <a href="https://github.com/thebrowsercompany/swift-winrt">swift-winrt</a>。</p>
 <h2 id="navigationview-menuitems"><a class="anchor" href="#navigationview-menuitems" aria-hidden="true">#</a><code>NavigationView.MenuItems</code> 的錯誤</h2>
 <p>在這個採用 Windows App SDK 1.7.250909003 的 WinUI 3 應用程式中，對 <code>NavigationView.MenuItems</code> 呼叫 <code>IVector&lt;Object&gt;.IndexOf</code> 找不到透過投影附加進去的項目，甚至連剛剛用 <code>GetAt</code> 取出的值都找不到。相對地，對 <code>UIElementCollection</code> 呼叫 <code>IndexOf</code> 就能找到元素。</p>
-<p>問題出在 swift-winrt 的支援程式碼。當 WinRT API 接收 <code>Object</code> 型別時，傳入一個投影出的執行期類別，被呼叫端收到的其實是為了這次轉型而產生的 Swift 包裝物件，而不是原物件本身。該包裝物件對 <code>IUnknown</code> 的 <code>QueryInterface</code> 回傳的是自己，於是每次轉型都有各自獨立的 COM 身分（COM identity），透過 COM 身分比對物件的原生程式碼因此判定它們不相符。</p>
+<p>問題出在 swift-winrt 的支援程式碼。當 WinRT API 接收 <code>Object</code> 型別時，傳入一個投影出的執行時期類別，被呼叫端收到的是為了這次轉型而產生的 Swift 包裝物件，而不是原物件本身。該包裝物件對 <code>IUnknown</code> 的 <code>QueryInterface</code> 回傳的是自己，於是每次轉型都有各自獨立的 COM 身分（COM identity），透過 COM 身分比對物件的原生程式碼因此判定它們不相符。</p>
 <p>Claude Code 寫出的修補只有五行：<code>AnyWrapper.toABI</code> 直接把 <code>WinRTClass</code> 以 <code>_getABI()</code> 回傳的 <code>IInspectable</code> 指標傳出去。它也按照儲存庫原本的風格補上了測試。只加測試不套用修補時，111 項測試中有 2 項失敗；套用修補後全數通過。</p>
 <h2 id="為什麼要再審一次"><a class="anchor" href="#為什麼要再審一次" aria-hidden="true">#</a>為什麼要再審一次</h2>
 <p>這個修補是要送去別人專案的。那天傍晚我對工作階段留下的指令（從韓文翻譯）是：「這是對外的貢獻，送出前我們再好好檢查一次。」</p>
 <p>擔任審查者的是沒參與撰寫修補的 Codex（GPT-6 Astra，使用 extra-high 推論強度）。在 Claude Code 的任務裡，Yardlet 的 <code>run_agent</code> 工具把它當作子代理啟動，並將回答帶回同一段對話。它拿到的是基底 commit、diff、Pull Request 草稿文字，以及兩組測試結果（僅測試與含修補），但沒有拿到作者的結論。每一輪審查，Codex 都表明自己讀過原始碼，並未親自重跑 Windows 測試。</p>
 <h2 id="getruntimeclassname"><a class="anchor" href="#getruntimeclassname" aria-hidden="true">#</a>第一輪：可組合子類別上的 <code>GetRuntimeClassName</code></h2>
 <p>第一輪審查在 14:05 UTC 回報了一項阻斷性問題。</p>
-<p>對於沒有 overrides 介面的可組合類別的 Swift 子類別（例如測試元件中的 <code>BaseNoOverrides</code>），經過新路徑傳遞的物件會是 <code class="long">WinRTClassWeakReference&lt;BaseNoOverrides&gt;</code>。共用 <code>IInspectable</code> vtable 中的 <code>GetRuntimeClassName</code> 會嘗試將其轉型成 <code>WinRTClass</code>，轉型失敗後，物件回報的會是 <code class="long">WinRTClassWeakReference&lt;…&gt;</code> 而不是原本的 WinRT 類別名稱。修改前，舊的包裝物件持有真正的子類別，因此能回報正確名稱。任何依據執行期類別名稱查詢型別或 XAML 中繼資料的程式碼都會拿到錯誤結果。</p>
+<p>對於沒有 overrides 介面的可組合類別的 Swift 子類別（例如測試元件中的 <code>BaseNoOverrides</code>），經過新路徑傳遞的物件會是 <code class="long">WinRTClassWeakReference&lt;BaseNoOverrides&gt;</code>。共用 <code>IInspectable</code> vtable 中的 <code>GetRuntimeClassName</code> 會嘗試將其轉型成 <code>WinRTClass</code>，轉型失敗後，物件回報的會是 <code class="long">WinRTClassWeakReference&lt;…&gt;</code> 而不是原本的 WinRT 類別名稱。修改前，舊的包裝物件持有真正的子類別，因此能回報正確名稱。任何依據執行時期類別名稱查詢型別或 XAML 中繼資料的程式碼都會拿到錯誤結果。</p>
 <p>針對這個情境補寫的測試在修正前於 CI 失敗，修正後通過。現在 vtable 的 <code>GetRuntimeClassName</code> 會穿透弱參考查詢真正的物件。</p>
 <h2 id="resolve"><a class="anchor" href="#resolve" aria-hidden="true">#</a>第二輪：<code>Resolve</code> 發生記憶體存取違規</h2>
 <p>14:57 UTC 的第二輪審查又找出另一個阻斷性問題。</p>
-<p>支援程式碼中弱參考的 <code>Resolve</code> 方法，把 <code>toABI</code> 回傳的指標交給了靜態的 <code class="long">AnyWrapper.queryInterface</code>，而後者會將這個指標當作 Swift 包裝物件來讀取。在第一次修改之後，那個指標可能是原生的 WinRT 物件，並不具備那種記憶體配置。</p>
-<p>這個問題成功重現。在套用 <code>toABI</code> 與 <code>GetRuntimeClassName</code> 修正、但尚未修正此處的情況下，測試進程在 <code class="long">testResolveProjectedClass</code> 剛開始執行時就以 <code>0xC0000005</code>（存取違規）崩潰退出，連測試摘要都來不及印出。現在 <code>Resolve</code> 改為透過 <code>toABI</code> 回傳指標的 vtable 呼叫 <code>QueryInterface</code>，並在測試元件裡新增 <code>ReferenceTarget</code> 執行期類別來覆蓋此路徑。</p>
+<p>支援程式碼中弱參考的 <code>Resolve</code> 方法，把 <code>toABI</code> 回傳的指標交給了靜態的 <code class="long">AnyWrapper.queryInterface</code>，而後者會將這個指標當作 Swift 包裝物件來讀取。在第一次修改之後，那個指標可能是原生的 WinRT 物件，並不具備那種記憶體佈局。</p>
+<p>這個問題成功重現。在套用 <code>toABI</code> 與 <code>GetRuntimeClassName</code> 修正、但尚未修正此處的情況下，測試行程在 <code class="long">testResolveProjectedClass</code> 剛開始執行時就以 <code>0xC0000005</code>（存取違規）當機退出，連測試摘要都來不及印出。現在 <code>Resolve</code> 改為透過 <code>toABI</code> 回傳指標的 vtable 呼叫 <code>QueryInterface</code>，並在測試元件裡新增 <code>ReferenceTarget</code> 執行時期類別來覆蓋此路徑。</p>
 <h2 id="getweakreference"><a class="anchor" href="#getweakreference" aria-hidden="true">#</a>第三輪：對 <code>GetWeakReference</code> 的誤判</h2>
 <p>15:27 UTC 的第三輪審查提出了第三項阻斷性說法：它認為 <code>GetWeakReference</code> 現在會失敗，因為它透過查詢 Swift 專屬介面的 <code>QueryInterface</code> 來解包物件，因此「所有測試皆通過」的結果在這條路徑上不可能正確。</p>
 <p>核對程式碼與 CI 後確認這項說法是錯的，我們予以駁回。在追查這件事的過程中，有兩處原本不需要的改動被寫了進去，兩者最後都還原了。</p>

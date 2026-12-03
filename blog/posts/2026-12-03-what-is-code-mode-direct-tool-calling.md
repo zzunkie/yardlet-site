@@ -3,14 +3,14 @@ title: "What Is \"Code Mode\"? Direct Tool Calling vs. Sandboxed Scripts Across 
 slug: what-is-code-mode-direct-tool-calling
 date: 2026-12-03
 keywords: "what is code mode, MCP Code Mode, Claude Code code mode, CLAUDE_CODE_EXPERIMENTAL_CODE_MODE, direct tool calling, coding agent CLI, ToolSearch, Codex, OpenCode, token efficiency, Yardlet"
-description: "Anthropic added experimental Code Mode to Claude Code (v2.1.323), while Codex, OpenCode, and Pi already ship it by default. What Code Mode actually is, how 10 coding agent CLIs handle MCP tools, and what 4,459 production runs in Yardlet measured."
+description: "Anthropic added experimental Code Mode to Claude Code (v2.1.323), while Codex, OpenCode, and Pi already ship it by default. What Code Mode is, how 10 coding agent CLIs handle MCP tools, and what 4,459 production runs in Yardlet measured."
 ---
 
 In mid-November, Anthropic added an experimental **Code Mode** to Claude Code (`v2.1.323`, behind `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`), letting the model write JavaScript to run multiple tool calls in one go instead of calling them turn by turn. Codex, OpenCode, and Pi already ship their own versions of it by default.
 
-So what actually *is* Code Mode? When a coding agent talks to external tools over MCP (browsers, email, Slack, issue trackers, databases), there are now two fundamentally different ways it calls those tools and reads back the results: **Direct Tool Calling** and **Code Mode**.
+When a coding agent talks to external tools over MCP (browsers, email, Slack, issue trackers, databases), it now calls them and reads back results in one of two ways: **Direct Tool Calling** or **Code Mode**.
 
-Both patterns are often discussed around the same headline problem: hundreds of tool schemas crowding out the context window on turn one. Looking at how 10 coding agent CLIs actually load MCP tools today, and measuring 4,459 sandboxed script runs in production, shows something different. Most modern CLIs have already solved turn-one schema bloat. The real split between the two patterns is **where intermediate tool results live and how multi-step reads travel through the context window**.
+Both patterns are usually framed around the same turn-one problem: hundreds of tool schemas crowding out the context window. Auditing how 10 coding agent CLIs load MCP tools and measuring 4,459 sandboxed script runs in production points elsewhere. Most modern CLIs already solve turn-one schema bloat. The practical difference between the two modes is where intermediate tool results live and how multi-step reads move through the context window.
 
 ```diagram tool-calling-modes
 Direct Tool Calling (one call per turn, raw result enters LLM context)
@@ -33,11 +33,11 @@ Code Mode (multiple calls inside sandbox, distilled result enters LLM context)
 
 Within **Direct Tool Calling**, clients further split into **eager loading** (injecting every MCP tool schema on turn one) and **deferred loading** (keeping schemas behind an on-demand search tool until the model asks for them).
 
-## How 10 coding agent harnesses actually handle MCP tools
+## How 10 coding agent harnesses handle MCP tools
 
 Before deciding whether an MCP server or workspace should add Code Mode, it helps to look at what the CLIs themselves already do. Inspecting source code, installed binaries, and documentation across 10 coding agent harnesses (as of late November 2026) shows that **8 of the 10 already avoid eager MCP schema loading by default**, split into three groups:
 
-| Harness | Default MCP mode | What else it supports | Key detail / constraint |
+| Harness | Default MCP mode | What else it supports | Detail / constraint |
 | --- | --- | --- | --- |
 | **Codex** | **Native Code Mode** + deferred (`tool_search`) | Direct MCP calls inside its own `exec` runtime | Already chains tool calls natively; adding an external Code Mode wrapper nests one inside another |
 | **OpenCode** (2.4.1) | **Native Code Mode** (`execute` + ~2k-token catalog) | Direct exposure via per-server `codemode: false` in user config | Falls back to global `search(...)` when the catalog overflows; `codemode: false` cannot be passed over ACP |
@@ -73,11 +73,11 @@ Yet when we measured matched sessions before and after turning Code Mode on (ded
 | **Codex** | 643.4 KB -> 64.4 KB (-90.0%) | 24,568 -> 25,220 (0% savings) | Already runs its own native code mode and defers MCP schemas |
 | **Antigravity CLI** | 39.5 KB -> 39.7 KB (+0.5%) | No schema reduction | Connectors were already folded behind a 2-tool gateway there |
 
-This directly matches the 10-CLI audit above: if your host CLI already defers schemas, Code Mode will not give you a dramatic turn-one token win.
+That matches the 10-CLI audit above: when the host CLI already defers schemas, Code Mode saves almost nothing on turn one.
 
 ### Mid-conversation results: 4,459 runs and 5.3x smaller payloads
 
-The real win showed up *during* conversations, not on turn one. Across 9 days of production transcripts on my Mac Studio (November 24 at 19:35 KST through December 3, deduplicated by `realpath` and `tool_use.id`), Code Mode logged **4,459 sandboxed script runs**:
+The savings showed up during conversations instead. Across 9 days of production transcripts on my Mac Studio (November 24 at 19:35 KST through December 3, deduplicated by `realpath` and `tool_use.id`), Code Mode logged **4,459 sandboxed script runs**:
 
 | Harness (Nov 24 to Dec 3) | `run_yardlet_script` calls | `search_yardlet_tools` calls | Sessions using Code Mode |
 | --- | --- | --- | --- |
@@ -85,15 +85,15 @@ The real win showed up *during* conversations, not on turn one. Across 9 days of
 | **Antigravity CLI** | **911** | **597** | **192** |
 | **Codex** | **0** | **0** | **0** |
 
-Looking closely at the **3,548 Claude Code runs**:
+Across the 3,548 Claude Code runs:
 
 - **60.0% (2,130 of 3,548)** chained two or more `callTool()` invocations or ran a loop in a single turn (`6,577` static inner calls total).
 - **Error rate was 2.4%** (84 of 3,547 tool results).
 - **Mean result payload dropped 81.1% (5.3x smaller):** `run_yardlet_script` returned a mean of **2,278 bytes** (median **651 B**, p90 **6,462 B**), compared to a mean of **12,028 bytes** (median **178 B**, p90 **13,328 B**) across **79,307** direct `mcp__yardlet__*` calls in the same window.
 
-One honest caveat on that comparison: direct calls have a tiny median (178 B) because simple actions like clicks or short waits return minimal acknowledgements. Context bloat comes from the heavy tail of browser snapshots, email threads, and Slack histories that pushes the direct mean to 12 KB and p90 to 13.3 KB. Code Mode cuts that tail in half while collapsing multi-step read-filter-read chains into one turn.
+One caveat on that comparison: direct calls have a tiny median (178 B) because simple actions like clicks or short waits return short acknowledgements. Context bloat comes from the heavy tail of browser snapshots, email threads, and Slack histories that pushes the direct mean to 12 KB and p90 to 13.3 KB. Code Mode cuts that tail in half while collapsing multi-step read-filter-read chains into one turn.
 
-Even more telling was *which* tools Claude Code chose to call inside `run_yardlet_script`:
+The inner tool breakdown shows what Claude Code chose to run inside `run_yardlet_script`:
 
 | Inner tool prefix inside `run_yardlet_script` | Static `callTool()` count (Claude Code, 9 days) |
 | --- | --- |
@@ -105,16 +105,16 @@ Even more telling was *which* tools Claude Code chose to call inside `run_yardle
 | `read_*` (tasks, terminal) | **291** |
 | `wait_*` / `linear_*` / `archive_*` / `create_*` | **280** combined |
 
-We originally added Code Mode to hide connector schemas. Yet **nearly half of all inner script calls were `browser_*` tools**, even though every browser tool stayed exposed directly on `tools/list`. Given both options, the model spontaneously routed noisy snapshot inspection and multi-tab reads through JavaScript, and left simple single-shot actions on direct calls.
+We added Code Mode to hide connector schemas, yet nearly half of all inner script calls were `browser_*` tools even though every browser tool stayed on `tools/list`. Given both options, the model routed noisy snapshot inspection and multi-tab reads through JavaScript and left single-shot actions on direct calls.
 
-Codex called `run_yardlet_script` **0 times** over the same 9 days, confirming that nesting an MCP Code Mode wrapper inside a harness with its own native code mode adds nothing.
+Codex called `run_yardlet_script` **0 times** over the same 9 days. Nesting an MCP Code Mode wrapper inside a harness with its own native code mode adds nothing.
 
 ## Three structural limits of Code Mode
 
 Shipping Code Mode in production also exposed three constraints that Direct Tool Calling does not face:
 
-1. **Authorization must move inside the broker per inner call.** Under Direct Tool Calling, the host CLI distinguishes `gmail_read_thread` from `gmail_send_message` and prompts accordingly. Under Code Mode, the host only sees `run_yardlet_script`. If a user grants session-level approval on a read-only script, the outer CLI can no longer separate later reads from external writes. In Yardlet, every inner `callTool()` passes through the broker's own authorization: read-only services ask once per task, every external write, schedule change, or credential fill asks on every call (with no blanket session allow), and `Plan` / `:read-only` tasks hard-refuse state-changing inner calls even inside a script.
-2. **Double-deferral burns extra turns.** Initially, `search_yardlet_tools` and `run_yardlet_script` were not marked `alwaysLoad: true`, and category searches returned plain text. Claude Code spent an extra `ToolSearch` turn just to find the search tool, and scripts expecting JSON got `{text: "..."}`. Marking both meta-tools `alwaysLoad: true` and returning structured JSON (with inline `inputSchema` when 10 or fewer tools match) removed the extra hop.
+1. **Authorization must move inside the broker per inner call.** Under Direct Tool Calling, the host CLI distinguishes `gmail_read_thread` from `gmail_send_message` and prompts accordingly. Under Code Mode, the host only sees `run_yardlet_script`. If a user grants session-level approval on a read-only script, the outer CLI can no longer separate later reads from external writes. In Yardlet, every inner `callTool()` passes through the broker's own authorization: read-only services ask once per task, every external write, schedule change, or credential fill asks on every call (with no blanket session allow), and `Plan` / `:read-only` tasks refuse state-changing inner calls even inside a script.
+2. **Double-deferral burns extra turns.** At first, `search_yardlet_tools` and `run_yardlet_script` were not marked `alwaysLoad: true`, and category searches returned plain text. Claude Code spent an extra `ToolSearch` turn just to find the search tool, and scripts expecting JSON got `{text: "..."}`. Marking both meta-tools `alwaysLoad: true` and returning structured JSON (with inline `inputSchema` when 10 or fewer tools match) removed the extra hop.
 3. **Images and UI-rendered tools must stay direct.** A script bridge that distills output to JSON strips binary images (screenshots) and hides individual calls behind one `run_script` row. Tools whose direct call draws UI in the transcript, such as task suggestion chips (`spawn_task`) and inline HTML widgets (`show_widget`), do not render from inside a script. Yardlet excludes them from `search_yardlet_tools` and refuses them inside `callTool()` so the model calls them directly.
 
 ## Choosing between the two

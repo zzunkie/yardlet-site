@@ -42,7 +42,7 @@
 <meta name="twitter:description" content="Andrej Karpathy 寫到他現在只跟 Claude 對話，只有三件事自己動手。Yardlet 自己的開發好幾週來也是這樣運作的：一個由我對話的長駐工作階段、它啟動的子工作階段，以及少數仍由我點頭的環節。最後落到我身上的幾乎不是核准，大部分反而是閱讀。">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/one-session-runs-the-rest.png">
 <meta name="twitter:image:alt" content="我只跟一個工作階段對話，其餘都交給它去跑">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hant", "headline": "我只跟一個工作階段對話，其餘都交給它去跑", "description": "Andrej Karpathy 寫到他現在只跟 Claude 對話，只有三件事自己動手。Yardlet 自己的開發好幾週來也是這樣運作的：一個由我對話的長駐工作階段、它啟動的子工作階段，以及少數仍由我點頭的環節。最後落到我身上的幾乎不是核准，大部分反而是閱讀。", "datePublished": "2026-11-05", "dateModified": "2026-11-05", "wordCount": 1750, "url": "https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html", "image": "https://yardlet.app/blog/og/one-session-runs-the-rest.png", "mainEntityOfPage": "https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hant", "headline": "我只跟一個工作階段對話，其餘都交給它去跑", "description": "Andrej Karpathy 寫到他現在只跟 Claude 對話，只有三件事自己動手。Yardlet 自己的開發好幾週來也是這樣運作的：一個由我對話的長駐工作階段、它啟動的子工作階段，以及少數仍由我點頭的環節。最後落到我身上的幾乎不是核准，大部分反而是閱讀。", "datePublished": "2026-11-05", "dateModified": "2026-11-05", "wordCount": 1747, "url": "https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html", "image": "https://yardlet.app/blog/og/one-session-runs-the-rest.png", "mainEntityOfPage": "https://yardlet.app/zh-Hant/blog/one-session-runs-the-rest.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -151,20 +151,20 @@
 </header>
 <div class="post-body">
 <p>我開發了 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>，這是一款免費、開源的 Mac 應用程式，可以在單一視窗中並行執行 Codex 與 Claude Code 等編碼代理。</p>
-<p>上週 Andrej Karpathy 花了一個早上<a href="https://karpathy.bearblog.dev/hacker-tube/">做出 HackerTube</a>，並順手記下他現在的工作方式：「我其實不再做任何類似傳統工程的事（讀寫程式碼、在終端機跑指令等等），我只跟 Claude 對話，讓它包辦一切。」整個專案裡他親手做的只有三件事：從 Google Cloud 畫面拿 API 金鑰、開一台 VPS、註冊網域名稱。讀起來非常熟悉。過去好幾週，我自己開發 Yardlet 本身就是這樣運作的，所以我讓一個工作階段比較這兩種做法，看看差別在哪裡。</p>
+<p>上週 Andrej Karpathy 花了一個早上<a href="https://karpathy.bearblog.dev/hacker-tube/">做出 HackerTube</a>，並順手記下他現在的工作方式：「我幾乎不再做任何類似傳統工程的事（讀寫程式碼、在終端機跑指令等等），我只跟 Claude 對話，讓它包辦一切。」整個專案裡他親手做的只有三件事：從 Google Cloud 畫面拿 API 金鑰、開一台 VPS、註冊網域名稱。讀起來太眼熟了。過去好幾週，我自己開發 Yardlet 本身就是這樣運作的，所以我讓一個工作階段比較這兩種做法，看看差別在哪裡。</p>
 <h2 id="只跟一個工作階段對話"><a class="anchor" href="#只跟一個工作階段對話" aria-hidden="true">#</a>只跟一個工作階段對話</h2>
-<p>我在 Yardlet 裡隨時都開著十個左右的任務。其中一個是從 10 月中旬一路跑至今的 Yardlet 專案協調工作階段（coordinating session）。我不會貼程式碼給它。我只跟它說像是「有多個帳號時，郵件清單一開始應該收合起來」或是「手機上的長指令核准問題有在修了嗎？」，它就會啟動子任務——每個都是獨立的工作階段、各有各的 worktree——審查它們交回來的結果、把 Pull Request 合併到 <code>main</code>、編譯簽署好的版本，並暫存到我的幾台 Mac 上等待更新。</p>
+<p>我在 Yardlet 裡隨時都開著十個左右的任務。其中一個是從 10 月中旬一路跑至今的 Yardlet 專案協調工作階段（coordinating session）。我不會貼程式碼給它。我只跟它說像是「有多個帳號時，郵件清單一開始應該收合起來」或是「手機上的長指令核准問題有在修了嗎？」，它就會啟動子任務（每個都是獨立的工作階段、各有各的 worktree），審查它們交回來的結果、把 Pull Request 合併到 <code>main</code>、編譯簽署好的版本，並暫存到我的幾台 Mac 上等待更新。</p>
 <p>我自己的紀錄裡有兩個數字可以看出我有多依賴這個工作階段。10 月 16 日到 31 日間，我從手機傳了 128 則訊息到 Mac 上的任務。其中 45 則（35%）都送給了這個協調工作階段，第二忙碌的任務只有 13 則。這兩週內，我在手機上回答的核准請求是零，回答的問題也是零。</p>
 <p>昨晚就是很典型的一天。從我說「我裝好更新了」到「把完成的封存起來」之間，協調工作階段合併了一批 Pull Request、編譯並暫存了一個簽署版本，還把子任務回報的兩個缺陷派給新的子任務處理。那天回到我手上處理的事有：把這台 Mac 的 SSH 金鑰貼到一台 Windows 電腦上、確認螢幕上真的跳出了通知、核准一封測試郵件、安裝建置版本。Karpathy 的清單是 API 金鑰、伺服器與網域。兩份清單歸根究底都是必須用到我自己的雙手或帳號的事，穿插在代理工作期間完成。</p>
 <h2 id="差別在哪裡"><a class="anchor" href="#差別在哪裡" aria-hidden="true">#</a>差別在哪裡</h2>
-<p><strong>延續好幾週的工作階段。</strong> HackerTube 大約花了兩小時。我的協調工作階段從 10 月中旬扛著專案一路走到現在，撐住它的不是工作階段的記憶，而是放在程式碼旁邊的一份交接檔案（handoff file）：每天一個帶日期的章節，記下合併了什麼、哪台 Mac 暫存了哪個版本、哪些東西在等 CI、哪些在等我。重啟或壓縮上下文後都從這份檔案重新接續。要把工作階段維持這麼久，主要工作其實就是讓這份檔案保持最新。</p>
+<p><strong>延續好幾週的工作階段。</strong> HackerTube 大約花了兩小時。我的協調工作階段從 10 月中旬扛著專案一路走到現在，撐住它的不是工作階段的記憶，而是放在程式碼旁邊的一份交接檔案（handoff file）：每天一個帶日期的章節，記下合併了什麼、哪台 Mac 暫存了哪個版本、哪些東西在等 CI、哪些在等我。重啟或壓縮上下文後都從這份檔案重新接續。要把工作階段維持這麼久，主要工作就是讓這份檔案保持最新。</p>
 <p><strong>幹活的都是獨立的工作階段。</strong> Karpathy 是用 Claude Code 的 Workflow 功能讓 Claude 展開多個 Sonnet 處理 Hacker News 留言，那些工作單元跑在啟動它們的工作階段內部。我的子任務則是完整的工作階段，有自己的 worktree 與對話紀錄。它們就跟其他任務一樣列在側邊欄裡，我隨時可以點開直接跟它對話，不必透過協調者。這樣要介入很方便，但多出來的閱讀負擔也正是從這裡來的。</p>
-<p><strong>我保留了幾個必須由我點頭的地方。</strong> 他把伺服器 IP 交給 Claude 讓它自行部署，這很適合沒有使用者帳號、改壞也不會影響別人的個人網站。我允許協調工作階段自行合併與編譯，但正式環境部署、公開發布、任何其他人會看到的內容，以及刪除資料，都必須等我明確點頭，因為這些地方一出錯就會影響到使用者或同事。10 月 28 日，有個代理問某句話適不適合放進網站和 README；我回了一句其實像是在自問的單行想法，結果它當成同意，直接部署了網站也合併了 README 變更。從那以後，代理只接受明確的同意或毫無歧義的指令。</p>
+<p><strong>我保留了幾個必須由我點頭的地方。</strong> 他把伺服器 IP 交給 Claude 讓它自行部署，這很適合沒有使用者帳號、改壞也不會影響別人的個人網站。我允許協調工作階段自行合併與編譯，但正式環境部署、公開發布、任何其他人會看到的內容，以及刪除資料，都必須等我明確點頭，因為這些地方一出錯就會影響到使用者或同事。10 月 28 日，有個代理問某句話適不適合放進網站和 README；我回了一句像是在自問的單行想法，結果它當成同意，直接部署了網站也合併了 README 變更。從那以後，代理只接受明確的同意或毫無歧義的指令。</p>
 <h2 id="還能放手到什麼程度"><a class="anchor" href="#還能放手到什麼程度" aria-hidden="true">#</a>還能放手到什麼程度</h2>
 <p>讀完他的筆記後，我真正想知道的是：我還能不能再多放一點手？於是我請一個工作階段統計目前還落在我身上的工作到底是什麼。</p>
 <p>並不是核准。我兩週沒在手機上按過核准，那天早上也沒有任何任務在等我點頭。而是閱讀。我的側邊欄裡有十一個未讀任務，其中七個是子任務。子任務在結束前本來就會向啟動它的工作階段回報，所以等我點開那個子任務時，它的結果早就送回協調者，也已經透過協調者的報告轉達給我了。我等於把同一份結果讀了兩次。</p>
 <p>原因出在 Yardlet 標記已讀的方式：只有當視窗顯示該任務時未讀標記才會清除，而另一個工作階段透過工具讀取它的結果並不會清除未讀。只要改成「協調者讀取子任務時就順手清除未讀」，我的側邊欄立刻就乾淨了。但我決定不這麼做。這樣會在毫無提示的情況下改變所有 Yardlet 使用者看到的狀態，而習慣直接點開子任務看結果的人可能會漏掉訊息。這只是我個人的工作習慣，別人未必喜歡，所以不該寫進應用程式裡。</p>
-<p>我改把這條規則寫進自己的指令檔：啟動子任務的工作階段，在該項工作已落地且沒有任何事項等待我處理時，主動將子任務封存，並在報告中寫明封存了哪些任務。需要時我還是能在封存區找到它們，而已完成的子任務不再佔據我的未讀清單。</p>
+<p>我改把這條規則寫進自己的指令檔：啟動子任務的工作階段，在該項工作已經完成且沒有任何事項等待我處理時，主動將子任務封存，並在報告中寫明封存了哪些任務。需要時我還是能在封存區找到它們，而已完成的子任務不再佔據我的未讀清單。</p>
 <p>最後留下來的，就跟 Karpathy 描述的一樣：一個跟我對話的工作階段、一份只有我能做的小清單（穿插在代理工作空檔完成），以及在出錯會影響他人時由我親口同意。Yardlet 就是這些工作階段所在的視窗，而協調工作階段調度其他任務時用的，正是每個代理在 Yardlet 裡都拿得到的同一套任務工具。</p>
 </div>
 </article>

@@ -33,7 +33,7 @@ public struct Logger : @unchecked Sendable {
   public func isEnabled(type: OSLogType) -> Bool
 ```
 
-于是编译器就默认这个符号从 macOS 11 开始一直存在。但 Command Line Tools 自带的 macOS 15.5 SDK 的 `libswiftos.tbd` 里根本没有它，macOS 27 SDK 里才有，而 macOS 15.6.1 上的 `libswiftos.dylib` 也确实没有导出这个符号。macOS 26 我当时还没来得及测。
+于是编译器认为这个符号从 macOS 11 起就一直存在。但 Command Line Tools 自带的 macOS 15.5 SDK 的 `libswiftos.tbd` 里根本没有它，macOS 27 SDK 里才有，而 macOS 15.6.1 上的 `libswiftos.dylib` 也确实没有导出这个符号。macOS 26 我当时还没来得及测。
 
 > **11 月 5 日更新：** Apple Developer Technical Support 的 Quinn 后来检查了 macOS 26。该符号在 26.2 上缺失、在 26.7.1 上存在，Apple 内部的缺陷记录显示它是在 26.4 才加入的。他也针对这处可用性标注不一致提交了 bug。[他在 Apple Developer Forums 上的回复](https://developer.apple.com/forums/thread/855301?answerId=914801022#914801022)。
 
@@ -50,7 +50,7 @@ guard logHandle.isEnabled(type: .debug) else { return }
 
 ## 排查其余所有导入符号
 
-我不想下一次再以同样的方式踩坑。于是我在那台 macOS 15.6.1 的 Mac 上，列出了可执行文件里所有非弱链接（non-weak）的导入符号，并逐一比对目标系统库在当地实际导出的符号。下面是一份简略版脚本（未检查进程退出码）：
+我不想下一次再以同样的方式踩坑。于是我在那台 macOS 15.6.1 的 Mac 上，列出了可执行文件里所有非弱链接（non-weak）的导入符号，并逐一比对本地系统库实际导出的符号。下面是一份简略版脚本（未检查进程退出码）：
 
 ```python check-imports.py
 import re, subprocess, sys
@@ -89,4 +89,4 @@ for line in run("dyld_info", "-dependents", binary).splitlines():
 
 现在每个版本发布前，都会先在那台 macOS 15 的 Mac 上跑一遍这个符号检查并实机启动。后续也计划补上一条在最低支持版本 macOS 上自动拉起应用的 CI 任务，目前尚未搭建。
 
-以前我总觉得只要设好 deployment target，编译器就能替我兜底。其实编译器能替你守住的，只是 SDK 声明里的版本边界——而这一次，SDK 写的是 macOS 11。
+以前我总觉得只要设好 deployment target，编译器就能替我兜底。编译器能守住的，只是 SDK 声明里的版本边界，而这一次 SDK 写的是 macOS 11。

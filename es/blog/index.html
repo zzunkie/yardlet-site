@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Blog de Yardlet: notas sobre ejecutar agentes de programación en paralelo</title>
-<meta name="description" content="Notas sobre la construcción de Yardlet, una app nativa para Mac que ejecuta Claude Code, Codex y otros agentes de programación en paralelo: qué falló, qué medimos y qué cambiamos.">
+<meta name="description" content="Notas sobre el desarrollo de Yardlet, una app nativa para Mac que ejecuta Claude Code, Codex y otros agentes de programación en paralelo: qué falló, qué medimos y qué cambiamos.">
 <link rel="canonical" href="https://yardlet.app/es/blog/">
 <link rel="alternate" hreflang="en" href="https://yardlet.app/blog/">
 <link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/">
@@ -21,12 +21,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yardlet">
 <meta property="og:title" content="Blog de Yardlet">
-<meta property="og:description" content="Notas sobre la construcción de Yardlet, una app nativa para Mac que ejecuta Claude Code, Codex y otros agentes de programación en paralelo: qué falló, qué medimos y qué cambiamos.">
+<meta property="og:description" content="Notas sobre el desarrollo de Yardlet, una app nativa para Mac que ejecuta Claude Code, Codex y otros agentes de programación en paralelo: qué falló, qué medimos y qué cambiamos.">
 <meta property="og:url" content="https://yardlet.app/es/blog/">
 <meta property="og:image" content="https://yardlet.app/screens/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Blog de Yardlet">
-<meta name="twitter:description" content="Notas sobre la construcción de Yardlet, una app nativa para Mac que ejecuta Claude Code, Codex y otros agentes de programación en paralelo: qué falló, qué medimos y qué cambiamos.">
+<meta name="twitter:description" content="Notas sobre el desarrollo de Yardlet, una app nativa para Mac que ejecuta Claude Code, Codex y otros agentes de programación en paralelo: qué falló, qué medimos y qué cambiamos.">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -129,49 +129,49 @@
 <main class="doc blog" id="main">
 <header class="blog-head">
 <h1>Blog de Yardlet</h1>
-<p>Notas sobre la construcción de Yardlet, una app para ejecutar agentes de programación en paralelo: qué falló, qué medimos y qué cambiamos.</p>
+<p>Notas sobre el desarrollo de Yardlet, una app para ejecutar agentes de programación en paralelo: qué falló, qué medimos y qué cambiamos.</p>
 <p class="feed"><a href="feed.xml">Suscribirse al feed</a></p>
 </header>
 <ul class="post-list">
 <li><p class="post-meta"><span class="kind">Ingeniería</span><span><time datetime="2026-12-03">3 de diciembre de 2026</time></span><span>11 min de lectura</span></p>
-<h2><a href="what-is-code-mode-direct-tool-calling.html">¿Qué es "Code Mode"? Llamadas directas a herramientas frente a scripts en sandbox en 10 CLIs de agentes de programación</a></h2>
-<p>Anthropic añadió un Code Mode experimental a Claude Code (v2.1.323), mientras que Codex, OpenCode y Pi ya lo traen por defecto. Qué es realmente Code Mode, cómo gestionan las herramientas MCP 10 CLIs de agentes de programación y qué midieron 4,459 ejecuciones en producción en Yardlet.</p></li>
+<h2><a href="what-is-code-mode-direct-tool-calling.html">¿Qué es "Code Mode"? Llamadas directas a herramientas frente a scripts en sandbox en 10 CLI de agentes de programación</a></h2>
+<p>Anthropic añadió un Code Mode experimental a Claude Code (v2.1.323), mientras que Codex, OpenCode y Pi ya lo traen por defecto. Qué es en realidad Code Mode, cómo gestionan las herramientas MCP 10 CLI de agentes de programación y qué mostraron 4,459 ejecuciones en producción en Yardlet.</p></li>
 <li><p class="post-meta"><span class="kind">Ingeniería</span><span><time datetime="2026-12-01">1 de diciembre de 2026</time></span><span>10 min de lectura</span></p>
 <h2><a href="harness-multiplexer-ade.html">¿Qué significa "harness"? Las 4 capas de una pila de agentes de programación</a></h2>
 <p>Se usan "harness", "multiplexor", "orquestador" y "ADE" para distintas partes del mismo montaje. Dividir la pila de agentes de programación en cuatro capas explica por qué chocan los nombres, por qué caducan los apaños de la Capa 3 y qué debería hacer realmente la Capa 4.</p></li>
-<li><p class="post-meta"><span class="kind">Ingeniería</span><span><time datetime="2026-11-23">23 de noviembre de 2026</time></span><span>5 min de lectura</span></p>
+<li><p class="post-meta"><span class="kind">Ingeniería</span><span><time datetime="2026-11-23">23 de noviembre de 2026</time></span><span>4 min de lectura</span></p>
 <h2><a href="claude-code-tokens-cache-reads-cost.html">El 98% de nuestros tokens de Claude Code fueron lecturas de caché, pero solo el 52% del coste</a></h2>
-<p>A lo largo de 8 días de transcripciones de Claude Code en mi Mac, las lecturas de caché supusieron el 98% de los tokens pero el 52% del coste equivalente de API, mientras que las escrituras de caché y la salida supusieron el 35% y el 13%.</p></li>
+<p>En 8 días de transcripciones de Claude Code en mi Mac, las lecturas de caché representaron el 98% de los tokens, pero solo el 52% del coste equivalente de API; las escrituras de caché y la salida concentraron el 35% y el 13%.</p></li>
 <li><p class="post-meta"><span class="kind">Ingeniería</span><span><time datetime="2026-11-16">16 de noviembre de 2026</time></span><span>4 min de lectura</span></p>
-<h2><a href="renamed-mcp-tools-sessions-said-disconnected.html">Renombré mis herramientas MCP y 8 de 20 sesiones retomadas decidieron que el servidor estaba caído</a></h2>
-<p>Después de fusionar las herramientas MCP por cuenta en herramientas únicas, 8 de 20 sesiones retomadas de Claude Code informaron de que el servidor estaba desconectado y dejaron de llamar a herramientas, aunque el servidor nunca se cayó.</p></li>
+<h2><a href="renamed-mcp-tools-sessions-said-disconnected.html">Renombré las herramientas MCP y 8 de 20 sesiones retomadas dieron el servidor por caído</a></h2>
+<p>Tras unificar las herramientas MCP por cuenta en herramientas únicas, 8 de 20 sesiones retomadas de Claude Code informaron de que el servidor estaba desconectado y dejaron de invocar herramientas, aunque nunca se cayó.</p></li>
 <li><p class="post-meta"><span class="kind">Explicación</span><span><time datetime="2026-11-13">13 de noviembre de 2026</time></span><span>14 min de lectura</span></p>
 <h2><a href="what-agent-apps-add.html">Qué añaden a Claude Code y Codex las apps de escritorio para agentes de programación</a></h2>
-<p>Una app que ejecuta varios agentes necesita saber cuándo cada uno trabaja, espera o termina. Nueve apps lo resuelven con hooks globales, wrappers de comandos, una señal de terminal o el propio protocolo del agente, y algunas añaden texto propio al prompt. Qué hace cada una a 13 de noviembre, qué deja en tu Mac y su memoria en reposo.</p></li>
+<p>Una app que ejecuta varios agentes necesita saber cuándo trabaja, espera o termina cada uno. Nueve apps lo resuelven con hooks globales, wrappers de comandos, una señal de terminal o el propio protocolo del agente, y algunas añaden texto propio al prompt. Qué hace cada una a 13 de noviembre, qué deja en el Mac y cuánta memoria consume en reposo.</p></li>
 <li><p class="post-meta"><span class="kind">Medición</span><span><time datetime="2026-11-11">11 de noviembre de 2026</time></span><span>8 min de lectura</span></p>
 <h2><a href="agent-apps-memory-cpu.html">Memoria y CPU de ocho apps de agentes de programación en un mismo Mac</a></h2>
-<p>El 9 y el 10 de noviembre medí Yardlet 0.11.10 y otras siete apps de agentes de programación en un mismo MacBook Pro: en reposo en el primer arranque, con diez tareas transmitiendo, con veinte pestañas de navegador y durante una hora. Aquí están los números, dónde sale peor parado Yardlet, qué deja fuera la tabla y los datos en bruto.</p></li>
+<p>El 9 y el 10 de noviembre medí Yardlet 0.11.10 y otras siete apps de agentes de programación en un mismo MacBook Pro: en reposo en el primer arranque, con diez tareas en streaming, con veinte pestañas de navegador y durante una hora. Incluye los resultados, dónde sale peor parado Yardlet, qué deja fuera la tabla y los datos en bruto.</p></li>
 <li><p class="post-meta"><span class="kind">Ingeniería</span><span><time datetime="2026-11-08">8 de noviembre de 2026</time></span><span>5 min de lectura</span></p>
 <h2><a href="codex-reviewed-claude-codes-patch.html">Codex revisó el parche de Claude Code tres veces: dos regresiones reales y una falsa alarma</a></h2>
-<p>Antes de enviar una corrección de cinco líneas a swift-winrt, hice que Codex revisara tres veces el parche que escribió Claude Code. Dos hallazgos fueron regresiones reales. El tercero fue erróneo, y perseguirlo costó dos cambios innecesarios.</p></li>
+<p>Antes de enviar un parche de cinco líneas a swift-winrt, le pedí a Codex que revisara tres veces el cambio que escribió Claude Code. Dos hallazgos fueron regresiones reales; el tercero resultó erróneo, y perseguirlo costó dos cambios innecesarios.</p></li>
 <li><p class="post-meta"><span class="kind">Ingeniería</span><span><time datetime="2026-11-05">5 de noviembre de 2026</time></span><span>5 min de lectura</span></p>
-<h2><a href="one-session-runs-the-rest.html">Hablo con una sola sesión, y ella dirige al resto</a></h2>
-<p>Andrej Karpathy escribió que ahora solo habla con Claude y que hizo tres cosas a mano. El propio desarrollo de Yardlet lleva semanas funcionando igual: una sesión duradera con la que hablo, sesiones hijas que ella abre y unos pocos puntos donde sigo diciendo que sí. Casi nada de lo que todavía recae en mí es aprobar. La mayor parte es leer.</p></li>
+<h2><a href="one-session-runs-the-rest.html">Hablo con una sola sesión y ella dirige al resto</a></h2>
+<p>Andrej Karpathy escribió que ahora solo habla con Claude y que hizo tres cosas a mano. El propio desarrollo de Yardlet lleva semanas funcionando igual: una sesión continua con la que hablo, sesiones hijas que ella abre y unos pocos puntos donde sigo diciendo que sí. Casi nada de lo que todavía recae en mí consiste en aprobar; casi todo es leer.</p></li>
 <li><p class="post-meta"><span class="kind">Ingeniería</span><span><time datetime="2026-11-05">5 de noviembre de 2026</time></span><span>6 min de lectura</span></p>
 <h2><a href="moving-a-task-costs-its-cache.html">Lo que cuesta mover una tarea de Claude Code a otra cuenta</a></h2>
-<p>Una tarea que se mueve a otra cuenta deja atrás su caché de prompts, y la siguiente petición vuelve a escribir toda la conversación. Lo medí en 381,700 peticiones de mis propias transcripciones, y ahora Yardlet solo mueve una tarea cuando no cuesta nada o cuando un límite ya la detuvo.</p></li>
+<p>Una tarea que cambia de cuenta deja atrás su caché de prompts, y la siguiente petición vuelve a escribir toda la conversación. Lo medí en 381,700 peticiones de mis propias transcripciones; ahora Yardlet solo mueve una tarea cuando no cuesta nada o cuando un límite ya la detuvo.</p></li>
 <li><p class="post-meta"><span class="kind">Ingeniería</span><span><time datetime="2026-11-04">4 de noviembre de 2026</time></span><span>3 min de lectura</span></p>
 <h2><a href="accounts-with-room-left.html">Iniciar cada tarea de agente en la cuenta con margen disponible</a></h2>
 <p>Tengo cuentas de trabajo y personales para Claude Code y Codex. Yardlet lee los límites de cada cuenta desde la propia CLI e inicia cada tarea en la que tiene margen disponible, en lugar de preguntarme cada vez.</p></li>
 <li><p class="post-meta"><span class="kind">Ingeniería</span><span><time datetime="2026-11-03">3 de noviembre de 2026</time></span><span>6 min de lectura</span></p>
-<h2><a href="mail-for-agents.html">Entregar mi correo a agentes de programación y quedarme el botón de Enviar para mí</a></h2>
+<h2><a href="mail-for-agents.html">Dar mi correo a agentes de programación y quedarme con el botón de Enviar</a></h2>
 <p>Yardlet 0.11.8 añade un buzón para cuentas de Gmail, Outlook e IMAP. Los agentes leen un hilo y redactan la respuesta como borrador a través del conector de la cuenta; cada envío pasa por la aprobación del agente.</p></li>
 <li><p class="post-meta"><span class="kind">Ingeniería</span><span><time datetime="2026-11-01">1 de noviembre de 2026</time></span><span>5 min de lectura</span></p>
-<h2><a href="mcp-server-without-settings.html">Dar un servidor MCP a los agentes de programación sin escribir en su configuración</a></h2>
-<p>Yardlet entrega su servidor MCP a Codex, Claude Code y agentes ACP sesión por sesión: un argumento de arranque en uno y un campo de petición en los demás. No escribe nada en su configuración.</p></li>
+<h2><a href="mcp-server-without-settings.html">Dar un servidor MCP a los agentes de programación sin tocar su configuración</a></h2>
+<p>Yardlet pasa su servidor MCP a Codex, Claude Code y agentes ACP sesión por sesión: con un argumento de arranque en uno y un campo de petición en los demás, sin tocar su configuración.</p></li>
 <li><p class="post-meta"><span class="kind">Ingeniería</span><span><time datetime="2026-11-01">1 de noviembre de 2026</time></span><span>3 min de lectura</span></p>
-<h2><a href="logger-isenabled-macos-15.html">Un símbolo de Logger ausente en macOS 15 impedía que mi app para Mac arrancara</a></h2>
-<p>Durante cuatro días Yardlet se cerraba al abrirse en macOS 15. El SDK marca Logger.isEnabled(type:) como disponible desde macOS 11, pero la biblioteca libswiftos de macOS 15.6.1 no lo tiene.</p></li>
+<h2><a href="logger-isenabled-macos-15.html">Un símbolo de Logger que falta en macOS 15 impedía que mi app para Mac arrancara</a></h2>
+<p>Durante cuatro días, Yardlet se cerraba nada más abrirse en macOS 15. El SDK marca Logger.isEnabled(type:) como disponible desde macOS 11, pero la biblioteca libswiftos de macOS 15.6.1 no lo incluye.</p></li>
 </ul>
 </main>
 
@@ -186,7 +186,7 @@
             <a href="/support.html">Soporte</a>
             <a href="https://github.com/zzunkie/yardlet">GitHub</a>
           </nav>
-          <p>Yardlet es un proyecto personal de código abierto, publicado bajo la licencia MIT. Este sitio no usa cookies, analíticas ni peticiones a terceros.</p>
+          <p>Yardlet es un proyecto personal de código abierto, publicado bajo licencia MIT. Este sitio no usa cookies, analíticas ni peticiones a terceros.</p>
         </footer>
       </div>
     </div>

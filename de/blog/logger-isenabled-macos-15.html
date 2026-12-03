@@ -43,7 +43,7 @@
 <meta name="twitter:description" content="Vier Tage lang beendete sich Yardlet unter macOS 15 direkt beim Start. Das SDK markiert Logger.isEnabled(type:) als verfügbar ab macOS 11, doch die libswiftos von macOS 15.6.1 enthält es nicht.">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/logger-isenabled-macos-15.png">
 <meta name="twitter:image:alt" content="Ein fehlendes Logger-Symbol unter macOS 15 ließ meine Mac-App beim Start abstürzen">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "de", "headline": "Ein fehlendes Logger-Symbol unter macOS 15 ließ meine Mac-App beim Start abstürzen", "description": "Vier Tage lang beendete sich Yardlet unter macOS 15 direkt beim Start. Das SDK markiert Logger.isEnabled(type:) als verfügbar ab macOS 11, doch die libswiftos von macOS 15.6.1 enthält es nicht.", "datePublished": "2026-11-01", "dateModified": "2026-11-05", "wordCount": 832, "url": "https://yardlet.app/de/blog/logger-isenabled-macos-15.html", "image": "https://yardlet.app/blog/og/logger-isenabled-macos-15.png", "mainEntityOfPage": "https://yardlet.app/de/blog/logger-isenabled-macos-15.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "de", "headline": "Ein fehlendes Logger-Symbol unter macOS 15 ließ meine Mac-App beim Start abstürzen", "description": "Vier Tage lang beendete sich Yardlet unter macOS 15 direkt beim Start. Das SDK markiert Logger.isEnabled(type:) als verfügbar ab macOS 11, doch die libswiftos von macOS 15.6.1 enthält es nicht.", "datePublished": "2026-11-01", "dateModified": "2026-11-05", "wordCount": 828, "url": "https://yardlet.app/de/blog/logger-isenabled-macos-15.html", "image": "https://yardlet.app/blog/og/logger-isenabled-macos-15.png", "mainEntityOfPage": "https://yardlet.app/de/blog/logger-isenabled-macos-15.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -151,9 +151,9 @@
 <p class="dek">Vier Tage lang beendete sich Yardlet unter macOS 15 direkt beim Start. Das SDK markiert Logger.isEnabled(type:) als verfügbar ab macOS 11, doch die libswiftos von macOS 15.6.1 enthält es nicht.</p>
 </header>
 <div class="post-body">
-<p>Ich entwickle <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, eine kostenlose, quelloffene Mac-App, mit der Coding-Agents wie Codex und Claude Code in einem Fenster laufen. Als Voraussetzung steht dort macOS 15 oder neuer. Vier Tage lang stürzte die App unter macOS 15 direkt beim Start ab – und ich habe es nicht bemerkt.</p>
+<p>Ich entwickle <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, eine kostenlose, quelloffene Mac-App, mit der Coding-Agents wie Codex und Claude Code in einem Fenster laufen. Als Voraussetzung steht dort macOS 15 oder neuer. Vier Tage lang stürzte die App unter macOS 15 direkt beim Start ab, ohne dass ich es bemerkte.</p>
 <h2 id="wie-ich-es-herausfand"><a class="anchor" href="#wie-ich-es-herausfand" aria-hidden="true">#</a>Wie ich es herausfand</h2>
-<p>Am 31. Oktober machte ich mein Firmen-MacBook für einen Performance-Vergleich bereit. Auf diesem Mac läuft noch macOS 15.6.1. Yardlet beendete sich im selben Moment, in dem es startete. Kein Fenster, nur ein Absturzbericht. Mein erster Gedanke war, dass der Firmen-Mac schlicht zu alt sei.</p>
+<p>Am 31. Oktober bereitete ich mein Firmen-MacBook für einen Performance-Vergleich vor. Auf diesem Mac läuft noch macOS 15.6.1. Yardlet beendete sich im selben Moment, in dem es startete. Kein Fenster, nur ein Absturzbericht. Mein erster Gedanke war, dass der Firmen-Mac schlicht zu alt sei.</p>
 <figure class="code"><figcaption><span>Crash report</span><button class="copy" type="button" data-label-copy="Kopieren" data-label-copied="Kopiert" data-label-fallback="Auswählen und kopieren" hidden>Kopieren</button></figcaption><pre><code>Termination Reason: DYLD, Symbol missing
 Symbol not found: _$s2os6LoggerV9isEnabled4typeSbSo0a5_log_E2_ta_tF
 Expected in: /usr/lib/swift/libswiftos.dylib</code></pre></figure>
@@ -165,10 +165,10 @@ Expected in: /usr/lib/swift/libswiftos.dylib</code></pre></figure>
 <span class="hl-k">public</span> <span class="hl-k">struct</span> <span class="hl-t">Logger</span> : <span class="hl-a">@unchecked</span> <span class="hl-t">Sendable</span> {
   <span class="hl-c">// ...</span>
   <span class="hl-k">public</span> <span class="hl-k">func</span> isEnabled(type: <span class="hl-t">OSLogType</span>) -&gt; <span class="hl-t">Bool</span></code></pre></figure>
-<p>Der Compiler geht also davon aus, dass die Methode seit macOS 11 existiert. Das macOS-15.5-SDK der Command Line Tools enthält dieses Symbol jedoch nicht in <code>libswiftos.tbd</code>, das 27er-SDK hingegen schon, und <code>libswiftos.dylib</code> unter macOS 15.6.1 exportiert es nicht. macOS 26 habe ich nicht geprüft.</p>
+<p>Der Compiler geht also davon aus, dass die Methode seit macOS 11 existiert. Im macOS-15.5-SDK der Command Line Tools fehlt dieses Symbol jedoch in <code>libswiftos.tbd</code>, im 27er-SDK ist es vorhanden, und <code>libswiftos.dylib</code> unter macOS 15.6.1 exportiert es nicht. macOS 26 habe ich nicht geprüft.</p>
 <aside class="note"><p><strong>Update, 5. November:</strong> Quinn vom Apple Developer Technical Support hat inzwischen macOS 26 geprüft. Unter 26.2 fehlt das Symbol, unter 26.7.1 ist es vorhanden, und Apples Bug-Einträge deuten darauf hin, dass es mit 26.4 eingeführt wurde. Er hat außerdem einen Bug-Report zur falschen Availability-Angabe angelegt. <a href="https://developer.apple.com/forums/thread/855301?answerId=914801022#914801022">Seine Antwort im Apple Developer Forum</a>.</p></aside>
 <h2 id="der-fix"><a class="anchor" href="#der-fix" aria-hidden="true">#</a>Der Fix</h2>
-<p><code>OSLog</code> besitzt ein eigenes <code>isEnabled(type:)</code>, das auf die C-Funktion <code>os_log_type_enabled</code> verweist, die seit macOS 10.12 vorhanden ist. Ich halte also ein <code>OSLog</code>-Handle, erzeuge daraus den <code>Logger</code> und frage das Handle ab:</p>
+<p><code>OSLog</code> hat ein eigenes <code>isEnabled(type:)</code>, das die C-Funktion <code>os_log_type_enabled</code> aufruft, die seit macOS 10.12 existiert. Ich halte also ein <code>OSLog</code>-Handle, erzeuge daraus den <code>Logger</code> und frage das Handle ab:</p>
 <figure class="code"><figcaption><span>Swift</span><button class="copy" type="button" data-label-copy="Kopieren" data-label-copied="Kopiert" data-label-fallback="Auswählen und kopieren" hidden>Kopieren</button></figcaption><pre><code><span class="hl-k">static</span> <span class="hl-k">let</span> logHandle = <span class="hl-t">OSLog</span>(subsystem: bundleID, category: <span class="hl-s">"conversation-selection"</span>)
 <span class="hl-k">static</span> <span class="hl-k">let</span> log = <span class="hl-t">Logger</span>(logHandle)
 
@@ -204,14 +204,14 @@ wanted = {}
 <p>Es folgt direkten Re-Exporten, da SwiftUI unter macOS 15 <code>SwiftUICore</code> re-exportiert. Bei Version 0.11.5 mit 4.261 starken Imports gab es genau eine Zeile aus: <code class="long">libswiftos os.Logger.isEnabled(type: __C.os_log_type_t) -&gt; Swift.Bool</code>.</p>
 <p>0.11.6 erschien noch in derselben Nacht. Vor der Veröffentlichung kopierte ich das notarisierte Disk-Image auf den Mac mit macOS 15.6.1. Das Skript blieb bei den 4.291 Imports still, und die App startete mit leerem Home-Verzeichnis ohne Absturz.</p>
 <h2 id="was-sich-ge-ndert-hat"><a class="anchor" href="#was-sich-ge-ndert-hat" aria-hidden="true">#</a>Was sich geändert hat</h2>
-<p>Jetzt durchläuft jedes Release vor der Veröffentlichung diese Prüfung sowie einen Starttest auf jenem macOS-15-Mac. Ein CI-Job, der die App auf der ältesten unterstützten macOS-Version startet, ist geplant, aber noch nicht eingerichtet.</p>
-<p>Ich hatte das Deployment-Target für etwas gehalten, an das mich der Compiler verlässlich bindet. Tatsächlich bindet er mich nur an das, was im SDK steht – und dort stand macOS 11.</p>
+<p>Jetzt durchläuft jedes Release vor der Veröffentlichung diese Prüfung sowie einen Starttest auf diesem macOS-15-Mac. Ein CI-Job, der die App auf der ältesten unterstützten macOS-Version startet, ist geplant, aber noch nicht eingerichtet.</p>
+<p>Ich hatte das Deployment-Target für etwas gehalten, an das mich der Compiler verlässlich bindet. Tatsächlich bindet er mich nur an das, was im SDK steht, und dort stand macOS 11.</p>
 </div>
 </article>
 <footer class="post-end">
 <div class="about">
 <img src="/assets/icon-256.png" alt="" width="44" height="44">
-<div><p><strong><a href="/de/">Yardlet</a></strong> ist eine kostenlose, quelloffene native Mac-App, die die echten CLIs von Claude Code, Codex und anderen Coding-Agents parallel ausführt – jeweils mit eigenem Login und eigenem Verlauf.</p>
+<div><p><strong><a href="/de/">Yardlet</a></strong> ist eine kostenlose, quelloffene native Mac-App, die die echten CLIs von Claude Code, Codex und anderen Coding-Agents parallel ausführt, jeweils mit eigenem Login und eigenem Verlauf.</p>
 <p class="links"><a class="btn btn-small" href="/de/#install">Für Mac laden</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Auf GitHub ansehen</a></p></div>
 </div>
 <nav class="post-nav" aria-label="Beiträge"><a href="./">← Alle Beiträge</a><a href="mcp-server-without-settings.html">Coding-Agents einen MCP-Server geben, ohne in ihre Einstellungen zu schreiben →</a></nav>

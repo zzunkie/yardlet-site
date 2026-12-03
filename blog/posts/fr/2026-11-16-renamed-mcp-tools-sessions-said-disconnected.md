@@ -5,7 +5,7 @@ date: 2026-11-16
 description: "Après avoir fusionné des outils MCP par compte en outils uniques, 8 sessions Claude Code reprises sur 20 ont annoncé que le serveur était déconnecté et ont cessé d'appeler les outils, alors que le serveur n'est jamais tombé."
 ---
 
-Le 8 novembre à 2 h 30, j'ai installé une nouvelle build de [Yardlet](https://github.com/zzunkie/yardlet) sur mon Mac et redémarré l'application. Yardlet est une application Mac gratuite et open source que je développe pour exécuter des agents de codage tels que Claude Code et Codex côte à côte dans une seule fenêtre. Après le redémarrage, mes sessions Claude Code ont repris.
+Le 8 novembre à 2 h 30, j'ai installé un nouveau build de [Yardlet](https://github.com/zzunkie/yardlet) sur mon Mac et redémarré l'application. Yardlet est une application Mac gratuite et open source que je développe pour exécuter des agents de codage tels que Claude Code et Codex côte à côte dans une seule fenêtre. Après le redémarrage, mes sessions Claude Code ont repris.
 
 À 3 h 10, j'ai écrit en coréen à ma session coordinatrice (une session d'agent qui répartit le travail entre les autres sessions) : « Toutes les sessions disent qu'elles ont été déconnectées. Que se passe-t-il ? » À 3 h 13, j'ai ajouté : « C'est la première fois que les sessions disent cela en reprenant. »
 
@@ -33,8 +33,8 @@ Une session coordinatrice devait confier un déploiement approuvé à la session
 
 ## Un second problème dans les journaux de conversation
 
-L'inspection des sessions a également mis en évidence un second problème lié au renommage. Claude Code stocke dans le journal de conversation (`deferred_tools_record`) les définitions d'outils chargées par une session et les réutilise à la reprise. Les sessions qui avaient chargé un outil Google avant la mise à jour conservaient donc l'ancienne définition sans paramètre `account`, et leur premier appel était rejeté. Cela s'est produit dans 3 sessions sur 17.
+En inspectant les sessions, nous avons repéré un second problème lié au renommage. Claude Code stocke dans le journal de conversation (`deferred_tools_record`) les définitions d'outils chargées par une session et les réutilise à la reprise. Les sessions qui avaient chargé un outil Google avant la mise à jour conservaient donc l'ancienne définition sans paramètre `account`, et leur premier appel était rejeté. Cela s'est produit dans 3 sessions sur 17.
 
 Yardlet ne modifie pas les journaux de conversation propres aux agents pour corriger cela, car ces fichiers appartiennent à l'agent. À la place, un appel rejeté liste désormais les valeurs `account` valides dans sa réponse d'erreur, afin que l'appel suivant se rétablisse en une seule étape. Cette modification est entrée dans la [pull request #613](https://github.com/zzunkie/yardlet/pull/613), et Yardlet 0.11.10 est sorti publiquement le soir même. Les notes de version de la 0.11.10 précisent également que les tâches Claude Code poursuivies d'avant la mise à jour peuvent indiquer une fois que les outils de Yardlet se sont déconnectés.
 
-Avec le recul sur les journaux de cette nuit-là, renommer un outil a changé ce que le client disait à l'agent, pas seulement ce que l'agent pouvait appeler. Ces 8 sessions ont fait confiance à la ligne d'état au lieu de tenter un seul appel, tandis que sur les appels rejetés, un message d'erreur indiquant quoi envoyer a suffi à l'agent pour se corriger tout seul.
+En relisant les journaux de cette nuit-là, renommer un outil a changé ce que le client disait à l'agent, pas seulement ce que l'agent pouvait appeler. Ces 8 sessions ont fait confiance à la ligne d'état au lieu de tenter un seul appel, tandis que sur les appels rejetés, un message d'erreur indiquant quoi envoyer a suffi à l'agent pour se corriger tout seul.
