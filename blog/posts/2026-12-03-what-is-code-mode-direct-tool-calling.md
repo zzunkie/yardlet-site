@@ -13,11 +13,11 @@ When a coding agent talks to external tools over MCP (browsers, email, Slack, is
 Both patterns are usually framed around the same turn-one problem: hundreds of tool schemas crowding out the context window. Auditing how 10 coding agent CLIs load MCP tools and measuring 4,459 sandboxed script runs in production points elsewhere. Most modern CLIs already solve turn-one schema bloat. The practical difference between the two modes is where intermediate tool results live and how multi-step reads move through the context window.
 
 ```diagram tool-calling-modes
-Direct Tool Calling (one call per turn, raw result enters LLM context)
-  Model -> callTool(A) -> [12 KB raw result into context] -> Model -> callTool(B) -> [raw result into context] -> Answer
+Direct Tool Calling (one call per turn, raw text enters LLM context)
+  Model -> callTool(A) -> [Full raw text into context] -> Model -> callTool(B) -> [raw result into context] -> Answer
 
-Code Mode (multiple calls inside sandbox, distilled result enters LLM context)
-  Model -> run_script(JS) -> [Sandbox: callTool(A) -> filter -> callTool(B) -> distill] -> [650 B JSON into context] -> Answer
+Code Mode (multiple calls inside sandbox, distilled JSON enters LLM context)
+  Model -> run_script(JS) -> [Sandbox: callTool(A) -> filter -> callTool(B) -> distill] -> [534 B median JSON into context] -> Answer
 ```
 
 ## Direct Tool Calling vs. Code Mode at a glance
@@ -75,7 +75,7 @@ Yet when we measured matched sessions before and after turning Code Mode on (ded
 
 That matches the 10-CLI audit above: when the host CLI already defers schemas, Code Mode saves almost nothing on turn one.
 
-### Mid-conversation results: 4,459 runs and 5.3x smaller payloads
+### Mid-conversation results: 4,459 runs and 2.6x to 3.9x smaller text payloads
 
 The savings showed up during conversations instead. Across 9 days of production transcripts on my Mac Studio (November 24 at 19:35 KST through December 3, deduplicated by `realpath` and `tool_use.id`), Code Mode logged **4,459 sandboxed script runs**:
 
@@ -85,13 +85,21 @@ The savings showed up during conversations instead. Across 9 days of production 
 | **Antigravity CLI** | **911** | **597** | **192** |
 | **Codex** | **0** | **0** | **0** |
 
-Across the 3,548 Claude Code runs:
+Across the Claude Code runs (3,555 main-session runs through end-of-day Dec 3):
 
-- **60.0% (2,130 of 3,548)** chained two or more `callTool()` invocations or ran a loop in a single turn (`6,577` static inner calls total).
-- **Error rate was 2.4%** (84 of 3,547 tool results).
-- **Mean result payload dropped 81.1% (5.3x smaller):** `run_yardlet_script` returned a mean of **2,278 bytes** (median **651 B**, p90 **6,462 B**), compared to a mean of **12,028 bytes** (median **178 B**, p90 **13,328 B**) across **79,307** direct `mcp__yardlet__*` calls in the same window.
+- **60.0% (2,130 of 3,548)** chained two or more `callTool()` invocations or ran a loop in a single turn (`6,577` static inner calls; parsing the runtime `toolCalls` count from script responses shows **9,756 actual inner calls**, averaging **2.74 per script**, with 27.8% containing loops).
+- **Error rate was 2.4%** (86 of 3,555 tool results).
+- **Text payloads shrank 61.7% to 74.4% (2.6x to 3.9x smaller) when matched tool-for-tool:** `run_yardlet_script` returned **6.56 MB** total (mean **1,844 B**, median **534 B**). Replacing each of the 9,756 runtime inner calls with the empirical text-only response size of that exact same tool (excluding base64 screenshots, which Code Mode cannot return) would have injected **17.1 MB** (tool medians) to **25.6 MB** (tool means).
 
-One caveat on that comparison: direct calls have a tiny median (178 B) because simple actions like clicks or short waits return short acknowledgements. Context bloat comes from the heavy tail of browser snapshots, email threads, and Slack histories that pushes the direct mean to 12 KB and p90 to 13.3 KB. Code Mode cuts that tail in half while collapsing multi-step read-filter-read chains into one turn.
+Excluding screenshots matters here. On 58,774 direct `mcp__yardlet__*` calls in the same window, 95.2% of raw response bytes came from base64 screenshot images (`browser_screenshot`, `browser_batch`, `simulator_screenshot`). On text-only direct calls, the median is 145 B and the mean is 690 B (4.8x) because clicks and short waits return tiny acknowledgements, while heavy read tools like `list_tasks` (12.8 KB mean), `read_task` (9.7 KB), `wait_tasks` (6.3 KB), and `browser_snapshot` (1.3 to 5.3 KB) drive context growth.
+
+**What that meant for full-session token cost:** Reconstructing saved turns (3,602 to 6,214 fewer turns) and avoided downstream context re-reads up to compaction, minus the 443 standalone `search_yardlet_tools` lookup turns (which offset 10% to 15% of gross savings), shows the full-session impact depends heavily on workload mix:
+
+- Across all **137 Claude Code sessions** that called `run_yardlet_script` (`126,424` turns total, where ordinary coding and coordination make up 97.2% of turns), net full-session cost savings were **2.1% to 3.8%** (`2.6% to 4.5%` under standard 0.1x cache-read pricing).
+- Across **MCP- and browser-heavy sessions** (18 sessions where `run_yardlet_script` was at least 15% of turns), net full-session savings rose to **26.6% to 33.1%** (per-session median **14.7% to 24.2%**).
+- That lines up with our cleanest before-and-after recurring scheduled task (identical prompt and model, `n=10` before vs. `n=34` after Nov 24): turns per run dropped **20.0% to 24.3%** (median 5 to 4), context growth per run dropped **26.8% to 33.2%**, and warm-session cost normalized to the same starting context dropped **21.1% to 23.3%**.
+
+One caveat: these full-session estimates come from production logs and a natural recurring-task comparison on one developer's Mac Studio rather than a controlled A/B benchmark.
 
 The inner tool breakdown shows what Claude Code chose to run inside `run_yardlet_script`:
 

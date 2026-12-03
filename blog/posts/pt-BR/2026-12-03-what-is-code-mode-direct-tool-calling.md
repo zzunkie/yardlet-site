@@ -13,11 +13,11 @@ Afinal, o que *é* Code Mode? Quando um agente de programação fala com ferrame
 Os dois padrões costumam ser discutidos em torno do mesmo argumento de sempre: centenas de schemas de ferramentas lotando a janela de contexto já no primeiro turno. Olhar como 10 CLIs de agentes de programação carregam ferramentas MCP hoje e medir 4,459 execuções de scripts em sandbox em produção mostra outra coisa. A maioria das CLIs modernas já resolveu o inchaço de schemas no primeiro turno. A diferença real entre os dois padrões está em **onde ficam os resultados intermediários das ferramentas e como leituras em várias etapas passam pela janela de contexto**.
 
 ```diagram tool-calling-modes
-Direct Tool Calling (uma chamada por turno, resultado bruto entra no contexto do LLM)
-  Modelo -> callTool(A) -> [12 KB brutos no contexto] -> Modelo -> callTool(B) -> [resultado bruto no contexto] -> Resposta
+Direct Tool Calling (uma chamada por turno, texto bruto entra no contexto do LLM)
+  Modelo -> callTool(A) -> [Texto bruto completo no contexto] -> Modelo -> callTool(B) -> [resultado bruto no contexto] -> Resposta
 
-Code Mode (várias chamadas dentro da sandbox, resultado destilado entra no contexto do LLM)
-  Modelo -> run_script(JS) -> [Sandbox: callTool(A) -> filtrar -> callTool(B) -> destilar] -> [650 B de JSON no contexto] -> Resposta
+Code Mode (várias chamadas dentro da sandbox, JSON destilado entra no contexto do LLM)
+  Modelo -> run_script(JS) -> [Sandbox: callTool(A) -> filtrar -> callTool(B) -> destilar] -> [534 B de mediana JSON no contexto] -> Resposta
 ```
 
 ## Direct Tool Calling vs. Code Mode em resumo
@@ -75,7 +75,7 @@ Mesmo assim, quando medimos sessões pareadas antes e depois de ativar o Code Mo
 
 Isso bate direto com o levantamento das 10 CLIs acima: se a CLI host já adia o carregamento de schemas, o Code Mode não vai trazer uma grande economia de tokens no primeiro turno.
 
-### Resultados no meio da conversa: 4,459 execuções e payloads 5.3x menores
+### Resultados no meio da conversa: 4,459 execuções e payloads de texto 2.6x a 3.9x menores
 
 O ganho real apareceu *durante* as conversas, não no primeiro turno. Ao longo de 9 dias de transcrições de produção no meu Mac Studio (de 24 de novembro às 19:35 KST até 3 de dezembro, deduplicadas por `realpath` e `tool_use.id`), o Code Mode registrou **4,459 execuções de scripts em sandbox**:
 
@@ -85,13 +85,21 @@ O ganho real apareceu *durante* as conversas, não no primeiro turno. Ao longo d
 | **Antigravity CLI** | **911** | **597** | **192** |
 | **Codex** | **0** | **0** | **0** |
 
-Olhando de perto as **3,548 execuções no Claude Code**:
+Olhando de perto as execuções do Claude Code (3,555 execuções em sessão principal até o fim do dia 3 de dezembro):
 
-- **60.0% (2,130 de 3,548)** encadearam duas ou mais invocações de `callTool()` ou rodaram um loop em um único turno (`6,577` chamadas internas estáticas no total).
-- **A taxa de erro foi de 2.4%** (84 de 3,547 resultados de ferramentas).
-- **O payload médio de resultado caiu 81.1% (5.3x menor):** `run_yardlet_script` devolveu média de **2,278 bytes** (mediana **651 B**, p90 **6,462 B**), contra média de **12,028 bytes** (mediana **178 B**, p90 **13,328 B**) em **79,307** chamadas diretas `mcp__yardlet__*` na mesma janela.
+- **60.0% (2,130 de 3,548)** encadearam duas ou mais invocações de `callTool()` ou rodaram um loop em um único turno (`6,577` chamadas internas estáticas; lendo a contagem `toolCalls` em tempo de execução nas respostas dos scripts, foram **9,756 chamadas internas reais**, média de **2.74 por script**, com 27.8% contendo loops).
+- **A taxa de erro foi de 2.4%** (86 de 3,555 resultados de ferramentas).
+- **Os payloads de texto encolheram de 61.7% a 74.4% (2.6x a 3.9x menores) na comparação ferramenta por ferramenta:** `run_yardlet_script` devolveu **6.56 MB** no total (média de **1,844 B**, mediana de **534 B**). Trocar cada uma das 9,756 chamadas internas em tempo de execução pelo tamanho empírico da resposta somente em texto daquela mesma ferramenta (excluindo capturas de tela em base64, que o Code Mode não consegue retornar) teria injetado de **17.1 MB** (medianas por ferramenta) a **25.6 MB** (médias por ferramenta).
 
-Uma ressalva importante sobre essa comparação: chamadas diretas têm uma mediana bem baixa (178 B) porque ações simples como cliques ou esperas curtas devolvem confirmações mínimas. O que infla o contexto são os casos mais pesados (snapshots do navegador, threads de e-mail e históricos do Slack), que empurram a média direta para 12 KB e o p90 para 13.3 KB. O Code Mode corta esse pico pela metade e junta cadeias de várias etapas de leitura, filtro e nova leitura em um único turno.
+Tirar as capturas de tela faz diferença aqui. Em 58,774 chamadas diretas `mcp__yardlet__*` na mesma janela, 95.2% dos bytes brutos de resposta vieram de imagens de captura de tela em base64 (`browser_screenshot`, `browser_batch`, `simulator_screenshot`). Nas chamadas diretas somente em texto, a mediana é de 145 B e a média é de 690 B (4.8x), porque cliques e esperas curtas devolvem confirmações mínimas, enquanto ferramentas de leitura pesada como `list_tasks` (12.8 KB de média), `read_task` (9.7 KB), `wait_tasks` (6.3 KB) e `browser_snapshot` (1.3 a 5.3 KB) puxam o crescimento do contexto.
+
+**O que isso representou no custo de tokens da sessão inteira:** Reconstruindo os turnos economizados (3,602 a 6,214 turnos a menos) e as releituras de contexto evitadas até a compactação, descontando os 443 turnos isolados de busca com `search_yardlet_tools` (que consomem de 10% a 15% da economia bruta), o efeito na sessão completa varia bastante conforme o perfil da carga de trabalho:
+
+- Em todas as **137 sessões do Claude Code** que chamaram `run_yardlet_script` (`126,424` turnos no total, dos quais 97.2% são programação e coordenação comuns), a economia líquida de custo na sessão inteira foi de **2.1% a 3.8%** (`2.6% a 4.5%` na precificação padrão de leitura de cache de 0.1x).
+- Nas **sessões intensivas em MCP e navegador** (18 sessões em que `run_yardlet_script` representou ao menos 15% dos turnos), a economia líquida na sessão inteira subiu para **26.6% a 33.1%** (mediana por sessão de **14.7% a 24.2%**).
+- Isso bate com nossa comparação antes e depois mais limpa em uma tarefa agendada recorrente (mesmo prompt e mesmo modelo, `n=10` antes vs. `n=34` depois de 24 de novembro): os turnos por execução caíram **20.0% a 24.3%** (mediana de 5 para 4), o crescimento do contexto por execução caiu **26.8% a 33.2%** e o custo em sessão aquecida normalizado para o mesmo contexto inicial caiu **21.1% a 23.3%**.
+
+Uma ressalva: essas estimativas de sessão inteira vêm da reconstrução de logs de produção e de uma comparação natural de uma tarefa recorrente no Mac Studio de um desenvolvedor, não de um benchmark A/B controlado.
 
 Mais revelador ainda foi ver *quais* ferramentas o Claude Code escolheu chamar dentro de `run_yardlet_script`:
 
