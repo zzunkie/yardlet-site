@@ -3,6 +3,35 @@
     <channel>
         <title>Yardlet</title>
         <item>
+            <title>0.11.24</title>
+            <pubDate>Thu, 03 Dec 2026 11:59:59 +0900</pubDate>
+            <link>https://yardlet.app</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>46</sparkle:version>
+            <sparkle:shortVersionString>0.11.24</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[# Yardlet 0.11.24
+
+## The window's top row
+
+- **Back** and **Forward** now lead the window's top row while tasks show: in the title bar with one tab, ahead of the tabs with two or more, and in the top-left pane of a split view. They follow View › Back and Forward (⌘[ and ⌘]) and stay in place, dimmed, when there is nothing to go back to. (#1193)
+- Dragging a tab no longer moves the whole window when the tab had just slid under a resting pointer, such as a new tab or the tab that took a closed tab's place. (#1194)
+
+## Another Mac's window
+
+- A window onto another Mac now shows that Mac's usage and accounts: the footer menu, the home band, limit bars in the new task account picker and the command palette open its Settings › Usage and Harness Accounts. (#1196)
+- It also gains the session rail's Connectors and Suggested tasks cards, **Open in New Tab** for conversation links (⌘-click included), Back and Forward in the top row, and tabs that drag along the tab bar. (#1196)
+
+## Agents
+
+- `show_widget` now shows the model what it drew: Yardlet renders the widget off screen and returns a picture of it with its size, theme, whether it is taller than the conversation shows, and the first script or content policy errors. (#1195)
+- Claude Code tasks offer a **1M** context limit in Settings and the composer's context limit menu, keeping the full window as Claude Code moves 1M-context models to a 400K auto-compact window by default. (#1197)
+- An ACP agent's edit that changes a file in several places, such as Antigravity CLI's `edit_file`, now keeps every change on the file change card, and its approval card previews the changes before you allow them. (#1198)
+]]></description>
+            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.24/Yardlet-0.11.24.dmg" length="195381768" type="application/octet-stream" sparkle:edSignature="muBzfRmoTR7wqUTXxkFXYW5ZIGHtApo22k+5qmpuib+QnN4v/tVjwGpyLzelBcQTZ6fLSBra/Xg94TXOpzd1Bg=="/>
+        </item>
+        <item>
             <title>0.11.23</title>
             <pubDate>Wed, 02 Dec 2026 01:39:26 +0900</pubDate>
             <link>https://yardlet.app</link>
@@ -74,32 +103,6 @@
 - Switching away from a long conversation and reaching the end of a scroll are smoother. Long browser sessions and conversations with many scheduled actions also take less processing time. (#1178, #1161)
 ]]></description>
             <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.22/Yardlet-0.11.22.dmg" length="195514519" type="application/octet-stream" sparkle:edSignature="WFIJEC3KNaoka1VWrQt1mXuCAztJkDl8LBsdoQcKA8CcOJGrbdduImOdE9YoVzL0WPXiZ9cnXwR+NxxPe4ToBQ=="/>
-        </item>
-        <item>
-            <title>0.11.21</title>
-            <pubDate>Mon, 30 Nov 2026 02:19:34 +0900</pubDate>
-            <link>https://yardlet.app</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>43</sparkle:version>
-            <sparkle:shortVersionString>0.11.21</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[# Yardlet 0.11.21
-
-## Sign-in and accounts
-
-- Yardlet Account sign-in on the Mac now opens directly in your default browser and finishes through `yardlet-remote://auth`. This fixes cases where Safari launched without showing a sign-in page. While Yardlet waits, Settings offers **Copy link** so you can finish in another browser or profile. (#1157)
-- The account menu at the bottom of the sidebar now has **Add account…**, which opens the Add Account flow in **Settings › Harness Accounts** directly. (#1158)
-
-## Projects
-
-- Starting a task in a folder picked with **Choose folder…** (in New Task or a task suggestion's options) now registers that folder as a project. Importing or following Claude Code and Codex conversations does the same for real workspace folders, and a linked Git worktree maps to its main repository. Chat folders, hidden projects and tasks started by agents stay as they were. (#1159)
-
-## Settings
-
-- **Settings › General** now explains that Yardlet already keeps your Mac from sleeping while tasks work, and that **Keep the screen unlocked while tasks work** also keeps the display awake and unlocked for computer use. (#1158)
-]]></description>
-            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.21/Yardlet-0.11.21.dmg" length="194364227" type="application/octet-stream" sparkle:edSignature="jdsn28dGjxvbI/JkMrYTG8ehFOAMbgu3Qj/S1xWKR+QtIkMsT49E8tnjfDuZ7AHKvCxxPdpRFOIjVjwQCdxACw=="/>
         </item>
     </channel>
 </rss>

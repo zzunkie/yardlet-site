@@ -135,7 +135,7 @@
       "h1": "가볍고,\n간섭하지 않으면서도\n다재다능한 ADE.",
       "lead": "Yardlet은 훅이나 래퍼 없이, 에이전트 설정에 아무것도 쓰지 않고 Claude Code, Codex 등 여러 에이전트 CLI를 하나의 네이티브 Mac 앱에서 나란히 실행합니다.",
       "approve_title": "Yardlet을 설치할까요?",
-      "approve_version": "버전 0.11.23",
+      "approve_version": "버전 0.11.24",
       "approve_macos": "macOS 15 이상",
       "approve_arch": "Apple Silicon 또는 [Intel](dl_intel)",
       "approve_homebrew_sr": "또는 Homebrew로 설치: ",

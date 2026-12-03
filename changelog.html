@@ -102,6 +102,27 @@
     <h1>Yardlet Changelog</h1>
     <p class="summary">What changed in each version of the Yardlet app. Yardlet updates itself, and <a href="https://github.com/zzunkie/yardlet/releases">GitHub Releases</a> has the downloads. Changes on <code>main</code> that are not released yet are not listed.</p>
 
+    <section class="release" id="v0.11.24" aria-labelledby="v0.11.24-title">
+      <h2 id="v0.11.24-title">Yardlet 0.11.24</h2>
+      <p class="updated"><time datetime="2026-12-03">December 3, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.24">Release on GitHub</a></p>
+      <h3>The window's top row</h3>
+      <ul>
+        <li><strong>Back</strong> and <strong>Forward</strong> now lead the window's top row while tasks show: in the title bar with one tab, ahead of the tabs with two or more, and in the top-left pane of a split view. They follow View › Back and Forward (⌘[ and ⌘]) and stay in place, dimmed, when there is nothing to go back to. (#1193)</li>
+        <li>Dragging a tab no longer moves the whole window when the tab had just slid under a resting pointer, such as a new tab or the tab that took a closed tab's place. (#1194)</li>
+      </ul>
+      <h3>Another Mac's window</h3>
+      <ul>
+        <li>A window onto another Mac now shows that Mac's usage and accounts: the footer menu, the home band, limit bars in the new task account picker and the command palette open its Settings › Usage and Harness Accounts. (#1196)</li>
+        <li>It also gains the session rail's Connectors and Suggested tasks cards, <strong>Open in New Tab</strong> for conversation links (⌘-click included), Back and Forward in the top row, and tabs that drag along the tab bar. (#1196)</li>
+      </ul>
+      <h3>Agents</h3>
+      <ul>
+        <li><code>show_widget</code> now shows the model what it drew: Yardlet renders the widget off screen and returns a picture of it with its size, theme, whether it is taller than the conversation shows, and the first script or content policy errors. (#1195)</li>
+        <li>Claude Code tasks offer a <strong>1M</strong> context limit in Settings and the composer's context limit menu, keeping the full window as Claude Code moves 1M-context models to a 400K auto-compact window by default. (#1197)</li>
+        <li>An ACP agent's edit that changes a file in several places, such as Antigravity CLI's <code>edit_file</code>, now keeps every change on the file change card, and its approval card previews the changes before you allow them. (#1198)</li>
+      </ul>
+    </section>
+
     <section class="release" id="v0.11.23" aria-labelledby="v0.11.23-title">
       <h2 id="v0.11.23-title">Yardlet 0.11.23</h2>
       <p class="updated"><time datetime="2026-12-01">December 1, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.23">Release on GitHub</a></p>
