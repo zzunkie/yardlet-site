@@ -3,6 +3,39 @@
     <channel>
         <title>Yardlet</title>
         <item>
+            <title>0.11.25</title>
+            <pubDate>Fri, 04 Dec 2026 04:24:49 +0900</pubDate>
+            <link>https://yardlet.app</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>47</sparkle:version>
+            <sparkle:shortVersionString>0.11.25</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[# Yardlet 0.11.25
+
+## Memory and performance
+
+- Idle Claude Code CLIs off screen are now held to 10, as Codex threads already were, instead of piling up for hours. Under memory pressure Yardlet lets more idle agents go: half as many under a warning, all of them under critical pressure. Tasks on screen, running a turn, asking a question or waiting on children are never touched. (#1208)
+- When the Mac is under strain (memory pressure, a critical thermal state or a high load), tasks share one limit on running child tasks and subagents instead of each having its own. A task with nothing running can still start one, so a task that waits on its own child never waits for good. (#1208)
+- With many tabs open, moving the pointer or updating a tab no longer stalls the window: Yardlet asks the window server what is under the pointer only from the tab the pointer is on. (#1212)
+- The browser host no longer crashes when it is asked to quit. (#1211)
+- After Yardlet stops unexpectedly, Claude Code left running under Yardlet Agents is recognized as Yardlet's own leftover and ended, so its conversation is no longer blocked as if another app held it. (#1206)
+
+## Files and workspace
+
+- Markdown files open as documents: front matter is listed as fields above the text, the reading column has its own heading sizes and spacing, and emphasis next to Korean, Japanese and Chinese words, such as `**100%**가`, now shows in files and in the conversation. Files up to 1 MiB preview, and long lists and tables stay smooth to scroll. (#1205)
+- Each task keeps the session rail as you last saw it, across relaunches and when another tab turns the rail on or off. (#1209)
+- The "could not complete the request" card offers **Retry** for every harness once the task is idle, except for a missing sign-in, a plan limit or a full Codex context window. (#1204)
+
+## Agents, usage and the browser
+
+- When an agent hands a browser page to you and its turn ends, the handoff bar now stays until you choose **Done** or **Decline**, and your answer is passed on to the idle task. Approval cards a task left up are taken down when its turn ends. (#1210)
+- Antigravity CLI limits are read with `agy usage` on Antigravity CLI 1.5.22 and later, spent 5-hour limits no longer show as 100% left, and usage summaries keep every model group. (#1200)
+- Settings › Usage, the home band and the menus now count tokens for Antigravity CLI, OpenCode and Grok Build next to Claude Code and Codex, from the files each harness writes. (#1203)
+- Task resources split the Codex App Server and the Antigravity ACP server by task, so each task's commands and subagents count for the task that ran them, and the Antigravity ACP server has its own row. (#1202)
+]]></description>
+            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.25/Yardlet-0.11.25-x86_64.dmg" length="213369043" type="application/octet-stream" sparkle:edSignature="XpeOsayxSHU3lQQrlKMLVZQYGC0ZFyFrkJt3MHUZkbDulT0oD+LWZrno45X9FO7A/dI92QbEY/6mfofhHZEqCw=="/>
+        </item>
+        <item>
             <title>0.11.24</title>
             <pubDate>Thu, 03 Dec 2026 12:04:07 +0900</pubDate>
             <link>https://yardlet.app</link>
@@ -64,42 +97,6 @@
 - The README is now available in nine languages. (#1187)
 ]]></description>
             <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.23/Yardlet-0.11.23-x86_64.dmg" length="212437989" type="application/octet-stream" sparkle:edSignature="Mf0l9SOO5hZb5LI4hWtNLNMVUngbg+Mue3FKNz250PK+Ztaogh08B5ZZ0u9j+u4IA4wy8cstw3CffyCrDmrrAw=="/>
-        </item>
-        <item>
-            <title>0.11.22</title>
-            <pubDate>Tue, 01 Dec 2026 03:37:15 +0900</pubDate>
-            <link>https://yardlet.app</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>44</sparkle:version>
-            <sparkle:shortVersionString>0.11.22</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# Yardlet 0.11.22
-
-## Built-in browser
-
-- Command-click or middle-click a link to open it in a background tab. Hover over a link to see its address, or right-click to copy a link, save an image, search for selected text, or fill a saved sign-in. You can zoom with ⌘+ and ⌘−, reset with ⌘0, and move between Find results with ⌘G and ⇧⌘G. Choose a saved passkey from the address field to sign in with Touch ID. (#1170)
-- Press ⌘P to open the print dialog. The browser stays responsive while the dialog is open, and you can still quit Yardlet. Closing a tab also closes its Chromium windows cleanly, including any open dialogs. (#1175, #1162)
-- When a site asks for a password on a second page, the vault sign-in bar now offers the saved account named on that page. (#1166)
-- Yardlet clears rebuildable caches from idle browser profiles and limits how much DevTools event history it keeps during long browsing sessions. (#1172, #1161)
-
-## Harness Accounts and Connectors
-
-- **Settings › Harness Accounts** identifies accounts by address and organization and shows when usage limits reset. Choose **Sign In Again…** from an account's menu, or use **Renew sign-in** when its sign-in is about to expire. (#1174)
-- To see a connected Google account's Gmail in Mail, choose **Show in Mail** in Google settings and enter an app password. This also works with Google Workspace addresses. (#1165)
-- Google settings now has a button to open Personal Mode setup. Google and Microsoft service labels stay on one line. (#1176)
-
-## Workspace and keyboard
-
-- Escape, Return, keyboard focus, and list navigation now work consistently across sheets and popovers. (#1168)
-- Side panels and conversation previews support familiar Mac shortcuts and menus. Press ⌘S to save an edited file, ⌘K to clear the terminal, or ⌘C to copy selected lines in a diff. Right-click an image in a conversation to copy or save it. (#1167)
-
-## Approvals, mobile and performance
-
-- A task can remember approval to read from a connector service or act on a browser page. New sites and saved sign-in fills still ask for approval. Antigravity uses the same permission setting for tasks, child tasks and schedules. (#1171)
-- Simulator and emulator approvals apply to the task that requested them. The iPhone app also asks you to confirm elevated permissions such as **Full access** when you choose them. (#1173, #1169)
-- Switching away from a long conversation and reaching the end of a scroll are smoother. Long browser sessions and conversations with many scheduled actions also take less processing time. (#1178, #1161)
-]]></description>
-            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.22/Yardlet-0.11.22-x86_64.dmg" length="212244302" type="application/octet-stream" sparkle:edSignature="zoLPWU18K86+MryWeRtjuw+H3nGH9HsswuYC9K4YdFhEawr7J4+DI+cSGsb7f594MQkA0P5OaPpVcXrQUMgJAQ=="/>
         </item>
     </channel>
 </rss>

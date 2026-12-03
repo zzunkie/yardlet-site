@@ -102,6 +102,32 @@
     <h1>Yardlet Changelog</h1>
     <p class="summary">What changed in each version of the Yardlet app. Yardlet updates itself, and <a href="https://github.com/zzunkie/yardlet/releases">GitHub Releases</a> has the downloads. Changes on <code>main</code> that are not released yet are not listed.</p>
 
+    <section class="release" id="v0.11.25" aria-labelledby="v0.11.25-title">
+      <h2 id="v0.11.25-title">Yardlet 0.11.25</h2>
+      <p class="updated"><time datetime="2026-12-03">December 3, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.25">Release on GitHub</a></p>
+      <h3>Memory and performance</h3>
+      <ul>
+        <li>Idle Claude Code CLIs off screen are now held to 10, as Codex threads already were, instead of piling up for hours. Under memory pressure Yardlet lets more idle agents go: half as many under a warning, all of them under critical pressure. Tasks on screen, running a turn, asking a question or waiting on children are never touched. (#1208)</li>
+        <li>When the Mac is under strain (memory pressure, a critical thermal state or a high load), tasks share one limit on running child tasks and subagents instead of each having its own. A task with nothing running can still start one, so a task that waits on its own child never waits for good. (#1208)</li>
+        <li>With many tabs open, moving the pointer or updating a tab no longer stalls the window: Yardlet asks the window server what is under the pointer only from the tab the pointer is on. (#1212)</li>
+        <li>The browser host no longer crashes when it is asked to quit. (#1211)</li>
+        <li>After Yardlet stops unexpectedly, Claude Code left running under Yardlet Agents is recognized as Yardlet's own leftover and ended, so its conversation is no longer blocked as if another app held it. (#1206)</li>
+      </ul>
+      <h3>Files and workspace</h3>
+      <ul>
+        <li>Markdown files open as documents: front matter is listed as fields above the text, the reading column has its own heading sizes and spacing, and emphasis next to Korean, Japanese and Chinese words, such as <code><strong>100%</strong>가</code>, now shows in files and in the conversation. Files up to 1 MiB preview, and long lists and tables stay smooth to scroll. (#1205)</li>
+        <li>Each task keeps the session rail as you last saw it, across relaunches and when another tab turns the rail on or off. (#1209)</li>
+        <li>The "could not complete the request" card offers <strong>Retry</strong> for every harness once the task is idle, except for a missing sign-in, a plan limit or a full Codex context window. (#1204)</li>
+      </ul>
+      <h3>Agents, usage and the browser</h3>
+      <ul>
+        <li>When an agent hands a browser page to you and its turn ends, the handoff bar now stays until you choose <strong>Done</strong> or <strong>Decline</strong>, and your answer is passed on to the idle task. Approval cards a task left up are taken down when its turn ends. (#1210)</li>
+        <li>Antigravity CLI limits are read with <code>agy usage</code> on Antigravity CLI 1.5.22 and later, spent 5-hour limits no longer show as 100% left, and usage summaries keep every model group. (#1200)</li>
+        <li>Settings › Usage, the home band and the menus now count tokens for Antigravity CLI, OpenCode and Grok Build next to Claude Code and Codex, from the files each harness writes. (#1203)</li>
+        <li>Task resources split the Codex App Server and the Antigravity ACP server by task, so each task's commands and subagents count for the task that ran them, and the Antigravity ACP server has its own row. (#1202)</li>
+      </ul>
+    </section>
+
     <section class="release" id="v0.11.24" aria-labelledby="v0.11.24-title">
       <h2 id="v0.11.24-title">Yardlet 0.11.24</h2>
       <p class="updated"><time datetime="2026-12-03">December 3, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.24">Release on GitHub</a></p>
