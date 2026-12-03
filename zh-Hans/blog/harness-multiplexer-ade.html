@@ -182,7 +182,7 @@
 <ul>
 <li><strong>MCP（Model Context Protocol）</strong> 横跨第 2、3、4 层。就像编辑器生态里的 LSP 一样，它已经不再属于某一个 Harness。第 2 层运行时原生支持它，第 3 层工作流调用它的工具，第 4 层工作空间则可以把共享 MCP 服务统一挂给所有 CLI。</li>
 <li><strong>ACP（Agent Client Protocol）</strong> 瞄准的是第 2 层与第 4 层的边界。我们在 Yardlet 里接入的十个 Harness 中，已有五个（OpenCode、Antigravity CLI、Kimi Code、Grok Build 和 Hermes Agent）直接支持 ACP，其余还在用各自的传输协议（<code>app-server</code>、<code>stream-json</code>、MSP、RPC）。随着 ACP 逐渐成熟，第 4 层支持多 Harness 的适配成本会大幅下降。</li>
-<li>**<code>AGENTS.md</code> 与 <code>SKILL.md</code>** 虽然不是网络或进程通信协议，但在第 3 层内部起着类似作用：让仓库指令和可复用技能可以在不同 CLI 之间迁移，不必为每个工具重写一遍。</li>
+<li><strong><code>AGENTS.md</code> 与 <code>SKILL.md</code></strong> 虽然不是网络或进程通信协议，但在第 3 层内部起着类似作用：让仓库指令和可复用技能可以在不同 CLI 之间迁移，不必为每个工具重写一遍。</li>
 </ul>
 <p>随着这些跨层标准逐渐定型，替换其中任意一层而不必推倒其余各层，会变得轻松得多。</p>
 <h2 id="为什么现实中各层总是糊成一团-互相打架"><a class="anchor" href="#为什么现实中各层总是糊成一团-互相打架" aria-hidden="true">#</a>为什么现实中各层总是糊成一团、互相打架</h2>
@@ -202,7 +202,7 @@
 <div><p><strong><a href="/zh-Hans/">Yardlet</a></strong> 是一款免费开源的原生 Mac 应用，可并行运行真正的 Claude Code、Codex 及其他编程代理 CLI，各自保留原有的登录态与会话历史。</p>
 <p class="links"><a class="btn btn-small" href="/zh-Hans/#install">下载 Mac 版</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">在 GitHub 上查看</a></p></div>
 </div>
-<nav class="post-nav" aria-label="文章导航"><a href="./">← 所有文章</a><a href="feed.xml">订阅源</a></nav>
+<nav class="post-nav" aria-label="文章导航"><a href="./">← 所有文章</a><a href="what-is-code-mode-direct-tool-calling.html">什么是“Code Mode”？10 款编程代理 CLI 中的直接工具调用与沙盒脚本对比 →</a></nav>
 </footer>
 </main>
 

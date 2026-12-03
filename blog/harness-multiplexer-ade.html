@@ -182,7 +182,7 @@
 <ul>
 <li><strong>MCP (Model Context Protocol)</strong> sits sideways across Layers 2, 3, and 4. Like LSP for editors, it is no longer part of any single harness. Layer 2 runtimes speak it natively, Layer 3 workflows call its tools, and Layer 4 workspaces can attach shared MCP servers across every CLI.</li>
 <li><strong>ACP (Agent Client Protocol)</strong> targets the boundary between Layer 2 and Layer 4. Five of the ten harnesses we wired into Yardlet (OpenCode, Antigravity CLI, Kimi Code, Grok Build, and Hermes Agent) already speak ACP, while others still use their own transports (<code>app-server</code>, <code>stream-json</code>, MSP, RPC). As ACP matures, the adapter cost of supporting multiple harnesses at Layer 4 drops.</li>
-<li>**<code>AGENTS.md</code> and <code>SKILL.md</code>** are not wire protocols, though they play a similar role inside Layer 3 by letting repo instructions and reusable skills move across CLIs without being rewritten for each one.</li>
+<li><strong><code>AGENTS.md</code> and <code>SKILL.md</code></strong> are not wire protocols, though they play a similar role inside Layer 3 by letting repo instructions and reusable skills move across CLIs without being rewritten for each one.</li>
 </ul>
 <p>As these cross-layer standards settle, swapping any one layer without replacing the rest gets much easier.</p>
 <h2 id="why-the-layers-blur-and-interfere-in-practice"><a class="anchor" href="#why-the-layers-blur-and-interfere-in-practice" aria-hidden="true">#</a>Why the layers blur and interfere in practice</h2>
@@ -202,7 +202,7 @@
 <div><p><strong><a href="/">Yardlet</a></strong> is a free, open-source native Mac app that runs the real Claude Code, Codex and other coding agent CLIs side by side, each with its own sign-in and history.</p>
 <p class="links"><a class="btn btn-small" href="/#install">Download for Mac</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">View on GitHub</a></p></div>
 </div>
-<nav class="post-nav" aria-label="Posts"><a href="./">← All posts</a><a href="feed.xml">Feed</a></nav>
+<nav class="post-nav" aria-label="Posts"><a href="./">← All posts</a><a href="what-is-code-mode-direct-tool-calling.html">What Is &quot;Code Mode&quot;? Direct Tool Calling vs. Sandboxed Scripts Across 10 Coding Agent CLIs →</a></nav>
 </footer>
 </main>
 

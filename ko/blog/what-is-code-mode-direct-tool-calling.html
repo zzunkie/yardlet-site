@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>&quot;코드 모드&quot;란 무엇인가? 코딩 에이전트 10종의 직접 도구 호출 vs. 코드 모드 실측 · Yardlet 블로그</title>
+<meta name="description" content="Anthropic이 Claude Code(v2.1.323)에 실험적 코드 모드를 추가했고, Codex·OpenCode·Pi는 이미 기본으로 지원한다. 코드 모드가 무엇인지, 주요 하네스 10종이 MCP 도구를 어떻게 처리하는지, 그리고 Yardlet 9일 실측 4,459회의 결과를 정리했다.">
+<link rel="canonical" href="https://yardlet.app/ko/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 블로그" href="https://yardlet.app/ko/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/ko/blog/what-is-code-mode-direct-tool-calling.html">
+<meta property="og:title" content="&quot;코드 모드&quot;란 무엇인가? 코딩 에이전트 10종의 직접 도구 호출 vs. 코드 모드 실측">
+<meta property="og:description" content="Anthropic이 Claude Code(v2.1.323)에 실험적 코드 모드를 추가했고, Codex·OpenCode·Pi는 이미 기본으로 지원한다. 코드 모드가 무엇인지, 주요 하네스 10종이 MCP 도구를 어떻게 처리하는지, 그리고 Yardlet 9일 실측 4,459회의 결과를 정리했다.">
+<meta property="og:image" content="https://yardlet.app/blog/og/what-is-code-mode-direct-tool-calling.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="&quot;코드 모드&quot;란 무엇인가? 코딩 에이전트 10종의 직접 도구 호출 vs. 코드 모드 실측">
+<meta property="article:published_time" content="2026-12-03">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="&quot;코드 모드&quot;란 무엇인가? 코딩 에이전트 10종의 직접 도구 호출 vs. 코드 모드 실측">
+<meta name="twitter:description" content="Anthropic이 Claude Code(v2.1.323)에 실험적 코드 모드를 추가했고, Codex·OpenCode·Pi는 이미 기본으로 지원한다. 코드 모드가 무엇인지, 주요 하네스 10종이 MCP 도구를 어떻게 처리하는지, 그리고 Yardlet 9일 실측 4,459회의 결과를 정리했다.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/what-is-code-mode-direct-tool-calling.png">
+<meta name="twitter:image:alt" content="&quot;코드 모드&quot;란 무엇인가? 코딩 에이전트 10종의 직접 도구 호출 vs. 코드 모드 실측">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ko", "headline": "\"코드 모드\"란 무엇인가? 코딩 에이전트 10종의 직접 도구 호출 vs. 코드 모드 실측", "description": "Anthropic이 Claude Code(v2.1.323)에 실험적 코드 모드를 추가했고, Codex·OpenCode·Pi는 이미 기본으로 지원한다. 코드 모드가 무엇인지, 주요 하네스 10종이 MCP 도구를 어떻게 처리하는지, 그리고 Yardlet 9일 실측 4,459회의 결과를 정리했다.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "wordCount": 4242, "url": "https://yardlet.app/ko/blog/what-is-code-mode-direct-tool-calling.html", "image": "https://yardlet.app/blog/og/what-is-code-mode-direct-tool-calling.png", "mainEntityOfPage": "https://yardlet.app/ko/blog/what-is-code-mode-direct-tool-calling.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "코드 모드란, MCP 코드 모드, Claude Code 코드 모드, CLAUDE_CODE_EXPERIMENTAL_CODE_MODE, 직접 도구 호출, 코딩 에이전트 CLI, ToolSearch, Codex, OpenCode, 토큰 절감, Yardlet"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="섹션">
+      <div class="side-inner">
+        <a class="brand" href="/ko/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="홈페이지 섹션">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/ko/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 소개</a></li>
+            <li><a class="task" href="/ko/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>계정별 한도</a></li>
+            <li><a class="task" href="/ko/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>협업하는 에이전트</a></li>
+            <li><a class="task" href="/ko/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>어느 에이전트나 같은 조작</a></li>
+            <li><a class="task" href="/ko/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>직접 쓴 말로 승인 전달</a></li>
+            <li><a class="task" href="/ko/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>리뷰 후 병합</a></li>
+            <li><a class="task" href="/ko/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>에이전트용 브라우저</a></li>
+            <li><a class="task" href="/ko/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>모든 에이전트를 위한 커넥터</a></li>
+            <li><a class="task" href="/ko/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>휴대폰에서</a></li>
+            <li><a class="task" href="/ko/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>부담 없이 시작</a></li>
+            <li><a class="task" href="/ko/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>설치</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="문서">
+          <p class="group">문서</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>개인정보 처리방침</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>이용약관</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>변경 이력</a></li>
+            <li><a class="task" href="/ko/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>블로그</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>무료 오픈 소스, MIT 라이선스</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">블로그</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/ko/#what">Yardlet 소개</a></li>
+            <li><a href="/ko/#accounts">계정별 한도</a></li>
+            <li><a href="/ko/#together">협업하는 에이전트</a></li>
+            <li><a href="/ko/#agents">어느 에이전트나 같은 조작</a></li>
+            <li><a href="/ko/#approvals">직접 쓴 말로 승인 전달</a></li>
+            <li><a href="/ko/#review">리뷰 후 병합</a></li>
+            <li><a href="/ko/#browser">에이전트용 브라우저</a></li>
+            <li><a href="/ko/#connectors">모든 에이전트를 위한 커넥터</a></li>
+            <li><a href="/ko/#phone">휴대폰에서</a></li>
+            <li><a href="/ko/#trust">부담 없이 시작</a></li>
+            <li><a href="/ko/#install">설치</a></li>
+            <li class="sep"><a href="/privacy.html">개인정보 처리방침</a></li>
+            <li><a href="/terms.html">이용약관</a></li>
+            <li><a href="/changelog.html">변경 이력</a></li>
+            <li><a href="/ko/blog/">블로그</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 소스 코드</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">블로그</span></p>
+        <nav class="bar-links" aria-label="사이트">
+          <details class="lang-switch">
+            <summary aria-label="언어: 한국어" title="언어"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">한국어</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/what-is-code-mode-direct-tool-calling.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/what-is-code-mode-direct-tool-calling.html" hreflang="ko" lang="ko" aria-current="page">한국어</a></li>
+              <li><a href="/ja/blog/what-is-code-mode-direct-tool-calling.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/what-is-code-mode-direct-tool-calling.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/what-is-code-mode-direct-tool-calling.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/what-is-code-mode-direct-tool-calling.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/what-is-code-mode-direct-tool-calling.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/what-is-code-mode-direct-tool-calling.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/what-is-code-mode-direct-tool-calling.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/ko/">홈</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">다운로드</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">엔지니어링</span><span><time datetime="2026-12-03">2026년 12월 3일</time></span><span>10분 읽기</span></p>
+<h1>"코드 모드"란 무엇인가? 코딩 에이전트 10종의 직접 도구 호출 vs. 코드 모드 실측</h1>
+<p class="dek">Anthropic이 Claude Code(v2.1.323)에 실험적 코드 모드를 추가했고, Codex·OpenCode·Pi는 이미 기본으로 지원한다. 코드 모드가 무엇인지, 주요 하네스 10종이 MCP 도구를 어떻게 처리하는지, 그리고 Yardlet 9일 실측 4,459회의 결과를 정리했다.</p>
+</header>
+<div class="post-body">
+<p>11월 중순, Anthropic이 Claude Code(<code>v2.1.323</code>)에 실험적 기능으로 <strong>코드 모드(Code Mode)</strong>(<code class="long">CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1</code>)를 추가하면서 이 방식이 다시 주목받고 있다. 모델이 도구를 한 번에 하나씩 부르는 대신 JavaScript 코드를 써서 여러 도구 호출을 한꺼번에 처리하는 방식이다. Codex, OpenCode, Pi는 이미 각자의 방식으로 이 기능을 기본 탑재하고 있다.</p>
+<p>그렇다면 코드 모드란 정확히 무엇일까? 코딩 에이전트가 MCP를 통해 외부 도구(브라우저, 이메일, Slack, 이슈 트래커, 데이터베이스 등)와 통신할 때, 도구를 호출하고 결과를 돌려받는 방식은 크게 두 갈래로 나뉜다. <strong>직접 도구 호출(Direct Tool Calling)</strong>과 <strong>코드 모드(Code Mode)</strong>다.</p>
+<p>두 방식은 보통 같은 문제의식에서 비교된다. 도구 수백 개의 JSON 스키마가 첫 턴부터 컨텍스트 창을 가득 채운다는 이야기다. 하지만 주요 코딩 에이전트 CLI 10종이 실제로 MCP 도구를 싣는 방식을 확인하고, 운영 환경에서 샌드박스 스크립트 실행 4,459회를 실측해 보니 그림이 달랐다. 첫 턴의 스키마 폭증은 이미 대부분 클라이언트가 해결해 두었다. 두 방식을 진짜로 가르는 기준은 <strong>중간 도구 결과가 어디에 남는지, 그리고 여러 단계에 걸친 조회 데이터가 컨텍스트 창을 어떻게 통과하는지</strong>다.</p>
+<figure class="modes-diagram" role="img" aria-label="직접 도구 호출과 코드 모드의 데이터 흐름 비교"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">직접 도구 호출</span><span class="mode-meta">턴당 1회 호출 · 원본 결과가 컨텍스트에 적재</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">모델</span><span class="mode-node-code">callTool(A)</span><span class="mode-node-sub">1번째 턴</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node heavy"><span class="mode-node-title">LLM 컨텍스트</span><span class="mode-node-code">12 KB 원본 결과</span><span class="mode-node-sub">이후 턴마다 반복 읽기</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">다음 턴</span><span class="mode-node-code">모델 → callTool(B)</span><span class="mode-node-sub">원본 결과 → 답변</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">코드 모드</span><span class="mode-meta">샌드박스 내 연쇄 호출 · 걸러낸 JSON만 유입</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">모델</span><span class="mode-node-code">run_script(JS)</span><span class="mode-node-sub">단일 턴</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node sandbox"><span class="mode-node-title">격리 샌드박스</span><span class="mode-node-code">callTool(A) → 필터 → callTool(B)</span><span class="mode-node-sub">중간 데이터는 실행 후 폐기</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">LLM 컨텍스트</span><span class="mode-node-code">650 B JSON</span><span class="mode-node-sub">평균 5.3배 감소 → 답변</span></div></div></div></figure>
+<h2 id="vs"><a class="anchor" href="#vs" aria-hidden="true">#</a>직접 도구 호출 vs. 코드 모드 한눈에 보기</h2>
+<div class="table wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>구분</th><th>직접 도구 호출 (Direct Tool Calling)</th><th>코드 모드 (Code Mode)</th></tr></thead><tbody><tr><td data-label="구분"><span><strong>실행 루프</strong></span></td><td data-label="직접 도구 호출 (Direct Tool Calling)"><span>모델이 턴마다 구조화된 도구 호출 1건을 내고, 호스트가 실행해 원본 결과를 컨텍스트에 돌려줌</span></td><td data-label="코드 모드 (Code Mode)"><span>모델이 짧은 스크립트를 작성하면, 샌드박스가 <code>callTool()</code>을 연쇄 실행해 걸러낸 JSON 하나만 반환</span></td></tr><tr><td data-label="구분"><span><strong>중간 데이터의 위치</strong></span></td><td data-label="직접 도구 호출 (Direct Tool Calling)"><span>LLM 컨텍스트 창 안에 그대로 쌓임(이후 턴마다 반복 읽기)</span></td><td data-label="코드 모드 (Code Mode)"><span>샌드박스 메모리에만 머물고 스크립트 종료 시 폐기</span></td></tr><tr><td data-label="구분"><span><strong>스키마 로딩</strong></span></td><td data-label="직접 도구 호출 (Direct Tool Calling)"><span>첫 턴에 전부 싣거나(즉시 로딩), <code>ToolSearch</code>·<code>tool_load</code>로 필요할 때 불러옴(지연 로딩)</span></td><td data-label="코드 모드 (Code Mode)"><span>소형 메타 도구 2개(<code>검색</code> + <code>스크립트 실행</code>)가 수백 개 스키마를 대신함</span></td></tr><tr><td data-label="구분"><span><strong>승인 단위</strong></span></td><td data-label="직접 도구 호출 (Direct Tool Calling)"><span>호스트 CLI의 기본 도구별 승인이 그대로 작동</span></td><td data-label="코드 모드 (Code Mode)"><span>바깥 래퍼 승인은 너무 거칠어, 브로커 내부에서 <strong>개별 호출 단위</strong>로 승인해야 함</span></td></tr><tr><td data-label="구분"><span><strong>이미지·UI 렌더 도구</strong></span></td><td data-label="직접 도구 호출 (Direct Tool Calling)"><span>네이티브 지원(스크린샷, 제안 칩, 인라인 위젯이 바로 그려짐)</span></td><td data-label="코드 모드 (Code Mode)"><span>부적합(스크립트는 JSON 텍스트 위주이며 내부 호출이 한 줄로 접힘)</span></td></tr><tr><td data-label="구분"><span><strong>잘 맞는 작업</strong></span></td><td data-label="직접 도구 호출 (Direct Tool Calling)"><span>단발 호출, 확인이 필요한 외부 쓰기 작업, 스크린샷, UI 렌더 도구</span></td><td data-label="코드 모드 (Code Mode)"><span>여러 단계 조회·필터·반복 작업, 노이즈가 큰 스냅숏, 여러 서비스 취합</span></td></tr></tbody></table></div>
+<p><strong>직접 도구 호출</strong>은 스키마를 싣는 방식에 따라 다시 <strong>즉시 로딩(Eager)</strong>과 <strong>지연 로딩(Deferred, Tool Search)</strong>으로 갈린다.</p>
+<h2 id="10-mcp"><a class="anchor" href="#10-mcp" aria-hidden="true">#</a>주요 코딩 에이전트 하네스 10종은 MCP 도구를 어떻게 처리하는가</h2>
+<p>MCP 서버나 작업 공간이 코드 모드를 얹어야 할지 판단하려면, 먼저 CLI 자체가 무엇을 하고 있는지부터 봐야 한다. 2026년 11월 말 기준으로 코딩 에이전트 하네스 10종의 소스 코드, 설치 바이너리, 공식 문서를 직접 대조해 보니 <strong>10종 중 8종은 이미 기본값에서 MCP 스키마 즉시 로딩을 피하고 있었다.</strong> 크게 세 그룹으로 나뉜다.</p>
+<div class="table wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>하네스</th><th>기본 MCP 모드</th><th>추가로 지원하는 방식</th><th>핵심 제약·특징</th></tr></thead><tbody><tr><td data-label="하네스"><span><strong>Codex</strong></span></td><td data-label="기본 MCP 모드"><span><strong>네이티브 코드 모드</strong> + 지연 로딩(<code>tool_search</code>)</span></td><td data-label="추가로 지원하는 방식"><span>자체 <code>exec</code> 런타임 안에서 MCP 도구 직접 호출</span></td><td data-label="핵심 제약·특징"><span>이미 자체 런타임에서 연쇄 실행하므로 외부 코드 모드 래퍼를 얹으면 이중 중첩됨</span></td></tr><tr><td data-label="하네스"><span><strong>OpenCode</strong> (2.4.1)</span></td><td data-label="기본 MCP 모드"><span><strong>네이티브 코드 모드</strong> (<code>execute</code> + 약 2k 토큰 카탈로그)</span></td><td data-label="추가로 지원하는 방식"><span>사용자 설정에서 서버별 <code>codemode: false</code>로 직접 노출 가능</span></td><td data-label="핵심 제약·특징"><span>카탈로그가 넘치면 전역 <code>search(...)</code>로 탐색. ACP로는 <code>codemode: false</code> 전달 불가</span></td></tr><tr><td data-label="하네스"><span><strong>Pi</strong> (1.6.1)</span></td><td data-label="기본 MCP 모드"><span><strong>네이티브 코드 모드</strong> (<code>searchTools()</code>)</span></td><td data-label="추가로 지원하는 방식"><span>설정·확장으로 <code>deferred</code>(<code>tool_search</code>) 및 직접 노출 지원</span></td><td data-label="핵심 제약·특징"><span>기본값에서 시스템 프롬프트에 MCP 서버당 한 줄만 추가</span></td></tr><tr><td data-label="하네스"><span><strong>Claude Code</strong></span></td><td data-label="기본 MCP 모드"><span><strong>지연 직접 호출</strong> (<code>ToolSearch</code>)</span></td><td data-label="추가로 지원하는 방식"><span>실험적 로컬 코드 모드(<code class="long">CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1</code>, <code>v2.1.323+</code>, 대화형 터미널 한정), <code class="long">anthropic/alwaysLoad: true</code>, 외부 MCP 코드 모드 서버</span></td><td data-label="핵심 제약·특징"><span>로컬 코드 모드는 기본 꺼짐. 일반·SDK 세션에서는 첫 턴에 <code>alwaysLoad</code> 도구 스키마만 싣고 나머지는 이름 목록만 보관</span></td></tr><tr><td data-label="하네스"><span><strong>Grok Build</strong> (1.0.92)</span></td><td data-label="기본 MCP 모드"><span><strong>지연 직접 호출</strong> (<code>search_tool</code> / <code>use_tool</code>)</span></td><td data-label="추가로 지원하는 방식"><span>로컬 모드에서 항상 켜짐. 서버 <code>instructions</code> 요약을 프롬프트에 주입</span></td><td data-label="핵심 제약·특징"><span>BM25 상위 5개 스키마 검색. <code>alwaysLoad</code> 메타데이터 미지원</span></td></tr><tr><td data-label="하네스"><span><strong>Hermes</strong> (0.21.2)</span></td><td data-label="기본 MCP 모드"><span><strong>지연 직접 호출</strong> (<code>tool_search: auto</code>)</span></td><td data-label="추가로 지원하는 방식"><span><code>config.yaml</code>에서 끌 수 있음(끄면 즉시 로딩)</span></td><td data-label="핵심 제약·특징"><span>지연 목록 크기를 4,000토큰과 컨텍스트 5% 중 작은 값으로 제한</span></td></tr><tr><td data-label="하네스"><span><strong>Kiro CLI</strong> (3.6.1, V3)</span></td><td data-label="기본 MCP 모드"><span><strong>지연 직접 호출</strong> (<code>tool_load</code> / <code>tool_call</code>)</span></td><td data-label="추가로 지원하는 방식"><span>사용자 설정 <code>toolSearch.neverDefer</code>로 특정 도구 고정 가능</span></td><td data-label="핵심 제약·특징"><span>기본값에서 필요할 때만 스키마 로드. MCP <code>_meta</code>의 <code>alwaysLoad</code>는 읽지 않음</span></td></tr><tr><td data-label="하네스"><span><strong>Cursor Agent</strong></span></td><td data-label="기본 MCP 모드"><span><strong>지연 직접 호출</strong> (<code>get_mcp_tools</code> / <code>call_mcp_tool</code>)</span></td><td data-label="추가로 지원하는 방식"><span>설정 파일(<code>mcp.json</code>) 및 ACP <code>session/new</code> 경로 지원</span></td><td data-label="핵심 제약·특징"><span>프로젝트 MCP 폴더 아래 도구 스키마 JSON 파일을 기록</span></td></tr><tr><td data-label="하네스"><span><strong>Antigravity CLI</strong> (1.5.17)</span></td><td data-label="기본 MCP 모드"><span><strong>설정 파일은 지연 로딩, ACP <code>session/new</code>는 즉시 로딩</strong></span></td><td data-label="추가로 지원하는 방식"><span><code>mcp_config.json</code> 서버에는 <code>call_mcp_tool</code> 지연 로딩과 <code>antigravity/alwaysLoad</code> 지원</span></td><td data-label="핵심 제약·특징"><span>ACP 서버는 강제 즉시 로딩이며 스킬·하위 에이전트와 <strong>2만 토큰 공유 예산</strong>(<code class="long">customization-token-budget</code>)을 나눠 씀. 초과 시 <strong>큰 항목부터 조용히 탈락</strong></span></td></tr><tr><td data-label="하네스"><span><strong>Kimi Code</strong> (0.36.0)</span></td><td data-label="기본 MCP 모드"><span><strong>즉시 직접 호출</strong></span></td><td data-label="추가로 지원하는 방식"><span>실험 플래그 <code>tool-select</code>(<code class="long">KIMI_CODE_EXPERIMENTAL_TOOL_SELECT</code>)로 지연 로딩 지원</span></td><td data-label="핵심 제약·특징"><span>실험 플래그와 공급자 지원이 켜지지 않으면 매 턴 모든 MCP 스키마를 그대로 실음</span></td></tr></tbody></table></div>
+<p>이 가운데 Antigravity의 ACP 동작은 실제로 겪기 전에는 놓치기 쉽다. 공유 예산 2만 토큰을 스킬, 워크플로, 하위 에이전트, 모든 MCP 서버가 함께 쓰고 초과하면 큰 항목부터 통째로 버리는 구조라, 파라미터 설명에 몇백 바이트를 더한 것만으로 남은 예산을 넘겨 우리 핵심 도구 중 가장 큰 12개(<code>create_task</code>, <code>create_scheduled_task</code>, <code>spawn_task</code>, <code>run_agent</code>, <code>browser_snapshot</code>, <code>list_tasks</code> 등)가 오류 메시지 없이 세션에서 사라진 일이 있었다.</p>
+<h2 id="yardlet-mcp-9"><a class="anchor" href="#yardlet-mcp-9" aria-hidden="true">#</a>Yardlet의 MCP 코드 모드와 9일 실측 결과</h2>
+<p>여러 코딩 에이전트 CLI를 한 창에서 실행하는 무료 오픈소스 Mac 앱 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>에서는 브라우저·세션·예약 도구와 함께 로컬·원격 MCP 커넥터를 한 작업 공간에 연결한다. Anthropic의 실험적 코드 모드는 대화형 터미널 세션에만 한정돼 <code>stream-json</code> 같은 프로토콜 기반 앱에서는 쓸 수 없고, Antigravity CLI나 Kimi Code처럼 자체 코드 모드가 없는 하네스도 있다. 그래서 Yardlet에서는 하네스 내부 기능에 기대는 대신 MCP 서버 계층에 직접 코드 모드(<code class="long">CodeModeToolCatalog.swift</code>, <code>CodeModeRunner.swift</code>)를 구현해 9일간 실측했다.</p>
+<ul>
+<li><strong><code>search_yardlet_tools</code>:</strong> 구조화된 JSON(<code>{count, groups, tools}</code>)을 돌려준다. 일치하는 도구가 10개 이하이면 전체 <code>inputSchema</code>를 함께 주고, 그보다 많으면 한 줄 요약만 돌려준다.</li>
+<li><strong><code>run_yardlet_script</code>:</strong> 격리된 macOS <code>JavaScriptCore</code> 샌드박스 안에서 모델이 작성한 JavaScript를 실행한다. 동기 <code>callTool(name, args)</code> 브리지만 제공하고 파일시스템·네트워크 API는 열지 않으며, 호출 20회·기본 30초(최대 60초) 상한을 둔다.</li>
+</ul>
+<p>코드 모드가 켜지면 <code>tools/list</code>에서 커넥터 도구 대신 위 메타 도구 2개가 올라가고, Yardlet의 코어 도구는 직접 목록에 그대로 남는다(단, 스크립트 안의 <code>callTool()</code>은 커넥터와 코어 도구를 모두 부를 수 있다).</p>
+<h3>첫 턴 입력 토큰: <code>tools/list</code>는 90% 줄었지만 첫 턴 절감은 거의 0%</h3>
+<p>9개 서비스(Gmail, Calendar, Drive·Docs·Sheets·Slides, Mail, Slack, Linear, Notion, GitHub, Stripe)의 커넥터 도구 280개와 코어 도구 58개를 합친 환경에서 코드 모드를 켜자 <code>tools/list</code> 크기가 <strong>644.3 KB</strong>(약 16만~18.4만 토큰 추정)에서 <strong>65.3 KB</strong>로 <strong>89.9%</strong> 줄었다.</p>
+<p>하지만 심볼릭 링크 중복을 <code>realpath</code>로 제거한 뒤 전환 전후 동일 조건 세션의 실제 첫 턴 입력 토큰을 비교해 보니 변화는 미미했다.</p>
+<div class="table wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>하네스</th><th><code>tools/list</code> 크기 (9개 서비스)</th><th>첫 턴 입력 토큰 중앙값 (OFF -&gt; ON)</th><th>이유</th></tr></thead><tbody><tr><td data-label="하네스"><span><strong>Claude Code</strong></span></td><td data-label="tools/list 크기 (9개 서비스)"><span>644.3 KB -&gt; 65.3 KB (-89.9%)</span></td><td data-label="첫 턴 입력 토큰 중앙값 (OFF -&gt; ON)"><span>62,864 -&gt; 61,482 (-2.2%, 캐시 생성 34,825 -&gt; 32,579)</span></td><td data-label="이유"><span>자체 <code>ToolSearch</code>가 이미 338개 중 336개를 미뤄 두고 있어 지연 이름 목록만 줄어듦</span></td></tr><tr><td data-label="하네스"><span><strong>Codex</strong></span></td><td data-label="tools/list 크기 (9개 서비스)"><span>643.4 KB -&gt; 64.4 KB (-90.0%)</span></td><td data-label="첫 턴 입력 토큰 중앙값 (OFF -&gt; ON)"><span>24,568 -&gt; 25,220 (절감 0%)</span></td><td data-label="이유"><span>이미 자체 코드 모드와 스키마 지연 로딩으로 동작</span></td></tr><tr><td data-label="하네스"><span><strong>Antigravity CLI</strong></span></td><td data-label="tools/list 크기 (9개 서비스)"><span>39.5 KB -&gt; 39.7 KB (+0.5%)</span></td><td data-label="첫 턴 입력 토큰 중앙값 (OFF -&gt; ON)"><span>스키마 절감 없음</span></td><td data-label="이유"><span>이미 2개 게이트웨이 도구로 커넥터를 접어 두고 있었음</span></td></tr></tbody></table></div>
+<p>앞 절의 10종 CLI 대조 결과와 그대로 일치한다. 호스트 CLI가 이미 지연 로딩을 지원한다면, 코드 모드로 첫 턴 토큰을 극적으로 줄이기는 어렵다.</p>
+<h3>대화 중간의 진짜 효과: 9일간 4,459회 실행과 5.3배 작아진 결과</h3>
+<p>진짜 차이는 첫 턴이 아니라 <strong>대화 중간</strong>에서 나왔다. 2026년 11월 24일 19:35(KST)부터 12월 3일까지 9일간 내 Mac Studio의 로컬 세션 기록을 <code>realpath</code>와 <code>tool_use.id</code> 기준으로 중복 제거해 집계한 결과, <code>run_yardlet_script</code>는 총 <strong>4,459회</strong> 실행됐다.</p>
+<div class="table" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>하네스 (11/24 ~ 12/03)</th><th><code>run_yardlet_script</code> 호출</th><th><code>search_yardlet_tools</code> 호출</th><th>코드 모드 사용 세션</th></tr></thead><tbody><tr><td><strong>Claude Code</strong></td><td><strong>3,548회</strong></td><td><strong>590회</strong></td><td><strong>145개</strong></td></tr><tr><td><strong>Antigravity CLI</strong></td><td><strong>911회</strong></td><td><strong>597회</strong></td><td><strong>192개</strong></td></tr><tr><td><strong>Codex</strong></td><td><strong>0회</strong></td><td><strong>0회</strong></td><td><strong>0개</strong></td></tr></tbody></table></div>
+<p><strong>Claude Code의 3,548회</strong>를 자세히 뜯어보면 패턴이 뚜렷하다.</p>
+<ul>
+<li><strong>60.0%(2,130 / 3,548회)</strong>가 스크립트 한 번에 <code>callTool()</code>을 2회 이상 연쇄 호출하거나 루프를 돌렸다(정적 <code>callTool()</code> 호출 총 <code>6,577</code>회).</li>
+<li><strong>오류율은 2.4%</strong>(3,547건 중 84건)였다.</li>
+<li><strong>평균 반환 페이로드가 81.1%(5.3배) 줄었다:</strong> <code>run_yardlet_script</code> 결과는 평균 <strong>2,278 B</strong>(중앙값 <strong>651 B</strong>, p90 <strong>6,462 B</strong>)였지만, 같은 기간 직접 호출한 <code>mcp__yardlet__*</code> <strong>79,307건</strong>은 평균 <strong>12,028 B</strong>(중앙값 <strong>178 B</strong>, p90 <strong>13,328 B</strong>)였다.</li>
+</ul>
+<p>한 가지 짚고 갈 단서가 있다. 직접 호출의 중앙값이 178 B로 아주 작은 이유는 클릭이나 대기 같은 가벼운 액션이 짧은 확인 문구만 돌려주기 때문이다. 실제로 컨텍스트를 부풀리는 것은 평균을 12 KB, p90을 13.3 KB까지 끌어올리는 무거운 꼬리 구간(브라우저 스냅숏, 긴 이메일 스레드, Slack 대화 목록)이다. 코드 모드는 바로 이 꼬리 구간을 절반 이하로 잘라내면서 여러 턴에 걸칠 조회·필터 작업을 한 턴으로 압축했다.</p>
+<p>가장 뜻밖이었던 점은 Claude Code가 스크립트 안에 <strong>어떤 도구를 넣어 썼는가</strong>였다.</p>
+<div class="table wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th><code>run_yardlet_script</code> 내부 도구 접두사</th><th>정적 <code>callTool()</code> 횟수 (Claude Code, 9일)</th></tr></thead><tbody><tr><td data-label="run_yardlet_script 내부 도구 접두사"><span><code>browser_*</code></span></td><td data-label="정적 callTool() 횟수 (Claude Code, 9일)"><span><strong>3,129회</strong></span></td></tr><tr><td data-label="run_yardlet_script 내부 도구 접두사"><span><code>gmail_*</code></span></td><td data-label="정적 callTool() 횟수 (Claude Code, 9일)"><span><strong>794회</strong></span></td></tr><tr><td data-label="run_yardlet_script 내부 도구 접두사"><span><code>slack_*</code></span></td><td data-label="정적 callTool() 횟수 (Claude Code, 9일)"><span><strong>742회</strong></span></td></tr><tr><td data-label="run_yardlet_script 내부 도구 접두사"><span><code>list_*</code> (작업·프로젝트·예약 목록)</span></td><td data-label="정적 callTool() 횟수 (Claude Code, 9일)"><span><strong>662회</strong></span></td></tr><tr><td data-label="run_yardlet_script 내부 도구 접두사"><span><code>send_*</code> (작업 간 메시지)</span></td><td data-label="정적 callTool() 횟수 (Claude Code, 9일)"><span><strong>466회</strong></span></td></tr><tr><td data-label="run_yardlet_script 내부 도구 접두사"><span><code>read_*</code> (작업·터미널 읽기)</span></td><td data-label="정적 callTool() 횟수 (Claude Code, 9일)"><span><strong>291회</strong></span></td></tr><tr><td data-label="run_yardlet_script 내부 도구 접두사"><span><code>wait_*</code> / <code>linear_*</code> / <code>archive_*</code> / <code>create_*</code></span></td><td data-label="정적 callTool() 횟수 (Claude Code, 9일)"><span>합계 <strong>280회</strong></span></td></tr></tbody></table></div>
+<p>원래 커넥터 스키마를 숨기려고 만든 기능이었는데, 정작 <strong>내부 호출의 절반 가까이가 <code>browser_*</code> 도구</strong>였다. 모든 브라우저 도구가 <code>tools/list</code>에 그대로 열려 있는데도, 모델은 스냅숏에서 필요한 줄만 걸러내거나 탭 여러 개를 한꺼번에 읽어야 할 때 스스로 JavaScript 샌드박스를 선택했다.</p>
+<p>반면 Codex는 9일 동안 <code>run_yardlet_script</code>를 <strong>단 한 번도 부르지 않았다.</strong> 자체 네이티브 코드 모드가 있는 하네스 위에 외부 코드 모드 래퍼를 얹어도 쓸 이유가 없다는 점이 실측으로 확인됐다.</p>
+<h2 id="코드-모드의-구조적-한계-세-가지"><a class="anchor" href="#코드-모드의-구조적-한계-세-가지" aria-hidden="true">#</a>코드 모드의 구조적 한계 세 가지</h2>
+<p>코드 모드를 운영에 투입해 보니 직접 도구 호출에는 없는 구조적 제약 세 가지가 드러났다.</p>
+<ol>
+<li><strong>권한 승인 경계를 브로커 안쪽의 개별 호출 단위로 옮겨야 한다.</strong> 직접 도구 호출에서는 호스트 CLI가 <code>gmail_read_thread</code>와 <code>gmail_send_message</code>를 구분해 승인 카드를 띄운다. 코드 모드에서는 호스트 눈에 <code>run_yardlet_script</code> 하나만 보인다. 읽기 스크립트 한 번에 "세션 동안 허용"을 누르면, 바깥 CLI는 이후 스크립트에 메일 발송이나 일정 삭제가 들어 있어도 막지 못한다. 그래서 Yardlet에서는 <code>callTool()</code>이 불릴 때마다 브로커 내부에서 직접 권한을 따진다. 읽기 전용 서비스는 작업당 최초 1회 확인하고, 모든 외부 쓰기·예약 변경·비밀번호 채우기는 매 호출마다 개별 확인하며, <code>Plan</code>이나 <code>:read-only</code> 모드에서는 스크립트 안에서도 상태 변경 호출을 거절한다.</li>
+<li><strong>이중 지연(double-deferral)이 턴을 잡아먹는다.</strong> 처음에는 <code>search_yardlet_tools</code>와 <code>run_yardlet_script</code>에 <code>alwaysLoad: true</code>를 빠뜨렸고, 카테고리 검색도 일반 텍스트로 돌려주었다. 그러자 Claude Code가 <code>ToolSearch</code>로 검색 도구를 찾는 데 1턴, 스키마 검색에 1턴, 실행에 1턴을 썼고, 스크립트 안에서 검색 결과를 JSON으로 읽으려다 실패했다. 두 메타 도구에 <code>alwaysLoad: true</code>를 붙이고 10개 이하 일치 시 <code>inputSchema</code>를 포함한 JSON을 돌려주도록 고쳐 불필요한 턴을 없앴다.</li>
+<li><strong>이미지와 UI 렌더 도구는 샌드박스에 넣으면 안 된다.</strong> 출력을 JSON으로 추리는 스크립트 브리지는 스크린샷 같은 이미지를 걷어내고, 내부 호출을 대화 화면의 <code>run_script</code> 한 줄로 접어 버린다. 호출 자체로 화면에 UI를 그리는 작업 제안 칩(<code>spawn_task</code>)이나 인라인 HTML 위젯(<code>show_widget</code>)은 스크립트 안에서 부르면 그려지지 않는다. Yardlet은 이 도구들을 <code>search_yardlet_tools</code>에서 빼고 <code>callTool()</code>에서도 거절해 모델이 직접 호출하게 둔다.</li>
+</ol>
+<h2 id="언제-무엇을-쓸-것인가"><a class="anchor" href="#언제-무엇을-쓸-것인가" aria-hidden="true">#</a>언제 무엇을 쓸 것인가</h2>
+<p>두 방식 중 하나가 다른 하나를 완전히 대체하지는 못한다.</p>
+<div class="table wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>상황</th><th>더 잘 맞는 방식</th></tr></thead><tbody><tr><td data-label="상황"><span>단발 액션, 명확한 확인이 필요한 외부 쓰기, 스크린샷, UI 렌더 도구</span></td><td data-label="더 잘 맞는 방식"><span><strong>직접 도구 호출</strong></span></td></tr><tr><td data-label="상황"><span>노이즈가 큰 스냅숏·로그·메일·Slack 스레드를 여러 번 조회해 걸러내는 작업</span></td><td data-label="더 잘 맞는 방식"><span><strong>코드 모드</strong></span></td></tr><tr><td data-label="상황"><span>호스트 CLI가 이미 네이티브 코드 모드를 갖춤 (Codex, OpenCode, Pi)</span></td><td data-label="더 잘 맞는 방식"><span><strong>직접 / 네이티브 유지</strong> (래퍼 중첩 금지)</span></td></tr><tr><td data-label="상황"><span>호스트 CLI가 스키마를 즉시 로드하거나(Antigravity ACP, Kimi Code), 지연 로딩 CLI에 커넥터 도구가 30개 이상 붙음</span></td><td data-label="더 잘 맞는 방식"><span><strong>코드 모드</strong> (브로커 내부 호출별 승인 필수)</span></td></tr></tbody></table></div>
+<p>Yardlet의 <code class="long">Settings &gt; General &gt; Tasks &gt; MCP Code Mode</code>(<code>CodeModePreference</code>)가 전역 On/Off 대신 <strong><code>Auto</code></strong>를 기본값으로 택한 이유도 여기 있다. Codex와 Pi에서는 <strong>Off</strong>, Claude Code에서는 커넥터 도구 <strong>30개 이상부터 On</strong>, Antigravity와 나머지 하네스에서는 커넥터 <strong>1개부터 On</strong>으로 동작한다. 구현은 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>(<a href="https://yardlet.app">yardlet.app</a>)에 오픈소스로 공개되어 있다.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/ko/">Yardlet</a></strong>은 Claude Code, Codex 등 코딩 에이전트의 실제 CLI를 각자의 로그인과 기록을 유지한 채 나란히 실행하는 무료 오픈 소스 네이티브 Mac 앱입니다.</p>
+<p class="links"><a class="btn btn-small" href="/ko/#install">Mac용 다운로드</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">GitHub에서 보기</a></p></div>
+</div>
+<nav class="post-nav" aria-label="글 탐색"><a href="./">← 전체 글</a><a href="feed.xml">피드</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="바닥글">
+            <a href="/ko/">홈</a>
+            <a href="/privacy.html">개인정보 처리방침</a>
+            <a href="/terms.html">이용약관</a>
+            <a href="/changelog.html">변경 이력</a>
+            <a href="/ko/blog/">블로그</a>
+            <a href="/support.html">지원</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet은 MIT 라이선스로 배포되는 개인 오픈 소스 프로젝트입니다. 이 사이트는 쿠키, 분석 도구, 서드파티 요청을 사용하지 않습니다.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

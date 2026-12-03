@@ -182,7 +182,7 @@
 <ul>
 <li><strong>MCP (Model Context Protocol)</strong> liegt quer über den Schichten 2, 3 und 4. Ähnlich wie LSP bei Editoren gehört es zu keinem einzelnen Harness mehr. Laufzeiten in Schicht 2 sprechen es nativ, Workflows in Schicht 3 rufen seine Tools auf, und Workspaces in Schicht 4 können gemeinsame MCP-Server an jede CLI anhängen.</li>
 <li><strong>ACP (Agent Client Protocol)</strong> zielt auf die Grenze zwischen Schicht 2 und Schicht 4. Fünf der zehn Harnesses, die wir in Yardlet angebunden haben (OpenCode, Antigravity CLI, Kimi Code, Grok Build und Hermes Agent), sprechen bereits ACP, während andere noch eigene Transporte nutzen (<code>app-server</code>, <code>stream-json</code>, MSP, RPC). Mit reiferem ACP sinkt der Adapter-Aufwand, um in Schicht 4 mehrere Harnesses zu unterstützen.</li>
-<li>**<code>AGENTS.md</code> und <code>SKILL.md</code>** sind keine Drahtprotokolle, erfüllen aber innerhalb von Schicht 3 eine ähnliche Rolle: Repo-Anweisungen und wiederverwendbare Skills lassen sich zwischen CLIs mitnehmen, ohne für jede neu geschrieben zu werden.</li>
+<li><strong><code>AGENTS.md</code> und <code>SKILL.md</code></strong> sind keine Drahtprotokolle, erfüllen aber innerhalb von Schicht 3 eine ähnliche Rolle: Repo-Anweisungen und wiederverwendbare Skills lassen sich zwischen CLIs mitnehmen, ohne für jede neu geschrieben zu werden.</li>
 </ul>
 <p>Je mehr sich diese schichtübergreifenden Standards setzen, desto leichter lässt sich jede einzelne Schicht austauschen, ohne den Rest anzutasten.</p>
 <h2 id="warum-die-schichten-in-der-praxis-verschwimmen-und-sich-st-ren"><a class="anchor" href="#warum-die-schichten-in-der-praxis-verschwimmen-und-sich-st-ren" aria-hidden="true">#</a>Warum die Schichten in der Praxis verschwimmen und sich stören</h2>
@@ -202,7 +202,7 @@
 <div><p><strong><a href="/de/">Yardlet</a></strong> ist eine kostenlose, quelloffene native Mac-App, die die echten CLIs von Claude Code, Codex und anderen Coding-Agents parallel ausführt – jeweils mit eigenem Login und eigenem Verlauf.</p>
 <p class="links"><a class="btn btn-small" href="/de/#install">Für Mac laden</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Auf GitHub ansehen</a></p></div>
 </div>
-<nav class="post-nav" aria-label="Beiträge"><a href="./">← Alle Beiträge</a><a href="feed.xml">Feed</a></nav>
+<nav class="post-nav" aria-label="Beiträge"><a href="./">← Alle Beiträge</a><a href="what-is-code-mode-direct-tool-calling.html">Was ist „Code Mode“? Direct Tool Calling vs. Sandbox-Skripte in 10 Coding-Agent-CLIs →</a></nav>
 </footer>
 </main>
 

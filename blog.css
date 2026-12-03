@@ -22,6 +22,8 @@
   --diag-rail-border: rgb(0 0 0 / 0.18);
   --diag-dash: rgb(0 0 0 / 0.16);
   --diag-tag: #4b5563;
+  --diag-heavy-accent: #b25700;
+  --diag-light-accent: #1c7a40;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -45,6 +47,8 @@
     --diag-rail-border: rgb(255 255 255 / 0.18);
     --diag-dash: rgb(255 255 255 / 0.16);
     --diag-tag: #a1a6b2;
+    --diag-heavy-accent: #f2a865;
+    --diag-light-accent: #8fd6a2;
   }
 }
 
@@ -226,4 +230,36 @@ html:lang(ko) .post-body h2, html:lang(ja) .post-body h2, html:lang(zh-Hans) .po
   .stack-rail { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; text-align: left;
     padding: 11px 14px; gap: 6px 10px; }
   .stack-l1-note { display: none; }
+}
+
+/* Matte 2-track comparison diagram: Direct Tool Calling vs. Code Mode (no title, light/dark adaptive, CSP-clean). */
+.modes-diagram { margin: var(--s-6) 0; display: flex; flex-direction: column; gap: 12px; }
+.mode-track { padding: 14px 16px; border-radius: 10px; border: 1px solid var(--rule);
+  display: flex; flex-direction: column; gap: 12px; }
+.mode-track.direct { background: var(--diag-l2-bg); }
+.mode-track.codemode { background: var(--diag-l4-bg); border-color: var(--diag-l4-border); }
+.mode-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+.mode-title { font: 650 15.5px/1.3 var(--display); color: var(--text); letter-spacing: -0.015em; }
+.mode-meta { font: 400 12px/1.35 var(--mono); color: var(--text-3); }
+.mode-flow { display: grid; grid-template-columns: minmax(0, 0.85fr) 16px minmax(0, 1.45fr) 16px minmax(0, 1.15fr);
+  gap: 8px; align-items: stretch; }
+.mode-node { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--rule); background: var(--diag-l3-bg);
+  display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; }
+.mode-node.model { background: var(--diag-l1-bg); border-color: var(--diag-l1-border); color: var(--diag-l1-text); }
+.mode-node.sandbox { border-style: dashed; border-color: var(--diag-rail-border); background: var(--diag-l3-bg); }
+.mode-node.heavy { border-left: 3px solid var(--diag-heavy-accent); }
+.mode-node.light { border-left: 3px solid var(--diag-light-accent); }
+.mode-node-title { font: 600 11.5px/1.3 var(--mono); color: var(--diag-tag); letter-spacing: 0.01em; }
+.mode-node.model .mode-node-title { color: var(--diag-l1-muted); }
+.mode-node.heavy .mode-node-title { color: var(--diag-heavy-accent); }
+.mode-node.light .mode-node-title { color: var(--diag-light-accent); }
+.mode-node-code { font: 600 12.5px/1.35 var(--mono); color: var(--text); overflow-wrap: anywhere; }
+.mode-node.model .mode-node-code { color: var(--diag-l1-text); }
+.mode-node-sub { font-size: 12px; line-height: 1.38; color: var(--text-3); word-break: keep-all; }
+.mode-node.model .mode-node-sub { color: var(--diag-l1-muted); }
+.mode-arrow { display: flex; align-items: center; justify-content: center; font: 600 14px/1 var(--mono);
+  color: var(--text-3); user-select: none; }
+@media (max-width: 640px) {
+  .mode-flow { grid-template-columns: 1fr; gap: 4px; }
+  .mode-arrow { height: 18px; transform: rotate(90deg); }
 }

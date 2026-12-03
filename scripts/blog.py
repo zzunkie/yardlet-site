@@ -55,7 +55,6 @@ def front_matter(text):
 
 
 def inline(text, lang="en", localized_slugs=None):
-    out = []
     prefix = locales.LOCALE_BY_CODE[lang]["prefix"]
 
     def rewrite_href(m):
@@ -66,18 +65,24 @@ def inline(text, lang="en", localized_slugs=None):
                 href = f"/{prefix}/blog/{post_m.group(1)}.html"
         return f'<a href="{href}">{label}</a>'
 
-    for part in re.split(r"(`[^`]+`)", text):
-        if len(part) > 1 and part.startswith("`") and part.endswith("`"):
-            # Short code stays on one line; a long one may break, or it would push a phone's page wider.
-            cls = ' class="long"' if len(part) > 26 else ""
-            out.append(f"<code{cls}>{html.escape(part[1:-1], quote=False)}</code>")
-            continue
-        part = html.escape(part, quote=False)
-        part = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", part)
-        part = re.sub(r"\[([^\]]+)\]\(((?:https?://|/|\.\./)[^)\s]+)\)", rewrite_href, part)
-        part = re.sub(r"\[\^(\w+)\]", r'<sup class="fn"><a href="#note-\1">\1</a></sup>', part)
-        out.append(part)
-    return "".join(out)
+    code_tokens = []
+
+    def stash_code(m):
+        raw = m.group(0)
+        # Short code stays on one line; a long one may break, or it would push a phone's page wider.
+        cls = ' class="long"' if len(raw) > 26 else ""
+        code_tokens.append(f"<code{cls}>{html.escape(raw[1:-1], quote=False)}</code>")
+        return f"\x00CODE{len(code_tokens) - 1}\x00"
+
+    rendered = re.sub(r"`[^`]+`", stash_code, text)
+    rendered = html.escape(rendered, quote=False)
+    rendered = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", rendered)
+    rendered = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", rendered)
+    rendered = re.sub(r"\[([^\]]+)\]\(((?:https?://|/|\.\./)[^)\s]+)\)", rewrite_href, rendered)
+    rendered = re.sub(r"\[\^(\w+)\]", r'<sup class="fn"><a href="#note-\1">\1</a></sup>', rendered)
+    for idx, snippet in enumerate(code_tokens):
+        rendered = rendered.replace(f"\x00CODE{idx}\x00", snippet)
+    return rendered
 
 
 KEYWORDS = {
@@ -311,6 +316,276 @@ def stack_4_layers_html(lang="en"):
     )
 
 
+TOOL_CALLING_MODES = {
+    "en": {
+        "aria": "Direct Tool Calling versus Code Mode data flow",
+        "d_title": "Direct Tool Calling",
+        "d_meta": "1 call / turn · raw output stays in context",
+        "d_n1_title": "Model",
+        "d_n1_code": "callTool(A)",
+        "d_n1_sub": "turn 1",
+        "d_n2_title": "LLM Context",
+        "d_n2_code": "12 KB raw result",
+        "d_n2_sub": "re-read on every next turn",
+        "d_n3_title": "Next turn",
+        "d_n3_code": "Model → callTool(B)",
+        "d_n3_sub": "raw result → Answer",
+        "c_title": "Code Mode",
+        "c_meta": "chained in sandbox · distilled JSON enters context",
+        "c_n1_title": "Model",
+        "c_n1_code": "run_script(JS)",
+        "c_n1_sub": "single turn",
+        "c_n2_title": "Isolated Sandbox",
+        "c_n2_code": "callTool(A) → filter → callTool(B)",
+        "c_n2_sub": "intermediate data discarded",
+        "c_n3_title": "LLM Context",
+        "c_n3_code": "650 B JSON",
+        "c_n3_sub": "5.3x smaller mean → Answer",
+    },
+    "ko": {
+        "aria": "직접 도구 호출과 코드 모드의 데이터 흐름 비교",
+        "d_title": "직접 도구 호출",
+        "d_meta": "턴당 1회 호출 · 원본 결과가 컨텍스트에 적재",
+        "d_n1_title": "모델",
+        "d_n1_code": "callTool(A)",
+        "d_n1_sub": "1번째 턴",
+        "d_n2_title": "LLM 컨텍스트",
+        "d_n2_code": "12 KB 원본 결과",
+        "d_n2_sub": "이후 턴마다 반복 읽기",
+        "d_n3_title": "다음 턴",
+        "d_n3_code": "모델 → callTool(B)",
+        "d_n3_sub": "원본 결과 → 답변",
+        "c_title": "코드 모드",
+        "c_meta": "샌드박스 내 연쇄 호출 · 걸러낸 JSON만 유입",
+        "c_n1_title": "모델",
+        "c_n1_code": "run_script(JS)",
+        "c_n1_sub": "단일 턴",
+        "c_n2_title": "격리 샌드박스",
+        "c_n2_code": "callTool(A) → 필터 → callTool(B)",
+        "c_n2_sub": "중간 데이터는 실행 후 폐기",
+        "c_n3_title": "LLM 컨텍스트",
+        "c_n3_code": "650 B JSON",
+        "c_n3_sub": "평균 5.3배 감소 → 답변",
+    },
+    "ja": {
+        "aria": "直接ツール呼び出しとコードモードのデータフロー比較",
+        "d_title": "直接ツール呼び出し",
+        "d_meta": "1ターン1呼び出し · 生の結果がコンテキストに蓄積",
+        "d_n1_title": "モデル",
+        "d_n1_code": "callTool(A)",
+        "d_n1_sub": "ターン1",
+        "d_n2_title": "LLMコンテキスト",
+        "d_n2_code": "12 KB 生データ",
+        "d_n2_sub": "後続ターンで毎回再読込",
+        "d_n3_title": "次のターン",
+        "d_n3_code": "モデル → callTool(B)",
+        "d_n3_sub": "生データ → 回答",
+        "c_title": "コードモード",
+        "c_meta": "サンドボックス内で連鎖実行 · 絞ったJSONのみ返却",
+        "c_n1_title": "モデル",
+        "c_n1_code": "run_script(JS)",
+        "c_n1_sub": "単一ターン",
+        "c_n2_title": "隔離サンドボックス",
+        "c_n2_code": "callTool(A) → 抽出 → callTool(B)",
+        "c_n2_sub": "中間データは終了時に破棄",
+        "c_n3_title": "LLMコンテキスト",
+        "c_n3_code": "650 B JSON",
+        "c_n3_sub": "平均5.3倍削減 → 回答",
+    },
+    "zh-Hans": {
+        "aria": "直接工具调用与代码模式的数据流对比",
+        "d_title": "直接工具调用",
+        "d_meta": "每轮 1 次调用 · 原始结果留在上下文",
+        "d_n1_title": "模型",
+        "d_n1_code": "callTool(A)",
+        "d_n1_sub": "第 1 轮",
+        "d_n2_title": "LLM 上下文",
+        "d_n2_code": "12 KB 原始结果",
+        "d_n2_sub": "后续每轮重复读取",
+        "d_n3_title": "下一轮",
+        "d_n3_code": "模型 → callTool(B)",
+        "d_n3_sub": "原始结果 → 回答",
+        "c_title": "代码模式",
+        "c_meta": "沙箱内串联调用 · 仅精简 JSON 进入上下文",
+        "c_n1_title": "模型",
+        "c_n1_code": "run_script(JS)",
+        "c_n1_sub": "单轮完成",
+        "c_n2_title": "隔离沙箱",
+        "c_n2_code": "callTool(A) → 过滤 → callTool(B)",
+        "c_n2_sub": "中间数据随执行丢弃",
+        "c_n3_title": "LLM 上下文",
+        "c_n3_code": "650 B JSON",
+        "c_n3_sub": "均值缩小 5.3 倍 → 回答",
+    },
+    "zh-Hant": {
+        "aria": "直接工具呼叫與程式碼模式的資料流比較",
+        "d_title": "直接工具呼叫",
+        "d_meta": "每輪 1 次呼叫 · 原始結果留在上下文",
+        "d_n1_title": "模型",
+        "d_n1_code": "callTool(A)",
+        "d_n1_sub": "第 1 輪",
+        "d_n2_title": "LLM 上下文",
+        "d_n2_code": "12 KB 原始結果",
+        "d_n2_sub": "後續每輪重複讀取",
+        "d_n3_title": "下一輪",
+        "d_n3_code": "模型 → callTool(B)",
+        "d_n3_sub": "原始結果 → 回答",
+        "c_title": "程式碼模式",
+        "c_meta": "沙箱內串聯呼叫 · 僅精簡 JSON 進入上下文",
+        "c_n1_title": "模型",
+        "c_n1_code": "run_script(JS)",
+        "c_n1_sub": "單輪完成",
+        "c_n2_title": "隔離沙箱",
+        "c_n2_code": "callTool(A) → 篩選 → callTool(B)",
+        "c_n2_sub": "中間資料執行後丟棄",
+        "c_n3_title": "LLM 上下文",
+        "c_n3_code": "650 B JSON",
+        "c_n3_sub": "平均縮小 5.3 倍 → 回答",
+    },
+    "es": {
+        "aria": "Flujo de datos: llamada directa a herramientas frente a modo de código",
+        "d_title": "Llamada directa",
+        "d_meta": "1 llamada / turno · resultado bruto en contexto",
+        "d_n1_title": "Modelo",
+        "d_n1_code": "callTool(A)",
+        "d_n1_sub": "turno 1",
+        "d_n2_title": "Contexto LLM",
+        "d_n2_code": "12 KB en bruto",
+        "d_n2_sub": "se relee en cada turno",
+        "d_n3_title": "Siguiente turno",
+        "d_n3_code": "Modelo → callTool(B)",
+        "d_n3_sub": "resultado bruto → Respuesta",
+        "c_title": "Code Mode",
+        "c_meta": "encadenado en sandbox · solo JSON filtrado",
+        "c_n1_title": "Modelo",
+        "c_n1_code": "run_script(JS)",
+        "c_n1_sub": "un solo turno",
+        "c_n2_title": "Sandbox aislado",
+        "c_n2_code": "callTool(A) → filtrar → callTool(B)",
+        "c_n2_sub": "datos intermedios descartados",
+        "c_n3_title": "Contexto LLM",
+        "c_n3_code": "650 B JSON",
+        "c_n3_sub": "media 5,3x menor → Respuesta",
+    },
+    "de": {
+        "aria": "Datenfluss: Direkter Tool-Aufruf im Vergleich zu Code Mode",
+        "d_title": "Direkter Tool-Aufruf",
+        "d_meta": "1 Aufruf / Zug · Rohdaten bleiben im Kontext",
+        "d_n1_title": "Modell",
+        "d_n1_code": "callTool(A)",
+        "d_n1_sub": "Zug 1",
+        "d_n2_title": "LLM-Kontext",
+        "d_n2_code": "12 KB Rohdaten",
+        "d_n2_sub": "in jedem Folgezug erneut gelesen",
+        "d_n3_title": "Nächster Zug",
+        "d_n3_code": "Modell → callTool(B)",
+        "d_n3_sub": "Rohdaten → Antwort",
+        "c_title": "Code Mode",
+        "c_meta": "verkettet in Sandbox · nur kompaktes JSON",
+        "c_n1_title": "Modell",
+        "c_n1_code": "run_script(JS)",
+        "c_n1_sub": "ein Zug",
+        "c_n2_title": "Isolierte Sandbox",
+        "c_n2_code": "callTool(A) → filtern → callTool(B)",
+        "c_n2_sub": "Zwischendaten werden verworfen",
+        "c_n3_title": "LLM-Kontext",
+        "c_n3_code": "650 B JSON",
+        "c_n3_sub": "Mittelwert 5,3x kleiner → Antwort",
+    },
+    "fr": {
+        "aria": "Flux de données : appel direct d'outils contre Code Mode",
+        "d_title": "Appel direct",
+        "d_meta": "1 appel / tour · sortie brute dans le contexte",
+        "d_n1_title": "Modèle",
+        "d_n1_code": "callTool(A)",
+        "d_n1_sub": "tour 1",
+        "d_n2_title": "Contexte LLM",
+        "d_n2_code": "12 Ko brut",
+        "d_n2_sub": "relu à chaque tour suivant",
+        "d_n3_title": "Tour suivant",
+        "d_n3_code": "Modèle → callTool(B)",
+        "d_n3_sub": "sortie brute → Réponse",
+        "c_title": "Code Mode",
+        "c_meta": "chaîné en bac à sable · seul le JSON filtré entre",
+        "c_n1_title": "Modèle",
+        "c_n1_code": "run_script(JS)",
+        "c_n1_sub": "un seul tour",
+        "c_n2_title": "Bac à sable isolé",
+        "c_n2_code": "callTool(A) → filtrer → callTool(B)",
+        "c_n2_sub": "données intermédiaires jetées",
+        "c_n3_title": "Contexte LLM",
+        "c_n3_code": "650 o JSON",
+        "c_n3_sub": "moyenne 5,3x plus petite → Réponse",
+    },
+    "pt-BR": {
+        "aria": "Fluxo de dados: chamada direta de ferramentas versus Code Mode",
+        "d_title": "Chamada direta",
+        "d_meta": "1 chamada / turno · saída bruta fica no contexto",
+        "d_n1_title": "Modelo",
+        "d_n1_code": "callTool(A)",
+        "d_n1_sub": "turno 1",
+        "d_n2_title": "Contexto do LLM",
+        "d_n2_code": "12 KB bruto",
+        "d_n2_sub": "relido em cada turno seguinte",
+        "d_n3_title": "Próximo turno",
+        "d_n3_code": "Modelo → callTool(B)",
+        "d_n3_sub": "saída bruta → Resposta",
+        "c_title": "Code Mode",
+        "c_meta": "encadeado em sandbox · só JSON filtrado entra",
+        "c_n1_title": "Modelo",
+        "c_n1_code": "run_script(JS)",
+        "c_n1_sub": "único turno",
+        "c_n2_title": "Sandbox isolado",
+        "c_n2_code": "callTool(A) → filtrar → callTool(B)",
+        "c_n2_sub": "dados intermediários descartados",
+        "c_n3_title": "Contexto do LLM",
+        "c_n3_code": "650 B JSON",
+        "c_n3_sub": "média 5,3x menor → Resposta",
+    },
+}
+
+
+def tool_calling_modes_html(lang="en"):
+    c = TOOL_CALLING_MODES.get(lang, TOOL_CALLING_MODES["en"])
+    def node(cls, title, code, sub):
+        return (
+            f'<div class="mode-node {cls}">'
+            f'<span class="mode-node-title">{html.escape(title)}</span>'
+            f'<span class="mode-node-code">{html.escape(code)}</span>'
+            f'<span class="mode-node-sub">{html.escape(sub)}</span>'
+            f'</div>'
+        )
+    arrow = '<span class="mode-arrow" aria-hidden="true">→</span>'
+    direct = (
+        '<div class="mode-track direct">'
+        f'<div class="mode-head"><span class="mode-title">{html.escape(c["d_title"])}</span>'
+        f'<span class="mode-meta">{html.escape(c["d_meta"])}</span></div>'
+        '<div class="mode-flow">'
+        + node("model", c["d_n1_title"], c["d_n1_code"], c["d_n1_sub"])
+        + arrow
+        + node("heavy", c["d_n2_title"], c["d_n2_code"], c["d_n2_sub"])
+        + arrow
+        + node("step", c["d_n3_title"], c["d_n3_code"], c["d_n3_sub"])
+        + '</div></div>'
+    )
+    codemode = (
+        '<div class="mode-track codemode">'
+        f'<div class="mode-head"><span class="mode-title">{html.escape(c["c_title"])}</span>'
+        f'<span class="mode-meta">{html.escape(c["c_meta"])}</span></div>'
+        '<div class="mode-flow">'
+        + node("model", c["c_n1_title"], c["c_n1_code"], c["c_n1_sub"])
+        + arrow
+        + node("sandbox", c["c_n2_title"], c["c_n2_code"], c["c_n2_sub"])
+        + arrow
+        + node("light", c["c_n3_title"], c["c_n3_code"], c["c_n3_sub"])
+        + '</div></div>'
+    )
+    return (
+        f'<figure class="modes-diagram" role="img" aria-label="{html.escape(c["aria"], quote=True)}">'
+        + direct + codemode + '</figure>'
+    )
+
+
 def media_html(alt, src, caption=""):
     dims = ""
     if src.startswith("/"):
@@ -423,6 +698,8 @@ def body_html(markdown, lang="en", ui=None, blog_ui=None, localized_slugs=None):
                 i += 1
             if lang_name == "diagram" and given.strip() == "4-layers":
                 blocks.append(stack_4_layers_html(lang))
+            elif lang_name == "diagram" and given.strip() == "tool-calling-modes":
+                blocks.append(tool_calling_modes_html(lang))
             else:
                 default_label = output_label if lang_name in ("", "text") else LANGUAGE_NAMES.get(lang_name, lang_name.capitalize())
                 label = given.strip() or default_label

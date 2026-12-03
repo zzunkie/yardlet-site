@@ -182,7 +182,7 @@
 <ul>
 <li><strong>MCP (Model Context Protocol)</strong> cruza lateralmente las Capas 2, 3 y 4. Como LSP para los editores, ya no pertenece a ningún harness concreto. Los runtimes de Capa 2 lo hablan de forma nativa, los flujos de Capa 3 llaman a sus herramientas y los espacios de trabajo de Capa 4 pueden adjuntar servidores MCP compartidos a todas las CLI.</li>
 <li><strong>ACP (Agent Client Protocol)</strong> apunta a la frontera entre la Capa 2 y la Capa 4. Cinco de los diez harnesses que conectamos en Yardlet (OpenCode, Antigravity CLI, Kimi Code, Grok Build y Hermes Agent) ya hablan ACP, mientras otros siguen usando transportes propios (<code>app-server</code>, <code>stream-json</code>, MSP, RPC). A medida que ACP madura, baja el coste de mantener adaptadores para múltiples harnesses en la Capa 4.</li>
-<li>**<code>AGENTS.md</code> y <code>SKILL.md</code>** no son protocolos de red, pero cumplen un papel similar dentro de la Capa 3 al permitir que las instrucciones del repositorio y las skills reutilizables pasen de una CLI a otra sin reescribirse para cada una.</li>
+<li><strong><code>AGENTS.md</code> y <code>SKILL.md</code></strong> no son protocolos de red, pero cumplen un papel similar dentro de la Capa 3 al permitir que las instrucciones del repositorio y las skills reutilizables pasen de una CLI a otra sin reescribirse para cada una.</li>
 </ul>
 <p>Conforme se asientan estos estándares entre capas, cambiar una capa cualquiera sin sustituir el resto se vuelve mucho más sencillo.</p>
 <h2 id="por-qu-las-capas-se-difuminan-e-interfieren-en-la-pr-ctica"><a class="anchor" href="#por-qu-las-capas-se-difuminan-e-interfieren-en-la-pr-ctica" aria-hidden="true">#</a>Por qué las capas se difuminan e interfieren en la práctica</h2>
@@ -202,7 +202,7 @@
 <div><p><strong><a href="/es/">Yardlet</a></strong> es una app nativa para Mac, gratuita y de código abierto, que ejecuta las CLI reales de Claude Code, Codex y otros agentes de programación en paralelo, cada uno con su propio inicio de sesión e historial.</p>
 <p class="links"><a class="btn btn-small" href="/es/#install">Descargar para Mac</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Ver en GitHub</a></p></div>
 </div>
-<nav class="post-nav" aria-label="Entradas"><a href="./">← Todas las entradas</a><a href="feed.xml">Feed</a></nav>
+<nav class="post-nav" aria-label="Entradas"><a href="./">← Todas las entradas</a><a href="what-is-code-mode-direct-tool-calling.html">¿Qué es &quot;Code Mode&quot;? Llamadas directas a herramientas frente a scripts en sandbox en 10 CLIs de agentes de programación →</a></nav>
 </footer>
 </main>
 

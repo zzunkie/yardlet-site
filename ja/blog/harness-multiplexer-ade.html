@@ -182,7 +182,7 @@
 <ul>
 <li><strong>MCP（Model Context Protocol）</strong>はLayer 2、3、4を横断して横に走る。エディタにとってのLSPのように、もはや特定ハーネスの一部ではない。Layer 2ランタイムがネイティブに話し、Layer 3ワークフローがそのツールを呼び、Layer 4ワークスペースが全CLI共通のMCPサーバーを接続できる。</li>
 <li><strong>ACP（Agent Client Protocol）</strong>はLayer 2とLayer 4の境界を狙っている。Yardletに繋いだ10ハーネスのうち5つ（OpenCode、Antigravity CLI、Kimi Code、Grok Build、Hermes Agent）はすでにACPを話しており、残りが独自トランスポート（<code>app-server</code>、<code>stream-json</code>、MSP、RPC）を使っている。ACPが成熟すれば、Layer 4で複数ハーネスを支えるアダプタコストは下がっていく。</li>
-<li>**<code>AGENTS.md</code>と<code>SKILL.md</code>**は通信プロトコルではないが、Layer 3の中で似た役割を果たしている。リポジトリ指示や再利用スキルをCLIごとに書き直さず持ち運べるようにする規約だ。</li>
+<li><strong><code>AGENTS.md</code>と<code>SKILL.md</code></strong>は通信プロトコルではないが、Layer 3の中で似た役割を果たしている。リポジトリ指示や再利用スキルをCLIごとに書き直さず持ち運べるようにする規約だ。</li>
 </ul>
 <p>こうした層間標準が落ち着いてくると、他の層を壊さずに1つの層だけ入れ替えることがずっと簡単になる。</p>
 <h2 id="実運用で層の境界が滲み-干渉し合う理由"><a class="anchor" href="#実運用で層の境界が滲み-干渉し合う理由" aria-hidden="true">#</a>実運用で層の境界が滲み、干渉し合う理由</h2>
@@ -202,7 +202,7 @@
 <div><p><strong><a href="/ja/">Yardlet</a></strong>は、本物のClaude Code、Codex、その他のコーディングエージェントCLIを並べて実行できる、無料・オープンソースのネイティブMacアプリです。各エージェント自身のサインインと履歴をそのまま保ちます。</p>
 <p class="links"><a class="btn btn-small" href="/ja/#install">Mac版をダウンロード</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">GitHubで見る</a></p></div>
 </div>
-<nav class="post-nav" aria-label="記事ナビゲーション"><a href="./">← 記事一覧</a><a href="feed.xml">フィード</a></nav>
+<nav class="post-nav" aria-label="記事ナビゲーション"><a href="./">← 記事一覧</a><a href="what-is-code-mode-direct-tool-calling.html">「Code Mode」とは何か？10のコーディングエージェントCLIに見るDirect Tool Callingとサンドボックススクリプト →</a></nav>
 </footer>
 </main>
 

@@ -182,7 +182,7 @@
 <ul>
 <li><strong>MCP (Model Context Protocol)</strong> traverse les couches 2, 3 et 4. À la manière de LSP pour les éditeurs, il n'appartient plus à aucun harness en particulier. Les runtimes de couche 2 le parlent nativement, les workflows de couche 3 appellent ses outils, et les espaces de couche 4 peuvent attacher des serveurs MCP partagés à tous les CLI.</li>
 <li><strong>ACP (Agent Client Protocol)</strong> vise la frontière entre la couche 2 et la couche 4. Cinq des dix harnesses intégrés dans Yardlet (OpenCode, Antigravity CLI, Kimi Code, Grok Build et Hermes Agent) parlent déjà ACP, tandis que d'autres conservent leurs propres transports (<code>app-server</code>, <code>stream-json</code>, MSP, RPC). À mesure qu'ACP mûrit, le coût d'adaptation pour prendre en charge plusieurs harnesses en couche 4 diminue.</li>
-<li>**<code>AGENTS.md</code> et <code>SKILL.md</code>** ne sont pas des protocoles réseau, mais jouent un rôle analogue en couche 3 en permettant aux instructions de dépôt et aux skills réutilisables de circuler d'un CLI à l'autre sans être réécrits pour chacun.</li>
+<li><strong><code>AGENTS.md</code> et <code>SKILL.md</code></strong> ne sont pas des protocoles réseau, mais jouent un rôle analogue en couche 3 en permettant aux instructions de dépôt et aux skills réutilisables de circuler d'un CLI à l'autre sans être réécrits pour chacun.</li>
 </ul>
 <p>À mesure que ces standards transversaux se stabilisent, remplacer une couche sans toucher aux autres devient beaucoup plus simple.</p>
 <h2 id="pourquoi-les-couches-se-brouillent-et-interf-rent-en-pratique"><a class="anchor" href="#pourquoi-les-couches-se-brouillent-et-interf-rent-en-pratique" aria-hidden="true">#</a>Pourquoi les couches se brouillent et interfèrent en pratique</h2>
@@ -202,7 +202,7 @@
 <div><p><strong><a href="/fr/">Yardlet</a></strong> est une application Mac native, gratuite et open source, qui exécute les véritables CLI de Claude Code, Codex et d'autres agents de codage côte à côte, chacun avec sa propre connexion et son historique.</p>
 <p class="links"><a class="btn btn-small" href="/fr/#install">Télécharger pour Mac</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Voir sur GitHub</a></p></div>
 </div>
-<nav class="post-nav" aria-label="Articles"><a href="./">← Tous les articles</a><a href="feed.xml">Flux</a></nav>
+<nav class="post-nav" aria-label="Articles"><a href="./">← Tous les articles</a><a href="what-is-code-mode-direct-tool-calling.html">Qu&#x27;est-ce que « Code Mode » ? Appel direct d&#x27;outils contre scripts en bac à sable dans 10 CLI d&#x27;agents de codage →</a></nav>
 </footer>
 </main>
 

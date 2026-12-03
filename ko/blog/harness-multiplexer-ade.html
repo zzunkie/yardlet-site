@@ -182,7 +182,7 @@
 <ul>
 <li><strong>MCP(Model Context Protocol)</strong>는 Layer 2, 3, 4를 가로질러 놓인다. 에디터 생태계의 LSP처럼 더 이상 특정 하네스 하나의 전유물이 아니다. Layer 2 런타임은 이를 기본 지원하고, Layer 3 워크플로는 도구를 호출하며, Layer 4 워크스페이스는 공유 MCP 서버를 모든 CLI에 일괄 연결할 수 있다.</li>
 <li><strong>ACP(Agent Client Protocol)</strong>는 Layer 2와 Layer 4 사이의 경계를 겨냥한다. Yardlet에 연결한 하네스 10개 중 5개(OpenCode, Antigravity CLI, Kimi Code, Grok Build, Hermes Agent)가 이미 ACP로 통신하며, 나머지는 각자 프로토콜(<code>app-server</code>, <code>stream-json</code>, MSP, RPC)을 쓴다. ACP가 성숙할수록 Layer 4에서 여러 하네스를 지원하는 어댑터 비용은 줄어든다.</li>
-<li>**<code>AGENTS.md</code>와 <code>SKILL.md</code>**는 통신 프로토콜은 아니지만, 저장소 지침과 재사용 스킬을 CLI마다 새로 쓰지 않고 옮길 수 있게 해 준다는 점에서 Layer 3 안에서 비슷한 역할을 한다.</li>
+<li><strong><code>AGENTS.md</code>와 <code>SKILL.md</code></strong>는 통신 프로토콜은 아니지만, 저장소 지침과 재사용 스킬을 CLI마다 새로 쓰지 않고 옮길 수 있게 해 준다는 점에서 Layer 3 안에서 비슷한 역할을 한다.</li>
 </ul>
 <p>이런 계층 간 표준이 자리 잡을수록 나머지를 갈아엎지 않고 한 계층만 교체하기가 훨씬 쉬워진다.</p>
 <h2 id="현실에서-계층이-흐려지고-충돌하는-이유"><a class="anchor" href="#현실에서-계층이-흐려지고-충돌하는-이유" aria-hidden="true">#</a>현실에서 계층이 흐려지고 충돌하는 이유</h2>
@@ -202,7 +202,7 @@
 <div><p><strong><a href="/ko/">Yardlet</a></strong>은 Claude Code, Codex 등 코딩 에이전트의 실제 CLI를 각자의 로그인과 기록을 유지한 채 나란히 실행하는 무료 오픈 소스 네이티브 Mac 앱입니다.</p>
 <p class="links"><a class="btn btn-small" href="/ko/#install">Mac용 다운로드</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">GitHub에서 보기</a></p></div>
 </div>
-<nav class="post-nav" aria-label="글 탐색"><a href="./">← 전체 글</a><a href="feed.xml">피드</a></nav>
+<nav class="post-nav" aria-label="글 탐색"><a href="./">← 전체 글</a><a href="what-is-code-mode-direct-tool-calling.html">&quot;코드 모드&quot;란 무엇인가? 코딩 에이전트 10종의 직접 도구 호출 vs. 코드 모드 실측 →</a></nav>
 </footer>
 </main>
 

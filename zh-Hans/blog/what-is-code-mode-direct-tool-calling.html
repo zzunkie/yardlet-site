@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>什么是“Code Mode”？10 款编程代理 CLI 中的直接工具调用与沙盒脚本对比 · Yardlet 博客</title>
+<meta name="description" content="Anthropic 在 Claude Code（v2.1.323）中加入了实验性 Code Mode，而 Codex、OpenCode 和 Pi 早已默认内置。本文拆解 Code Mode 的本质、10 款编程代理 CLI 如何加载 MCP 工具，以及 Yardlet 在生产环境中 4,459 次运行的实测数据。">
+<link rel="canonical" href="https://yardlet.app/zh-Hans/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 博客" href="https://yardlet.app/zh-Hans/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/zh-Hans/blog/what-is-code-mode-direct-tool-calling.html">
+<meta property="og:title" content="什么是“Code Mode”？10 款编程代理 CLI 中的直接工具调用与沙盒脚本对比">
+<meta property="og:description" content="Anthropic 在 Claude Code（v2.1.323）中加入了实验性 Code Mode，而 Codex、OpenCode 和 Pi 早已默认内置。本文拆解 Code Mode 的本质、10 款编程代理 CLI 如何加载 MCP 工具，以及 Yardlet 在生产环境中 4,459 次运行的实测数据。">
+<meta property="og:image" content="https://yardlet.app/blog/og/what-is-code-mode-direct-tool-calling.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="什么是“Code Mode”？10 款编程代理 CLI 中的直接工具调用与沙盒脚本对比">
+<meta property="article:published_time" content="2026-12-03">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="什么是“Code Mode”？10 款编程代理 CLI 中的直接工具调用与沙盒脚本对比">
+<meta name="twitter:description" content="Anthropic 在 Claude Code（v2.1.323）中加入了实验性 Code Mode，而 Codex、OpenCode 和 Pi 早已默认内置。本文拆解 Code Mode 的本质、10 款编程代理 CLI 如何加载 MCP 工具，以及 Yardlet 在生产环境中 4,459 次运行的实测数据。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/what-is-code-mode-direct-tool-calling.png">
+<meta name="twitter:image:alt" content="什么是“Code Mode”？10 款编程代理 CLI 中的直接工具调用与沙盒脚本对比">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hans", "headline": "什么是“Code Mode”？10 款编程代理 CLI 中的直接工具调用与沙盒脚本对比", "description": "Anthropic 在 Claude Code（v2.1.323）中加入了实验性 Code Mode，而 Codex、OpenCode 和 Pi 早已默认内置。本文拆解 Code Mode 的本质、10 款编程代理 CLI 如何加载 MCP 工具，以及 Yardlet 在生产环境中 4,459 次运行的实测数据。", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "wordCount": 3611, "url": "https://yardlet.app/zh-Hans/blog/what-is-code-mode-direct-tool-calling.html", "image": "https://yardlet.app/blog/og/what-is-code-mode-direct-tool-calling.png", "mainEntityOfPage": "https://yardlet.app/zh-Hans/blog/what-is-code-mode-direct-tool-calling.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "什么是 code mode, MCP Code Mode, Claude Code code mode, CLAUDE_CODE_EXPERIMENTAL_CODE_MODE, 直接工具调用, 编程代理 CLI, ToolSearch, Codex, OpenCode, token 效率, Yardlet"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至正文</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章节导航">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hans/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首页章节">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hans/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 是什么</a></li>
+            <li><a class="task" href="/zh-Hans/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>各账号限额一览</a></li>
+            <li><a class="task" href="/zh-Hans/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>代理协同工作</a></li>
+            <li><a class="task" href="/zh-Hans/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>不同代理，统一操作</a></li>
+            <li><a class="task" href="/zh-Hans/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原话传递审批</a></li>
+            <li><a class="task" href="/zh-Hans/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>审查并合并</a></li>
+            <li><a class="task" href="/zh-Hans/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理专用浏览器</a></li>
+            <li><a class="task" href="/zh-Hans/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>全代理共享连接器</a></li>
+            <li><a class="task" href="/zh-Hans/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>手机远程操控</a></li>
+            <li><a class="task" href="/zh-Hans/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>放心试用</a></li>
+            <li><a class="task" href="/zh-Hans/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安装</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文档">
+          <p class="group">文档</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隐私政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用条款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日志</a></li>
+            <li><a class="task" href="/zh-Hans/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>博客</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免费开源，MIT 许可证</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">博客</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hans/#what">Yardlet 是什么</a></li>
+            <li><a href="/zh-Hans/#accounts">各账号限额一览</a></li>
+            <li><a href="/zh-Hans/#together">代理协同工作</a></li>
+            <li><a href="/zh-Hans/#agents">不同代理，统一操作</a></li>
+            <li><a href="/zh-Hans/#approvals">原话传递审批</a></li>
+            <li><a href="/zh-Hans/#review">审查并合并</a></li>
+            <li><a href="/zh-Hans/#browser">代理专用浏览器</a></li>
+            <li><a href="/zh-Hans/#connectors">全代理共享连接器</a></li>
+            <li><a href="/zh-Hans/#phone">手机远程操控</a></li>
+            <li><a href="/zh-Hans/#trust">放心试用</a></li>
+            <li><a href="/zh-Hans/#install">安装</a></li>
+            <li class="sep"><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/terms.html">使用条款</a></li>
+            <li><a href="/changelog.html">更新日志</a></li>
+            <li><a href="/zh-Hans/blog/">博客</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 源码</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">博客</span></p>
+        <nav class="bar-links" aria-label="站点导航">
+          <details class="lang-switch">
+            <summary aria-label="语言: 简体中文" title="语言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">简体</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/what-is-code-mode-direct-tool-calling.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/what-is-code-mode-direct-tool-calling.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/what-is-code-mode-direct-tool-calling.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/what-is-code-mode-direct-tool-calling.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/what-is-code-mode-direct-tool-calling.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/what-is-code-mode-direct-tool-calling.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/what-is-code-mode-direct-tool-calling.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/what-is-code-mode-direct-tool-calling.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/what-is-code-mode-direct-tool-calling.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hans/">首页</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下载</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">工程实践</span><span><time datetime="2026-12-03">2026年12月3日</time></span><span>阅读约 9 分钟</span></p>
+<h1>什么是“Code Mode”？10 款编程代理 CLI 中的直接工具调用与沙盒脚本对比</h1>
+<p class="dek">Anthropic 在 Claude Code（v2.1.323）中加入了实验性 Code Mode，而 Codex、OpenCode 和 Pi 早已默认内置。本文拆解 Code Mode 的本质、10 款编程代理 CLI 如何加载 MCP 工具，以及 Yardlet 在生产环境中 4,459 次运行的实测数据。</p>
+</header>
+<div class="post-body">
+<p>11 月中旬，Anthropic 在 Claude Code 中加入了实验性的 <strong>Code Mode</strong>（<code>v2.1.323</code>，通过 <code class="long">CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1</code> 开启），让模型可以写一段 JavaScript 一次性串联多个工具调用，而不必一轮一轮逐个触发。与此同时，Codex、OpenCode 和 Pi 早已默认内置了各自的实现。</p>
+<p>那么，Code Mode 到底<em>是</em>什么？当编程代理通过 MCP 与外部工具（浏览器、邮件、Slack、问题追踪器、数据库）交互时，如今调用工具并读回结果的方式分化成了两条根本不同的路线：<strong>Direct Tool Calling（直接工具调用）</strong>与 <strong>Code Mode</strong>。</p>
+<p>讨论这两种模式时，大家往往围绕同一个表面问题展开：几百个工具 Schema 在第一轮就把上下文窗口塞满了。但只要检查当下 10 款编程代理 CLI 实际加载 MCP 工具的方式，再结合生产环境中 4,459 次沙盒脚本运行的实测数据，就会发现事实并非如此。大多数现代 CLI 早就解决了第一轮 Schema 膨胀问题。两种模式真正的分水岭，在于<strong>中间工具结果存放在哪里，以及多步读取如何穿过上下文窗口</strong>。</p>
+<figure class="modes-diagram" role="img" aria-label="直接工具调用与代码模式的数据流对比"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">直接工具调用</span><span class="mode-meta">每轮 1 次调用 · 原始结果留在上下文</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">模型</span><span class="mode-node-code">callTool(A)</span><span class="mode-node-sub">第 1 轮</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node heavy"><span class="mode-node-title">LLM 上下文</span><span class="mode-node-code">12 KB 原始结果</span><span class="mode-node-sub">后续每轮重复读取</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">下一轮</span><span class="mode-node-code">模型 → callTool(B)</span><span class="mode-node-sub">原始结果 → 回答</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">代码模式</span><span class="mode-meta">沙箱内串联调用 · 仅精简 JSON 进入上下文</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">模型</span><span class="mode-node-code">run_script(JS)</span><span class="mode-node-sub">单轮完成</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node sandbox"><span class="mode-node-title">隔离沙箱</span><span class="mode-node-code">callTool(A) → 过滤 → callTool(B)</span><span class="mode-node-sub">中间数据随执行丢弃</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">LLM 上下文</span><span class="mode-node-code">650 B JSON</span><span class="mode-node-sub">均值缩小 5.3 倍 → 回答</span></div></div></div></figure>
+<h2 id="direct-tool-calling-code-mode"><a class="anchor" href="#direct-tool-calling-code-mode" aria-hidden="true">#</a>Direct Tool Calling 与 Code Mode 一览</h2>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>维度</th><th>Direct Tool Calling</th><th>Code Mode</th></tr></thead><tbody><tr><td data-label="维度"><span><strong>执行循环</strong></span></td><td data-label="Direct Tool Calling"><span>模型每轮发出一个结构化工具调用；宿主执行后将原始结果直接返回到上下文</span></td><td data-label="Code Mode"><span>模型编写简短脚本；沙盒串联多次 <code>callTool()</code> 调用，只返回一个提炼后的 JSON 值</span></td></tr><tr><td data-label="维度"><span><strong>中间数据存放位置</strong></span></td><td data-label="Direct Tool Calling"><span>留在 LLM 上下文窗口内（后续每一轮都会被重复读取）</span></td><td data-label="Code Mode"><span>留在沙盒内存中（脚本返回后立即释放）</span></td></tr><tr><td data-label="维度"><span><strong>Schema 加载方式</strong></span></td><td data-label="Direct Tool Calling"><span>要么第一轮全量加载（eager），要么通过 <code>ToolSearch</code> / <code>tool_load</code> 延迟加载（deferred）</span></td><td data-label="Code Mode"><span>用两个紧凑的元工具（<code>search</code> + <code>run_script</code>）替代几百个 Schema</span></td></tr><tr><td data-label="维度"><span><strong>审批粒度</strong></span></td><td data-label="Direct Tool Calling"><span>宿主 CLI 原生支持按工具审批</span></td><td data-label="Code Mode"><span>必须在工具代理层（broker）按<em>内部</em>调用逐个审批；外层包装工具的审批粒度过粗</span></td></tr><tr><td data-label="维度"><span><strong>图片与 UI 渲染工具</strong></span></td><td data-label="Direct Tool Calling"><span>原生支持（截图、建议芯片、内联组件可直接渲染）</span></td><td data-label="Code Mode"><span>不太适配（脚本返回提炼后的 JSON，并把内部调用折叠成单条记录）</span></td></tr><tr><td data-label="维度"><span><strong>最适用场景</strong></span></td><td data-label="Direct Tool Calling"><span>单次操作、需要明确确认的外部写入、截图、UI 渲染工具</span></td><td data-label="Code Mode"><span>多步读取-过滤-再读取链路、噪声较大的快照、跨服务聚合</span></td></tr></tbody></table></div>
+<p>在 <strong>Direct Tool Calling</strong> 内部，客户端又进一步分为 <strong>eager loading（全量即时加载）</strong>（第一轮注入所有 MCP 工具 Schema）和 <strong>deferred loading（延迟加载）</strong>（将 Schema 放在按需搜索工具后面，直到模型请求时才加载）。</p>
+<h2 id="10-harness-mcp"><a class="anchor" href="#10-harness-mcp" aria-hidden="true">#</a>10 款编程代理 Harness 实际如何处理 MCP 工具</h2>
+<p>在决定 MCP 服务器或工作区是否需要加上 Code Mode 之前，先看清各家 CLI 本身已经做了什么会更有帮助。截至 2026 年 11 月下旬，对 10 款编程代理 Harness 的源码、已安装二进制文件和官方文档进行排查后发现，<strong>10 款中有 8 款已经默认避免全量加载 MCP Schema</strong>，整体分为三类：</p>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>Harness</th><th>默认 MCP 模式</th><th>其他支持方式</th><th>关键细节 / 限制</th></tr></thead><tbody><tr><td data-label="Harness"><span><strong>Codex</strong></span></td><td data-label="默认 MCP 模式"><span><strong>原生 Code Mode</strong> + 延迟加载（<code>tool_search</code>）</span></td><td data-label="其他支持方式"><span>在自带的 <code>exec</code> 运行时内直接调用 MCP</span></td><td data-label="关键细节 / 限制"><span>本身已原生串联工具调用；再套一层外部 Code Mode 会形成嵌套</span></td></tr><tr><td data-label="Harness"><span><strong>OpenCode</strong> (2.4.1)</span></td><td data-label="默认 MCP 模式"><span><strong>原生 Code Mode</strong>（<code>execute</code> + 约 2k token 目录）</span></td><td data-label="其他支持方式"><span>可在用户配置中按服务器设置 <code>codemode: false</code> 直接暴露</span></td><td data-label="关键细节 / 限制"><span>目录溢出时回退到全局 <code>search(...)</code>；无法通过 ACP 传递 <code>codemode: false</code></span></td></tr><tr><td data-label="Harness"><span><strong>Pi</strong> (1.6.1)</span></td><td data-label="默认 MCP 模式"><span><strong>原生 Code Mode</strong>（<code>searchTools()</code>）</span></td><td data-label="其他支持方式"><span>可通过配置或扩展切换 <code>deferred</code>（<code>tool_search</code>）与直接模式</span></td><td data-label="关键细节 / 限制"><span>默认情况下每个 MCP 服务器仅向系统提示词增加一行</span></td></tr><tr><td data-label="Harness"><span><strong>Claude Code</strong></span></td><td data-label="默认 MCP 模式"><span><strong>延迟直接调用</strong>（<code>ToolSearch</code>）</span></td><td data-label="其他支持方式"><span>实验性本地 Code Mode（<code class="long">CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1</code>，<code>v2.1.323+</code>，仅限交互式终端）；<code class="long">anthropic/alwaysLoad: true</code>；外部 MCP Code Mode 服务器</span></td><td data-label="关键细节 / 限制"><span>本地 Code Mode 默认关闭；在标准/SDK 会话中，仅标记 <code>alwaysLoad</code> 的工具会在第一轮加载完整 Schema</span></td></tr><tr><td data-label="Harness"><span><strong>Grok Build</strong> (1.0.92)</span></td><td data-label="默认 MCP 模式"><span><strong>延迟直接调用</strong>（<code>search_tool</code> / <code>use_tool</code>）</span></td><td data-label="其他支持方式"><span>本地模式下始终开启；注入服务器 <code>instructions</code> 摘要</span></td><td data-label="关键细节 / 限制"><span>BM25 前 5 名 Schema 搜索；不支持 <code>alwaysLoad</code> 元数据标记</span></td></tr><tr><td data-label="Harness"><span><strong>Hermes</strong> (0.21.2)</span></td><td data-label="默认 MCP 模式"><span><strong>延迟直接调用</strong>（<code>tool_search: auto</code>）</span></td><td data-label="其他支持方式"><span>可在 <code>config.yaml</code> 中关闭（回退为全量加载）</span></td><td data-label="关键细节 / 限制"><span>延迟索引上限取 4,000 token 或上下文 5% 中的较小值</span></td></tr><tr><td data-label="Harness"><span><strong>Kiro CLI</strong> (3.6.1, V3)</span></td><td data-label="默认 MCP 模式"><span><strong>延迟直接调用</strong>（<code>tool_load</code> / <code>tool_call</code>）</span></td><td data-label="其他支持方式"><span>可在用户配置中通过 <code>toolSearch.neverDefer</code> 固定特定工具</span></td><td data-label="关键细节 / 限制"><span>默认按需加载 MCP 工具 Schema；不读取 <code>_meta</code> 中的 <code>alwaysLoad</code></span></td></tr><tr><td data-label="Harness"><span><strong>Cursor Agent</strong></span></td><td data-label="默认 MCP 模式"><span><strong>延迟直接调用</strong>（<code>get_mcp_tools</code> / <code>call_mcp_tool</code>）</span></td><td data-label="其他支持方式"><span>配置文件 MCP（<code>mcp.json</code>）与 ACP <code>session/new</code></span></td><td data-label="关键细节 / 限制"><span>将工具 Schema JSON 文件写入项目的 MCP 目录</span></td></tr><tr><td data-label="Harness"><span><strong>Antigravity CLI</strong> (1.5.17)</span></td><td data-label="默认 MCP 模式"><span><strong>配置文件按需延迟；ACP <code>session/new</code> 全量加载</strong></span></td><td data-label="其他支持方式"><span><code>mcp_config.json</code> 服务器支持 <code>call_mcp_tool</code> 延迟加载与 <code>antigravity/alwaysLoad</code></span></td><td data-label="关键细节 / 限制"><span>ACP 服务器被强制全量加载，且与技能、子代理共享 20,000 token 的 <code class="long">customization-token-budget</code>；超限时静默优先丢弃<em>体积最大</em>的条目</span></td></tr><tr><td data-label="Harness"><span><strong>Kimi Code</strong> (0.36.0)</span></td><td data-label="默认 MCP 模式"><span><strong>全量直接调用（Eager Direct）</strong></span></td><td data-label="其他支持方式"><span>可选实验特性 <code>tool-select</code>（<code class="long">KIMI_CODE_EXPERIMENTAL_TOOL_SELECT</code>）</span></td><td data-label="关键细节 / 限制"><span>除非同时开启实验开关且提供方支持，否则每轮都会发送全部 MCP 工具 Schema</span></td></tr></tbody></table></div>
+<p>Antigravity ACP 的这个细节非常容易被忽略，直到把线上会话直接弄坏。因为那份 20,000 token 的共享预算同时覆盖技能、工作流、子代理和 MCP 服务器，而截断逻辑优先删掉体积最大的条目，我们曾仅仅给参数描述增加了几百字节，就把核心工具顶出了剩余预算，结果最大的 12 个工具（<code>create_task</code>、<code>create_scheduled_task</code>、<code>spawn_task</code>、<code>run_agent</code>、<code>browser_snapshot</code>、<code>list_tasks</code> 以及另外 6 个）在没有任何报错的情况下被静默丢弃。</p>
+<h2 id="yardlet-mcp-code-mode-9"><a class="anchor" href="#yardlet-mcp-code-mode-9" aria-hidden="true">#</a>Yardlet 的 MCP Code Mode 与 9 天实测结果</h2>
+<p>在 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>（一款免费、开源的原生 Mac 应用，用于并排运行这些 CLI）中，一个工作区可以同时挂载本地与远程 MCP 服务，以及 Yardlet 自带的浏览器、会话和定时调度工具。由于 Anthropic 的实验性 Code Mode 仅限于交互式终端会话，无法在 <code>stream-json</code> 或桌面封装会话中运行，而 Antigravity CLI 和 Kimi Code 等 Harness 又完全没有原生 Code Mode，我们在 MCP 服务器层实现了 Code Mode（<code class="long">CodeModeToolCatalog.swift</code> 和 <code>CodeModeRunner.swift</code>）：</p>
+<ul>
+<li><strong><code>search_yardlet_tools</code>：</strong> 返回结构化 JSON（<code>{count, groups, tools}</code>）；当匹配工具不超过 10 个时直接附带完整 <code>inputSchema</code>，否则返回紧凑的单行摘要。</li>
+<li><strong><code>run_yardlet_script</code>：</strong> 在隔离的 macOS <code>JavaScriptCore</code> 沙盒中执行模型编写的 JavaScript，提供同步的 <code>callTool(name, args)</code> 桥接，不开放文件系统或网络 API，限制单次最多调用 20 次，默认超时 30 秒（上限 60 秒）。</li>
+</ul>
+<p>启用 Code Mode 后，<code>tools/list</code> 中的连接器工具会被这两个元工具替换，而 Yardlet 的核心工具仍直接列在列表中（同时 <code>callTool()</code> 既可以调用核心工具，也可以调用连接器工具）。</p>
+<h3>第一轮提示词 Token：<code>tools/list</code> 缩减 90%，首轮节省几乎为 0%</h3>
+<p>接入 9 项服务（Gmail、Calendar、Drive/Docs/Sheets/Slides、Mail、Slack、Linear、Notion、GitHub 和 Stripe），共计 280 个连接器工具加 58 个核心工具。开启 Code Mode 后，<code>tools/list</code> 从 <strong>644.3 KB</strong>（约 160k 到 184k token）骤降至 <strong>65.3 KB</strong>，降幅达到 <strong>89.9%</strong>。</p>
+<p>但当我们对比开启 Code Mode 前后的配对会话（通过 <code>realpath</code> 对符号链接记录路径去重），实际第一轮输入 token 几乎没有变化：</p>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>Harness</th><th><code>tools/list</code> 体积（9 项服务）</th><th>第一轮输入 token 中位数（OFF -&gt; ON）</th><th>原因</th></tr></thead><tbody><tr><td data-label="Harness"><span><strong>Claude Code</strong></span></td><td data-label="tools/list 体积（9 项服务）"><span>644.3 KB -&gt; 65.3 KB (-89.9%)</span></td><td data-label="第一轮输入 token 中位数（OFF -&gt; ON）"><span>62,864 -&gt; 61,482（-2.2%，cache create 34,825 -&gt; 32,579）</span></td><td data-label="原因"><span>原生 <code>ToolSearch</code> 早已扣留了 338 个 Schema 中的 336 个；Code Mode 只裁掉了延迟名称列表</span></td></tr><tr><td data-label="Harness"><span><strong>Codex</strong></span></td><td data-label="tools/list 体积（9 项服务）"><span>643.4 KB -&gt; 64.4 KB (-90.0%)</span></td><td data-label="第一轮输入 token 中位数（OFF -&gt; ON）"><span>24,568 -&gt; 25,220（节省 0%）</span></td><td data-label="原因"><span>本身已在运行原生 code mode 并延迟加载 MCP Schema</span></td></tr><tr><td data-label="Harness"><span><strong>Antigravity CLI</strong></span></td><td data-label="tools/list 体积（9 项服务）"><span>39.5 KB -&gt; 39.7 KB (+0.5%)</span></td><td data-label="第一轮输入 token 中位数（OFF -&gt; ON）"><span>无 Schema 缩减</span></td><td data-label="原因"><span>连接器在该处早已折叠在 2 工具网关之后</span></td></tr></tbody></table></div>
+<p>这与上面的 10 款 CLI 排查结果完全吻合：只要宿主 CLI 本身已经延迟加载 Schema，Code Mode 就不会在第一轮带来大幅 token 节省。</p>
+<h3>对话中途的收益：4,459 次运行，载荷缩小 5.3 倍</h3>
+<p>真正的收益出现在对话<em>进行中</em>，而不是第一轮。统计我 Mac Studio 上连续 9 天的生产记录（11 月 24 日 19:35 KST 至 12 月 3 日，按 <code>realpath</code> 和 <code>tool_use.id</code> 去重），Code Mode 共记录了 <strong>4,459 次沙盒脚本运行</strong>：</p>
+<div class="table" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>Harness（11 月 24 日至 12 月 3 日）</th><th><code>run_yardlet_script</code> 调用次数</th><th><code>search_yardlet_tools</code> 调用次数</th><th>使用 Code Mode 的会话数</th></tr></thead><tbody><tr><td><strong>Claude Code</strong></td><td><strong>3,548</strong></td><td><strong>590</strong></td><td><strong>145</strong></td></tr><tr><td><strong>Antigravity CLI</strong></td><td><strong>911</strong></td><td><strong>597</strong></td><td><strong>192</strong></td></tr><tr><td><strong>Codex</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td><strong>0</strong></td></tr></tbody></table></div>
+<p>细看 <strong>Claude Code 的 3,548 次运行</strong>：</p>
+<ul>
+<li><strong>60.0%（3,548 次中的 2,130 次）</strong> 在单轮内串联了两次及以上的 <code>callTool()</code> 调用或执行了循环（静态内部调用总计 <code>6,577</code> 次）。</li>
+<li><strong>错误率为 2.4%</strong>（3,547 条工具结果中有 84 条出错）。</li>
+<li><strong>平均返回载荷下降 81.1%（缩小 5.3 倍）：</strong> <code>run_yardlet_script</code> 平均返回 <strong>2,278 字节</strong>（中位数 <strong>651 B</strong>，p90 <strong>6,462 B</strong>），而同一时间窗口内 <strong>79,307</strong> 次直接 <code>mcp__yardlet__*</code> 调用的平均返回为 <strong>12,028 字节</strong>（中位数 <strong>178 B</strong>，p90 <strong>13,328 B</strong>）。</li>
+</ul>
+<p>这里需要坦诚说明一个统计细节：直接调用的中位数之所以极低（178 B），是因为点击、短暂等待这类简单动作只返回极简确认消息。真正撑爆上下文的，是浏览器快照、邮件往来线程和 Slack 历史记录构成的重尾，正是它们把直接调用的均值拉到了 12 KB、p90 拉到了 13.3 KB。Code Mode 把这条重尾砍掉了一半，同时把多步读取-过滤-再读取的链路折叠进了一轮。</p>
+<p>更有意思的是，Claude Code 在 <code>run_yardlet_script</code> 里主动选择调用了<em>哪些</em>工具：</p>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th><code>run_yardlet_script</code> 内的工具前缀</th><th>静态 <code>callTool()</code> 调用次数（Claude Code，9 天）</th></tr></thead><tbody><tr><td data-label="run_yardlet_script 内的工具前缀"><span><code>browser_*</code></span></td><td data-label="静态 callTool() 调用次数（Claude Code，9 天）"><span><strong>3,129</strong></span></td></tr><tr><td data-label="run_yardlet_script 内的工具前缀"><span><code>gmail_*</code></span></td><td data-label="静态 callTool() 调用次数（Claude Code，9 天）"><span><strong>794</strong></span></td></tr><tr><td data-label="run_yardlet_script 内的工具前缀"><span><code>slack_*</code></span></td><td data-label="静态 callTool() 调用次数（Claude Code，9 天）"><span><strong>742</strong></span></td></tr><tr><td data-label="run_yardlet_script 内的工具前缀"><span><code>list_*</code>（任务、项目、定时计划）</span></td><td data-label="静态 callTool() 调用次数（Claude Code，9 天）"><span><strong>662</strong></span></td></tr><tr><td data-label="run_yardlet_script 内的工具前缀"><span><code>send_*</code>（跨任务消息）</span></td><td data-label="静态 callTool() 调用次数（Claude Code，9 天）"><span><strong>466</strong></span></td></tr><tr><td data-label="run_yardlet_script 内的工具前缀"><span><code>read_*</code>（任务、终端）</span></td><td data-label="静态 callTool() 调用次数（Claude Code，9 天）"><span><strong>291</strong></span></td></tr><tr><td data-label="run_yardlet_script 内的工具前缀"><span><code>wait_*</code> / <code>linear_*</code> / <code>archive_*</code> / <code>create_*</code></span></td><td data-label="静态 callTool() 调用次数（Claude Code，9 天）"><span>合计 <strong>280</strong></span></td></tr></tbody></table></div>
+<p>我们最初引入 Code Mode 是为了隐藏连接器的 Schema。然而，尽管所有浏览器工具始终直接暴露在 <code>tools/list</code> 上，<strong>将近一半的脚本内部调用竟然都是 <code>browser_*</code> 工具</strong>。当模型同时拥有两种选择时，它会自发把噪声较大的快照检查和多标签页读取放进 JavaScript 里处理，把简单的单次操作留在直接调用上。</p>
+<p>同一 9 天里，Codex 调用 <code>run_yardlet_script</code> 的次数为 <strong>0</strong>，印证了在自带原生 code mode 的 Harness 里再套一层 MCP Code Mode 包装毫无增益。</p>
+<h2 id="code-mode"><a class="anchor" href="#code-mode" aria-hidden="true">#</a>Code Mode 的三个结构性边界</h2>
+<p>在生产环境交付 Code Mode，也暴露出三个 Direct Tool Calling 不会遇到的限制：</p>
+<ol>
+<li><strong>权限审批必须下沉到代理层，并细化到每一次内部调用。</strong> 在 Direct Tool Calling 下，宿主 CLI 能区分 <code>gmail_read_thread</code> 和 <code>gmail_send_message</code> 并分别弹窗确认。但在 Code Mode 下，宿主只能看到 <code>run_yardlet_script</code>。一旦用户对只读脚本授予了会话级放行，外层 CLI 就再也分不清后续是只读还是外部写入。在 Yardlet 中，每一次内部 <code>callTool()</code> 都会经过代理层自带的授权检查：只读服务每个任务询问一次；所有外部写入、日程修改和凭据填充每次调用都必须确认（不提供会话级一揽子放行）；而 <code>Plan</code> / <code>:read-only</code> 任务即便在脚本内部也会硬性拒绝任何修改状态的内部调用。</li>
+<li><strong>双重延迟加载会白白烧掉轮次。</strong> 最初，<code>search_yardlet_tools</code> 和 <code>run_yardlet_script</code> 没有标记 <code>alwaysLoad: true</code>，分类搜索返回的也是纯文本。结果 Claude Code 光是为了找到搜索工具就要多花一轮 <code>ToolSearch</code>，而原本期待 JSON 的脚本拿到的是 <code>{text: "..."}</code>。把两个元工具都标上 <code>alwaysLoad: true</code>，并改为返回结构化 JSON（匹配不超过 10 个工具时直接内联 <code>inputSchema</code>）后，这多出来的一跳就消失了。</li>
+<li><strong>图片与 UI 渲染工具必须保持直接调用。</strong> 把输出提炼为 JSON 的脚本桥接会剥离二进制图片（截图），也会把单次调用隐藏在一条 <code>run_script</code> 记录之下。凡是直接调用时需要在对话流里绘制 UI 的工具，例如任务建议芯片（<code>spawn_task</code>）和内联 HTML 组件（<code>show_widget</code>），在脚本内部都无法渲染。Yardlet 会把它们从 <code>search_yardlet_tools</code> 中排除，并在 <code>callTool()</code> 内直接拒绝，确保模型通过直接调用来触发它们。</li>
+</ol>
+<h2 id="如何在两者之间取舍"><a class="anchor" href="#如何在两者之间取舍" aria-hidden="true">#</a>如何在两者之间取舍</h2>
+<p>这两种模式谁也替代不了谁：</p>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>场景</th><th>更合适的模式</th></tr></thead><tbody><tr><td data-label="场景"><span>单次操作、需要明确确认的外部写入、截图或 UI 渲染工具</span></td><td data-label="更合适的模式"><span><strong>Direct Tool Calling</strong></span></td></tr><tr><td data-label="场景"><span>面向高噪声快照、日志、邮件或 Slack 线程的多步读取-过滤-再读取链路</span></td><td data-label="更合适的模式"><span><strong>Code Mode</strong></span></td></tr><tr><td data-label="场景"><span>宿主 CLI 已有原生 code mode（Codex、OpenCode、Pi）</span></td><td data-label="更合适的模式"><span><strong>直接 / 原生模式</strong>（不要嵌套包装）</span></td></tr><tr><td data-label="场景"><span>宿主 CLI 会全量加载 MCP Schema（Antigravity ACP、Kimi Code），或在延迟加载 CLI 上接入了 30+ 个连接器工具</span></td><td data-label="更合适的模式"><span><strong>Code Mode</strong>（配合代理层按内部调用审批）</span></td></tr></tbody></table></div>
+<p>正因如此，Yardlet 的 <code class="long">Settings &gt; General &gt; Tasks &gt; MCP Code Mode</code>（<code>CodeModePreference</code>）默认设为 <strong><code>Auto</code></strong>，而不是全局开关：对 Codex 和 Pi 为 <strong>Off</strong>，对 Claude Code 在连接器工具达到 30+ 个时变为 <strong>On</strong>，对 Antigravity 及其他 Harness 则从第一个连接器起就保持 <strong>On</strong>。相关实现已在 <a href="https://github.com/zzunkie/yardlet">Yardlet</a>（<a href="https://yardlet.app">yardlet.app</a>）开源。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hans/">Yardlet</a></strong> 是一款免费开源的原生 Mac 应用，可并行运行真正的 Claude Code、Codex 及其他编程代理 CLI，各自保留原有的登录态与会话历史。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hans/#install">下载 Mac 版</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">在 GitHub 上查看</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章导航"><a href="./">← 所有文章</a><a href="feed.xml">订阅源</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="页脚">
+            <a href="/zh-Hans/">首页</a>
+            <a href="/privacy.html">隐私政策</a>
+            <a href="/terms.html">使用条款</a>
+            <a href="/changelog.html">更新日志</a>
+            <a href="/zh-Hans/blog/">博客</a>
+            <a href="/support.html">支持</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是一个基于 MIT 许可证发布的个人开源项目。本网站不使用 Cookie、统计埋点或任何第三方请求。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

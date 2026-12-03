@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Qu&#x27;est-ce que « Code Mode » ? Appel direct d&#x27;outils contre scripts en bac à sable dans 10 CLI d&#x27;agents de codage · Blog Yardlet</title>
+<meta name="description" content="Anthropic a ajouté un Code Mode expérimental à Claude Code (v2.1.323), tandis que Codex, OpenCode et Pi l&#x27;incluent déjà par défaut. Ce qu&#x27;est vraiment Code Mode, comment 10 CLI d&#x27;agents de codage gèrent les outils MCP et ce que 4,459 exécutions en production dans Yardlet ont mesuré.">
+<link rel="canonical" href="https://yardlet.app/fr/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/what-is-code-mode-direct-tool-calling.html">
+<link rel="alternate" type="application/atom+xml" title="Blog Yardlet" href="https://yardlet.app/fr/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/fr/blog/what-is-code-mode-direct-tool-calling.html">
+<meta property="og:title" content="Qu&#x27;est-ce que « Code Mode » ? Appel direct d&#x27;outils contre scripts en bac à sable dans 10 CLI d&#x27;agents de codage">
+<meta property="og:description" content="Anthropic a ajouté un Code Mode expérimental à Claude Code (v2.1.323), tandis que Codex, OpenCode et Pi l&#x27;incluent déjà par défaut. Ce qu&#x27;est vraiment Code Mode, comment 10 CLI d&#x27;agents de codage gèrent les outils MCP et ce que 4,459 exécutions en production dans Yardlet ont mesuré.">
+<meta property="og:image" content="https://yardlet.app/blog/og/what-is-code-mode-direct-tool-calling.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Qu&#x27;est-ce que « Code Mode » ? Appel direct d&#x27;outils contre scripts en bac à sable dans 10 CLI d&#x27;agents de codage">
+<meta property="article:published_time" content="2026-12-03">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Qu&#x27;est-ce que « Code Mode » ? Appel direct d&#x27;outils contre scripts en bac à sable dans 10 CLI d&#x27;agents de codage">
+<meta name="twitter:description" content="Anthropic a ajouté un Code Mode expérimental à Claude Code (v2.1.323), tandis que Codex, OpenCode et Pi l&#x27;incluent déjà par défaut. Ce qu&#x27;est vraiment Code Mode, comment 10 CLI d&#x27;agents de codage gèrent les outils MCP et ce que 4,459 exécutions en production dans Yardlet ont mesuré.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/what-is-code-mode-direct-tool-calling.png">
+<meta name="twitter:image:alt" content="Qu&#x27;est-ce que « Code Mode » ? Appel direct d&#x27;outils contre scripts en bac à sable dans 10 CLI d&#x27;agents de codage">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "fr", "headline": "Qu'est-ce que « Code Mode » ? Appel direct d'outils contre scripts en bac à sable dans 10 CLI d'agents de codage", "description": "Anthropic a ajouté un Code Mode expérimental à Claude Code (v2.1.323), tandis que Codex, OpenCode et Pi l'incluent déjà par défaut. Ce qu'est vraiment Code Mode, comment 10 CLI d'agents de codage gèrent les outils MCP et ce que 4,459 exécutions en production dans Yardlet ont mesuré.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "wordCount": 2780, "url": "https://yardlet.app/fr/blog/what-is-code-mode-direct-tool-calling.html", "image": "https://yardlet.app/blog/og/what-is-code-mode-direct-tool-calling.png", "mainEntityOfPage": "https://yardlet.app/fr/blog/what-is-code-mode-direct-tool-calling.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "qu est-ce que code mode, MCP Code Mode, Claude Code code mode, CLAUDE_CODE_EXPERIMENTAL_CODE_MODE, direct tool calling, appel direct d outils, CLI d agent de codage, ToolSearch, Codex, OpenCode, efficacité en jetons, Yardlet"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Sections">
+      <div class="side-inner">
+        <a class="brand" href="/fr/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Sections de la page d&#x27;accueil">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/fr/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Qu&#x27;est-ce que Yardlet</a></li>
+            <li><a class="task" href="/fr/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Limites de chaque compte</a></li>
+            <li><a class="task" href="/fr/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agents qui collaborent</a></li>
+            <li><a class="task" href="/fr/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Chaque agent, mêmes contrôles</a></li>
+            <li><a class="task" href="/fr/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Approbations dans vos mots</a></li>
+            <li><a class="task" href="/fr/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Relire, puis fusionner</a></li>
+            <li><a class="task" href="/fr/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>Un navigateur pour agents</a></li>
+            <li><a class="task" href="/fr/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Connecteurs pour chaque agent</a></li>
+            <li><a class="task" href="/fr/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>Depuis votre téléphone</a></li>
+            <li><a class="task" href="/fr/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Sans risque à essayer</a></li>
+            <li><a class="task" href="/fr/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Installer</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Documents">
+          <p class="group">Documents</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Politique de confidentialité</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Conditions d&#x27;utilisation</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Journal des modifications</a></li>
+            <li><a class="task" href="/fr/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Gratuit et open source, licence MIT</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/fr/#what">Qu&#x27;est-ce que Yardlet</a></li>
+            <li><a href="/fr/#accounts">Limites de chaque compte</a></li>
+            <li><a href="/fr/#together">Agents qui collaborent</a></li>
+            <li><a href="/fr/#agents">Chaque agent, mêmes contrôles</a></li>
+            <li><a href="/fr/#approvals">Approbations dans vos mots</a></li>
+            <li><a href="/fr/#review">Relire, puis fusionner</a></li>
+            <li><a href="/fr/#browser">Un navigateur pour agents</a></li>
+            <li><a href="/fr/#connectors">Connecteurs pour chaque agent</a></li>
+            <li><a href="/fr/#phone">Depuis votre téléphone</a></li>
+            <li><a href="/fr/#trust">Sans risque à essayer</a></li>
+            <li><a href="/fr/#install">Installer</a></li>
+            <li class="sep"><a href="/privacy.html">Politique de confidentialité</a></li>
+            <li><a href="/terms.html">Conditions d&#x27;utilisation</a></li>
+            <li><a href="/changelog.html">Journal des modifications</a></li>
+            <li><a href="/fr/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Code source sur GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Site">
+          <details class="lang-switch">
+            <summary aria-label="Langue: Français" title="Langue"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">FR</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/what-is-code-mode-direct-tool-calling.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/what-is-code-mode-direct-tool-calling.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/what-is-code-mode-direct-tool-calling.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/what-is-code-mode-direct-tool-calling.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/what-is-code-mode-direct-tool-calling.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/what-is-code-mode-direct-tool-calling.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/what-is-code-mode-direct-tool-calling.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/what-is-code-mode-direct-tool-calling.html" hreflang="fr" lang="fr" aria-current="page">Français</a></li>
+              <li><a href="/pt-BR/blog/what-is-code-mode-direct-tool-calling.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/fr/">Accueil</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Télécharger</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">Ingénierie</span><span><time datetime="2026-12-03">3 décembre 2026</time></span><span>11 min de lecture</span></p>
+<h1>Qu'est-ce que « Code Mode » ? Appel direct d'outils contre scripts en bac à sable dans 10 CLI d'agents de codage</h1>
+<p class="dek">Anthropic a ajouté un Code Mode expérimental à Claude Code (v2.1.323), tandis que Codex, OpenCode et Pi l'incluent déjà par défaut. Ce qu'est vraiment Code Mode, comment 10 CLI d'agents de codage gèrent les outils MCP et ce que 4,459 exécutions en production dans Yardlet ont mesuré.</p>
+</header>
+<div class="post-body">
+<p>À la mi-novembre, Anthropic a ajouté un <strong>Code Mode</strong> expérimental à Claude Code (<code>v2.1.323</code>, derrière <code class="long">CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1</code>), permettant au modèle d'écrire du JavaScript pour exécuter plusieurs appels d'outils en une seule fois au lieu de les lancer tour après tour. Codex, OpenCode et Pi proposent déjà leurs propres versions activées par défaut.</p>
+<p>Alors, qu'<em>est-ce</em> que Code Mode au juste ? Lorsqu'un agent de codage dialogue avec des outils externes via MCP (navigateurs, messagerie, Slack, suivi de tickets, bases de données), il existe désormais deux manières fondamentalement différentes d'appeler ces outils et d'en lire les résultats : <strong>Direct Tool Calling</strong> (l'appel direct d'outils) et <strong>Code Mode</strong>.</p>
+<p>Ces deux approches sont souvent discutées autour du même problème mis en avant partout : des centaines de schémas d'outils qui saturent la fenêtre de contexte dès le premier tour. L'examen de la façon dont 10 CLI d'agents de codage chargent réellement les outils MCP aujourd'hui, combiné aux mesures de 4,459 exécutions de scripts en bac à sable en production, raconte pourtant une autre histoire. La plupart des CLI modernes ont déjà résolu l'inflation des schémas au premier tour. La véritable ligne de partage entre les deux approches porte sur <strong>l'endroit où vivent les résultats intermédiaires des outils et la manière dont les lectures en plusieurs étapes traversent la fenêtre de contexte</strong>.</p>
+<figure class="modes-diagram" role="img" aria-label="Flux de données : appel direct d&#x27;outils contre Code Mode"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">Appel direct</span><span class="mode-meta">1 appel / tour · sortie brute dans le contexte</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">Modèle</span><span class="mode-node-code">callTool(A)</span><span class="mode-node-sub">tour 1</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node heavy"><span class="mode-node-title">Contexte LLM</span><span class="mode-node-code">12 Ko brut</span><span class="mode-node-sub">relu à chaque tour suivant</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">Tour suivant</span><span class="mode-node-code">Modèle → callTool(B)</span><span class="mode-node-sub">sortie brute → Réponse</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">Code Mode</span><span class="mode-meta">chaîné en bac à sable · seul le JSON filtré entre</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">Modèle</span><span class="mode-node-code">run_script(JS)</span><span class="mode-node-sub">un seul tour</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node sandbox"><span class="mode-node-title">Bac à sable isolé</span><span class="mode-node-code">callTool(A) → filtrer → callTool(B)</span><span class="mode-node-sub">données intermédiaires jetées</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">Contexte LLM</span><span class="mode-node-code">650 o JSON</span><span class="mode-node-sub">moyenne 5,3x plus petite → Réponse</span></div></div></div></figure>
+<h2 id="direct-tool-calling-contre-code-mode-en-un-coup-d-il"><a class="anchor" href="#direct-tool-calling-contre-code-mode-en-un-coup-d-il" aria-hidden="true">#</a>Direct Tool Calling contre Code Mode en un coup d'œil</h2>
+<div class="table wrap" role="region" aria-label="Tableau" tabindex="0"><table><thead><tr><th>Dimension</th><th>Direct Tool Calling</th><th>Code Mode</th></tr></thead><tbody><tr><td data-label="Dimension"><span><strong>Boucle d'exécution</strong></span></td><td data-label="Direct Tool Calling"><span>Le modèle émet un appel d'outil structuré par tour ; l'hôte l'exécute et renvoie le résultat brut dans le contexte</span></td><td data-label="Code Mode"><span>Le modèle écrit un court script ; le bac à sable enchaîne les appels <code>callTool()</code> et renvoie une unique valeur JSON distillée</span></td></tr><tr><td data-label="Dimension"><span><strong>Où vivent les données intermédiaires</strong></span></td><td data-label="Direct Tool Calling"><span>Dans la fenêtre de contexte du LLM (relues à chaque tour suivant)</span></td><td data-label="Code Mode"><span>Dans la mémoire du bac à sable (libérées dès que le script se termine)</span></td></tr><tr><td data-label="Dimension"><span><strong>Chargement des schémas</strong></span></td><td data-label="Direct Tool Calling"><span>Immédiat (tous les schémas au tour 1) ou différé via <code>ToolSearch</code> / <code>tool_load</code></span></td><td data-label="Code Mode"><span>Deux méta-outils compacts (<code>search</code> + <code>run_script</code>) remplacent des centaines de schémas</span></td></tr><tr><td data-label="Dimension"><span><strong>Granularité des approbations</strong></span></td><td data-label="Direct Tool Calling"><span>Approbation native par outil dans la CLI hôte</span></td><td data-label="Code Mode"><span>Doit se situer dans le broker d'outils pour chaque appel <em>interne</em> ; approuver l'enveloppe externe est trop grossier</span></td></tr><tr><td data-label="Dimension"><span><strong>Images et outils à rendu UI</strong></span></td><td data-label="Direct Tool Calling"><span>Prise en charge native (captures d'écran, puces de suggestion et widgets intégrés s'affichent directement)</span></td><td data-label="Code Mode"><span>Peu adapté (les scripts renvoient du JSON distillé et regroupent les appels internes en une seule ligne)</span></td></tr><tr><td data-label="Dimension"><span><strong>Idéal pour</strong></span></td><td data-label="Direct Tool Calling"><span>Actions ponctuelles, écritures externes exigeant une confirmation claire, captures d'écran, outils d'interface</span></td><td data-label="Code Mode"><span>Chaînes multi-étapes lecture-filtrage-lecture, instantanés volumineux, agrégation inter-services</span></td></tr></tbody></table></div>
+<p>Au sein de <strong>Direct Tool Calling</strong>, les clients se répartissent à leur tour entre <strong>chargement immédiat (eager)</strong> (injecter tous les schémas d'outils MCP au premier tour) et <strong>chargement différé (deferred)</strong> (garder les schémas derrière un outil de recherche à la demande jusqu'à ce que le modèle les réclame).</p>
+<h2 id="comment-10-harness-d-agents-de-codage-g-rent-r-ellement-les-outils-mcp"><a class="anchor" href="#comment-10-harness-d-agents-de-codage-g-rent-r-ellement-les-outils-mcp" aria-hidden="true">#</a>Comment 10 harness d'agents de codage gèrent réellement les outils MCP</h2>
+<p>Avant de décider si un serveur MCP ou un espace de travail devrait ajouter Code Mode, il est utile de regarder ce que font déjà les CLI elles-mêmes. L'inspection du code source, des binaires installés et de la documentation de 10 harness d'agents de codage (à la fin novembre 2026) montre que <strong>8 sur 10 évitent déjà le chargement immédiat des schémas MCP par défaut</strong>, répartis en trois groupes :</p>
+<div class="table wrap" role="region" aria-label="Tableau" tabindex="0"><table><thead><tr><th>Harness</th><th>Mode MCP par défaut</th><th>Autres modes pris en charge</th><th>Détail clé / contrainte</th></tr></thead><tbody><tr><td data-label="Harness"><span><strong>Codex</strong></span></td><td data-label="Mode MCP par défaut"><span><strong>Code Mode natif</strong> + différé (<code>tool_search</code>)</span></td><td data-label="Autres modes pris en charge"><span>Appels MCP directs au sein de son propre runtime <code>exec</code></span></td><td data-label="Détail clé / contrainte"><span>Enchaîne déjà nativement les appels d'outils ; ajouter une enveloppe Code Mode externe en imbrique une dans une autre</span></td></tr><tr><td data-label="Harness"><span><strong>OpenCode</strong> (2.4.1)</span></td><td data-label="Mode MCP par défaut"><span><strong>Code Mode natif</strong> (<code>execute</code> + catalogue d'environ ~2k jetons)</span></td><td data-label="Autres modes pris en charge"><span>Exposition directe via <code>codemode: false</code> par serveur dans la configuration utilisateur</span></td><td data-label="Détail clé / contrainte"><span>Bascule vers un <code>search(...)</code> global lorsque le catalogue déborde ; <code>codemode: false</code> ne peut pas être transmis via ACP</span></td></tr><tr><td data-label="Harness"><span><strong>Pi</strong> (1.6.1)</span></td><td data-label="Mode MCP par défaut"><span><strong>Code Mode natif</strong> (<code>searchTools()</code>)</span></td><td data-label="Autres modes pris en charge"><span>Mode <code>deferred</code> (<code>tool_search</code>) et mode direct via configuration ou extension</span></td><td data-label="Détail clé / contrainte"><span>N'ajoute par défaut qu'une seule ligne par serveur MCP au prompt système</span></td></tr><tr><td data-label="Harness"><span><strong>Claude Code</strong></span></td><td data-label="Mode MCP par défaut"><span><strong>Direct différé</strong> (<code>ToolSearch</code>)</span></td><td data-label="Autres modes pris en charge"><span>Code Mode local expérimental (<code class="long">CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1</code>, <code>v2.1.323+</code>, terminal interactif uniquement) ; <code class="long">anthropic/alwaysLoad: true</code> ; serveurs MCP Code Mode externes</span></td><td data-label="Détail clé / contrainte"><span>Code Mode local désactivé par défaut ; dans les sessions standard ou SDK, seuls les outils <code>alwaysLoad</code> chargent leurs schémas complets au premier tour</span></td></tr><tr><td data-label="Harness"><span><strong>Grok Build</strong> (1.0.92)</span></td><td data-label="Mode MCP par défaut"><span><strong>Direct différé</strong> (<code>search_tool</code> / <code>use_tool</code>)</span></td><td data-label="Autres modes pris en charge"><span>Toujours activé en mode local ; injecte le résumé <code>instructions</code> du serveur</span></td><td data-label="Détail clé / contrainte"><span>Recherche de schémas BM25 top-5 ; aucun indicateur de métadonnées <code>alwaysLoad</code></span></td></tr><tr><td data-label="Harness"><span><strong>Hermes</strong> (0.21.2)</span></td><td data-label="Mode MCP par défaut"><span><strong>Direct différé</strong> (<code>tool_search: auto</code>)</span></td><td data-label="Autres modes pris en charge"><span>Peut être désactivé dans <code>config.yaml</code> (retour au chargement immédiat)</span></td><td data-label="Détail clé / contrainte"><span>L'index différé est plafonné au minimum entre 4,000 jetons et 5% du contexte</span></td></tr><tr><td data-label="Harness"><span><strong>Kiro CLI</strong> (3.6.1, V3)</span></td><td data-label="Mode MCP par défaut"><span><strong>Direct différé</strong> (<code>tool_load</code> / <code>tool_call</code>)</span></td><td data-label="Autres modes pris en charge"><span>Épinglage d'outils précis via <code>toolSearch.neverDefer</code> dans la configuration utilisateur</span></td><td data-label="Détail clé / contrainte"><span>Charge les schémas d'outils MCP à la demande par défaut ; ne lit pas <code>_meta</code> <code>alwaysLoad</code></span></td></tr><tr><td data-label="Harness"><span><strong>Cursor Agent</strong></span></td><td data-label="Mode MCP par défaut"><span><strong>Direct différé</strong> (<code>get_mcp_tools</code> / <code>call_mcp_tool</code>)</span></td><td data-label="Autres modes pris en charge"><span>MCP par fichier de configuration (<code>mcp.json</code>) et <code>session/new</code> via ACP</span></td><td data-label="Détail clé / contrainte"><span>Écrit les fichiers JSON de schémas d'outils dans le dossier MCP du projet</span></td></tr><tr><td data-label="Harness"><span><strong>Antigravity CLI</strong> (1.5.17)</span></td><td data-label="Mode MCP par défaut"><span><strong>Paresseux pour les fichiers de configuration ; immédiat pour ACP <code>session/new</code></strong></span></td><td data-label="Autres modes pris en charge"><span>Chargement paresseux <code>call_mcp_tool</code> + <code>antigravity/alwaysLoad</code> sur les serveurs <code>mcp_config.json</code></span></td><td data-label="Détail clé / contrainte"><span>Les serveurs ACP sont forcés en chargement immédiat et partagent un <code class="long">customization-token-budget</code> de 20,000 jetons avec les skills et les sous-agents ; en cas de dépassement, il supprime silencieusement les éléments <em>les plus volumineux</em> en premier</span></td></tr><tr><td data-label="Harness"><span><strong>Kimi Code</strong> (0.36.0)</span></td><td data-label="Mode MCP par défaut"><span><strong>Direct immédiat</strong></span></td><td data-label="Autres modes pris en charge"><span><code>tool-select</code> expérimental sur option (<code class="long">KIMI_CODE_EXPERIMENTAL_TOOL_SELECT</code>)</span></td><td data-label="Détail clé / contrainte"><span>Envoie tous les schémas d'outils MCP à chaque tour sauf si l'indicateur expérimental et la capacité du fournisseur sont activés</span></td></tr></tbody></table></div>
+<p>Ce détail d'Antigravity sur ACP passe facilement inaperçu jusqu'au jour où il casse une session en direct. Comme son budget partagé de 20,000 jetons couvre à la fois les skills, les workflows, les sous-agents et les serveurs MCP, et que sa routine de troncature supprime d'abord les éléments les plus gros, l'ajout de quelques centaines d'octets dans des descriptions de paramètres a suffi une fois à faire dépasser le budget restant et à supprimer silencieusement nos 12 outils les plus volumineux (<code>create_task</code>, <code>create_scheduled_task</code>, <code>spawn_task</code>, <code>run_agent</code>, <code>browser_snapshot</code>, <code>list_tasks</code> et six autres) sans aucune erreur.</p>
+<h2 id="le-mcp-code-mode-de-yardlet-et-ce-que-9-jours-de-mesures-ont-montr"><a class="anchor" href="#le-mcp-code-mode-de-yardlet-et-ce-que-9-jours-de-mesures-ont-montr" aria-hidden="true">#</a>Le MCP Code Mode de Yardlet et ce que 9 jours de mesures ont montré</h2>
+<p>Dans <a href="https://github.com/zzunkie/yardlet">Yardlet</a> (une application Mac native, gratuite et open source qui exécute ces CLI côte à côte), un espace de travail peut se connecter à des services MCP locaux et distants aux côtés des outils de navigateur, de session et de planification propres à Yardlet. Comme le Code Mode expérimental d'Anthropic est limité aux sessions de terminal interactif et ne fonctionne ni en <code>stream-json</code> ni dans les sessions encapsulées sur bureau, et que des harness comme Antigravity CLI et Kimi Code n'ont aucun Code Mode natif, nous avons implémenté Code Mode au niveau du serveur MCP (<code class="long">CodeModeToolCatalog.swift</code> et <code>CodeModeRunner.swift</code>) :</p>
+<ul>
+<li><strong><code>search_yardlet_tools</code> :</strong> renvoie du JSON structuré (<code>{count, groups, tools}</code>), incluant le <code>inputSchema</code> complet dès que 10 outils ou moins correspondent, et des résumés compacts sur une ligne sinon.</li>
+<li><strong><code>run_yardlet_script</code> :</strong> exécute le JavaScript rédigé par le modèle dans un bac à sable macOS <code>JavaScriptCore</code> isolé avec un pont synchrone <code>callTool(name, args)</code>, sans API système de fichiers ni réseau, un plafond de 20 appels et un délai d'expiration par défaut de 30 secondes (60s maximum).</li>
+</ul>
+<p>Lorsque Code Mode est actif, les outils de connecteurs sont remplacés dans <code>tools/list</code> par ces deux méta-outils, tandis que les outils principaux de Yardlet restent exposés directement (et <code>callTool()</code> peut toujours appeler aussi bien les outils principaux que les connecteurs).</p>
+<h3>Jetons du premier tour : un <code>tools/list</code> réduit de 90%, presque 0% d'économie au tour 1</h3>
+<p>Avec 9 services connectés (Gmail, Calendar, Drive/Docs/Sheets/Slides, Mail, Slack, Linear, Notion, GitHub et Stripe) totalisant 280 outils de connecteurs plus 58 outils principaux, activer Code Mode a fait chuter <code>tools/list</code> de <strong>644.3 KB</strong> (~160k à 184k jetons) à <strong>65.3 KB</strong>, soit une baisse de <strong>89.9%</strong>.</p>
+<p>Pourtant, lorsque nous avons mesuré des sessions comparables avant et après activation de Code Mode (en dédupliquant les chemins de transcription liés symboliquement via <code>realpath</code>), les jetons d'entrée réels du premier tour ont à peine bougé :</p>
+<div class="table wrap" role="region" aria-label="Tableau" tabindex="0"><table><thead><tr><th>Harness</th><th>Taille de <code>tools/list</code> (9 services)</th><th>Médiane des jetons d'entrée au tour 1 (OFF -&gt; ON)</th><th>Pourquoi</th></tr></thead><tbody><tr><td data-label="Harness"><span><strong>Claude Code</strong></span></td><td data-label="Taille de tools/list (9 services)"><span>644.3 KB -&gt; 65.3 KB (-89.9%)</span></td><td data-label="Médiane des jetons d&#x27;entrée au tour 1 (OFF -&gt; ON)"><span>62,864 -&gt; 61,482 (-2.2%, création de cache 34,825 -&gt; 32,579)</span></td><td data-label="Pourquoi"><span><code>ToolSearch</code> natif retenait déjà 336 schémas sur 338 ; Code Mode n'a retiré que des lignes de noms différés</span></td></tr><tr><td data-label="Harness"><span><strong>Codex</strong></span></td><td data-label="Taille de tools/list (9 services)"><span>643.4 KB -&gt; 64.4 KB (-90.0%)</span></td><td data-label="Médiane des jetons d&#x27;entrée au tour 1 (OFF -&gt; ON)"><span>24,568 -&gt; 25,220 (0% d'économie)</span></td><td data-label="Pourquoi"><span>Exécute déjà son propre code mode natif et diffère les schémas MCP</span></td></tr><tr><td data-label="Harness"><span><strong>Antigravity CLI</strong></span></td><td data-label="Taille de tools/list (9 services)"><span>39.5 KB -&gt; 39.7 KB (+0.5%)</span></td><td data-label="Médiane des jetons d&#x27;entrée au tour 1 (OFF -&gt; ON)"><span>Aucune réduction de schémas</span></td><td data-label="Pourquoi"><span>Les connecteurs y étaient déjà regroupés derrière une passerelle à 2 outils</span></td></tr></tbody></table></div>
+<p>Cela correspond exactement à l'audit des 10 CLI ci-dessus : si votre CLI hôte diffère déjà les schémas, Code Mode ne vous apportera pas de gain spectaculaire en jetons au premier tour.</p>
+<h3>Résultats en cours de conversation : 4,459 exécutions et des charges utiles 5.3x plus petites</h3>
+<p>Le vrai gain est apparu <em>pendant</em> les conversations, pas au premier tour. Sur 9 jours de transcriptions de production sur mon Mac Studio (du 24 novembre à 19:35 KST au 3 décembre, dédupliquées par <code>realpath</code> et <code>tool_use.id</code>), Code Mode a enregistré <strong>4,459 exécutions de scripts en bac à sable</strong> :</p>
+<div class="table" role="region" aria-label="Tableau" tabindex="0"><table><thead><tr><th>Harness (24 nov au 3 déc)</th><th>Appels <code>run_yardlet_script</code></th><th>Appels <code>search_yardlet_tools</code></th><th>Sessions utilisant Code Mode</th></tr></thead><tbody><tr><td><strong>Claude Code</strong></td><td><strong>3,548</strong></td><td><strong>590</strong></td><td><strong>145</strong></td></tr><tr><td><strong>Antigravity CLI</strong></td><td><strong>911</strong></td><td><strong>597</strong></td><td><strong>192</strong></td></tr><tr><td><strong>Codex</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td><strong>0</strong></td></tr></tbody></table></div>
+<p>En regardant de près les <strong>3,548 exécutions de Claude Code</strong> :</p>
+<ul>
+<li><strong>60.0% (2,130 sur 3,548)</strong> ont enchaîné au moins deux appels <code>callTool()</code> ou exécuté une boucle en un seul tour (<code>6,577</code> appels internes statiques au total).</li>
+<li><strong>Le taux d'erreur était de 2.4%</strong> (84 sur 3,547 résultats d'outils).</li>
+<li><strong>La charge utile moyenne des résultats a chuté de 81.1% (5.3x plus petite) :</strong> <code>run_yardlet_script</code> a renvoyé une moyenne de <strong>2,278 octets</strong> (médiane <strong>651 B</strong>, p90 <strong>6,462 B</strong>), contre une moyenne de <strong>12,028 octets</strong> (médiane <strong>178 B</strong>, p90 <strong>13,328 B</strong>) sur <strong>79,307</strong> appels directs <code>mcp__yardlet__*</code> au cours de la même période.</li>
+</ul>
+<p>Une nuance honnête sur cette comparaison : les appels directs affichent une médiane minuscule (178 B) parce que des actions simples comme des clics ou de courtes attentes renvoient des accusés de réception minimaux. L'engorgement du contexte provient de la longue traîne d'instantanés de navigateur, de fils d'e-mails et d'historiques Slack qui pousse la moyenne directe à 12 KB et le p90 à 13.3 KB. Code Mode coupe cette traîne en deux tout en regroupant les chaînes multi-étapes lecture-filtrage-lecture en un seul tour.</p>
+<p>Plus révélateur encore : <em>quels</em> outils Claude Code a choisi d'appeler dans <code>run_yardlet_script</code> :</p>
+<div class="table wrap" role="region" aria-label="Tableau" tabindex="0"><table><thead><tr><th>Préfixe d'outil interne dans <code>run_yardlet_script</code></th><th>Nombre statique de <code>callTool()</code> (Claude Code, 9 jours)</th></tr></thead><tbody><tr><td data-label="Préfixe d&#x27;outil interne dans run_yardlet_script"><span><code>browser_*</code></span></td><td data-label="Nombre statique de callTool() (Claude Code, 9 jours)"><span><strong>3,129</strong></span></td></tr><tr><td data-label="Préfixe d&#x27;outil interne dans run_yardlet_script"><span><code>gmail_*</code></span></td><td data-label="Nombre statique de callTool() (Claude Code, 9 jours)"><span><strong>794</strong></span></td></tr><tr><td data-label="Préfixe d&#x27;outil interne dans run_yardlet_script"><span><code>slack_*</code></span></td><td data-label="Nombre statique de callTool() (Claude Code, 9 jours)"><span><strong>742</strong></span></td></tr><tr><td data-label="Préfixe d&#x27;outil interne dans run_yardlet_script"><span><code>list_*</code> (tâches, projets, planifications)</span></td><td data-label="Nombre statique de callTool() (Claude Code, 9 jours)"><span><strong>662</strong></span></td></tr><tr><td data-label="Préfixe d&#x27;outil interne dans run_yardlet_script"><span><code>send_*</code> (messages inter-tâches)</span></td><td data-label="Nombre statique de callTool() (Claude Code, 9 jours)"><span><strong>466</strong></span></td></tr><tr><td data-label="Préfixe d&#x27;outil interne dans run_yardlet_script"><span><code>read_*</code> (tâches, terminal)</span></td><td data-label="Nombre statique de callTool() (Claude Code, 9 jours)"><span><strong>291</strong></span></td></tr><tr><td data-label="Préfixe d&#x27;outil interne dans run_yardlet_script"><span><code>wait_*</code> / <code>linear_*</code> / <code>archive_*</code> / <code>create_*</code></span></td><td data-label="Nombre statique de callTool() (Claude Code, 9 jours)"><span><strong>280</strong> cumulés</span></td></tr></tbody></table></div>
+<p>Nous avions initialement ajouté Code Mode pour masquer les schémas de connecteurs. Pourtant, <strong>près de la moitié de tous les appels internes depuis des scripts concernaient des outils <code>browser_*</code></strong>, même si tous les outils de navigateur restaient exposés directement sur <code>tools/list</code>. Avec les deux options disponibles, le modèle a spontanément fait passer l'inspection d'instantanés bruyants et les lectures multi-onglets par JavaScript, tout en laissant les actions simples ponctuelles sur des appels directs.</p>
+<p>Codex a appelé <code>run_yardlet_script</code> <strong>0</strong> fois sur ces mêmes 9 jours, confirmant qu'imbriquer une enveloppe MCP Code Mode dans un harness doté de son propre code mode natif n'apporte rien.</p>
+<h2 id="trois-limites-structurelles-de-code-mode"><a class="anchor" href="#trois-limites-structurelles-de-code-mode" aria-hidden="true">#</a>Trois limites structurelles de Code Mode</h2>
+<p>Le déploiement de Code Mode en production a également révélé trois contraintes que Direct Tool Calling ne rencontre pas :</p>
+<ol>
+<li><strong>L'autorisation doit passer à l'intérieur du broker pour chaque appel interne.</strong> En Direct Tool Calling, la CLI hôte distingue <code>gmail_read_thread</code> de <code>gmail_send_message</code> et sollicite l'utilisateur en conséquence. En Code Mode, l'hôte ne voit que <code>run_yardlet_script</code>. Si un utilisateur accorde une approbation au niveau de la session sur un script en lecture seule, la CLI externe ne peut plus séparer les lectures ultérieures des écritures externes. Dans Yardlet, chaque <code>callTool()</code> interne passe donc par l'autorisation propre du broker : les services en lecture seule demandent une fois par tâche, chaque écriture externe, modification de planification ou remplissage d'identifiants demande à chaque appel (sans autorisation globale de session), et les tâches <code>Plan</code> / <code>:read-only</code> refusent strictement les appels internes modifiant l'état, même à l'intérieur d'un script.</li>
+<li><strong>Le double chargement différé gaspille des tours supplémentaires.</strong> Au départ, <code>search_yardlet_tools</code> et <code>run_yardlet_script</code> n'étaient pas marqués <code>alwaysLoad: true</code> et les recherches par catégorie renvoyaient du texte brut. Claude Code dépensait un tour <code>ToolSearch</code> supplémentaire rien que pour trouver l'outil de recherche, et les scripts attendant du JSON recevaient <code>{text: "..."}</code>. Marquer les deux méta-outils <code>alwaysLoad: true</code> et renvoyer du JSON structuré (avec <code>inputSchema</code> intégré lorsque 10 outils ou moins correspondent) a supprimé ce saut inutile.</li>
+<li><strong>Les images et les outils à rendu UI doivent rester directs.</strong> Un pont de script qui distille la sortie en JSON retire les images binaires (captures d'écran) et dissimule les appels individuels derrière une seule ligne <code>run_script</code>. Les outils dont l'appel direct dessine de l'interface dans la transcription, comme les puces de suggestion de tâches (<code>spawn_task</code>) et les widgets HTML intégrés (<code>show_widget</code>), ne s'affichent pas depuis un script. Yardlet les exclut de <code>search_yardlet_tools</code> et les refuse dans <code>callTool()</code> afin que le modèle les appelle directement.</li>
+</ol>
+<h2 id="choisir-entre-les-deux"><a class="anchor" href="#choisir-entre-les-deux" aria-hidden="true">#</a>Choisir entre les deux</h2>
+<p>Aucun mode ne remplace l'autre :</p>
+<div class="table wrap" role="region" aria-label="Tableau" tabindex="0"><table><thead><tr><th>Situation</th><th>Meilleur choix</th></tr></thead><tbody><tr><td data-label="Situation"><span>Action ponctuelle, écriture externe demandant une confirmation claire, capture d'écran ou outil à rendu UI</span></td><td data-label="Meilleur choix"><span><strong>Direct Tool Calling</strong></span></td></tr><tr><td data-label="Situation"><span>Chaîne multi-étapes lecture-filtrage-lecture sur des instantanés volumineux, journaux, e-mails ou fils Slack</span></td><td data-label="Meilleur choix"><span><strong>Code Mode</strong></span></td></tr><tr><td data-label="Situation"><span>La CLI hôte dispose déjà d'un code mode natif (Codex, OpenCode, Pi)</span></td><td data-label="Meilleur choix"><span><strong>Direct / natif</strong> (ne pas imbriquer d'enveloppes)</span></td></tr><tr><td data-label="Situation"><span>La CLI hôte charge les schémas MCP de façon immédiate (Antigravity ACP, Kimi Code) ou branche 30+ outils de connecteurs sur une CLI différée</span></td><td data-label="Meilleur choix"><span><strong>Code Mode</strong> (avec approbations du broker par appel interne)</span></td></tr></tbody></table></div>
+<p>C'est pourquoi le réglage de Yardlet <code class="long">Settings &gt; General &gt; Tasks &gt; MCP Code Mode</code> (<code>CodeModePreference</code>) est défini par défaut sur <strong><code>Auto</code></strong> plutôt que comme un interrupteur global : <strong>Off</strong> pour Codex et Pi, <strong>On</strong> à partir de 30+ outils de connecteurs pour Claude Code, et <strong>On</strong> dès le premier connecteur pour Antigravity et les autres harness. L'implémentation est open source dans <a href="https://github.com/zzunkie/yardlet">Yardlet</a> (<a href="https://yardlet.app">yardlet.app</a>).</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/fr/">Yardlet</a></strong> est une application Mac native, gratuite et open source, qui exécute les véritables CLI de Claude Code, Codex et d'autres agents de codage côte à côte, chacun avec sa propre connexion et son historique.</p>
+<p class="links"><a class="btn btn-small" href="/fr/#install">Télécharger pour Mac</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Voir sur GitHub</a></p></div>
+</div>
+<nav class="post-nav" aria-label="Articles"><a href="./">← Tous les articles</a><a href="feed.xml">Flux</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Pied de page">
+            <a href="/fr/">Accueil</a>
+            <a href="/privacy.html">Politique de confidentialité</a>
+            <a href="/terms.html">Conditions d&#x27;utilisation</a>
+            <a href="/changelog.html">Journal des modifications</a>
+            <a href="/fr/blog/">Blog</a>
+            <a href="/support.html">Assistance</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet est un projet personnel open source, distribué sous licence MIT. Ce site n&#x27;utilise ni cookies, ni outils d&#x27;analyse, ni requêtes tierces.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

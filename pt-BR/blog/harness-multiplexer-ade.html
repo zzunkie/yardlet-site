@@ -182,7 +182,7 @@
 <ul>
 <li><strong>MCP (Model Context Protocol)</strong> cruza lateralmente as Camadas 2, 3 e 4. Como o LSP para editores, deixou de pertencer a um único harness. Runtimes da Camada 2 o falam nativamente, fluxos da Camada 3 chamam suas ferramentas e workspaces da Camada 4 podem anexar servidores MCP compartilhados a qualquer CLI.</li>
 <li><strong>ACP (Agent Client Protocol)</strong> mira a fronteira entre a Camada 2 e a Camada 4. Cinco dos dez harnesses que ligamos no Yardlet (OpenCode, Antigravity CLI, Kimi Code, Grok Build e Hermes Agent) já falam ACP, enquanto outros ainda usam transportes próprios (<code>app-server</code>, <code>stream-json</code>, MSP, RPC). À medida que o ACP amadurece, cai o custo de manter adaptadores para múltiplos harnesses na Camada 4.</li>
-<li>**<code>AGENTS.md</code> e <code>SKILL.md</code>** não são protocolos de rede, mas cumprem um papel parecido dentro da Camada 3 ao permitir que instruções de repositório e skills reutilizáveis circulem entre CLIs sem precisar reescrevê-las para cada uma.</li>
+<li><strong><code>AGENTS.md</code> e <code>SKILL.md</code></strong> não são protocolos de rede, mas cumprem um papel parecido dentro da Camada 3 ao permitir que instruções de repositório e skills reutilizáveis circulem entre CLIs sem precisar reescrevê-las para cada uma.</li>
 </ul>
 <p>Conforme esses padrões entre camadas se estabilizam, trocar qualquer camada sem substituir o resto fica muito mais simples.</p>
 <h2 id="por-que-as-camadas-se-misturam-e-interferem-na-pr-tica"><a class="anchor" href="#por-que-as-camadas-se-misturam-e-interferem-na-pr-tica" aria-hidden="true">#</a>Por que as camadas se misturam e interferem na prática</h2>
@@ -202,7 +202,7 @@
 <div><p><strong><a href="/pt-BR/">Yardlet</a></strong> é um app nativo gratuito e de código aberto para Mac que executa as CLIs reais do Claude Code, Codex e outros agentes de programação lado a lado, cada um com seu próprio login e histórico.</p>
 <p class="links"><a class="btn btn-small" href="/pt-BR/#install">Baixar para Mac</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Ver no GitHub</a></p></div>
 </div>
-<nav class="post-nav" aria-label="Posts"><a href="./">← Todos os posts</a><a href="feed.xml">Feed</a></nav>
+<nav class="post-nav" aria-label="Posts"><a href="./">← Todos os posts</a><a href="what-is-code-mode-direct-tool-calling.html">O que é &quot;Code Mode&quot;? Direct Tool Calling vs. scripts em sandbox em 10 CLIs de agentes de programação →</a></nav>
 </footer>
 </main>
 
