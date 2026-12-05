@@ -29,6 +29,7 @@
 
 ## Blog posts
 
+- [Google Workspace MCP Explained: Pricing, Personal Mode OAuth, Form Elicitation, and the 2027 AI Terms](https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html): A primary-source breakdown of Google's GA Workspace MCP servers: why 5,000 daily units means 500 Gmail searches, how Scaled Tier pricing and CASA work, Personal Mode OAuth limits, stateless form elicitation, and the February 2027 AI Tools Addendum.
 - [What Is "Code Mode"? Direct Tool Calling vs. Sandboxed Scripts Across 10 Coding Agent CLIs](https://yardlet.app/blog/what-is-code-mode-direct-tool-calling.html): Anthropic added experimental Code Mode to Claude Code (v2.1.323), while Codex, OpenCode, and Pi already ship it by default. What Code Mode is, how 10 coding agent CLIs handle MCP tools, and what 4,459 production runs in Yardlet measured.
 - [What Does "Harness" Mean? The 4 Layers of a Coding Agent Stack](https://yardlet.app/blog/harness-multiplexer-ade.html): People use "harness", "multiplexer", "orchestrator", and "ADE" for different parts of the same setup. Splitting the coding agent stack into four layers explains why the names collide, why Layer 3 workarounds expire, and what Layer 4 should do.
 - [98% of our Claude Code tokens were cache reads, but only 52% of the cost](https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html): Across 8 days of Claude Code transcripts on my Mac, cache reads were 98% of the tokens but 52% of the API-equivalent cost, while cache writes and output were 35% and 13%.

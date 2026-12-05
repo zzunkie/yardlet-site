@@ -586,6 +586,276 @@ def tool_calling_modes_html(lang="en"):
     )
 
 
+GWS_MCP_TRACKS = {
+    "en": {
+        "aria": "Google Workspace MCP architecture: Shared Public OAuth App versus Per-Account Personal Mode with Separate Human UI",
+        "d_title": "Shared Public OAuth App",
+        "d_meta": "Annual CASA + shared global quota",
+        "d_n1_title": "Agentic OAuth App",
+        "d_n1_code": "is_agentic=true (External)",
+        "d_n1_sub": "Annual CASA AL1/AL2 required",
+        "d_n2_title": "Standard Tier (Shared)",
+        "d_n2_code": "5,000 units/day/product",
+        "d_n2_sub": "500 Gmail searches globally",
+        "d_n3_title": "Scaled Tier (Apr 2027)",
+        "d_n3_code": "0 free MCP units",
+        "d_n3_sub": "$5 / 1k searches on dev card",
+        "c_title": "Per-Account Personal Mode + Separate Human UI",
+        "c_meta": "$0/yr, no CASA, isolated quota per user",
+        "c_n1_title": "Human UI (Standard ID)",
+        "c_n1_code": "Calendar REST / IMAP",
+        "c_n1_sub": "1M REST units/day, no CASA",
+        "c_n2_title": "Personal Mode (Per Account)",
+        "c_n2_code": "is_agentic=true (1-page setup)",
+        "c_n2_sub": "5,000 free units/day per user",
+        "c_n3_title": "Stateless /mcp/v1",
+        "c_n3_code": "Form Elicitation card",
+        "c_n3_sub": "On-demand reads, no warning",
+    },
+    "ko": {
+        "aria": "Google Workspace MCP 구조 비교: 공용 External OAuth 앱과 계정별 Personal Mode·인간 UI 분리",
+        "d_title": "공용 External OAuth 앱",
+        "d_meta": "매년 CASA 심사 + 전 세계 공용 한도",
+        "d_n1_title": "공용 Agentic 앱",
+        "d_n1_code": "is_agentic=true (External)",
+        "d_n1_sub": "매년 CASA AL1/AL2 필수",
+        "d_n2_title": "Standard Tier (공용)",
+        "d_n2_code": "제품당 일 5,000단위",
+        "d_n2_sub": "전 세계 Gmail 검색 500회 한도",
+        "d_n3_title": "Scaled Tier (2027.04)",
+        "d_n3_code": "MCP 무료 0건",
+        "d_n3_sub": "검색 1천 회당 $5 개발자 과금",
+        "c_title": "계정별 Personal Mode + 인간 UI 분리",
+        "c_meta": "연 $0 · CASA 면제 · 사용자별 독립 한도",
+        "c_n1_title": "인간 UI (Standard ID)",
+        "c_n1_code": "Calendar REST / IMAP",
+        "c_n1_sub": "REST 일 100만 무료 · 무 CASA",
+        "c_n2_title": "계정별 Personal Mode",
+        "c_n2_code": "is_agentic=true (1페이지 설정)",
+        "c_n2_sub": "계정당 일 5,000단위 독립 무료",
+        "c_n3_title": "무상태 /mcp/v1",
+        "c_n3_code": "Form Elicitation 카드",
+        "c_n3_sub": "실시간 조회 · 경고 화면 없음",
+    },
+    "ja": {
+        "aria": "Google Workspace MCP 構成比較：共有 External OAuth アプリ対アカウント別 Personal Mode と UI 分離",
+        "d_title": "共有 External OAuth アプリ",
+        "d_meta": "毎年の CASA 審査 + 全ユーザー共有枠",
+        "d_n1_title": "共有 Agentic アプリ",
+        "d_n1_code": "is_agentic=true (External)",
+        "d_n1_sub": "毎年の CASA AL1/AL2 が必須",
+        "d_n2_title": "Standard Tier（共有）",
+        "d_n2_code": "1日 5,000 単位/製品",
+        "d_n2_sub": "全体で Gmail 検索 500回上限",
+        "d_n3_title": "Scaled Tier（2027年4月）",
+        "d_n3_code": "MCP 無料枠 0",
+        "d_n3_sub": "1,000回 $5 を開発者へ課金",
+        "c_title": "アカウント別 Personal Mode + UI 分離",
+        "c_meta": "年 $0・CASA 免除・ユーザー別独立枠",
+        "c_n1_title": "人間用 UI（Standard ID）",
+        "c_n1_code": "Calendar REST / IMAP",
+        "c_n1_sub": "REST 日 100万無料・CASA 不要",
+        "c_n2_title": "アカウント別 Personal Mode",
+        "c_n2_code": "is_agentic=true（1ページ設定）",
+        "c_n2_sub": "アカウントごとに日 5,000単位無料",
+        "c_n3_title": "ステートレス /mcp/v1",
+        "c_n3_code": "Form Elicitation カード",
+        "c_n3_sub": "都度読み取り・警告画面なし",
+    },
+    "zh-Hans": {
+        "aria": "Google Workspace MCP 架构对比：共享公开 OAuth 应用与按账号 Personal Mode 搭配独立人工 UI",
+        "d_title": "共享公开 OAuth 应用",
+        "d_meta": "年度 CASA 评估 + 全局共享配额",
+        "d_n1_title": "共享 Agentic 应用",
+        "d_n1_code": "is_agentic=true (External)",
+        "d_n1_sub": "每年须过 CASA AL1/AL2",
+        "d_n2_title": "Standard Tier（共享）",
+        "d_n2_code": "每产品 5,000 单位/天",
+        "d_n2_sub": "全局每天仅 500 次 Gmail 搜索",
+        "d_n3_title": "Scaled Tier（2027年4月）",
+        "d_n3_code": "MCP 免费额度为 0",
+        "d_n3_sub": "每千次搜索 $5 计入开发者账单",
+        "c_title": "按账号 Personal Mode + 独立人工 UI",
+        "c_meta": "年费 $0 · 免 CASA · 每账号独立免费配额",
+        "c_n1_title": "人工 UI（Standard ID）",
+        "c_n1_code": "Calendar REST / IMAP",
+        "c_n1_sub": "REST 日 100 万免费 · 无 CASA",
+        "c_n2_title": "按账号 Personal Mode",
+        "c_n2_code": "is_agentic=true（单页配置）",
+        "c_n2_sub": "每账号每日独立 5,000 免费单位",
+        "c_n3_title": "无状态 /mcp/v1",
+        "c_n3_code": "Form Elicitation 审批卡",
+        "c_n3_sub": "按需拉取 · 无未验证警告页",
+    },
+    "zh-Hant": {
+        "aria": "Google Workspace MCP 架構對照：共用公開 OAuth 應用與依帳號 Personal Mode 搭配獨立人工 UI",
+        "d_title": "共用公開 OAuth 應用",
+        "d_meta": "年度 CASA 審查 + 全域共用配額",
+        "d_n1_title": "共用 Agentic 應用",
+        "d_n1_code": "is_agentic=true (External)",
+        "d_n1_sub": "每年須通過 CASA AL1/AL2",
+        "d_n2_title": "Standard Tier（共用）",
+        "d_n2_code": "每產品每日 5,000 單位",
+        "d_n2_sub": "全域每日僅 500 次 Gmail 搜尋",
+        "d_n3_title": "Scaled Tier（2027年4月）",
+        "d_n3_code": "MCP 免費額度為 0",
+        "d_n3_sub": "每千次搜尋 $5 由開發者付費",
+        "c_title": "依帳號 Personal Mode + 獨立人工 UI",
+        "c_meta": "年費 $0 · 免 CASA · 依帳號獨立額度",
+        "c_n1_title": "人工 UI（Standard ID）",
+        "c_n1_code": "Calendar REST / IMAP",
+        "c_n1_sub": "REST 日 100 萬免費 · 免 CASA",
+        "c_n2_title": "依帳號 Personal Mode",
+        "c_n2_code": "is_agentic=true（單頁設定）",
+        "c_n2_sub": "每帳號每日獨立 5,000 免費單位",
+        "c_n3_title": "無狀態 /mcp/v1",
+        "c_n3_code": "Form Elicitation 核准卡",
+        "c_n3_sub": "即時查詢 · 無未驗證警告頁",
+    },
+    "es": {
+        "aria": "Arquitectura de Google Workspace MCP: app OAuth pública compartida frente a Personal Mode por cuenta con interfaz humana separada",
+        "d_title": "App OAuth pública compartida",
+        "d_meta": "CASA anual + cuota global compartida",
+        "d_n1_title": "App OAuth agéntica",
+        "d_n1_code": "is_agentic=true (External)",
+        "d_n1_sub": "Exige CASA AL1/AL2 anual",
+        "d_n2_title": "Standard Tier (compartido)",
+        "d_n2_code": "5.000 unidades/día/producto",
+        "d_n2_sub": "500 búsquedas Gmail globales",
+        "d_n3_title": "Scaled Tier (abr. 2027)",
+        "d_n3_code": "0 unidades MCP gratis",
+        "d_n3_sub": "$5 / 1.000 búsquedas al dev",
+        "c_title": "Personal Mode por cuenta + interfaz humana aparte",
+        "c_meta": "$0/año, sin CASA, cuota aislada por usuario",
+        "c_n1_title": "Interfaz humana (Standard ID)",
+        "c_n1_code": "Calendar REST / IMAP",
+        "c_n1_sub": "1M REST/día, sin CASA",
+        "c_n2_title": "Personal Mode por cuenta",
+        "c_n2_code": "is_agentic=true (1 página)",
+        "c_n2_sub": "5.000 unidades gratis/usuario",
+        "c_n3_title": "/mcp/v1 sin estado",
+        "c_n3_code": "Tarjeta Form Elicitation",
+        "c_n3_sub": "Lectura bajo demanda, sin aviso",
+    },
+    "de": {
+        "aria": "Google Workspace MCP-Architektur: geteilte öffentliche OAuth-App versus Personal Mode pro Konto mit getrennter UI",
+        "d_title": "Geteilte öffentliche OAuth-App",
+        "d_meta": "Jährliche CASA + globales Kontingent",
+        "d_n1_title": "Agentic-OAuth-App",
+        "d_n1_code": "is_agentic=true (External)",
+        "d_n1_sub": "Jährliche CASA AL1/AL2 Pflicht",
+        "d_n2_title": "Standard Tier (geteilt)",
+        "d_n2_code": "5.000 Einheiten/Tag/Produkt",
+        "d_n2_sub": "500 Gmail-Suchen global",
+        "d_n3_title": "Scaled Tier (Apr. 2027)",
+        "d_n3_code": "0 freie MCP-Einheiten",
+        "d_n3_sub": "$5 / 1k Suchen auf Dev-Karte",
+        "c_title": "Personal Mode pro Konto + getrennte UI",
+        "c_meta": "$0/Jahr, keine CASA, eigenes Kontingent",
+        "c_n1_title": "Nutzer-UI (Standard-ID)",
+        "c_n1_code": "Calendar REST / IMAP",
+        "c_n1_sub": "1 Mio. REST/Tag, ohne CASA",
+        "c_n2_title": "Personal Mode pro Konto",
+        "c_n2_code": "is_agentic=true (1-Seiten-Setup)",
+        "c_n2_sub": "5.000 freie Einheiten/Konto",
+        "c_n3_title": "Zustandsloses /mcp/v1",
+        "c_n3_code": "Form-Elicitation-Karte",
+        "c_n3_sub": "Abruf bei Bedarf, keine Warnung",
+    },
+    "fr": {
+        "aria": "Architecture Google Workspace MCP : app OAuth publique partagée contre Personal Mode par compte avec interface séparée",
+        "d_title": "App OAuth publique partagée",
+        "d_meta": "CASA annuelle + quota mondial partagé",
+        "d_n1_title": "App OAuth agentique",
+        "d_n1_code": "is_agentic=true (External)",
+        "d_n1_sub": "CASA AL1/AL2 obligatoire",
+        "d_n2_title": "Standard Tier (partagé)",
+        "d_n2_code": "5 000 unités/jour/produit",
+        "d_n2_sub": "500 recherches Gmail globales",
+        "d_n3_title": "Scaled Tier (avril 2027)",
+        "d_n3_code": "0 unité MCP gratuite",
+        "d_n3_sub": "5 $ / 1 000 recherches au dev",
+        "c_title": "Personal Mode par compte + UI humaine séparée",
+        "c_meta": "0 $/an, sans CASA, quota isolé par compte",
+        "c_n1_title": "UI humaine (Standard ID)",
+        "c_n1_code": "Calendar REST / IMAP",
+        "c_n1_sub": "1M REST/jour, sans CASA",
+        "c_n2_title": "Personal Mode par compte",
+        "c_n2_code": "is_agentic=true (1 page)",
+        "c_n2_sub": "5 000 unités gratuites/compte",
+        "c_n3_title": "/mcp/v1 sans état",
+        "c_n3_code": "Carte Form Elicitation",
+        "c_n3_sub": "Lecture à la demande, sans alerte",
+    },
+    "pt-BR": {
+        "aria": "Arquitetura do Google Workspace MCP: app OAuth público compartilhado versus Personal Mode por conta com interface separada",
+        "d_title": "App OAuth público compartilhado",
+        "d_meta": "CASA anual + cota global compartilhada",
+        "d_n1_title": "App OAuth agêntico",
+        "d_n1_code": "is_agentic=true (External)",
+        "d_n1_sub": "Exige CASA AL1/AL2 anual",
+        "d_n2_title": "Standard Tier (compartilhado)",
+        "d_n2_code": "5.000 unidades/dia/produto",
+        "d_n2_sub": "500 buscas Gmail globais",
+        "d_n3_title": "Scaled Tier (abr. 2027)",
+        "d_n3_code": "0 unidades MCP grátis",
+        "d_n3_sub": "$5 / 1k buscas no cartão do dev",
+        "c_title": "Personal Mode por conta + UI humana separada",
+        "c_meta": "$0/ano, sem CASA, cota isolada por conta",
+        "c_n1_title": "UI humana (Standard ID)",
+        "c_n1_code": "Calendar REST / IMAP",
+        "c_n1_sub": "1M REST/dia, sem CASA",
+        "c_n2_title": "Personal Mode por conta",
+        "c_n2_code": "is_agentic=true (1 página)",
+        "c_n2_sub": "5.000 unidades grátis/conta",
+        "c_n3_title": "/mcp/v1 sem estado",
+        "c_n3_code": "Cartão Form Elicitation",
+        "c_n3_sub": "Leitura sob demanda, sem aviso",
+    },
+}
+
+
+def gws_mcp_tracks_html(lang="en"):
+    c = GWS_MCP_TRACKS.get(lang, GWS_MCP_TRACKS["en"])
+    def node(cls, title, code, sub):
+        return (
+            f'<div class="mode-node {cls}">'
+            f'<span class="mode-node-title">{html.escape(title)}</span>'
+            f'<span class="mode-node-code">{html.escape(code)}</span>'
+            f'<span class="mode-node-sub">{html.escape(sub)}</span>'
+            f'</div>'
+        )
+    arrow = '<span class="mode-arrow" aria-hidden="true">→</span>'
+    shared = (
+        '<div class="mode-track direct">'
+        f'<div class="mode-head"><span class="mode-title">{html.escape(c["d_title"])}</span>'
+        f'<span class="mode-meta">{html.escape(c["d_meta"])}</span></div>'
+        '<div class="mode-flow">'
+        + node("model", c["d_n1_title"], c["d_n1_code"], c["d_n1_sub"])
+        + arrow
+        + node("heavy", c["d_n2_title"], c["d_n2_code"], c["d_n2_sub"])
+        + arrow
+        + node("step", c["d_n3_title"], c["d_n3_code"], c["d_n3_sub"])
+        + '</div></div>'
+    )
+    personal = (
+        '<div class="mode-track codemode">'
+        f'<div class="mode-head"><span class="mode-title">{html.escape(c["c_title"])}</span>'
+        f'<span class="mode-meta">{html.escape(c["c_meta"])}</span></div>'
+        '<div class="mode-flow">'
+        + node("model", c["c_n1_title"], c["c_n1_code"], c["c_n1_sub"])
+        + arrow
+        + node("sandbox", c["c_n2_title"], c["c_n2_code"], c["c_n2_sub"])
+        + arrow
+        + node("light", c["c_n3_title"], c["c_n3_code"], c["c_n3_sub"])
+        + '</div></div>'
+    )
+    return (
+        f'<figure class="modes-diagram" role="img" aria-label="{html.escape(c["aria"], quote=True)}">'
+        + shared + personal + '</figure>'
+    )
+
+
 def media_html(alt, src, caption=""):
     dims = ""
     if src.startswith("/"):
@@ -700,6 +970,8 @@ def body_html(markdown, lang="en", ui=None, blog_ui=None, localized_slugs=None):
                 blocks.append(stack_4_layers_html(lang))
             elif lang_name == "diagram" and given.strip() == "tool-calling-modes":
                 blocks.append(tool_calling_modes_html(lang))
+            elif lang_name == "diagram" and given.strip() == "gws-mcp-tracks":
+                blocks.append(gws_mcp_tracks_html(lang))
             else:
                 default_label = output_label if lang_name in ("", "text") else LANGUAGE_NAMES.get(lang_name, lang_name.capitalize())
                 label = given.strip() or default_label

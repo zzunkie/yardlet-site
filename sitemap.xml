@@ -149,7 +149,7 @@
   </url>
   <url>
     <loc>https://yardlet.app/blog/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
@@ -163,7 +163,7 @@
   </url>
   <url>
     <loc>https://yardlet.app/ko/blog/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
@@ -177,7 +177,7 @@
   </url>
   <url>
     <loc>https://yardlet.app/ja/blog/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
@@ -191,7 +191,7 @@
   </url>
   <url>
     <loc>https://yardlet.app/zh-Hans/blog/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
@@ -205,7 +205,7 @@
   </url>
   <url>
     <loc>https://yardlet.app/zh-Hant/blog/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
@@ -219,7 +219,7 @@
   </url>
   <url>
     <loc>https://yardlet.app/es/blog/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
@@ -233,7 +233,7 @@
   </url>
   <url>
     <loc>https://yardlet.app/de/blog/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
@@ -247,7 +247,7 @@
   </url>
   <url>
     <loc>https://yardlet.app/fr/blog/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
@@ -261,7 +261,7 @@
   </url>
   <url>
     <loc>https://yardlet.app/pt-BR/blog/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
@@ -272,6 +272,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/blog/what-is-code-mode-direct-tool-calling.html</loc>
@@ -456,6 +470,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
   </url>
   <url>
+    <loc>https://yardlet.app/ko/blog/google-workspace-mcp-pricing-oauth-2027.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+  </url>
+  <url>
     <loc>https://yardlet.app/ko/blog/what-is-code-mode-direct-tool-calling.html</loc>
     <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/what-is-code-mode-direct-tool-calling.html"/>
@@ -636,6 +664,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ja/blog/google-workspace-mcp-pricing-oauth-2027.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/ja/blog/what-is-code-mode-direct-tool-calling.html</loc>
@@ -820,6 +862,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
   </url>
   <url>
+    <loc>https://yardlet.app/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+  </url>
+  <url>
     <loc>https://yardlet.app/zh-Hans/blog/what-is-code-mode-direct-tool-calling.html</loc>
     <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/what-is-code-mode-direct-tool-calling.html"/>
@@ -1000,6 +1056,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hant/blog/google-workspace-mcp-pricing-oauth-2027.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/zh-Hant/blog/what-is-code-mode-direct-tool-calling.html</loc>
@@ -1184,6 +1254,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
   </url>
   <url>
+    <loc>https://yardlet.app/es/blog/google-workspace-mcp-pricing-oauth-2027.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+  </url>
+  <url>
     <loc>https://yardlet.app/es/blog/what-is-code-mode-direct-tool-calling.html</loc>
     <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/what-is-code-mode-direct-tool-calling.html"/>
@@ -1364,6 +1448,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/de/blog/google-workspace-mcp-pricing-oauth-2027.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/de/blog/what-is-code-mode-direct-tool-calling.html</loc>
@@ -1548,6 +1646,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
   </url>
   <url>
+    <loc>https://yardlet.app/fr/blog/google-workspace-mcp-pricing-oauth-2027.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+  </url>
+  <url>
     <loc>https://yardlet.app/fr/blog/what-is-code-mode-direct-tool-calling.html</loc>
     <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/what-is-code-mode-direct-tool-calling.html"/>
@@ -1728,6 +1840,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/pt-BR/blog/google-workspace-mcp-pricing-oauth-2027.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/pt-BR/blog/what-is-code-mode-direct-tool-calling.html</loc>

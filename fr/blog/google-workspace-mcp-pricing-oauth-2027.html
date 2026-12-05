@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Google Workspace MCP en détail : tarifs, OAuth Personal Mode, Form Elicitation et conditions IA 2027 · Blog Yardlet</title>
+<meta name="description" content="Analyse sourcée des serveurs Workspace MCP officiels en GA : pourquoi 5,000 unités par jour ne représentent que 500 recherches Gmail, comment fonctionnent Scaled Tier et CASA, les limites d&#x27;OAuth en Personal Mode, le Form Elicitation sans état et l&#x27;AI Tools Addendum de février 2027.">
+<link rel="canonical" href="https://yardlet.app/fr/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" type="application/atom+xml" title="Blog Yardlet" href="https://yardlet.app/fr/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/fr/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<meta property="og:title" content="Google Workspace MCP en détail : tarifs, OAuth Personal Mode, Form Elicitation et conditions IA 2027">
+<meta property="og:description" content="Analyse sourcée des serveurs Workspace MCP officiels en GA : pourquoi 5,000 unités par jour ne représentent que 500 recherches Gmail, comment fonctionnent Scaled Tier et CASA, les limites d&#x27;OAuth en Personal Mode, le Form Elicitation sans état et l&#x27;AI Tools Addendum de février 2027.">
+<meta property="og:image" content="https://yardlet.app/blog/og/google-workspace-mcp-pricing-oauth-2027.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Google Workspace MCP en détail : tarifs, OAuth Personal Mode, Form Elicitation et conditions IA 2027">
+<meta property="article:published_time" content="2026-12-05">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Google Workspace MCP en détail : tarifs, OAuth Personal Mode, Form Elicitation et conditions IA 2027">
+<meta name="twitter:description" content="Analyse sourcée des serveurs Workspace MCP officiels en GA : pourquoi 5,000 unités par jour ne représentent que 500 recherches Gmail, comment fonctionnent Scaled Tier et CASA, les limites d&#x27;OAuth en Personal Mode, le Form Elicitation sans état et l&#x27;AI Tools Addendum de février 2027.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/google-workspace-mcp-pricing-oauth-2027.png">
+<meta name="twitter:image:alt" content="Google Workspace MCP en détail : tarifs, OAuth Personal Mode, Form Elicitation et conditions IA 2027">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "fr", "headline": "Google Workspace MCP en détail : tarifs, OAuth Personal Mode, Form Elicitation et conditions IA 2027", "description": "Analyse sourcée des serveurs Workspace MCP officiels en GA : pourquoi 5,000 unités par jour ne représentent que 500 recherches Gmail, comment fonctionnent Scaled Tier et CASA, les limites d'OAuth en Personal Mode, le Form Elicitation sans état et l'AI Tools Addendum de février 2027.", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "wordCount": 2716, "url": "https://yardlet.app/fr/blog/google-workspace-mcp-pricing-oauth-2027.html", "image": "https://yardlet.app/blog/og/google-workspace-mcp-pricing-oauth-2027.png", "mainEntityOfPage": "https://yardlet.app/fr/blog/google-workspace-mcp-pricing-oauth-2027.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "Google Workspace MCP, tarifs Google Workspace MCP, Google Workspace MCP Personal Mode, OAuth Google Workspace MCP, is_agentic, Workspace AI Tools Addendum 2027, MCP Form Elicitation, CASA, client_user_mismatch, gwscli, Yardlet"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Sections">
+      <div class="side-inner">
+        <a class="brand" href="/fr/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Sections de la page d&#x27;accueil">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/fr/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Qu&#x27;est-ce que Yardlet</a></li>
+            <li><a class="task" href="/fr/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Limites de chaque compte</a></li>
+            <li><a class="task" href="/fr/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agents qui collaborent</a></li>
+            <li><a class="task" href="/fr/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Chaque agent, mêmes contrôles</a></li>
+            <li><a class="task" href="/fr/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Approbations dans vos mots</a></li>
+            <li><a class="task" href="/fr/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Relire, puis fusionner</a></li>
+            <li><a class="task" href="/fr/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>Un navigateur pour agents</a></li>
+            <li><a class="task" href="/fr/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Connecteurs pour chaque agent</a></li>
+            <li><a class="task" href="/fr/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>Depuis votre téléphone</a></li>
+            <li><a class="task" href="/fr/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Sans risque à essayer</a></li>
+            <li><a class="task" href="/fr/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Installer</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Documents">
+          <p class="group">Documents</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Politique de confidentialité</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Conditions d&#x27;utilisation</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Journal des modifications</a></li>
+            <li><a class="task" href="/fr/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Gratuit et open source, licence MIT</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/fr/#what">Qu&#x27;est-ce que Yardlet</a></li>
+            <li><a href="/fr/#accounts">Limites de chaque compte</a></li>
+            <li><a href="/fr/#together">Agents qui collaborent</a></li>
+            <li><a href="/fr/#agents">Chaque agent, mêmes contrôles</a></li>
+            <li><a href="/fr/#approvals">Approbations dans vos mots</a></li>
+            <li><a href="/fr/#review">Relire, puis fusionner</a></li>
+            <li><a href="/fr/#browser">Un navigateur pour agents</a></li>
+            <li><a href="/fr/#connectors">Connecteurs pour chaque agent</a></li>
+            <li><a href="/fr/#phone">Depuis votre téléphone</a></li>
+            <li><a href="/fr/#trust">Sans risque à essayer</a></li>
+            <li><a href="/fr/#install">Installer</a></li>
+            <li class="sep"><a href="/privacy.html">Politique de confidentialité</a></li>
+            <li><a href="/terms.html">Conditions d&#x27;utilisation</a></li>
+            <li><a href="/changelog.html">Journal des modifications</a></li>
+            <li><a href="/fr/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Code source sur GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Site">
+          <details class="lang-switch">
+            <summary aria-label="Langue: Français" title="Langue"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">FR</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="fr" lang="fr" aria-current="page">Français</a></li>
+              <li><a href="/pt-BR/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/fr/">Accueil</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Télécharger</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">Ingénierie</span><span><time datetime="2026-12-05">5 décembre 2026</time></span><span>12 min de lecture</span></p>
+<h1>Google Workspace MCP en détail : tarifs, OAuth Personal Mode, Form Elicitation et conditions IA 2027</h1>
+<p class="dek">Analyse sourcée des serveurs Workspace MCP officiels en GA : pourquoi 5,000 unités par jour ne représentent que 500 recherches Gmail, comment fonctionnent Scaled Tier et CASA, les limites d'OAuth en Personal Mode, le Form Elicitation sans état et l'AI Tools Addendum de février 2027.</p>
+</header>
+<div class="post-body">
+<p>Le 24 novembre 2026, Google a passé en disponibilité générale (GA) neuf serveurs officiels Workspace pour le Model Context Protocol (MCP) ainsi que la CLI Workspace (<code>gwscli</code>). L'annonce met en avant trois promesses séduisantes : un palier gratuit de 5,000 requêtes par jour, une configuration OAuth Personal Mode sur une seule page et une vérification OAuth allégée.</p>
+<p>Lorsque nous avons migré un client d'agent de bureau local et audité la façon dont les applications d'agents multi-utilisateurs se connectent à Google Workspace, les sources primaires (<code class="long">workspace.google.com/terms/ai-tools/</code>, <code class="long">developers.google.com/workspace/guides/quota-pricing</code>, <code>gmail/api/guides/quotas</code>) ainsi que nos tests directs sur <code>/mcp/v1</code> ont révélé six contraintes d'architecture faciles à manquer tant qu'on n'est pas à mi-chemin de l'implémentation.</p>
+<figure class="modes-diagram" role="img" aria-label="Architecture Google Workspace MCP : app OAuth publique partagée contre Personal Mode par compte avec interface séparée"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">App OAuth publique partagée</span><span class="mode-meta">CASA annuelle + quota mondial partagé</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">App OAuth agentique</span><span class="mode-node-code">is_agentic=true (External)</span><span class="mode-node-sub">CASA AL1/AL2 obligatoire</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node heavy"><span class="mode-node-title">Standard Tier (partagé)</span><span class="mode-node-code">5 000 unités/jour/produit</span><span class="mode-node-sub">500 recherches Gmail globales</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">Scaled Tier (avril 2027)</span><span class="mode-node-code">0 unité MCP gratuite</span><span class="mode-node-sub">5 $ / 1 000 recherches au dev</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">Personal Mode par compte + UI humaine séparée</span><span class="mode-meta">0 $/an, sans CASA, quota isolé par compte</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">UI humaine (Standard ID)</span><span class="mode-node-code">Calendar REST / IMAP</span><span class="mode-node-sub">1M REST/jour, sans CASA</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node sandbox"><span class="mode-node-title">Personal Mode par compte</span><span class="mode-node-code">is_agentic=true (1 page)</span><span class="mode-node-sub">5 000 unités gratuites/compte</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">/mcp/v1 sans état</span><span class="mode-node-code">Carte Form Elicitation</span><span class="mode-node-sub">Lecture à la demande, sans alerte</span></div></div></div></figure>
+<h2 id="les-neuf-serveurs-workspace-mcp-en-ga-et-la-prise-en-charge-des-comptes-gmail-com"><a class="anchor" href="#les-neuf-serveurs-workspace-mcp-en-ga-et-la-prise-en-charge-des-comptes-gmail-com" aria-hidden="true">#</a>Les neuf serveurs Workspace MCP en GA et la prise en charge des comptes <code>@gmail.com</code></h2>
+<p>Nous avons interrogé directement tous les points de terminaison officiels en GA (<code>POST /mcp/v1</code>, <code>tools/list</code> et <code class="long">/.well-known/oauth-protected-resource/mcp/v1</code>) le 28 novembre 2026.</p>
+<div class="table wrap" role="region" aria-label="Tableau" tabindex="0"><table><thead><tr><th>Service</th><th>Point de terminaison officiel</th><th class="num">Outils <code>/mcp/v1</code></th><th class="num">Outils <code>/mcp/v1self</code></th><th><code>@gmail.com</code> personnel</th></tr></thead><tbody><tr><td data-label="Service"><span><strong>Gmail</strong></span></td><td data-label="Point de terminaison officiel"><span><code class="long">https://gmailmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="Outils /mcp/v1"><span>30</span></td><td class="num" data-label="Outils /mcp/v1self"><span>25</span></td><td data-label="@gmail.com personnel"><span>Pris en charge</span></td></tr><tr><td data-label="Service"><span><strong>Google Drive</strong></span></td><td data-label="Point de terminaison officiel"><span><code class="long">https://drivemcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="Outils /mcp/v1"><span>15</span></td><td class="num" data-label="Outils /mcp/v1self"><span>12</span></td><td data-label="@gmail.com personnel"><span>Pris en charge</span></td></tr><tr><td data-label="Service"><span><strong>Google Docs</strong></span></td><td data-label="Point de terminaison officiel"><span><code class="long">https://docsmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="Outils /mcp/v1"><span>2</span></td><td class="num" data-label="Outils /mcp/v1self"><span>2</span></td><td data-label="@gmail.com personnel"><span>Pris en charge</span></td></tr><tr><td data-label="Service"><span><strong>Google Sheets</strong></span></td><td data-label="Point de terminaison officiel"><span><code class="long">https://sheetsmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="Outils /mcp/v1"><span>9</span></td><td class="num" data-label="Outils /mcp/v1self"><span>9</span></td><td data-label="@gmail.com personnel"><span>Pris en charge</span></td></tr><tr><td data-label="Service"><span><strong>Google Slides</strong></span></td><td data-label="Point de terminaison officiel"><span><code class="long">https://slidesmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="Outils /mcp/v1"><span>4</span></td><td class="num" data-label="Outils /mcp/v1self"><span>4</span></td><td data-label="@gmail.com personnel"><span>Pris en charge</span></td></tr><tr><td data-label="Service"><span><strong>Google Calendar</strong></span></td><td data-label="Point de terminaison officiel"><span><code class="long">https://calendarmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="Outils /mcp/v1"><span>9</span></td><td class="num" data-label="Outils /mcp/v1self"><span>8</span></td><td data-label="@gmail.com personnel"><span>Pris en charge</span></td></tr><tr><td data-label="Service"><span><strong>Google Chat</strong></span></td><td data-label="Point de terminaison officiel"><span><code class="long">https://chatmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="Outils /mcp/v1"><span>9</span></td><td class="num" data-label="Outils /mcp/v1self"><span>8</span></td><td data-label="@gmail.com personnel"><span>Lecture seule (4 outils d'écriture exigent Workspace)</span></td></tr><tr><td data-label="Service"><span><strong>Google Tasks</strong></span></td><td data-label="Point de terminaison officiel"><span><code class="long">https://tasksmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="Outils /mcp/v1"><span>9</span></td><td class="num" data-label="Outils /mcp/v1self"><span>8</span></td><td data-label="@gmail.com personnel"><span>Pris en charge</span></td></tr><tr><td data-label="Service"><span><strong>People API</strong></span></td><td data-label="Point de terminaison officiel"><span><code class="long">https://people.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="Outils /mcp/v1"><span>3</span></td><td class="num" data-label="Outils /mcp/v1self"><span>Non proposé</span></td><td data-label="@gmail.com personnel"><span>Profil et contacts (<code>search_directory_people</code> exige Workspace)</span></td></tr></tbody></table></div>
+<p>Trois petits détails évitent des heures de débogage :</p>
+<ul>
+<li><strong>Le nom d'hôte de People rompt la convention.</strong> <code>peoplemcp.googleapis.com</code> renvoie 404 ; l'hôte actif est <code class="long">people.googleapis.com/mcp/v1</code>.</li>
+<li><strong>Deux services restent en Developer Preview.</strong> Classroom (<code class="long">classroommcp.googleapis.com</code>) et Universal Search (<code class="long">workspacemcp.googleapis.com</code>) demandent toujours une inscription à la preview.</li>
+<li><strong>Les comptes <code>@gmail.com</code> classiques fonctionnent presque partout.</strong> Un domaine Google Workspace payant n'est plus requis pour utiliser Workspace MCP. Seuls cinq outils exigent un compte Workspace payant : les quatre outils d'écriture de Chat (<code>send_message</code>, <code>mark_as_read</code>, <code>mark_as_unread</code>, <code class="long">update_notification_settings</code>) et <code>search_directory_people</code>.</li>
+</ul>
+<h2 id="tarifs-et-quotas-pourquoi-5-000-requ-tes-jour-quivalent-500-recherches-gmail"><a class="anchor" href="#tarifs-et-quotas-pourquoi-5-000-requ-tes-jour-quivalent-500-recherches-gmail" aria-hidden="true">#</a>Tarifs et quotas : pourquoi « 5,000 requêtes/jour » équivalent à 500 recherches Gmail</h2>
+<p>Google découpe l'usage de Workspace MCP en deux paliers : <strong>Standard Tier</strong> (gratuit, sans compte de facturation) et <strong>Scaled Tier</strong> (facturation à l'usage à partir du 1er avril 2027).</p>
+<p>Le plafond affiché du Standard Tier est de <strong>5,000 unités de facturation par jour, par projet Google Cloud et par produit</strong>. Dès que plusieurs utilisateurs partagent un même projet OAuth, deux clauses de la documentation des quotas bouleversent complètement le calcul :</p>
+<ol>
+<li><strong>Chaque recherche Gmail consomme 10 unités.</strong> Dans <a href="https://developers.google.com/workspace/gmail/api/guides/quotas">Quotas de l'API Gmail et du serveur MCP</a>, <code>search_threads</code> et <code>list_drafts</code> coûtent 10 unités de facturation par appel. Sur un projet partagé en Standard Tier, tous les utilisateurs réunis disposent de <strong>500 recherches Gmail par jour</strong> avant que toute l'application ne reçoive <code>429 RESOURCE_EXHAUSTED</code>.</li>
+<li><strong>Le Scaled Tier ramène le quota MCP gratuit à zéro.</strong> Les API REST directes conservent de vastes enveloppes gratuites quotidiennes en Scaled Tier (par exemple entre 1 million et 70 millions d'unités par jour pour Gmail REST, et 1 million pour Calendar REST). Dès qu'un projet passe en Scaled Tier, <strong>les serveurs MCP Gmail, Calendar et Drive tombent à 0 unité gratuite par jour</strong> : la facturation au compteur démarre dès le tout premier appel <code>2xx</code> (<code>$0.10</code> à <code>$0.50</code> pour 1,000 unités de facturation, soit <code>$5.00</code> pour 1,000 appels <code>search_threads</code>).</li>
+</ol>
+<p>Pour un SaaS cloud payant, on peut plafonner les clients et intégrer le coût du Scaled Tier dans l'abonnement. Pour une application desktop gratuite ou open source, embarquer un projet OAuth commun mène droit dans le mur : le Standard Tier plafonne à 500 recherches Gmail globales par jour, et le Scaled Tier impute les boucles d'agents d'inconnus directement sur la carte bancaire du mainteneur.</p>
+<h2 id="oauth-is-agentic-casa-et-limites-du-personal-mode"><a class="anchor" href="#oauth-is-agentic-casa-et-limites-du-personal-mode" aria-hidden="true">#</a>OAuth, <code>is_agentic</code>, CASA et limites du Personal Mode</h2>
+<h3>Pas de Dynamic Client Registration (RFC 7591 / CIMD)</h3>
+<p>Le serveur d'autorisation de Google (<code class="long">accounts.google.com/.well-known/oauth-authorization-server</code>) n'expose ni <code>registration_endpoint</code> ni CIMD. Chaque client MCP doit s'appuyer sur un client OAuth Google Cloud pré-enregistré.</p>
+<h3>Séparation obligatoire entre identifiants Agentic et Standard</h3>
+<p>La console Google Cloud ajoute une case à cocher sur les clients OAuth : <strong>Use this client for an AI-powered agent</strong> (<code>is_agentic</code>). Les clients <code>Desktop app</code> (boucle locale <code>127.0.0.1</code> + PKCE, jetons de rafraîchissement hors ligne par défaut) et <code>Web application</code> la prennent tous les deux en charge.</p>
+<ul>
+<li>Si vous appelez <code>/mcp/v1</code> avec un client OAuth standard (<code>is_agentic = false</code>), l'échange de jetons réussit (<code>200 OK</code>), puis les appels MCP échouent sur une erreur d'authentification (<code>invalid token</code>).</li>
+<li>Si votre produit combine une interface pilotée par un humain (comme une boîte de réception ou un onglet agenda classique appelant les API REST) et des flux d'agents IA, la politique OAuth de Google impose <strong>deux identifiants client distincts</strong> : un identifiant Standard pour l'interface humaine et un identifiant Agentic réservé aux appels d'agents et MCP.</li>
+</ul>
+<h3>Les serveurs MCP officiels ne dispensent pas les apps External publiques de CASA</h3>
+<p>L'article GA indique que les serveurs MCP officiels « facilitent la vérification OAuth, les évaluations Cloud Application Security Assessments et les revues de sécurité en entreprise ». Faciliter ne veut pas dire exempter.</p>
+<p>Selon la <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace User Data and Developer Policy</a> (qui mentionne explicitement les <strong>MCP</strong> aux côtés des API), toute application External publique demandant des scopes restreints (<code>gmail.modify</code>, <code>drive.readonly</code>) reste soumise à une vérification OAuth complète et à un audit de sécurité <strong>CASA</strong> annuel (à partir d'environ $500 à $675+ par an au niveau AL1, davantage si Google bascule l'application en AL2). Les applications MCP publiques doivent aussi filtrer les prompts et les réponses contre l'injection de prompt, via Google Cloud Model Armor ou via une défense interne documentée assortie d'une acceptation explicite du risque par l'utilisateur.</p>
+<p>Un détail opérationnel de la FAQ OAuth prend souvent les équipes par surprise : si une application en cours de vérification est <strong>rejetée</strong> (par exemple après un délai CASA dépassé), Google ne revient pas simplement au plafond non vérifié de 100 utilisateurs. L'accès OAuth aux scopes sensibles ou restreints non approuvés cesse tout simplement de fonctionner.</p>
+<h3>Personal Mode : prise en main rapide, mais une contrainte stricte</h3>
+<p>Pour un usage individuel, Google fournit un lien direct Personal Mode sur une seule page. Il crée ou sélectionne un projet, active les API Workspace et les services MCP, coche <code>is_agentic</code> et délivre un client OAuth Desktop sans vérification d'application, sans CASA, sans écran d'avertissement « application non vérifiée » et sans expiration de 7 jours des jetons de rafraîchissement :</p>
+<figure class="code"><figcaption><span>Sortie</span><button class="copy" type="button" data-label-copy="Copier" data-label-copied="Copié" data-label-fallback="Sélectionner et copier" hidden>Copier</button></figcaption><pre><code>https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&amp;clientType=desktop&amp;isAgent=true</code></pre></figure>
+<p>Le Personal Mode donne à chaque utilisateur son propre quota Standard Tier gratuit de 5,000 unités par jour et par produit. La contrepartie est stricte : <strong>un client Personal Mode n'accepte que la connexion du compte Google exact qui l'a créé.</strong> Tenter d'autoriser un deuxième compte <code>@gmail.com</code> ou professionnel sur le même client échoue immédiatement avec <code class="long">error=client_user_mismatch</code>. Ce choix est irréversible (un projet Personal ne peut pas devenir External ni Internal par la suite), et les administrateurs Workspace d'entreprise qui bloquent la création de projets GCP (<code class="long">resourcemanager.projects.create</code>) imposent toujours une application interne d'organisation ou une validation administrateur.</p>
+<p>Tout outil desktop qui gère plusieurs comptes Google doit donc stocker les identifiants du client OAuth <strong>par compte Google</strong>, et non sous la forme d'un identifiant global unique.</p>
+<h2 id="calendrier-du-workspace-ai-tools-addendum-2027"><a class="anchor" href="#calendrier-du-workspace-ai-tools-addendum-2027" aria-hidden="true">#</a>Calendrier du Workspace AI Tools Addendum 2027</h2>
+<p>Le <a href="https://workspace.google.com/terms/ai-tools/">Workspace AI Tools Addendum</a> (mis à jour le 24 novembre 2026) fixe trois échéances fermes :</p>
+<div class="table wrap" role="region" aria-label="Tableau" tabindex="0"><table><thead><tr><th>Date</th><th>Étape</th><th>Effet concret</th></tr></thead><tbody><tr><td data-label="Date"><span><strong>2026-11-24</strong></span></td><td data-label="Étape"><span>Lancement GA</span></td><td data-label="Effet concret"><span>9 serveurs MCP et <code>gwscli</code> en GA ; Standard Tier à 5,000 unités/jour actif.</span></td></tr><tr><td data-label="Date"><span><strong>2027-02-01</strong></span></td><td data-label="Étape"><span>Entrée en vigueur et application</span></td><td data-label="Effet concret"><span>Les agents IA et les harness IA doivent accéder aux services Workspace via Google MCP ou <code>gwscli</code> (les appels REST directs et l'obfuscation sont interdits). Les appels REST directs agentiques sont ramenés aux quotas Standard Tier même sur les projets Scaled.</span></td></tr><tr><td data-label="Date"><span><strong>2027-04-01</strong></span></td><td data-label="Étape"><span>Quotas complets et facturation Scaled</span></td><td data-label="Effet concret"><span>Les projets non migrés retombent sous les limites Standard (<code>403</code>/<code>429</code>). La facturation à l'usage du Scaled Tier démarre, avec 0 unité MCP gratuite par jour sur Gmail, Calendar et Drive.</span></td></tr></tbody></table></div>
+<p>Deux articles de l'Addendum pèsent sur l'architecture au-delà du transport :</p>
+<ul>
+<li><strong>Périmètre de « GWS Service » et d'« AI Harness ».</strong> La section 1 couvre tout agent IA ou toute couche d'orchestration (« AI Harness ») qui accède aux services Workspace (Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat, Tasks, Meet, Keep, Forms). Google Analytics et Google Ads ne sont pas des services Workspace et ne sont pas concernés. Les onglets d'interface humaine sans modèle dans la boucle peuvent continuer à appeler les API REST directes via un identifiant client Standard séparé.</li>
+<li><strong>Plafond de 30 jours sur les données techniques dérivées et purge immédiate à la déconnexion.</strong> La section 2 interdit de conserver des données utilisateur Workspace en dehors des tâches actives autorisées par l'utilisateur, plafonne la conservation des informations techniques dérivées (embeddings, index mémoire, graphes d'organisation) à <strong>30 jours</strong>, interdit l'entraînement ou la distillation de modèles et exige la suppression des données utilisateur et des informations techniques dérivées dès qu'un utilisateur se déconnecte ou révoque l'accès.</li>
+</ul>
+<p>La rédaction de cette section 2 laisse une vraie zone grise aux développeurs. La plupart des utilisateurs partent naturellement du principe que les e-mails et fichiers stockés dans Gmail et Drive leur appartiennent, ou appartiennent à leur entreprise, et veulent qu'un agent s'en souvienne ou les indexe sur plusieurs semaines de travail. L'Addendum trace pourtant une limite face à tout outil IA tiers qui réplique des données Workspace dans une mémoire persistante ou un index RAG durable, et le texte ne mentionne aucune exemption explicite pour la mémoire interne d'un agent propre à une organisation ni pour les fichiers de transcription locaux d'un agent de codage sur le Mac d'un utilisateur. Tant que Google ne clarifie pas ces cas limites, l'architecture la plus sûre consiste à appliquer le TTL de 30 jours et la purge immédiate à la déconnexion sur chaque cache, index et jeton que votre application contrôle, et à privilégier des lectures à la demande sans état via <code>/mcp/v1</code> plutôt qu'une synchronisation continue en arrière-plan.</p>
+<h2 id="quatre-pi-ges-protocolaires-rencontr-s-sur-mcp-v1"><a class="anchor" href="#quatre-pi-ges-protocolaires-rencontr-s-sur-mcp-v1" aria-hidden="true">#</a>Quatre pièges protocolaires rencontrés sur <code>/mcp/v1</code></h2>
+<p>Même une fois OAuth et la facturation réglés, appeler les points de terminaison <code>/mcp/v1</code> de Google fait ressortir quatre particularités qu'il vaut mieux traiter dès le départ.</p>
+<ol>
+<li><strong>Protocole sans état en <code>POST</code> uniquement et déclaration d'elicitation obligatoire dans <code>_meta</code>.</strong> <code>/mcp/v1</code> rejette <code>GET</code> (<code>405</code>), n'utilise aucun <code>Mcp-Session-Id</code>, attend <code class="long">MCP-Protocol-Version: 2026-07-28</code> et exige <code class="long">params._meta["io.modelcontextprotocol/clientCapabilities"] = { "elicitation": { "form": {} } }</code> sur chaque <code>tools/call</code>. Sans cette déclaration, tout appel sensible (envoyer un e-mail externe, modifier un événement partagé ou mettre un fichier à la corbeille) échoue aussitôt avec l'erreur JSON-RPC <code>-32021</code> (<code class="long">MissingRequiredClientCapability</code>). Basculer sur <code>/mcp/v1self</code> évite l'elicitation, mais le <code>/mcp/v1self</code> de Gmail retire cinq outils dont <code>send_message</code>, <code>reply</code> et <code>forward</code>. Les plateformes multi-utilisateurs qui refusent par principe les invites <code>input_required</code> pilotées par le serveur se heurtent frontalement à ce compromis.</li>
+<li><strong>Double carte d'approbation et format peu intuitif du payload <code>DENY_ONCE</code>.</strong> Lorsque <code>/mcp/v1</code> renvoie <code class="long">resultType: "input_required"</code>, il joint une invite Markdown, un jeton <code>requestState</code> et des choix (<code>ALLOW_ONCE</code>, <code>DENY_ONCE</code>, <code>ALLOW_TOOL_ALWAYS</code>, <code>ALLOW_AUDIENCE_ALWAYS</code>, <code>ALLOW_RESOURCE_ALWAYS</code> valables jusqu'à 90 jours). Si votre client affiche déjà sa propre carte de confirmation d'écriture avant d'appeler <code>/mcp/v1</code>, l'utilisateur voit deux cartes par e-mail et l'invite locale bloque les autorisations de 90 jours de Google. Le payload de relance demande aussi de la vigilance : choisir <code>DENY_ONCE</code> envoie tout de même <code>"action": "accept"</code> avec <code class="long">"content": { "approval_choice": "DENY_ONCE" }</code>, tandis que fermer la carte envoie <code>"action": "cancel"</code>, et la deuxième requête doit renvoyer exactement les mêmes <code>name</code> et <code>arguments</code> avant l'expiration de <code>requestState</code>.</li>
+<li><strong>Double activation d'API et dump de schéma <code>403</code> de 50 KB.</strong> Un projet Google Cloud doit activer <strong>à la fois</strong> l'API REST du produit (<code>gmail.googleapis.com</code>) et le service MCP associé (<code>gmailmcp.googleapis.com</code>). Si l'un des deux est désactivé, <code>/mcp/v1</code> peut renvoyer un HTTP <code>403</code> contenant un dump complet <code class="long">{"result":{"tools":[...]}}</code> dans le corps de l'erreur. Tronquez ce payload avant de le journaliser ou de renvoyer l'erreur au modèle.</li>
+<li><strong>Aucune suppression définitive et jeux d'outils Docs/Slides réduits.</strong> Google bloque la suppression définitive pour les agents tiers côté serveur (la mise à la corbeille demande toujours confirmation une fois). Vérifiez aussi la parité des outils avant de migrer des intégrations REST existantes : <code>docsmcp</code> n'expose que 2 outils et <code>slidesmcp</code> seulement 4, bien moins que les API REST complètes de Docs et Slides.</li>
+</ol>
+<h2 id="choisir-la-bonne-architecture-selon-le-type-d-application"><a class="anchor" href="#choisir-la-bonne-architecture-selon-le-type-d-application" aria-hidden="true">#</a>Choisir la bonne architecture selon le type d'application</h2>
+<div class="table wrap" role="region" aria-label="Tableau" tabindex="0"><table><thead><tr><th>Type d'application</th><th>Configuration OAuth et transport recommandée</th><th>Principal compromis</th></tr></thead><tbody><tr><td data-label="Type d&#x27;application"><span><strong>Application desktop gratuite / open source</strong></span></td><td data-label="Configuration OAuth et transport recommandée"><span>Retirer les scopes restreints de toute application OAuth intégrée (ne garder que les scopes d'interface humaine gratuits et sans CASA, comme Calendar REST si besoin). Router tous les outils Workspace d'agent vers <code>/mcp/v1</code> via des <strong>liens Personal Mode par compte</strong> (<code class="long">clientType=desktop&amp;isAgent=true</code>) et prendre en charge les mots de passe d'application IMAP pour un onglet messagerie humain.</span></td><td data-label="Principal compromis"><span>L'utilisateur parcourt une seule fois une configuration Google Cloud d'une page par compte, en échange d'un coût de $0, d'aucun CASA, d'aucun écran d'avertissement et de 5,000 unités gratuites par jour et par compte.</span></td></tr><tr><td data-label="Type d&#x27;application"><span><strong>Agent interne d'une seule entreprise</strong></span></td><td data-label="Configuration OAuth et transport recommandée"><span>Créer un unique client OAuth Google Workspace <strong>Internal</strong> (<code>is_agentic = true</code>) dans l'organisation GCP de l'entreprise.</span></td><td data-label="Principal compromis"><span>Exempté de vérification OAuth et de CASA, mais nécessite la facturation Scaled Tier si le trafic de l'organisation dépasse 5,000 unités/jour/produit, ainsi que les contrôles de conservation de 30 jours et de purge à la déconnexion de la section 2.</span></td></tr><tr><td data-label="Type d&#x27;application"><span><strong>SaaS cloud multi-tenant payant</strong></span></td><td data-label="Configuration OAuth et transport recommandée"><span>Application OAuth External publique avec clients Standard (interface) et Agentic (MCP) séparés, audit CASA AL1/AL2 annuel, filtrage contre l'injection de prompt et interface Form Elicitation <code>/mcp/v1</code>.</span></td><td data-label="Principal compromis"><span>Connexion directe en un clic pour les clients, mais vous assumez les frais annuels CASA et les frais MCP à l'appel du Scaled Tier dès le 1er avril 2027.</span></td></tr></tbody></table></div>
+<p>Nous avons retenu la première architecture dans <a href="https://yardlet.app/fr/">Yardlet</a>, une application Mac native gratuite sous licence MIT qui fait tourner côte à côte Claude Code, Codex, Antigravity, OpenCode et d'autres CLI d'agents de codage : l'interface Agenda intégrée reste sur un client REST Standard gratuit, tandis que les six services Workspace utilisés par les agents se connectent directement aux serveurs <code>/mcp/v1</code> de Google avec un OAuth Personal Mode par compte et des cartes natives d'approbation Form Elicitation.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/fr/">Yardlet</a></strong> est une application Mac native, gratuite et open source, qui exécute les véritables CLI de Claude Code, Codex et d'autres agents de codage côte à côte, chacun avec sa propre connexion et son historique.</p>
+<p class="links"><a class="btn btn-small" href="/fr/#install">Télécharger pour Mac</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">Voir sur GitHub</a></p></div>
+</div>
+<nav class="post-nav" aria-label="Articles"><a href="./">← Tous les articles</a><a href="feed.xml">Flux</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Pied de page">
+            <a href="/fr/">Accueil</a>
+            <a href="/privacy.html">Politique de confidentialité</a>
+            <a href="/terms.html">Conditions d&#x27;utilisation</a>
+            <a href="/changelog.html">Journal des modifications</a>
+            <a href="/fr/blog/">Blog</a>
+            <a href="/support.html">Assistance</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet est un projet personnel open source, distribué sous licence MIT. Ce site n’utilise ni cookies ni traceurs tiers, seulement des compteurs anonymes de visites et de téléchargements.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

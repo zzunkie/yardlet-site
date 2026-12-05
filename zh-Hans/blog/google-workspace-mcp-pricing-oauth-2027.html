@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Google Workspace MCP 深度拆解：定价、Personal Mode OAuth、Form Elicitation 与 2027 AI 条款 · Yardlet 博客</title>
+<meta name="description" content="基于一手文档与真实端点探测，拆解 Google 正式版 Workspace MCP 服务器：为什么每天 5,000 单位只够 500 次 Gmail 搜索、Scaled Tier 计费与 CASA 审核、Personal Mode OAuth 限制、无状态 Form Elicitation，以及 2027 年 2 月生效的 AI Tools Addendum。">
+<link rel="canonical" href="https://yardlet.app/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 博客" href="https://yardlet.app/zh-Hans/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<meta property="og:title" content="Google Workspace MCP 深度拆解：定价、Personal Mode OAuth、Form Elicitation 与 2027 AI 条款">
+<meta property="og:description" content="基于一手文档与真实端点探测，拆解 Google 正式版 Workspace MCP 服务器：为什么每天 5,000 单位只够 500 次 Gmail 搜索、Scaled Tier 计费与 CASA 审核、Personal Mode OAuth 限制、无状态 Form Elicitation，以及 2027 年 2 月生效的 AI Tools Addendum。">
+<meta property="og:image" content="https://yardlet.app/blog/og/google-workspace-mcp-pricing-oauth-2027.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Google Workspace MCP 深度拆解：定价、Personal Mode OAuth、Form Elicitation 与 2027 AI 条款">
+<meta property="article:published_time" content="2026-12-05">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Google Workspace MCP 深度拆解：定价、Personal Mode OAuth、Form Elicitation 与 2027 AI 条款">
+<meta name="twitter:description" content="基于一手文档与真实端点探测，拆解 Google 正式版 Workspace MCP 服务器：为什么每天 5,000 单位只够 500 次 Gmail 搜索、Scaled Tier 计费与 CASA 审核、Personal Mode OAuth 限制、无状态 Form Elicitation，以及 2027 年 2 月生效的 AI Tools Addendum。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/google-workspace-mcp-pricing-oauth-2027.png">
+<meta name="twitter:image:alt" content="Google Workspace MCP 深度拆解：定价、Personal Mode OAuth、Form Elicitation 与 2027 AI 条款">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hans", "headline": "Google Workspace MCP 深度拆解：定价、Personal Mode OAuth、Form Elicitation 与 2027 AI 条款", "description": "基于一手文档与真实端点探测，拆解 Google 正式版 Workspace MCP 服务器：为什么每天 5,000 单位只够 500 次 Gmail 搜索、Scaled Tier 计费与 CASA 审核、Personal Mode OAuth 限制、无状态 Form Elicitation，以及 2027 年 2 月生效的 AI Tools Addendum。", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "wordCount": 3581, "url": "https://yardlet.app/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html", "image": "https://yardlet.app/blog/og/google-workspace-mcp-pricing-oauth-2027.png", "mainEntityOfPage": "https://yardlet.app/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "Google Workspace MCP, Google Workspace MCP 定价, Google Workspace MCP Personal Mode, Google Workspace MCP OAuth, is_agentic, Workspace AI Tools Addendum 2027, MCP form elicitation, CASA, client_user_mismatch, gwscli, Yardlet"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至正文</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章节导航">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hans/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首页章节">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hans/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 是什么</a></li>
+            <li><a class="task" href="/zh-Hans/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>各账号限额一览</a></li>
+            <li><a class="task" href="/zh-Hans/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>代理协同工作</a></li>
+            <li><a class="task" href="/zh-Hans/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>不同代理，统一操作</a></li>
+            <li><a class="task" href="/zh-Hans/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原话传递审批</a></li>
+            <li><a class="task" href="/zh-Hans/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>审查并合并</a></li>
+            <li><a class="task" href="/zh-Hans/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理专用浏览器</a></li>
+            <li><a class="task" href="/zh-Hans/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>全代理共享连接器</a></li>
+            <li><a class="task" href="/zh-Hans/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>手机远程操控</a></li>
+            <li><a class="task" href="/zh-Hans/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>放心试用</a></li>
+            <li><a class="task" href="/zh-Hans/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安装</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文档">
+          <p class="group">文档</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隐私政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用条款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日志</a></li>
+            <li><a class="task" href="/zh-Hans/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>博客</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免费开源，MIT 许可证</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">博客</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hans/#what">Yardlet 是什么</a></li>
+            <li><a href="/zh-Hans/#accounts">各账号限额一览</a></li>
+            <li><a href="/zh-Hans/#together">代理协同工作</a></li>
+            <li><a href="/zh-Hans/#agents">不同代理，统一操作</a></li>
+            <li><a href="/zh-Hans/#approvals">原话传递审批</a></li>
+            <li><a href="/zh-Hans/#review">审查并合并</a></li>
+            <li><a href="/zh-Hans/#browser">代理专用浏览器</a></li>
+            <li><a href="/zh-Hans/#connectors">全代理共享连接器</a></li>
+            <li><a href="/zh-Hans/#phone">手机远程操控</a></li>
+            <li><a href="/zh-Hans/#trust">放心试用</a></li>
+            <li><a href="/zh-Hans/#install">安装</a></li>
+            <li class="sep"><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/terms.html">使用条款</a></li>
+            <li><a href="/changelog.html">更新日志</a></li>
+            <li><a href="/zh-Hans/blog/">博客</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 源码</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">博客</span></p>
+        <nav class="bar-links" aria-label="站点导航">
+          <details class="lang-switch">
+            <summary aria-label="语言: 简体中文" title="语言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">简体</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hans/">首页</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下载</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">工程实践</span><span><time datetime="2026-12-05">2026年12月5日</time></span><span>阅读约 9 分钟</span></p>
+<h1>Google Workspace MCP 深度拆解：定价、Personal Mode OAuth、Form Elicitation 与 2027 AI 条款</h1>
+<p class="dek">基于一手文档与真实端点探测，拆解 Google 正式版 Workspace MCP 服务器：为什么每天 5,000 单位只够 500 次 Gmail 搜索、Scaled Tier 计费与 CASA 审核、Personal Mode OAuth 限制、无状态 Form Elicitation，以及 2027 年 2 月生效的 AI Tools Addendum。</p>
+</header>
+<div class="post-body">
+<p>2026 年 11 月 24 日，Google 将九个官方 Workspace Model Context Protocol（MCP）服务器和 Workspace CLI（<code>gwscli</code>）推进到正式可用（GA）。发布公告甩出了三个很吸引人的数字和特性：每天 5,000 次免费请求、一页完成的 Personal Mode OAuth 配置，以及更精简的 OAuth 审核流程。</p>
+<p>但当我们把一款本地桌面代理客户端迁到官方 MCP，并排查多用户代理应用接入 Google Workspace 的整条链路时，一手文档（<code class="long">workspace.google.com/terms/ai-tools/</code>、<code class="long">developers.google.com/workspace/guides/quota-pricing</code>、<code>gmail/api/guides/quotas</code>）加上对线上 <code>/mcp/v1</code> 端点的实测，暴露出六个很容易写到一半才踩到的架构约束。</p>
+<figure class="modes-diagram" role="img" aria-label="Google Workspace MCP 架构对比：共享公开 OAuth 应用与按账号 Personal Mode 搭配独立人工 UI"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">共享公开 OAuth 应用</span><span class="mode-meta">年度 CASA 评估 + 全局共享配额</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">共享 Agentic 应用</span><span class="mode-node-code">is_agentic=true (External)</span><span class="mode-node-sub">每年须过 CASA AL1/AL2</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node heavy"><span class="mode-node-title">Standard Tier（共享）</span><span class="mode-node-code">每产品 5,000 单位/天</span><span class="mode-node-sub">全局每天仅 500 次 Gmail 搜索</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">Scaled Tier（2027年4月）</span><span class="mode-node-code">MCP 免费额度为 0</span><span class="mode-node-sub">每千次搜索 $5 计入开发者账单</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">按账号 Personal Mode + 独立人工 UI</span><span class="mode-meta">年费 $0 · 免 CASA · 每账号独立免费配额</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">人工 UI（Standard ID）</span><span class="mode-node-code">Calendar REST / IMAP</span><span class="mode-node-sub">REST 日 100 万免费 · 无 CASA</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node sandbox"><span class="mode-node-title">按账号 Personal Mode</span><span class="mode-node-code">is_agentic=true（单页配置）</span><span class="mode-node-sub">每账号每日独立 5,000 免费单位</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">无状态 /mcp/v1</span><span class="mode-node-code">Form Elicitation 审批卡</span><span class="mode-node-sub">按需拉取 · 无未验证警告页</span></div></div></div></figure>
+<h2 id="ga-workspace-mcp-gmail-com"><a class="anchor" href="#ga-workspace-mcp-gmail-com" aria-hidden="true">#</a>九个 GA Workspace MCP 服务器与个人 <code>@gmail.com</code> 支持情况</h2>
+<p>我们在 2026 年 11 月 28 日直接探测了所有官方 GA 端点（<code>POST /mcp/v1</code>、<code>tools/list</code> 和 <code class="long">/.well-known/oauth-protected-resource/mcp/v1</code>），结果如下：</p>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>服务</th><th>官方端点</th><th class="num"><code>/mcp/v1</code> 工具数</th><th class="num"><code>/mcp/v1self</code> 工具数</th><th>个人 <code>@gmail.com</code></th></tr></thead><tbody><tr><td data-label="服务"><span><strong>Gmail</strong></span></td><td data-label="官方端点"><span><code class="long">https://gmailmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="/mcp/v1 工具数"><span>30</span></td><td class="num" data-label="/mcp/v1self 工具数"><span>25</span></td><td data-label="个人 @gmail.com"><span>支持</span></td></tr><tr><td data-label="服务"><span><strong>Google Drive</strong></span></td><td data-label="官方端点"><span><code class="long">https://drivemcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="/mcp/v1 工具数"><span>15</span></td><td class="num" data-label="/mcp/v1self 工具数"><span>12</span></td><td data-label="个人 @gmail.com"><span>支持</span></td></tr><tr><td data-label="服务"><span><strong>Google Docs</strong></span></td><td data-label="官方端点"><span><code class="long">https://docsmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="/mcp/v1 工具数"><span>2</span></td><td class="num" data-label="/mcp/v1self 工具数"><span>2</span></td><td data-label="个人 @gmail.com"><span>支持</span></td></tr><tr><td data-label="服务"><span><strong>Google Sheets</strong></span></td><td data-label="官方端点"><span><code class="long">https://sheetsmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="/mcp/v1 工具数"><span>9</span></td><td class="num" data-label="/mcp/v1self 工具数"><span>9</span></td><td data-label="个人 @gmail.com"><span>支持</span></td></tr><tr><td data-label="服务"><span><strong>Google Slides</strong></span></td><td data-label="官方端点"><span><code class="long">https://slidesmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="/mcp/v1 工具数"><span>4</span></td><td class="num" data-label="/mcp/v1self 工具数"><span>4</span></td><td data-label="个人 @gmail.com"><span>支持</span></td></tr><tr><td data-label="服务"><span><strong>Google Calendar</strong></span></td><td data-label="官方端点"><span><code class="long">https://calendarmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="/mcp/v1 工具数"><span>9</span></td><td class="num" data-label="/mcp/v1self 工具数"><span>8</span></td><td data-label="个人 @gmail.com"><span>支持</span></td></tr><tr><td data-label="服务"><span><strong>Google Chat</strong></span></td><td data-label="官方端点"><span><code class="long">https://chatmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="/mcp/v1 工具数"><span>9</span></td><td class="num" data-label="/mcp/v1self 工具数"><span>8</span></td><td data-label="个人 @gmail.com"><span>仅只读（4 个写入工具需要 Workspace）</span></td></tr><tr><td data-label="服务"><span><strong>Google Tasks</strong></span></td><td data-label="官方端点"><span><code class="long">https://tasksmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="/mcp/v1 工具数"><span>9</span></td><td class="num" data-label="/mcp/v1self 工具数"><span>8</span></td><td data-label="个人 @gmail.com"><span>支持</span></td></tr><tr><td data-label="服务"><span><strong>People API</strong></span></td><td data-label="官方端点"><span><code class="long">https://people.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="/mcp/v1 工具数"><span>3</span></td><td class="num" data-label="/mcp/v1self 工具数"><span>未提供</span></td><td data-label="个人 @gmail.com"><span>个人资料与联系人（<code>search_directory_people</code> 需要 Workspace）</span></td></tr></tbody></table></div>
+<p>先记下三个小细节，能省掉好几个小时排查时间：</p>
+<ul>
+<li>People API 的主机名不按套路出牌。访问 <code>peoplemcp.googleapis.com</code> 会直接返回 404，真实线上地址是 <code class="long">people.googleapis.com/mcp/v1</code>。</li>
+<li>还有两项服务留在 Developer Preview。Classroom（<code class="long">classroommcp.googleapis.com</code>）和 Universal Search（<code class="long">workspacemcp.googleapis.com</code>）仍需申请预览资格。</li>
+<li>普通 <code>@gmail.com</code> 账号几乎能用全部能力。现在不再需要付费 Google Workspace 域名才能跑 Workspace MCP，只有五个工具强制要求付费 Workspace 账号：Chat 的四个写入工具（<code>send_message</code>、<code>mark_as_read</code>、<code>mark_as_unread</code>、<code class="long">update_notification_settings</code>）以及 <code>search_directory_people</code>。</li>
+</ul>
+<h2 id="5-000-500-gmail"><a class="anchor" href="#5-000-500-gmail" aria-hidden="true">#</a>定价与配额：为什么“每天 5,000 次请求”实际上是 500 次 Gmail 搜索</h2>
+<p>Google 把 Workspace MCP 的用量拆成两档：免费且无需绑定结算账号的 <strong>Standard Tier</strong>，以及从 2027 年 4 月 1 日起按量计费的 <strong>Scaled Tier</strong>。</p>
+<p>Standard Tier 账面上的额度是<strong>每个 Google Cloud 项目、每项产品每天 5,000 个计费单位</strong>。只要多个用户共用同一个 OAuth 项目，配额文档里的两条细则就会把这笔账彻底改写：</p>
+<ol>
+<li><strong>每次 Gmail 搜索消耗 10 个计费单位。</strong>在 <a href="https://developers.google.com/workspace/gmail/api/guides/quotas">Gmail API 与 MCP 服务器配额</a>文档中，<code>search_threads</code> 和 <code>list_drafts</code> 每次调用都要扣 10 个计费单位。放到 Standard Tier 的共享项目里，所有用户加起来每天一共只有 <strong>500 次 Gmail 搜索</strong>，用完后整个应用都会撞上 <code>429 RESOURCE_EXHAUSTED</code>。</li>
+<li><strong>切到 Scaled Tier 后，MCP 的免费额度直接清零。</strong>直接调 REST API 时，Scaled Tier 依然保留很大的免费日配额（例如 Gmail REST 每天 100 万到 7,000 万单位，Calendar REST 每天 100 万单位）。反观 MCP，项目一旦切进 Scaled Tier，<strong>Gmail、Calendar 和 Drive MCP 服务器的每日免费单位全部变成 0</strong>：从第一次返回 <code>2xx</code> 开始按量计费（每 1,000 个计费单位 <code>$0.10</code> 到 <code>$0.50</code>，折算下来 <code>search_threads</code> 每 1,000 次调用要 <code>$5.00</code>）。</li>
+</ol>
+<p>对于付费云端 SaaS，可以给租户加限流，再把 Scaled Tier 的成本打包进订阅价里。但对免费或开源的本地桌面应用来说，内置一个共享 OAuth 项目基本是死路：留在 Standard Tier，全局每天 500 次 Gmail 搜索瞬间见底；升到 Scaled Tier，别人机器上的代理循环就会直接刷维护者的信用卡。</p>
+<h2 id="oauth-is-agentic-casa-personal-mode"><a class="anchor" href="#oauth-is-agentic-casa-personal-mode" aria-hidden="true">#</a>OAuth、<code>is_agentic</code>、CASA 与 Personal Mode 的限制</h2>
+<h3>不支持动态客户端注册（RFC 7591 / CIMD）</h3>
+<p>Google 的授权服务器（<code class="long">accounts.google.com/.well-known/oauth-authorization-server</code>）既没有暴露 <code>registration_endpoint</code>，也不支持 CIMD。所有 MCP 客户端都必须使用预先注册好的 Google Cloud OAuth 客户端。</p>
+<h3>Agentic 与 Standard 客户端 ID 必须拆开</h3>
+<p>Google Cloud Console 如今在 OAuth 客户端页面加了一个复选框：<strong>Use this client for an AI-powered agent</strong>（<code>is_agentic</code>）。<code>Desktop app</code>（回环地址 <code>127.0.0.1</code> 加 PKCE，默认签发离线刷新令牌）和 <code>Web application</code> 两种客户端都支持勾选。</p>
+<ul>
+<li>如果拿普通 OAuth 客户端（<code>is_agentic = false</code>）去调 <code>/mcp/v1</code>，令牌交换本身会返回 <code>200 OK</code>，但随后调用 MCP 会报鉴权错误（<code>invalid token</code>）。</li>
+<li>如果产品里同时存在人工操作的界面（比如直接调 REST API 的传统收件箱或日历标签页）和 AI 代理工作流，Google 的 OAuth 客户端政策要求配置<strong>两个独立的客户端 ID</strong>：人工界面走 Standard 客户端 ID，代理与 MCP 调用单独走 Agentic 客户端 ID。</li>
+</ul>
+<h3>接入官方 MCP 并不能替公开 External 应用免除 CASA</h3>
+<p>GA 公告提到官方 MCP 服务器可以“帮助精简 OAuth 审核、云应用安全评估（CASA）和企业安全审查”。精简不等于豁免。</p>
+<p>按照 <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace 用户数据与开发者政策</a>（条款里明确把 <strong>MCP</strong> 与 API 并列），任何申请受限作用域（<code>gmail.modify</code>、<code>drive.readonly</code>）的公开 External 应用，依然需要通过完整的 OAuth 审核和每年一次的 <strong>CASA</strong> 安全评估（AL1 起步大约每年 $500 到 $675+，若被 Google 划到 AL2 还会更高）。公开 MCP 应用还必须对提示词和响应做提示注入防护，要么接入 Google Cloud Model Armor，要么自建有文档记录的防护方案并让用户明确确认风险。</p>
+<p>OAuth FAQ 里还有一条运维细节很容易让团队措手不及：如果送审应用被<strong>驳回</strong>（例如错过了 CASA 截止日期），Google 不会自动退回到未验证应用的 100 用户上限，而是直接彻底停用未获批的敏感或受限作用域 OAuth 访问。</p>
+<h3>Personal Mode：上手很快，但有一条硬限制</h3>
+<p>面向个人用户，Google 提供了单页 Personal Mode 直达链接，能一站式创建或选定项目、启用 Workspace API 和 MCP 服务、勾选 <code>is_agentic</code>，并签发 Desktop OAuth 客户端，绕开应用审核、CASA、“未经验证的应用”警告页以及刷新令牌 7 天过期限制：</p>
+<figure class="code"><figcaption><span>输出</span><button class="copy" type="button" data-label-copy="复制" data-label-copied="已复制" data-label-fallback="选中并复制" hidden>复制</button></figcaption><pre><code>https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&amp;clientType=desktop&amp;isAgent=true</code></pre></figure>
+<p>Personal Mode 给每位用户独立分配每项产品每天 5,000 单位的免费 Standard Tier 配额。代价是一条毫不通融的限制：<strong>Personal Mode 客户端只接受创建它的那个 Google 账号登录。</strong>拿第二个 <code>@gmail.com</code> 或公司账号往同一个客户端授权，会立刻以 <code class="long">error=client_user_mismatch</code> 失败。而且这个模式不可逆（Personal 项目之后无法转成 External 或 Internal）；如果企业 Workspace 管理员封禁了创建 GCP 项目的权限（<code class="long">resourcemanager.projects.create</code>），员工仍然需要组织内部的 Internal 应用或管理员审批。</p>
+<p>因此，只要桌面工具支持绑定多个 Google 账号，就必须<strong>按 Google 账号分别保存 OAuth 客户端凭据</strong>，不能做成全局唯一的客户端 ID。</p>
+<h2 id="2027-workspace-ai-tools-addendum"><a class="anchor" href="#2027-workspace-ai-tools-addendum" aria-hidden="true">#</a>2027 Workspace AI Tools Addendum 时间表</h2>
+<p><a href="https://workspace.google.com/terms/ai-tools/">Workspace AI Tools Addendum</a>（2026 年 11 月 24 日更新）定下了三个硬节点：</p>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>日期</th><th>里程碑</th><th>实际影响</th></tr></thead><tbody><tr><td data-label="日期"><span><strong>2026-11-24</strong></span></td><td data-label="里程碑"><span>GA 发布</span></td><td data-label="实际影响"><span>9 个 MCP 服务器与 <code>gwscli</code> 正式可用；每天 5,000 单位的 Standard Tier 生效。</span></td></tr><tr><td data-label="日期"><span><strong>2027-02-01</strong></span></td><td data-label="里程碑"><span>附加条款生效并执行</span></td><td data-label="实际影响"><span>AI 代理与 AI Harness 必须通过 Google MCP 或 <code>gwscli</code> 访问 Workspace 服务（禁止直接调 REST 或伪装绕过）。即便是 Scaled 项目，代理发出的直接 REST 请求也会被强行压回 Standard Tier 配额。</span></td></tr><tr><td data-label="日期"><span><strong>2027-04-01</strong></span></td><td data-label="里程碑"><span>全量配额执行与 Scaled 计费开启</span></td><td data-label="实际影响"><span>未迁移项目退回 Standard 上限（返回 <code>403</code>/<code>429</code>）。Scaled Tier 按量计费启动，Gmail、Calendar 和 Drive 的每日免费 MCP 单位归 0。</span></td></tr></tbody></table></div>
+<p>除了传输通道，附加条款里还有两节直接影响系统架构：</p>
+<ul>
+<li>“GWS Service”与“AI Harness”的覆盖范围（第 1 节）。凡是触碰 Workspace 服务（Gmail、Drive、Docs、Sheets、Slides、Calendar、Chat、Tasks、Meet、Keep、Forms）的 AI 代理或编排层（“AI Harness”）都在约束范围内。Google Analytics 和 Google Ads 不属于 Workspace 服务，不受影响。链路中没有模型参与的人工 UI 标签页，仍可通过单独的 Standard 客户端 ID 继续直连 REST API。</li>
+<li>衍生技术数据 30 天上限与解绑即清空（第 2 节）。条款禁止在用户已授权的活跃任务之外保留 Workspace 用户数据，将衍生技术信息（如向量嵌入、记忆索引、组织图谱）的留存上限定在 <strong>30 天</strong>，禁止用于模型训练或蒸馏，并要求用户断开连接或撤销授权后立即删除相关用户数据与衍生技术信息。</li>
+</ul>
+<p>第 2 节的措辞给开发者留下了一块真实的灰色地带。大多数用户理所当然地认为 Gmail 和 Drive 里的邮件与文件属于自己或公司，希望代理能在几周的连续工作里记住或索引它们。但附加条款明确划开了界限：第三方 AI 工具不得把 Workspace 数据复制进持久化记忆库或长期 RAG 索引，而原文对企业自建 Internal 代理的内部记忆、以及留在用户 Mac 本地的编程代理对话记录文件，并没有写出明确豁免。在 Google 澄清这些边界前，最稳妥的做法是给自己应用能控制的所有缓存、索引和令牌加上 30 天 TTL 与解绑即清空机制，并优先通过 <code>/mcp/v1</code> 做无状态按需读取，而不是后台持续同步。</p>
+<h2 id="mcp-v1"><a class="anchor" href="#mcp-v1" aria-hidden="true">#</a>踩在 <code>/mcp/v1</code> 线缆协议上的四个坑</h2>
+<p>理顺 OAuth 和计费后，实际去调 Google 的 <code>/mcp/v1</code> 端点，还有四个协议怪癖最好一上来就处理掉。</p>
+<ol>
+<li><strong>无状态纯 <code>POST</code> 协议与必填的 <code>_meta</code> elicitation 声明。</strong><code>/mcp/v1</code> 拒绝 <code>GET</code>（返回 <code>405</code>），不使用 <code>Mcp-Session-Id</code>，要求携带 <code class="long">MCP-Protocol-Version: 2026-07-28</code>，且每次 <code>tools/call</code> 都必须附上 <code class="long">params._meta["io.modelcontextprotocol/clientCapabilities"] = { "elicitation": { "form": {} } }</code>。缺了这个声明，凡是敏感操作（发外部邮件、改共享日程、把文件移入回收站）都会立刻返回 JSON-RPC 错误 <code>-32021</code>（<code class="long">MissingRequiredClientCapability</code>）。退回 <code>/mcp/v1self</code> 可以绕开 elicitation，但 Gmail 的 <code>/mcp/v1self</code> 砍掉了五个工具，包括 <code>send_message</code>、<code>reply</code> 和 <code>forward</code>。那些出于架构策略刻意拒绝服务端下发 <code>input_required</code> 弹窗的多用户平台，会迎面撞上这个取舍。</li>
+<li><strong>双重审批卡片与反直觉的 <code>DENY_ONCE</code> 载荷结构。</strong>当 <code>/mcp/v1</code> 返回 <code class="long">resultType: "input_required"</code> 时，载荷里带有 Markdown 提示文本、<code>requestState</code> 令牌，以及可选项（<code>ALLOW_ONCE</code>、<code>DENY_ONCE</code>、<code>ALLOW_TOOL_ALWAYS</code>、<code>ALLOW_AUDIENCE_ALWAYS</code>、<code>ALLOW_RESOURCE_ALWAYS</code>，最长生效 90 天）。如果你的客户端在调 <code>/mcp/v1</code> 之前先弹了一张自己的写入确认卡，用户每发一封邮件就要点两张卡，本地弹窗还会挡掉 Google 的 90 天记住授权选项。重试载荷的写法也要留心：用户点 <code>DENY_ONCE</code> 时，外层仍要传 <code>"action": "accept"</code>，并把 <code class="long">"content": { "approval_choice": "DENY_ONCE" }</code> 放进去；只有直接关掉卡片才传 <code>"action": "cancel"</code>，且第二次请求必须在 <code>requestState</code> 过期前原样重发相同的 <code>name</code> 和 <code>arguments</code>。</li>
+<li><strong>双重 API 启用与 50 KB 的 <code>403</code> Schema 转储。</strong>Google Cloud 项目必须<strong>同时</strong>启用产品 REST API（<code>gmail.googleapis.com</code>）和对应的 MCP 服务（<code>gmailmcp.googleapis.com</code>）。只要漏开其中一个，<code>/mcp/v1</code> 就可能返回 HTTP <code>403</code>，并在错误体里塞进一整份 <code class="long">{"result":{"tools":[...]}}</code> Schema 转储。写日志或把错误回传给模型前，一定要先截断这段载荷。</li>
+<li><strong>禁止永久删除，且 Docs/Slides 工具集非常薄。</strong>Google 在服务端直接拦截了第三方代理的永久删除操作（移入回收站也会每次询问一次）。迁移现有 REST 集成前也要先核对工具覆盖面：<code>docsmcp</code> 只暴露了 2 个工具，<code>slidesmcp</code> 只暴露了 4 个，远少于完整的 Docs 和 Slides REST API。</li>
+</ol>
+<h2 id="按应用类型选择合适架构"><a class="anchor" href="#按应用类型选择合适架构" aria-hidden="true">#</a>按应用类型选择合适架构</h2>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>应用类型</th><th>推荐的 OAuth 与传输方案</th><th>主要取舍</th></tr></thead><tbody><tr><td data-label="应用类型"><span><strong>免费 / 开源桌面应用</strong></span></td><td data-label="推荐的 OAuth 与传输方案"><span>从内置 OAuth 应用中剥离所有受限作用域（如有需要，只保留 Calendar REST 这类免费且免 CASA 的人工 UI 作用域）。代理使用的 Workspace 工具全部通过<strong>按账号配置 Personal Mode</strong> 链接（<code class="long">clientType=desktop&amp;isAgent=true</code>）直连 <code>/mcp/v1</code>，人工收件箱标签页则支持 IMAP 应用专用密码。</span></td><td data-label="主要取舍"><span>用户需要为每个账号一次性走完一页 Google Cloud 配置，换来 $0 成本、免 CASA、无警告页，以及每个账号每天 5,000 免费单位。</span></td></tr><tr><td data-label="应用类型"><span><strong>单一公司内部代理</strong></span></td><td data-label="推荐的 OAuth 与传输方案"><span>在公司的 GCP 组织内创建一个 <strong>Internal</strong> Google Workspace OAuth 客户端（<code>is_agentic = true</code>）。</span></td><td data-label="主要取舍"><span>免除 OAuth 审核与 CASA，但全公司流量超过每产品每天 5,000 单位时需开通 Scaled Tier 计费，并落实第 2 节的 30 天留存上限与解绑清理。</span></td></tr><tr><td data-label="应用类型"><span><strong>付费多租户云端 SaaS</strong></span></td><td data-label="推荐的 OAuth 与传输方案"><span>公开 External OAuth 应用，拆分 Standard（UI）和 Agentic（MCP）两套客户端，配合年度 CASA AL1/AL2、提示注入防护，以及 <code>/mcp/v1</code> Form Elicitation 交互界面。</span></td><td data-label="主要取舍"><span>客户享受顺滑的一键登录体验，但团队要承担年度 CASA 费用，并从 2027 年 4 月 1 日起支付 Scaled Tier 的 MCP 按次调用费。</span></td></tr></tbody></table></div>
+<p>我们在 <a href="https://yardlet.app/zh-Hans/">Yardlet</a>（一款免费、MIT 开源的原生 Mac 应用，用来并排运行 Claude Code、Codex、Antigravity、OpenCode 等编程代理 CLI）中选择了第一种架构：内置日历界面留在免费的 Standard REST 客户端上，而代理调用的六个 Workspace 服务全部通过按账号隔离的 Personal Mode OAuth 和原生 Form Elicitation 审批卡片直连 Google 的 <code>/mcp/v1</code> 服务器。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hans/">Yardlet</a></strong> 是一款免费开源的原生 Mac 应用，可并行运行真正的 Claude Code、Codex 及其他编程代理 CLI，各自保留原有的登录态与会话历史。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hans/#install">下载 Mac 版</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">在 GitHub 上查看</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章导航"><a href="./">← 所有文章</a><a href="feed.xml">订阅源</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="页脚">
+            <a href="/zh-Hans/">首页</a>
+            <a href="/privacy.html">隐私政策</a>
+            <a href="/terms.html">使用条款</a>
+            <a href="/changelog.html">更新日志</a>
+            <a href="/zh-Hans/blog/">博客</a>
+            <a href="/support.html">支持</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是一个基于 MIT 许可证发布的个人开源项目。本网站不使用 Cookie 或第三方追踪器，仅做匿名的访问与下载计数。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

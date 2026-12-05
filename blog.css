@@ -80,7 +80,7 @@ html:lang(ko) .post-body h2, html:lang(ja) .post-body h2, html:lang(zh-Hans) .po
 .post-body ol:not(.notes) { margin: 0; padding-left: 1.4em; list-style: decimal; }
 .post-body li + li { margin-top: var(--s-2); }
 .post-body p code, .post-body li code { white-space: nowrap; font-size: 0.86em; }
-.post-body p code.long, .post-body li code.long { white-space: normal; overflow-wrap: anywhere; }
+.post-body p code.long, .post-body li code.long, .post-body td code.long { white-space: normal; overflow-wrap: anywhere; }
 .post-body h2 { position: relative; margin-top: var(--s-8); font: 700 25px/1.25 var(--display); letter-spacing: -0.02em;
   color: var(--text); }
 .post-body h2 + * { margin-top: var(--s-4); }
@@ -176,8 +176,9 @@ html:lang(ko) .post-body h2, html:lang(ja) .post-body h2, html:lang(zh-Hans) .po
   .post-body .table.wrap table, .post-body .table.wrap tbody, .post-body .table.wrap tr { display: block; }
   .post-body .table.wrap tr { padding: var(--s-3) 0; border-bottom: 1px solid var(--rule); }
   .post-body .table.wrap tr:first-child { border-top: 1.5px solid var(--text); }
-  .post-body .table.wrap td { display: grid; grid-template-columns: 8.5em 1fr; gap: var(--s-3); padding: 2px 0;
+  .post-body .table.wrap td { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: var(--s-3); padding: 2px 0;
     border-bottom: 0; text-align: left; }
+  .post-body .table.wrap td > span { min-width: 0; overflow-wrap: anywhere; }
   .post-body .table.wrap td::before { content: attr(data-label); color: var(--text-3); }
   .post-body .table.wrap td:first-child { display: block; padding-bottom: var(--s-1); font-weight: 600; color: var(--text); }
   .post-body .table.wrap td:first-child::before { content: none; }

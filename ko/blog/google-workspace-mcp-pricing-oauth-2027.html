@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Google Workspace MCP 실전 정리: 요금제, Personal Mode OAuth, 무상태 승인(Elicitation), 2027년 AI 약관 · Yardlet 블로그</title>
+<meta name="description" content="Google 공식 Workspace MCP 서버 9종 GA 이후 1차 출처로 정리한 실전 가이드. 무료 하루 5,000단위가 Gmail 검색 500번인 이유, Scaled Tier 과금과 CASA, Personal Mode OAuth 제약, 무상태 Form Elicitation 함정, 2027년 2월 AI 약관까지.">
+<link rel="canonical" href="https://yardlet.app/ko/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 블로그" href="https://yardlet.app/ko/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/ko/blog/google-workspace-mcp-pricing-oauth-2027.html">
+<meta property="og:title" content="Google Workspace MCP 실전 정리: 요금제, Personal Mode OAuth, 무상태 승인(Elicitation), 2027년 AI 약관">
+<meta property="og:description" content="Google 공식 Workspace MCP 서버 9종 GA 이후 1차 출처로 정리한 실전 가이드. 무료 하루 5,000단위가 Gmail 검색 500번인 이유, Scaled Tier 과금과 CASA, Personal Mode OAuth 제약, 무상태 Form Elicitation 함정, 2027년 2월 AI 약관까지.">
+<meta property="og:image" content="https://yardlet.app/blog/og/google-workspace-mcp-pricing-oauth-2027.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Google Workspace MCP 실전 정리: 요금제, Personal Mode OAuth, 무상태 승인(Elicitation), 2027년 AI 약관">
+<meta property="article:published_time" content="2026-12-05">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Google Workspace MCP 실전 정리: 요금제, Personal Mode OAuth, 무상태 승인(Elicitation), 2027년 AI 약관">
+<meta name="twitter:description" content="Google 공식 Workspace MCP 서버 9종 GA 이후 1차 출처로 정리한 실전 가이드. 무료 하루 5,000단위가 Gmail 검색 500번인 이유, Scaled Tier 과금과 CASA, Personal Mode OAuth 제약, 무상태 Form Elicitation 함정, 2027년 2월 AI 약관까지.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/google-workspace-mcp-pricing-oauth-2027.png">
+<meta name="twitter:image:alt" content="Google Workspace MCP 실전 정리: 요금제, Personal Mode OAuth, 무상태 승인(Elicitation), 2027년 AI 약관">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ko", "headline": "Google Workspace MCP 실전 정리: 요금제, Personal Mode OAuth, 무상태 승인(Elicitation), 2027년 AI 약관", "description": "Google 공식 Workspace MCP 서버 9종 GA 이후 1차 출처로 정리한 실전 가이드. 무료 하루 5,000단위가 Gmail 검색 500번인 이유, Scaled Tier 과금과 CASA, Personal Mode OAuth 제약, 무상태 Form Elicitation 함정, 2027년 2월 AI 약관까지.", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "wordCount": 3887, "url": "https://yardlet.app/ko/blog/google-workspace-mcp-pricing-oauth-2027.html", "image": "https://yardlet.app/blog/og/google-workspace-mcp-pricing-oauth-2027.png", "mainEntityOfPage": "https://yardlet.app/ko/blog/google-workspace-mcp-pricing-oauth-2027.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "Google Workspace MCP, Google Workspace MCP 요금제, Personal Mode OAuth, is_agentic, Workspace AI Tools Addendum 2027, Form Elicitation, CASA, client_user_mismatch, gwscli, Yardlet"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="섹션">
+      <div class="side-inner">
+        <a class="brand" href="/ko/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="홈페이지 섹션">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/ko/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 소개</a></li>
+            <li><a class="task" href="/ko/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>계정별 한도</a></li>
+            <li><a class="task" href="/ko/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>협업하는 에이전트</a></li>
+            <li><a class="task" href="/ko/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>어느 에이전트든 같은 조작</a></li>
+            <li><a class="task" href="/ko/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>내가 쓴 말 그대로 승인</a></li>
+            <li><a class="task" href="/ko/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>리뷰 후 병합</a></li>
+            <li><a class="task" href="/ko/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>에이전트용 브라우저</a></li>
+            <li><a class="task" href="/ko/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>모든 에이전트를 위한 커넥터</a></li>
+            <li><a class="task" href="/ko/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>휴대폰에서</a></li>
+            <li><a class="task" href="/ko/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>부담 없이 시작</a></li>
+            <li><a class="task" href="/ko/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>설치</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="문서">
+          <p class="group">문서</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>개인정보 처리방침</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>이용약관</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>변경 이력</a></li>
+            <li><a class="task" href="/ko/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>블로그</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>무료 오픈 소스, MIT 라이선스</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">블로그</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/ko/#what">Yardlet 소개</a></li>
+            <li><a href="/ko/#accounts">계정별 한도</a></li>
+            <li><a href="/ko/#together">협업하는 에이전트</a></li>
+            <li><a href="/ko/#agents">어느 에이전트든 같은 조작</a></li>
+            <li><a href="/ko/#approvals">내가 쓴 말 그대로 승인</a></li>
+            <li><a href="/ko/#review">리뷰 후 병합</a></li>
+            <li><a href="/ko/#browser">에이전트용 브라우저</a></li>
+            <li><a href="/ko/#connectors">모든 에이전트를 위한 커넥터</a></li>
+            <li><a href="/ko/#phone">휴대폰에서</a></li>
+            <li><a href="/ko/#trust">부담 없이 시작</a></li>
+            <li><a href="/ko/#install">설치</a></li>
+            <li class="sep"><a href="/privacy.html">개인정보 처리방침</a></li>
+            <li><a href="/terms.html">이용약관</a></li>
+            <li><a href="/changelog.html">변경 이력</a></li>
+            <li><a href="/ko/blog/">블로그</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 소스 코드</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">블로그</span></p>
+        <nav class="bar-links" aria-label="사이트">
+          <details class="lang-switch">
+            <summary aria-label="언어: 한국어" title="언어"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">한국어</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="ko" lang="ko" aria-current="page">한국어</a></li>
+              <li><a href="/ja/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/google-workspace-mcp-pricing-oauth-2027.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/ko/">홈</a>
+          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">다운로드</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">엔지니어링</span><span><time datetime="2026-12-05">2026년 12월 5일</time></span><span>10분 읽기</span></p>
+<h1>Google Workspace MCP 실전 정리: 요금제, Personal Mode OAuth, 무상태 승인(Elicitation), 2027년 AI 약관</h1>
+<p class="dek">Google 공식 Workspace MCP 서버 9종 GA 이후 1차 출처로 정리한 실전 가이드. 무료 하루 5,000단위가 Gmail 검색 500번인 이유, Scaled Tier 과금과 CASA, Personal Mode OAuth 제약, 무상태 Form Elicitation 함정, 2027년 2월 AI 약관까지.</p>
+</header>
+<div class="post-body">
+<p>2026년 11월 24일 Google이 공식 Google Workspace MCP 서버 9종과 공식 CLI(<code>gwscli</code>)를 정식 출시(GA)했다. 발표 블로그만 보면 하루 5,000건 무료, Personal Mode 1페이지 설정, OAuth 검증 간소화까지 깔끔해 보인다.</p>
+<p>하지만 로컬 데스크톱 에이전트 앱을 공식 MCP로 전환하고 팀 단위 에이전트 연동 구조까지 함께 뜯어보면서 1차 공식 문서(<code class="long">workspace.google.com/terms/ai-tools/</code>, <code>quota-pricing</code>, <code>gmail/api/guides/quotas</code>)와 실시간 <code>/mcp/v1</code> 응답을 대조해 보니, 구현 전에 모르면 아키텍처를 통째로 다시 짜야 하는 제약 여섯 가지가 숨어 있었다.</p>
+<figure class="modes-diagram" role="img" aria-label="Google Workspace MCP 구조 비교: 공용 External OAuth 앱과 계정별 Personal Mode·인간 UI 분리"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">공용 External OAuth 앱</span><span class="mode-meta">매년 CASA 심사 + 전 세계 공용 한도</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">공용 Agentic 앱</span><span class="mode-node-code">is_agentic=true (External)</span><span class="mode-node-sub">매년 CASA AL1/AL2 필수</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node heavy"><span class="mode-node-title">Standard Tier (공용)</span><span class="mode-node-code">제품당 일 5,000단위</span><span class="mode-node-sub">전 세계 Gmail 검색 500회 한도</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">Scaled Tier (2027.04)</span><span class="mode-node-code">MCP 무료 0건</span><span class="mode-node-sub">검색 1천 회당 $5 개발자 과금</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">계정별 Personal Mode + 인간 UI 분리</span><span class="mode-meta">연 $0 · CASA 면제 · 사용자별 독립 한도</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">인간 UI (Standard ID)</span><span class="mode-node-code">Calendar REST / IMAP</span><span class="mode-node-sub">REST 일 100만 무료 · 무 CASA</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node sandbox"><span class="mode-node-title">계정별 Personal Mode</span><span class="mode-node-code">is_agentic=true (1페이지 설정)</span><span class="mode-node-sub">계정당 일 5,000단위 독립 무료</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">무상태 /mcp/v1</span><span class="mode-node-code">Form Elicitation 카드</span><span class="mode-node-sub">실시간 조회 · 경고 화면 없음</span></div></div></div></figure>
+<h2 id="ga-mcp-9-gmail-com"><a class="anchor" href="#ga-mcp-9-gmail-com" aria-hidden="true">#</a>공식 GA MCP 서버 9종과 개인 <code>@gmail.com</code> 지원 범위</h2>
+<p>2026년 11월 28일 기준 모든 공식 GA 엔드포인트에 직접 <code>POST /mcp/v1</code>(<code>tools/list</code>)과 <code class="long">/.well-known/oauth-protected-resource/mcp/v1</code>을 호출해 확인한 현황이다.</p>
+<div class="table wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>서비스</th><th>공식 엔드포인트</th><th class="num"><code>/mcp/v1</code> 도구 수</th><th class="num"><code>/mcp/v1self</code> 도구 수</th><th>개인 <code>@gmail.com</code> 지원</th></tr></thead><tbody><tr><td data-label="서비스"><span><strong>Gmail</strong></span></td><td data-label="공식 엔드포인트"><span><code class="long">https://gmailmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="/mcp/v1 도구 수"><span>30</span></td><td class="num" data-label="/mcp/v1self 도구 수"><span>25</span></td><td data-label="개인 @gmail.com 지원"><span>지원</span></td></tr><tr><td data-label="서비스"><span><strong>Google Drive</strong></span></td><td data-label="공식 엔드포인트"><span><code class="long">https://drivemcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="/mcp/v1 도구 수"><span>15</span></td><td class="num" data-label="/mcp/v1self 도구 수"><span>12</span></td><td data-label="개인 @gmail.com 지원"><span>지원</span></td></tr><tr><td data-label="서비스"><span><strong>Google Docs</strong></span></td><td data-label="공식 엔드포인트"><span><code class="long">https://docsmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="/mcp/v1 도구 수"><span>2</span></td><td class="num" data-label="/mcp/v1self 도구 수"><span>2</span></td><td data-label="개인 @gmail.com 지원"><span>지원</span></td></tr><tr><td data-label="서비스"><span><strong>Google Sheets</strong></span></td><td data-label="공식 엔드포인트"><span><code class="long">https://sheetsmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="/mcp/v1 도구 수"><span>9</span></td><td class="num" data-label="/mcp/v1self 도구 수"><span>9</span></td><td data-label="개인 @gmail.com 지원"><span>지원</span></td></tr><tr><td data-label="서비스"><span><strong>Google Slides</strong></span></td><td data-label="공식 엔드포인트"><span><code class="long">https://slidesmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="/mcp/v1 도구 수"><span>4</span></td><td class="num" data-label="/mcp/v1self 도구 수"><span>4</span></td><td data-label="개인 @gmail.com 지원"><span>지원</span></td></tr><tr><td data-label="서비스"><span><strong>Google Calendar</strong></span></td><td data-label="공식 엔드포인트"><span><code class="long">https://calendarmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="/mcp/v1 도구 수"><span>9</span></td><td class="num" data-label="/mcp/v1self 도구 수"><span>8</span></td><td data-label="개인 @gmail.com 지원"><span>지원</span></td></tr><tr><td data-label="서비스"><span><strong>Google Chat</strong></span></td><td data-label="공식 엔드포인트"><span><code class="long">https://chatmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="/mcp/v1 도구 수"><span>9</span></td><td class="num" data-label="/mcp/v1self 도구 수"><span>8</span></td><td data-label="개인 @gmail.com 지원"><span>읽기만 가능 (쓰기 4종은 유료 Workspace 필수)</span></td></tr><tr><td data-label="서비스"><span><strong>Google Tasks</strong></span></td><td data-label="공식 엔드포인트"><span><code class="long">https://tasksmcp.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="/mcp/v1 도구 수"><span>9</span></td><td class="num" data-label="/mcp/v1self 도구 수"><span>8</span></td><td data-label="개인 @gmail.com 지원"><span>지원</span></td></tr><tr><td data-label="서비스"><span><strong>People API</strong></span></td><td data-label="공식 엔드포인트"><span><code class="long">https://people.googleapis.com/mcp/v1</code></span></td><td class="num" data-label="/mcp/v1 도구 수"><span>3</span></td><td class="num" data-label="/mcp/v1self 도구 수"><span>미제공</span></td><td data-label="개인 @gmail.com 지원"><span>프로필·개인 연락처 (<code>search_directory_people</code>만 Workspace 필수)</span></td></tr></tbody></table></div>
+<p>초반에 시간을 아껴 주는 세 가지 확인 사실이 있다.</p>
+<ul>
+<li><strong>People 호스트 이름이 규칙과 다르다.</strong> <code>peoplemcp.googleapis.com</code>은 404이며 공식 주소는 <code class="long">people.googleapis.com/mcp/v1</code>이다.</li>
+<li><strong>아직 Developer Preview인 서버는 둘뿐이다.</strong> Classroom(<code class="long">classroommcp.googleapis.com</code>)과 통합 검색(<code class="long">workspacemcp.googleapis.com</code>)만 Preview 가입이 필요하다.</li>
+<li><strong>일반 <code>@gmail.com</code> 개인 계정도 거의 전부 동작한다.</strong> 유료 Google Workspace 조직이 없어도 Gmail, Calendar, Drive, Docs, Sheets, Slides, Tasks, 개인 연락처, Chat 읽기를 쓸 수 있다. 유료 Workspace 계정이 필수인 도구는 Chat 쓰기 4종(<code>send_message</code>, <code>mark_as_read</code>, <code>mark_as_unread</code>, <code class="long">update_notification_settings</code>)과 조직 디렉터리 검색(<code>search_directory_people</code>) 1종뿐이다.</li>
+</ul>
+<h2 id="5-000-gmail-500"><a class="anchor" href="#5-000-gmail-500" aria-hidden="true">#</a>요금제와 쿼터의 진짜 숫자: 왜 하루 5,000건이 Gmail 검색 500번인가</h2>
+<p>Google은 Workspace MCP 사용량을 <strong>Standard Tier</strong>(무료, 결제 카드 불필요)와 <strong>Scaled Tier</strong>(2027년 4월 1일부터 종량 과금) 둘로 나눈다.</p>
+<p>표면상 Standard Tier 한도는 <strong>Google Cloud 프로젝트당·제품당 하루 5,000단위(billing units)</strong>다. 여러 사용자가 프로젝트 하나를 공유하는 순간 쿼터 문서의 두 조항 때문에 계산이 완전히 달라진다.</p>
+<ol>
+<li><strong>Gmail 검색 호출은 1회당 10단위로 차감된다.</strong> <a href="https://developers.google.com/workspace/gmail/api/guides/quotas">Gmail API 및 MCP 쿼터 문서</a>에 따르면 <code>search_threads</code>와 <code>list_drafts</code>는 호출 1번에 10단위를 쓴다. 모든 사용자가 공용 프로젝트 하나를 쓰면 전 세계 합산 <strong>하루 Gmail 검색 500번</strong>에서 앱 전체가 <code>429 RESOURCE_EXHAUSTED</code>로 막힌다.</li>
+<li><strong>Scaled Tier로 올리면 MCP 무료 허용량이 0건으로 사라진다.</strong> 일반 REST API는 Scaled Tier에서도 수백만~수천만 단위의 일일 무료 허용량이 유지된다(Gmail REST 일 100만~7,000만 단위, Calendar REST 일 100만 단위). 반면 <strong>Gmail·Calendar·Drive MCP 서버는 Scaled Tier로 전환하는 순간 일일 무료 허용량이 0건</strong>이 되어 첫 번째 성공(<code>2xx</code>) 요청부터 과금된다(1,000단위당 <code>$0.10~$0.50</code>, <code>search_threads</code>는 1,000회당 <code>$5.00</code>).</li>
+</ol>
+<p>유료 구독 SaaS라면 사용자별 호출량을 제한하고 구독료에 원가를 녹일 수 있다. 반면 서버가 없는 무료·오픈소스 데스크톱 앱이 공용 OAuth 프로젝트 하나를 모든 사용자에게 배포하면, Standard에서는 하루 500번 검색 한도에 막히고 Scaled에서는 남의 에이전트 루프 비용이 개발자 카드에 무제한 청구된다.</p>
+<h2 id="oauth-is-agentic-casa-personal-mode"><a class="anchor" href="#oauth-is-agentic-casa-personal-mode" aria-hidden="true">#</a>OAuth, <code>is_agentic</code>, CASA, Personal Mode의 실제 제약</h2>
+<h3>동적 클라이언트 등록(RFC 7591 / CIMD) 미지원</h3>
+<p><code class="long">accounts.google.com/.well-known/oauth-authorization-server</code>에는 <code>registration_endpoint</code>와 CIMD 필드가 없다. 모든 클라이언트는 Google Cloud Console에 미리 등록한 OAuth 클라이언트를 써야 한다.</p>
+<h3><code>is_agentic</code> 플래그 필수 및 인간 UI 클라이언트 분리 의무</h3>
+<p>Google Cloud Console OAuth 클라이언트 설정에 <strong>Use this client for an AI-powered agent</strong>(<code>is_agentic</code>) 항목이 추가됐다. <code>Desktop app</code>(루프백 <code>127.0.0.1</code> + PKCE, 기본 offline refresh 토큰)과 <code>Web application</code> 모두 지원한다.</p>
+<ul>
+<li><code>is_agentic</code>이 꺼진 일반 클라이언트로 <code>/mcp/v1</code>을 호출하면 토큰 발급(<code>200 OK</code>)은 성공하는데 MCP 호출만 인증 오류(<code>invalid token</code>)로 거절된다.</li>
+<li>하나의 앱이 모델 개입 없는 인간용 UI(메일함·캘린더 화면의 REST 호출)와 AI 에이전트 워크플로를 함께 쓴다면, Google 정책상 <strong>Standard client ID(인간 UI용)와 Agentic client ID(에이전트·MCP 전용)를 반드시 분리</strong>해야 한다.</li>
+</ul>
+<h3>공식 MCP를 써도 공개 External 앱의 CASA는 면제되지 않는다</h3>
+<p>GA 블로그의 "OAuth 검증, CASA, 기업 보안 심사를 간소화한다(streamline)"는 문구는 면제 조항이 아니다.</p>
+<p><a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace 사용자 데이터 및 개발자 정책</a>은 적용 대상에 API와 나란히 <strong>MCPs</strong>를 명시한다. 공개 External 앱이 제한 범위(<code>gmail.modify</code>, <code>drive.readonly</code>)를 요청하는 한 공식 MCP를 써도 OAuth 검증과 <strong>매년 갱신하는 CASA 보안 평가</strong>(AL1 기준 연 <code>$500~$675+</code>, 규모가 커져 AL2로 올라가면 수천 달러)가 그대로 남는다. 추가로 프롬프트 인젝션 방어(Google Cloud Model Armor 또는 사용자 위험 수용을 고지한 자체 방어 문서화) 의무가 붙는다.</p>
+<p>OAuth 공식 FAQ의 한 줄도 놓치기 쉽다. 심사 중인 앱이 요구사항 미이행 등으로 <strong>거절(rejected)</strong> 되면 미검증 100명 한도로 돌아가는 것이 아니라, <strong>미승인 민감·제한 범위에 대한 OAuth 접근 자체가 중단</strong>된다.</p>
+<h3>Personal Mode 1페이지 설정과 <code>client_user_mismatch</code> 제약</h3>
+<p>개인 사용자용으로 Google은 프로젝트 생성·API 및 MCP 활성화·<code>is_agentic</code> 체크·Desktop OAuth 발급을 한 화면에서 끝내는 딥링크를 연다.</p>
+<figure class="code"><figcaption><span>출력</span><button class="copy" type="button" data-label-copy="복사" data-label-copied="복사됨" data-label-fallback="선택 후 복사" hidden>복사</button></figcaption><pre><code>https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&amp;clientType=desktop&amp;isAgent=true</code></pre></figure>
+<p>Personal Mode는 OAuth 검증, CASA, "확인하지 않은 앱" 경고, 7일 refresh 토큰 만료, 결제 카드 없이 계정당 무료 Standard Tier(제품당 하루 5,000단위)를 쓸 수 있다. 단, 제약이 뚜렷하다. <strong>Personal Mode 클라이언트는 그 프로젝트를 만든 Google 계정 단 1개만 로그인할 수 있다.</strong> 같은 클라이언트에 두 번째 <code>@gmail.com</code>이나 회사 계정을 붙이려 하면 Google이 즉시 <code class="long">error=client_user_mismatch</code>로 거절한다. 한 번 Personal로 만든 프로젝트는 External·Internal로 바꿀 수 없고, 회사 Workspace 계정은 관리자가 GCP 프로젝트 생성(<code class="long">resourcemanager.projects.create</code>)을 막아 두었다면 여전히 조직 Internal 앱이나 관리자 허용이 필요하다.</p>
+<p>결국 여러 Google 계정을 지원하는 데스크톱 앱은 전역 OAuth 클라이언트 하나가 아니라 <strong>계정마다 OAuth 클라이언트 ID·Secret을 따로 저장</strong>하도록 설계해야 한다.</p>
+<h2 id="2027-workspace-ai-tools-addendum"><a class="anchor" href="#2027-workspace-ai-tools-addendum" aria-hidden="true">#</a>2027년 Workspace AI Tools Addendum 시행 일정과 데이터 의무</h2>
+<p>2026년 11월 24일 개정된 <a href="https://workspace.google.com/terms/ai-tools/">Workspace AI Tools Addendum</a>의 핵심 일정은 세 날짜로 나뉜다.</p>
+<div class="table wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>날짜</th><th>단계</th><th>실제 영향</th></tr></thead><tbody><tr><td data-label="날짜"><span><strong>2026-11-24</strong></span></td><td data-label="단계"><span>GA 출시</span></td><td data-label="실제 영향"><span>공식 MCP 서버 9종·<code>gwscli</code> 정식 출시, Standard Tier(일 5,000단위) 적용.</span></td></tr><tr><td data-label="날짜"><span><strong>2027-02-01</strong></span></td><td data-label="단계"><span>Addendum 발효·기술 집행 시작</span></td><td data-label="실제 영향"><span>AI 에이전트와 AI 하네스는 반드시 Google MCP 또는 <code>gwscli</code>로 Workspace에 접근해야 하며 직접 REST 호출·우회를 금지한다. 에이전트성 직접 REST 호출은 Scaled 프로젝트라도 Standard 한도로 강제 제한된다.</span></td></tr><tr><td data-label="날짜"><span><strong>2027-04-01</strong></span></td><td data-label="단계"><span>일괄 쿼터·Scaled 과금 시작</span></td><td data-label="실제 영향"><span>미전환 프로젝트는 Standard 한도로 복귀(<code>403</code>/<code>429</code>). Scaled Tier 과금이 시작되며 Gmail·Calendar·Drive MCP의 일일 무료 허용량은 0건이다.</span></td></tr></tbody></table></div>
+<p>전송 경로 외에 데이터 아키텍처를 건드리는 조항이 둘 있다.</p>
+<ul>
+<li><strong>적용 범위(<code>GWS Service</code>와 <code>AI Harness</code>).</strong> 제1조는 Workspace 서비스(Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat, Tasks, Meet, Keep, Forms)를 다루는 모든 AI 에이전트와 오케스트레이션 계층(AI Harness)을 겨냥한다. Google Analytics와 Google Ads는 Workspace 서비스가 아니라 영향이 없고, 모델이 개입하지 않는 인간용 UI 탭은 별도 Standard client ID로 REST API를 계속 쓸 수 있다.</li>
+<li><strong>파생 기술 정보 30일 보관 상한과 연결 해제 시 즉시 파기.</strong> 제2조는 활성 상태의 사용자 승인 작업 외 데이터 저장·처리를 금지하고, 상호작용에서 파생된 기술 정보(임베딩, 메모리 인덱스, 조직 그래프 등)의 <strong>30일 초과 보관</strong>과 모델 학습·증류를 금지하며, <strong>사용자가 연결을 끊거나 권한을 철회하는 즉시 데이터와 파생 정보를 파기</strong>할 것을 요구한다.</li>
+</ul>
+<p>개발자 입장에서 제2조는 실제로 애매한 회색지대를 남긴다. 사용자 대부분은 Gmail과 Drive가 도구일 뿐 안에 든 메일과 문서는 자기(또는 우리 회사) 소유라고 여기고, 에이전트가 여러 주에 걸쳐 기억하거나 색인해 두길 원한다. 반면 약관 원문은 Workspace를 거쳐 서드파티 AI 도구의 장기 메모리나 RAG 인덱스로 복제되는 구조 자체를 막고 있으며, 회사가 자기 도메인 안에서 Internal 앱으로 돌리는 사내 에이전트의 장기 기억이나 개인 Mac 디스크에 남는 코딩 에이전트 대화 기록에 대한 예외도 명시하지 않는다. Google이 경계를 따로 분명히 하기 전까지는, 앱이 직접 관리하는 캐시·인덱스·토큰에 30일 상한과 연결 해제 시 즉시 삭제를 걸고, 지속적인 백그라운드 동기화 대신 필요할 때 <code>/mcp/v1</code>로 실시간 조회(stateless pull)하는 구조가 가장 안전하다.</p>
+<h2 id="mcp-v1"><a class="anchor" href="#mcp-v1" aria-hidden="true">#</a><code>/mcp/v1</code> 연동에서 직접 부딪힌 프로토콜 함정 네 가지</h2>
+<p>OAuth와 요금제 구조를 정리한 뒤에도 실제 <code>/mcp/v1</code> 와이어 프로토콜을 붙여 보니 네 군데에서 걸렸다.</p>
+<ol>
+<li><strong>완전 무상태 <code>POST</code> 전용 + <code>_meta</code>의 <code>elicitation.form</code> 선언 필수.</strong> <code>/mcp/v1</code>은 <code>GET</code>을 <code>405</code>로 거절하고 <code>Mcp-Session-Id</code>를 쓰지 않으며, <code class="long">MCP-Protocol-Version: 2026-07-28</code> 헤더와 매 <code>tools/call</code>의 <code class="long">params._meta["io.modelcontextprotocol/clientCapabilities"] = { "elicitation": { "form": {} } }</code> 선언이 필수다. 이걸 빼먹으면 외부 메일 발송, 공유 일정 수정, 파일 휴지통 이동처럼 승인이 필요한 호출이 JSON-RPC 오류 <code>-32021</code>(<code class="long">MissingRequiredClientCapability</code>)로 즉시 막힌다. 폴백 엔드포인트 <code>/mcp/v1self</code>는 elicitation을 안 쓰지만 Gmail에서 <code>send_message</code>, <code>reply</code>, <code>forward</code> 등 5개 도구가 아예 빠져 있다. 서버 주도 <code>input_required</code> 요청을 정책상 거절하는 멀티유저 플랫폼이라면 바로 이 트레이드오프에 부딪힌다.</li>
+<li><strong>이중 승인 카드 충돌과 <code>DENY_ONCE</code> 응답 포맷.</strong> <code>/mcp/v1</code>이 <code class="long">resultType: "input_required"</code>를 돌려주면 Markdown 설명문, <code>requestState</code> 토큰, 선택지(<code>ALLOW_ONCE</code>, <code>DENY_ONCE</code>, 최대 90일 유지되는 <code>ALLOW_TOOL_ALWAYS</code>·<code>ALLOW_AUDIENCE_ALWAYS</code>·<code>ALLOW_RESOURCE_ALWAYS</code>)가 내려온다. 클라이언트가 자체 쓰기 확인 카드를 먼저 띄우면 메일 한 통에 카드가 두 번 뜨고, Google 카드의 90일 허용을 눌러도 다음 호출에서 로컬 카드에 다시 막힌다. 재전송 페이로드도 주의해야 한다. <code>DENY_ONCE</code>를 눌렀을 때도 응답 <code>action</code>은 <code>"accept"</code>이고 실제 값은 <code>content.approval_choice</code>에 넣으며, 카드를 닫았을 때만 <code>"action": "cancel"</code>을 보낸다. 2차 호출은 <code>requestState</code>가 만료되기 전에 1차와 바이트 단위로 같은 <code>name</code>·<code>arguments</code>를 다시 보내야 한다.</li>
+<li><strong>이중 API 활성화와 <code>403</code> 50KB 스키마 덤프.</strong> 프로젝트에서 기본 REST API(<code>gmail.googleapis.com</code>)와 동반 MCP 서비스(<code>gmailmcp.googleapis.com</code>)를 <strong>둘 다</strong> 켜야 한다. 하나라도 꺼져 있으면 <code>403</code> 에러 본문에 전체 <code class="long">{"result":{"tools":[...]}}</code> 스키마가 통째로 실려 오는 경우가 있어, 그대로 로그나 에이전트 컨텍스트에 넘기면 수십 KB가 오염된다.</li>
+<li><strong>영구 삭제 원천 차단과 얇은 Docs·Slides 도구 수.</strong> 서드파티 에이전트의 영구 삭제는 서버에서 원천 차단되고 휴지통 이동은 항상 매 호출 승인만 된다. 기존 REST 기반 에디터 도구를 옮길 때도 도구 수를 먼저 대조해야 한다. <code>docsmcp</code>는 2개, <code>slidesmcp</code>는 4개 도구만 제공해 기존 REST API 기능과 1대1로 맞지 않는다.</li>
+</ol>
+<h2 id="앱-유형별-현실적인-선택지"><a class="anchor" href="#앱-유형별-현실적인-선택지" aria-hidden="true">#</a>앱 유형별 현실적인 선택지</h2>
+<div class="table wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>앱 유형</th><th>권장 OAuth·전송 구조</th><th>핵심 트레이드오프</th></tr></thead><tbody><tr><td data-label="앱 유형"><span><strong>무료·오픈소스 데스크톱 앱</strong></span></td><td data-label="권장 OAuth·전송 구조"><span>내장 공용 OAuth에서 제한 범위(Gmail·Drive)를 빼고(필요하면 무료·무-CASA인 Calendar REST UI만 유지), 에이전트 도구는 <strong>계정별 Personal Mode 1페이지 링크</strong> + <code>/mcp/v1</code> Form Elicitation으로 분리한다. 메일함 UI는 IMAP 앱 비밀번호를 지원한다.</span></td><td data-label="핵심 트레이드오프"><span>사용자가 계정당 한 번 1페이지 설정을 거치는 대신, 연 <code>$0</code>, CASA 면제, 경고 화면 없음, 계정당 하루 5,000단위 독립 무료 쿼터를 얻는다.</span></td></tr><tr><td data-label="앱 유형"><span><strong>사내 단일 조직용 에이전트</strong></span></td><td data-label="권장 OAuth·전송 구조"><span>회사 GCP 조직 안에 <strong>Internal OAuth 앱 1개</strong>(<code>is_agentic = true</code>)를 만들어 사내 계정이 공유한다.</span></td><td data-label="핵심 트레이드오프"><span>OAuth 검증과 CASA가 면제되지만, 조직 전체 사용량이 제품당 하루 5,000단위를 넘으면 Scaled Tier 결제가 필요하고 제2조의 30일 보관·철회 시 삭제를 지켜야 한다.</span></td></tr><tr><td data-label="앱 유형"><span><strong>유료 멀티테넌트 SaaS</strong></span></td><td data-label="권장 OAuth·전송 구조"><span>공개 External 앱에 Standard(UI)·Agentic(MCP) 클라이언트를 분리하고, 연간 CASA AL1/AL2·프롬프트 인젝션 방어·<code>/mcp/v1</code> Form Elicitation UI를 갖춘다.</span></td><td data-label="핵심 트레이드오프"><span>고객에게 원클릭 로그인을 제공하는 대신, 연간 CASA 비용과 2027년 4월 1일 이후 Scaled Tier 종량 원가를 구독료에 반영해야 한다.</span></td></tr></tbody></table></div>
+<p>Claude Code, Codex, Antigravity, OpenCode 등 여러 코딩 에이전트 CLI를 한 창에서 실행하는 무료 오픈소스(MIT) 네이티브 Mac 앱 <a href="https://yardlet.app/ko/">Yardlet</a>에서도 첫 번째 구조를 택했다. 내장 캘린더 화면만 무료 Standard REST 클라이언트로 남기고, 에이전트용 Google 6종 도구는 계정별 Personal Mode OAuth와 네이티브 Form Elicitation 승인 카드로 <code>/mcp/v1</code>에 직접 연결한다.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/ko/">Yardlet</a></strong>은 Claude Code, Codex 같은 코딩 에이전트의 실제 CLI를 로그인과 기록은 그대로 둔 채 나란히 실행하는 무료 오픈 소스 네이티브 Mac 앱입니다.</p>
+<p class="links"><a class="btn btn-small" href="/ko/#install">Mac용 다운로드</a><a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">GitHub에서 보기</a></p></div>
+</div>
+<nav class="post-nav" aria-label="글 탐색"><a href="./">← 전체 글</a><a href="feed.xml">피드</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="바닥글">
+            <a href="/ko/">홈</a>
+            <a href="/privacy.html">개인정보 처리방침</a>
+            <a href="/terms.html">이용약관</a>
+            <a href="/changelog.html">변경 이력</a>
+            <a href="/ko/blog/">블로그</a>
+            <a href="/support.html">지원</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet은 MIT 라이선스로 배포되는 개인 오픈 소스 프로젝트입니다. 이 사이트는 쿠키나 서드파티 추적기 없이 익명 방문·다운로드 수만 집계합니다.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
