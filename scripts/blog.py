@@ -1204,9 +1204,9 @@ def blog_frame(lang, d, title, description, rel_path, main, extra_head, current_
         <nav class="bar-links" aria-label="{esc(ui["aria_site"])}">
           {switcher}
           <a href="{home_path}">{html.escape(ui["nav_home"])}</a>
-          <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small btn-github bar-gh" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
           <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">{html.escape(ui["nav_download"])}</a>
-          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet">GitHub</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
         </nav>
       </header>
 
@@ -1317,7 +1317,7 @@ def post_page(p, others, lang, d, available_codes):
         '<footer class="post-end">\n<div class="about">\n<img src="/assets/icon-256.png" alt="" width="44" height="44">\n'
         f'<div><p>{about_p}</p>\n<p class="links">'
         f'<a class="btn btn-small" href="{home_path}#install">{html.escape(blog_ui["download_btn"])}</a>'
-        f'<a class="btn btn-small btn-quiet" href="https://github.com/zzunkie/yardlet">{html.escape(blog_ui["github_btn"])}</a></p></div>\n</div>\n'
+        f'<a class="btn btn-small btn-github" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>{html.escape(blog_ui["github_btn"])}</a></p></div>\n</div>\n'
         f'<nav class="post-nav" aria-label="{html.escape(blog_ui["posts_nav_aria"], quote=True)}">'
         f'<a href="./">{html.escape(blog_ui["all_posts"])}</a>{nav_right}</nav>\n</footer>\n</main>'
     )

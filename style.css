@@ -180,7 +180,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round
 .bar-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 var(--t-4)/1 var(--font); }
 .version { font-size: var(--t-4); color: var(--text-3); }
 .jump { display: none; position: relative; }
-.bar-links { flex: none; margin-left: auto; display: flex; align-items: center; gap: var(--s-5); }
+.bar-links { flex: none; margin-left: auto; display: flex; align-items: center; gap: 14px; }
 .bar-links > a:not(.btn) { color: var(--text-2); text-decoration: none; font-size: var(--t-4); font-weight: 500; }
 .bar-links > a:not(.btn):hover { color: var(--text); }
 .bar-source { display: none !important; }
@@ -230,6 +230,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round
 .btn-small { height: 30px; padding: 0 var(--s-3); border-radius: 8px; }
 .btn-quiet { background: var(--quiet); color: var(--text); }
 .btn-quiet:hover { background: var(--quiet-hover); }
+.btn-github { gap: 6px; padding: 0 11px; background: var(--card); color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--card-ring); }
+.btn-github:hover { background: var(--row-hover); }
+.btn .gh-icon { width: 15px; height: 15px; flex: none; fill: currentColor; }
 .phone-get { display: flex; gap: var(--s-2); flex-wrap: wrap; margin-top: var(--s-4); }
 
 /* The thread: each section is a question and Yardlet's answer. */
@@ -438,8 +442,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round
   .win { box-shadow: none; min-height: 100vh; }
   .bar { top: 0; padding: 0 var(--s-4); gap: var(--s-2); }
   .bar-links { gap: var(--s-2); }
-  .bar-links > a:not(.btn), .version, .bar-get { display: none; }
-  .bar-source { display: inline-flex !important; }
+  .bar-links > a:not(.btn), .bar-gh, .version, .bar-get { display: none; }
+  .bar-source { display: inline-flex !important; gap: 6px; }
   .cap-wide { display: none; }
   .cap-phone { display: inline; }
   .btn-small { height: 34px; padding: 0 var(--s-4); }
