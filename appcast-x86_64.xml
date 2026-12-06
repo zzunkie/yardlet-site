@@ -3,6 +3,33 @@
     <channel>
         <title>Yardlet</title>
         <item>
+            <title>0.11.27</title>
+            <pubDate>Mon, 07 Dec 2026 07:37:45 +0900</pubDate>
+            <link>https://yardlet.app</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>49</sparkle:version>
+            <sparkle:shortVersionString>0.11.27</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Files and conversations
+
+- Open files side by side in separate tabs in the Mac side panel. Reopening a file selects its tab and keeps its draft. Files with the same name show their parent folders.
+- Choose **Show more** once to read the rest of a long answer. Copying a code block or table from a folded answer includes the whole block.
+- When a task's working folder disappears, you can restore its worktree, choose another folder, or archive the task. The command palette and project menu can also archive idle tasks whose folders are missing.
+
+## Harness accounts
+
+- Choose a Claude Code account from a task's sidebar menu or its settings in the right panel, on a local or paired Mac. The settings menu also lets you cancel a queued switch.
+- Yardlet shows Claude subscription payment errors in Harness Accounts and skips the affected account for new tasks. When removing a saved account, you can move its tasks to another signed-in account that shares its conversation files.
+- Duplicate sign-ins are marked in Settings. Yardlet keeps existing tasks on their original accounts and avoids assigning new tasks to a duplicate.
+
+## Agent tools
+
+- Agents can download a listed Gmail, Outlook or IMAP attachment of up to 25 MiB into the current task and use the returned file path.
+- Use the optional `clean` setting on `run_agent` for a Claude Code run without workspace customizations, Yardlet instructions or MCP servers. The run keeps the selected account and the caller's permission limits.
+]]></description>
+            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.27/Yardlet-0.11.27-x86_64.dmg" length="213518650" type="application/octet-stream" sparkle:edSignature="IcEqGACBh0JlyectkPILqTuZIBfKsYVenwfwwE1oSCdXK2geV9JiSkEImbh0Qx2Yrbsmgb+0JnH4e4tE/xptDw=="/>
+        </item>
+        <item>
             <title>0.11.26</title>
             <pubDate>Mon, 07 Dec 2026 02:50:36 +0900</pubDate>
             <link>https://yardlet.app</link>
@@ -63,34 +90,6 @@
 - Task resources split the Codex App Server and the Antigravity ACP server by task, so each task's commands and subagents count for the task that ran them, and the Antigravity ACP server has its own row. (#1202)
 ]]></description>
             <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.25/Yardlet-0.11.25-x86_64.dmg" length="213369043" type="application/octet-stream" sparkle:edSignature="XpeOsayxSHU3lQQrlKMLVZQYGC0ZFyFrkJt3MHUZkbDulT0oD+LWZrno45X9FO7A/dI92QbEY/6mfofhHZEqCw=="/>
-        </item>
-        <item>
-            <title>0.11.24</title>
-            <pubDate>Thu, 03 Dec 2026 12:04:07 +0900</pubDate>
-            <link>https://yardlet.app</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>46</sparkle:version>
-            <sparkle:shortVersionString>0.11.24</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# Yardlet 0.11.24
-
-## The window's top row
-
-- **Back** and **Forward** now lead the window's top row while tasks show: in the title bar with one tab, ahead of the tabs with two or more, and in the top-left pane of a split view. They follow View › Back and Forward (⌘[ and ⌘]) and stay in place, dimmed, when there is nothing to go back to. (#1193)
-- Dragging a tab no longer moves the whole window when the tab had just slid under a resting pointer, such as a new tab or the tab that took a closed tab's place. (#1194)
-
-## Another Mac's window
-
-- A window onto another Mac now shows that Mac's usage and accounts: the footer menu, the home band, limit bars in the new task account picker and the command palette open its Settings › Usage and Harness Accounts. (#1196)
-- It also gains the session rail's Connectors and Suggested tasks cards, **Open in New Tab** for conversation links (⌘-click included), Back and Forward in the top row, and tabs that drag along the tab bar. (#1196)
-
-## Agents
-
-- `show_widget` now shows the model what it drew: Yardlet renders the widget off screen and returns a picture of it with its size, theme, whether it is taller than the conversation shows, and the first script or content policy errors. (#1195)
-- Claude Code tasks offer a **1M** context limit in Settings and the composer's context limit menu, keeping the full window as Claude Code moves 1M-context models to a 400K auto-compact window by default. (#1197)
-- An ACP agent's edit that changes a file in several places, such as Antigravity CLI's `edit_file`, now keeps every change on the file change card, and its approval card previews the changes before you allow them. (#1198)
-]]></description>
-            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.24/Yardlet-0.11.24-x86_64.dmg" length="212608377" type="application/octet-stream" sparkle:edSignature="gZs6KChiTwOsRcbdDSADCCAPgmV7eIpxjBfnNt20hruyXCDezvyh+gMHaErMloOTrwmBfbJ5bXwbivBfcBO1AA=="/>
         </item>
     </channel>
 </rss>

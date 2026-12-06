@@ -135,7 +135,7 @@
       "h1": "轻量、无侵入，\n却功能完备的\nADE。",
       "lead": "Yardlet 在一个原生 Mac 应用中并行运行 Claude Code、Codex 及其他代理 CLI，无需 Hook、无需命令包装器，也不会向它们的配置文件写入任何内容。",
       "approve_title": "安装 Yardlet？",
-      "approve_version": "0.11.26 版本",
+      "approve_version": "0.11.27 版本",
       "approve_macos": "macOS 15 或更高版本",
       "approve_arch": "Apple 芯片或 [Intel](dl_intel)",
       "approve_homebrew_sr": "或通过 Homebrew 安装：",

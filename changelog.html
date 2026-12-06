@@ -102,6 +102,28 @@
     <h1>Yardlet Changelog</h1>
     <p class="summary">What changed in each version of the Yardlet app. Yardlet updates itself, and <a href="https://github.com/zzunkie/yardlet/releases">GitHub Releases</a> has the downloads. Changes on <code>main</code> that are not released yet are not listed.</p>
 
+    <section class="release" id="v0.11.27" aria-labelledby="v0.11.27-title">
+      <h2 id="v0.11.27-title">Yardlet 0.11.27</h2>
+      <p class="updated"><time datetime="2026-12-06">December 6, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.27">Release on GitHub</a></p>
+      <h3>Files and conversations</h3>
+      <ul>
+        <li>Open files side by side in separate tabs in the Mac side panel. Reopening a file selects its tab and keeps its draft. Files with the same name show their parent folders.</li>
+        <li>Choose <strong>Show more</strong> once to read the rest of a long answer. Copying a code block or table from a folded answer includes the whole block.</li>
+        <li>When a task's working folder disappears, you can restore its worktree, choose another folder, or archive the task. The command palette and project menu can also archive idle tasks whose folders are missing.</li>
+      </ul>
+      <h3>Harness accounts</h3>
+      <ul>
+        <li>Choose a Claude Code account from a task's sidebar menu or its settings in the right panel, on a local or paired Mac. The settings menu also lets you cancel a queued switch.</li>
+        <li>Yardlet shows Claude subscription payment errors in Harness Accounts and skips the affected account for new tasks. When removing a saved account, you can move its tasks to another signed-in account that shares its conversation files.</li>
+        <li>Duplicate sign-ins are marked in Settings. Yardlet keeps existing tasks on their original accounts and avoids assigning new tasks to a duplicate.</li>
+      </ul>
+      <h3>Agent tools</h3>
+      <ul>
+        <li>Agents can download a listed Gmail, Outlook or IMAP attachment of up to 25 MiB into the current task and use the returned file path.</li>
+        <li>Use the optional <code>clean</code> setting on <code>run_agent</code> for a Claude Code run without workspace customizations, Yardlet instructions or MCP servers. The run keeps the selected account and the caller's permission limits.</li>
+      </ul>
+    </section>
+
     <section class="release" id="v0.11.26" aria-labelledby="v0.11.26-title">
       <h2 id="v0.11.26-title">Yardlet 0.11.26</h2>
       <p class="updated"><time datetime="2026-12-06">December 6, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.26">Release on GitHub</a></p>
