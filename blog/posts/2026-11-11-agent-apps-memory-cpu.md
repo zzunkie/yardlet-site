@@ -39,10 +39,10 @@ This is the cost of each app's first screen, which is what a new user sees, not 
 
 The load scenes need a chat view that accepts the stand-in agent without an account, so only three apps ran them: Yardlet, T3 Code and Paseo. The clicks and typing were scripted, the same for every app, in the same window size. One run per scene.
 
-- **Ten tasks streaming:** ten tasks, each starting with a long history, stream at once for about six and a half minutes; five minutes sampled.
-- **Switching long tasks:** with that history, the next task opens every 10 seconds and scrolls up and back, for five minutes.
-- **Twenty browser tabs:** twenty real public pages (GitHub repositories, pull requests and issues; documentation for Apple, Python, MDN, React, Tailwind, Next.js, Kubernetes and TypeScript; two Wikipedia articles, Stack Overflow, Hacker News, Reddit, and the Vercel, Figma and MacBook Pro pages) in the app's built-in browser; a minute to settle, then two minutes sampled.
-- **One-hour session:** in that state, with the twenty tabs still open, three tasks get a new two-minute streaming turn every 5 minutes, the browser moves to its next tab every 30 seconds, and in between the next task opens and scrolls every 10 seconds.
+- Ten tasks streaming runs ten tasks, each starting with a long history, streaming at once for about six and a half minutes, with five minutes sampled.
+- Switching long tasks uses that same history and opens the next task every 10 seconds, scrolling up and back for five minutes.
+- Twenty browser tabs opens twenty real public pages (GitHub repositories, pull requests and issues; documentation for Apple, Python, MDN, React, Tailwind, Next.js, Kubernetes and TypeScript; two Wikipedia articles, Stack Overflow, Hacker News, Reddit, and the Vercel, Figma and MacBook Pro pages) in the app's built-in browser, waits a minute to settle, and samples for two minutes.
+- The one-hour session keeps those twenty tabs open while three tasks get a new two-minute streaming turn every 5 minutes, the browser moves to its next tab every 30 seconds, and in between the next task opens and scrolls every 10 seconds.
 
 | Scene | Yardlet 0.11.10 | T3 Code 0.1.7 | Paseo 0.15.3 |
 |---|---:|---:|---:|

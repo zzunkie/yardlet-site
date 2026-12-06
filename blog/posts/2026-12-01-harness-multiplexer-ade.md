@@ -34,22 +34,17 @@ Cross-cutting tool standard: MCP (connects external tools across Layers 2, 3, an
 
 ## Layer 1 and Layer 2: Models and core harnesses
 
-A **core harness** is the agent architecture itself: the runtime that turns a language model into a coding agent by running the loop, calling tools, compacting context, enforcing permissions, and persisting sessions on disk.
+A core harness is the agent architecture itself. It is the runtime that turns a language model into a coding agent by running the loop, calling tools, compacting context, enforcing permissions, and persisting sessions on disk.
 
-Core harnesses split into two patterns:
+Provider-shipped harnesses come from the lab alongside its models (Claude Code, Codex, Antigravity CLI, Kimi Code, Grok Build), so prompt caching, compaction, and tool-loading changes tuned to those models tend to land there first. Independent harnesses pull models through APIs or existing logins and build the harness loop from scratch (OpenCode, Pi, Hermes Agent). Developers pick them when they want to switch models freely, read the loop code directly, or customize the runtime. Both sit in Layer 2 because both own the model loop.
 
-- **Provider-shipped harnesses**, where a lab ships the model and its runtime together (Claude Code, Codex, Antigravity CLI, Kimi Code, Grok Build). Prompt caching, compaction, and tool-loading changes tuned to that lab's models tend to ship here first.
-- **Independent harnesses**, which pull models through APIs or existing logins and build the harness loop from scratch (OpenCode, Pi, Hermes Agent). Developers pick them when they want to switch models freely, read the loop code directly, or customize the runtime.
+Google DeepMind's [MultiVerse benchmark](https://arxiv.org/abs/2611.37957) evaluated 12 models across 35 simulated services and 809 tools under one bare loop and four end-user harnesses (OpenCode, OpenClaw, OpenHands, and Hermes). No single harness won across frontier models. On average, end-user harnesses performed nearly identically to a plain model-and-tool loop, with large gains on some model-setting pairs and losses on others. Strong models do not depend on one special harness, and a harness that helps one model can hurt another.
 
-Both kinds sit in Layer 2 because both own the model loop.
-
-In Google DeepMind's [MultiVerse benchmark](https://arxiv.org/abs/2611.37957) (12 models evaluated across 35 simulated services and 809 tools under one bare loop and four end-user harnesses: OpenCode, OpenClaw, OpenHands, and Hermes), no single harness won across frontier models. On average, end-user harnesses performed nearly identically to a plain model-and-tool loop, with large gains on some model-setting pairs and losses on others. Strong models do not depend on one magic harness, and a harness that helps one model can hurt another.
-
-## Layer 3: The sub-harness (and why four different things get mixed here)
+## Layer 3: Sub-harnesses and what gets mixed into them
 
 Layer 3 is the most crowded and fastest-moving layer in the stack. Almost nobody trains a Layer 1 model, and few teams maintain a Layer 2 CLI runtime. Layer 3 is mostly plain Markdown, scripts, and hooks, so developers publish new skill packs, review loops, and multi-agent setups on GitHub every week and call them "my harness".
 
-When people talk about "harness engineering" today, they usually mean Layer 3. Sorting it by file type mixes short-lived fixes with permanent rules. Splitting Layer 3 by what problem each piece solves and how long it lasts is more useful:
+When people talk about "harness engineering" today, they usually mean Layer 3. Sorting it by file type mixes short-lived fixes with permanent rules. Splitting Layer 3 by what problem each piece solves and how long it lasts is more useful.
 
 | Layer 3 type | What problem it solves | Examples | Shelf life |
 | --- | --- | --- | --- |
@@ -62,31 +57,41 @@ A lot of the churn in Layer 3 comes from dumping all four types into the same fo
 
 ## Layer 4: The outer workspace
 
-Once you run several sessions across repositories or accounts, you end up needing an outer layer to organize them. Layer 4 itself has already split into at least three shapes:
+Once you run several sessions across repositories or accounts, you end up needing an outer layer to organize them.
 
-- **PTY multiplexers** (`tmux`, Ghostty splits, agent-oriented terminals like `cmux`). Each harness runs in a terminal pane, and the outer tool watches output or OSC escape sequences for waiting states. You get zero adapter lag and each CLI's native TUI, at the cost of having only terminal text instead of typed events.
-- **Protocol-wired workbenches** (desktop apps that connect over structured CLI protocols). Instead of scraping a PTY, the app speaks each harness's machine protocol. While building [Yardlet](https://github.com/zzunkie/yardlet), we wired 10 built-in harnesses across 6 wire transports: `codex app-server --stdio` (Codex), `stream-json` (Claude Code, Cursor Agent), ACP (OpenCode, Antigravity CLI, Kimi Code, Grok Build, Hermes Agent), MSP (Muse Code), and RPC (Pi). Structured events enable native approval cards, phone approvals, multi-account quota routing, and shared panels, at the cost of maintaining adapters as upstream CLIs evolve.
-- **Session bridges and remote surfaces**, which expose running CLI sessions to a phone, browser, or team chat stream instead of trying to be a full desktop IDE.
+### PTY multiplexers
+
+Tools like `tmux`, Ghostty splits, and agent-oriented terminals such as `cmux` run each harness in a terminal pane and watch output or OSC escape sequences for waiting states. You get zero adapter lag and each CLI's native TUI, though you only have terminal text rather than typed events.
+
+### Protocol-wired workbenches
+
+Desktop apps in this category speak each harness's machine protocol directly instead of scraping a PTY. While building [Yardlet](https://github.com/zzunkie/yardlet), we wired 10 built-in harnesses across 6 wire transports: `codex app-server --stdio` (Codex), `stream-json` (Claude Code, Cursor Agent), ACP (OpenCode, Antigravity CLI, Kimi Code, Grok Build, Hermes Agent), MSP (Muse Code), and RPC (Pi). Structured events allow native approval cards, phone approvals, multi-account quota routing, and shared panels, at the cost of maintaining adapters as upstream CLIs evolve.
+
+### Session bridges and remote surfaces
+
+Rather than building a full desktop IDE, session bridges expose running CLI sessions to a phone, browser, or team chat stream.
 
 ## Protocols growing between the layers
 
-One reason these boundaries are getting easier to talk about is that several pieces are graduating out of individual harnesses and turning into shared protocols or conventions across layers:
+These boundaries are getting easier to talk about because several pieces are graduating out of individual harnesses into shared protocols and conventions.
 
-- **MCP (Model Context Protocol)** sits sideways across Layers 2, 3, and 4. Like LSP for editors, it is no longer part of any single harness. Layer 2 runtimes speak it natively, Layer 3 workflows call its tools, and Layer 4 workspaces can attach shared MCP servers across every CLI.
-- **ACP (Agent Client Protocol)** targets the boundary between Layer 2 and Layer 4. Five of the ten harnesses we wired into Yardlet (OpenCode, Antigravity CLI, Kimi Code, Grok Build, and Hermes Agent) already speak ACP, while others still use their own transports (`app-server`, `stream-json`, MSP, RPC). As ACP matures, the adapter cost of supporting multiple harnesses at Layer 4 drops.
-- **`AGENTS.md` and `SKILL.md`** are not wire protocols, though they play a similar role inside Layer 3 by letting repo instructions and reusable skills move across CLIs without being rewritten for each one.
+MCP (Model Context Protocol) sits sideways across Layers 2, 3, and 4. Like LSP for editors, it is no longer part of any single harness. Layer 2 runtimes speak it natively, Layer 3 workflows call its tools, and Layer 4 workspaces can attach shared MCP servers across every CLI.
+
+ACP (Agent Client Protocol) targets the boundary between Layer 2 and Layer 4. Five of the ten harnesses we wired into Yardlet (OpenCode, Antigravity CLI, Kimi Code, Grok Build, and Hermes Agent) already speak ACP, while others still use their own transports (`app-server`, `stream-json`, MSP, RPC). As ACP matures, the adapter cost of supporting multiple harnesses at Layer 4 drops.
+
+`AGENTS.md` and `SKILL.md` are not wire protocols, though they play a similar role inside Layer 3 by letting repo instructions and reusable skills move across CLIs without being rewritten for each one.
 
 As these cross-layer standards settle, swapping any one layer without replacing the rest gets much easier.
 
-## Why the layers blur and interfere in practice
+## Why the layers blur and interfere
 
 A clean diagram makes the stack look tidy, though real tools cross these boundaries all the time. That overlap is the main reason the vocabulary stays muddy.
 
-**Layer 2 and Layer 3 constantly pull on each other.** Patterns that start as Layer 3 plugins or prompt workarounds (memory files, skill loading, subagent delegation, tool search, lifecycle hooks) regularly get absorbed into Layer 2 as built-in CLI features. Going the other way, heavy Layer 3 plugins use hooks and injected instructions to override Layer 2's default loop, so a minor CLI update can break a Layer 3 setup overnight.
+Layer 2 and Layer 3 constantly pull on each other. Patterns that start as Layer 3 plugins or prompt workarounds (memory files, skill loading, subagent delegation, tool search, lifecycle hooks) regularly get absorbed into Layer 2 as built-in CLI features. Going the other way, heavy Layer 3 plugins use hooks and injected instructions to override Layer 2's default loop, so a minor CLI update can break a Layer 3 setup overnight.
 
-**Layer 4 tools often reach down into Layer 2 and Layer 3.** To track session state, trigger notifications, or bundle opinions into the workflow, many outer workspaces write hooks into `~/.claude/settings.json`, drop global skill files into a harness's config folder, or edit shared MCP config files. Once a Layer 4 app modifies your Layer 2 and Layer 3 files, it starts behaving like a sub-harness, collides with rules you already wrote, and leaves residue behind if you try another tool.
+Layer 4 tools often reach down into Layer 2 and Layer 3. To track session state, trigger notifications, or bundle opinions into the workflow, many outer workspaces write hooks into `~/.claude/settings.json`, drop global skill files into a harness's config folder, or edit shared MCP config files. Once a Layer 4 app modifies your Layer 2 and Layer 3 files, it starts behaving like a sub-harness, collides with rules you already wrote, and leaves residue behind if you try another tool.
 
-## What Layer 4 is for (and how it shaped Yardlet)
+## What Layer 4 is for
 
 In my own personal and company work, I swap and experiment with Layer 2 and Layer 3 all the time. Different tasks call for different models and harnesses, old version workarounds get deleted, and repo rules evolve every week.
 
@@ -94,4 +99,4 @@ Because Layers 1, 2, and 3 keep moving, I do not think Layer 4 should try to loc
 
 Layer 4 works best as a light, non-intrusive shell around Layers 1, 2, and 3: swap any lower layer freely while keeping everyday conveniences around them. That means passing ephemeral per-process config and MCP servers (`--mcp-config`, thread `config`, ACP `mcpServers`) at launch, never writing into `~/.claude` or `~/.codex`, and keeping structured approval cards, multi-account quota routing, shared diff/browser/simulator panels, and remote phone access outside each CLI's own files. If a terminal multiplexer or another tool fits you better next month, removing Layer 4 should leave your Layer 2 runtimes and Layer 3 rules untouched.
 
-That idea shaped [Yardlet](https://github.com/zzunkie/yardlet), the open-source Swift and AppKit workbench I built for my own daily work on macOS (MIT-licensed, overview at [yardlet.app](https://yardlet.app)). I do not assume one ADE fits everyone. I built it to stay light and out of the way of Layers 1, 2, and 3, so anyone who wants protocol-level convenience without writing adapters for six CLI transports from scratch can start there and still walk away at any time.
+That constraint shaped [Yardlet](https://github.com/zzunkie/yardlet), the open-source Swift and AppKit workbench I built for daily work on macOS (MIT-licensed, overview at [yardlet.app](https://yardlet.app)). It wires adapters for six CLI transports so you get protocol-level approvals and shared panels without modifying Layer 1, 2, or 3 files, and removing the app leaves the underlying CLIs and rules intact.

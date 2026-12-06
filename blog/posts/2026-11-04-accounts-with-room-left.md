@@ -29,10 +29,10 @@ Two smaller things came from running into limits myself. Since 0.11.7, a Claude 
 
 ## Which agents can keep more than one account
 
-- **Claude Code:** yes, a `CLAUDE_CONFIG_DIR` folder per account. Folders Yardlet makes share the default folder's conversation history, so a task can move to another account and keep its conversation.
-- **Codex:** yes, a `CODEX_HOME` per account. Each keeps its own history, so an extra account joins automatic assignment only when I include it.
-- **Kimi Code and Grok Build:** yes, with `KIMI_CODE_HOME` and `GROK_HOME`, the same way as Codex.
-- **Cursor Agent and Antigravity CLI:** no. Each keeps its sign-in in one fixed Keychain item.
+- Claude Code keeps one `CLAUDE_CONFIG_DIR` folder per account. Folders Yardlet makes share the default folder's conversation history, so a task can move to another account and keep its conversation.
+- Codex keeps one `CODEX_HOME` per account. Each keeps its own history, so an extra account joins automatic assignment only when I include it.
+- Kimi Code and Grok Build work the same way as Codex, with `KIMI_CODE_HOME` and `GROK_HOME`.
+- Cursor Agent and Antigravity CLI don't support multiple accounts, because each keeps its sign-in in one fixed Keychain item.
 
 ## What it doesn't do
 

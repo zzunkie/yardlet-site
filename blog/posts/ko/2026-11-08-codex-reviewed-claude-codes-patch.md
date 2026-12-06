@@ -61,4 +61,4 @@ Yardlet에 적용해 둔 패치도 리뷰를 마친 버전으로 바꿨다. 11�
 
 ## 실행 환경
 
-Yardlet에서는 두 에이전트 모두 이미 로그인해 둔 각자의 CLI로 실행된다. Claude Code 작업 안에서 `run_agent`로 Codex를 서브에이전트로 불러 같은 대화에서 답을 받을 수도 있고, 두 작업을 분할 화면에 나란히 띄울 수도 있다. Git 저장소에서는 작업마다 독립된 worktree에서 시작할 수 있다. 설정 방법은 [README](https://github.com/zzunkie/yardlet)에 있고, `brew install --cask zzunkie/tap/yardlet`으로 설치한다.
+Yardlet에서는 두 에이전트 모두 이미 로그인해 둔 각자의 CLI로 실행된다. Claude Code 작업 안에서 `run_agent`로 Codex를 서브에이전트로 불러 같은 대화에서 답을 받거나, 두 작업을 분할 화면에 나란히 띄울 수 있다. Git 저장소에서는 작업마다 독립된 worktree에서 시작할 수 있다. 설정 방법은 [README](https://github.com/zzunkie/yardlet)에 있고, `brew install --cask zzunkie/tap/yardlet`으로 설치한다.

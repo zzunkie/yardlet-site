@@ -29,10 +29,10 @@ work@example.com · Chosen automatically · 5 hour limit 12% used · Resets 3:00
 
 ## 복수 계정을 지원하는 에이전트
 
-- **Claude Code:** 지원한다. 계정마다 `CLAUDE_CONFIG_DIR` 폴더를 따로 둔다. Yardlet이 만든 폴더는 기본 폴더의 대화 기록을 함께 쓰므로, 작업을 다른 계정으로 옮겨도 대화가 그대로 이어진다.
-- **Codex:** 지원한다. 계정마다 `CODEX_HOME`을 따로 둔다. 기록도 계정마다 따로 보관하므로, 추가 계정은 내가 자동 배정에 넣어 둔 경우에만 고른다.
-- **Kimi Code와 Grok Build:** 지원한다. Codex와 같은 방식으로 `KIMI_CODE_HOME`과 `GROK_HOME`을 사용한다.
-- **Cursor Agent와 Antigravity CLI:** 지원하지 않는다. 둘 다 로그인을 정해진 Keychain 항목 하나에 저장하기 때문이다.
+- Claude Code는 계정마다 `CLAUDE_CONFIG_DIR` 폴더를 따로 두어 복수 계정을 지원한다. Yardlet이 만든 폴더는 기본 폴더의 대화 기록을 함께 쓰므로, 작업을 다른 계정으로 옮겨도 대화가 그대로 이어진다.
+- Codex도 계정마다 `CODEX_HOME`을 따로 두어 지원한다. 기록도 계정마다 따로 보관하므로, 추가 계정은 내가 자동 배정에 넣어 둔 경우에만 고른다.
+- Kimi Code와 Grok Build도 Codex와 같은 방식으로 `KIMI_CODE_HOME`과 `GROK_HOME`을 써서 지원한다.
+- Cursor Agent와 Antigravity CLI는 지원하지 않는다. 둘 다 로그인을 정해진 Keychain 항목 하나에 저장하기 때문이다.
 
 ## Yardlet이 하지 않는 일
 
