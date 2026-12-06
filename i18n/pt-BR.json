@@ -135,7 +135,7 @@
       "h1": "ADE leve,\nnão intrusivo e\nversátil.",
       "lead": "O Yardlet roda Claude Code, Codex e outras CLIs de agentes lado a lado em um único app nativo para Mac, sem hooks, sem wrappers e sem gravar nada nas configurações deles.",
       "approve_title": "Instalar o Yardlet?",
-      "approve_version": "Versão 0.11.25",
+      "approve_version": "Versão 0.11.26",
       "approve_macos": "macOS 15 ou posterior",
       "approve_arch": "Apple silicon ou [Intel](dl_intel)",
       "approve_homebrew_sr": "Ou com Homebrew: ",
