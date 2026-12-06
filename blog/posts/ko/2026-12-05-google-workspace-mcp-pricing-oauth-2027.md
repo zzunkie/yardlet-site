@@ -32,7 +32,7 @@ description: "Google 공식 Workspace MCP 서버 9종을 직접 호출하고 1�
 | **Google Tasks** | `https://tasksmcp.googleapis.com/mcp/v1` | 9 | 8 | 지원 |
 | **People API** | `https://people.googleapis.com/mcp/v1` | 3 | 미제공 | 프로필·개인 연락처 (`search_directory_people`만 Workspace 필수) |
 
-직접 찔러 보고서야 알게 된 사소한 예외가 몇 가지 있다. People 호스트 이름은 다른 서버와 패턴이 달라 `peoplemcp.googleapis.com`으로 보내면 404가 뜨고, 실제 주소는 `people.googleapis.com/mcp/v1`이다. Classroom(`classroommcp.googleapis.com`)과 통합 검색(`workspacemcp.googleapis.com`)은 아직 Developer Preview 단계라 별도 가입이 필요하다.
+직접 호출해 보고서야 알게 된 사소한 예외가 몇 가지 있다. People 호스트 이름은 다른 서버와 패턴이 달라 `peoplemcp.googleapis.com`으로 보내면 404가 뜨고, 실제 주소는 `people.googleapis.com/mcp/v1`이다. Classroom(`classroommcp.googleapis.com`)과 통합 검색(`workspacemcp.googleapis.com`)은 아직 Developer Preview 단계라 별도 가입이 필요하다.
 
 반가운 점은 일반 `@gmail.com` 개인 계정도 거의 그대로 붙는다는 것이다. 유료 Google Workspace 조직 없이 Gmail, Calendar, Drive, Docs, Sheets, Slides, Tasks, 개인 연락처, Chat 읽기가 모두 동작한다. 유료 Workspace 계정이 필요한 도구는 Chat 쓰기 4종(`send_message`, `mark_as_read`, `mark_as_unread`, `update_notification_settings`)과 조직 디렉터리 검색(`search_directory_people`) 1종뿐이다.
 
@@ -84,7 +84,7 @@ Personal Mode를 쓰면 OAuth 검증, CASA, "확인하지 않은 앱" 경고, 7�
 
 ## 2027년 Workspace AI Tools Addendum 일정과 30일 보관 조항
 
-2026년 11월 24일 개정된 [Workspace AI Tools Addendum](https://workspace.google.com/terms/ai-tools/)에는 날짜 세 개가 못 박혀 있다.
+2026년 11월 24일 개정된 [Workspace AI Tools Addendum](https://workspace.google.com/terms/ai-tools/)에는 핵심 일정 세 개가 정해져 있다.
 
 | 날짜 | 단계 | 실제 영향 |
 | --- | --- | --- |

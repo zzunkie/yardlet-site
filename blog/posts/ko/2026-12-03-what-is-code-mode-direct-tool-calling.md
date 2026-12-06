@@ -130,7 +130,7 @@ Codex는 9일 동안 `run_yardlet_script`를 **한 번도 부르지 않았다.**
 
 ### 이미지와 UI 렌더 도구는 샌드박스에 넣을 수 없다
 
-스크립트 브리지는 출력을 JSON으로 추리면서 스크린샷 같은 이미지를 걷어 내고, 내부 호출을 대화 화면에서 `run_script` 한 줄로 접어 버린다. 호출 자체로 화면에 UI를 그리는 작업 제안 칩(`spawn_task`)이나 인라인 HTML 위젯(`show_widget`)은 스크립트 안에서 부르면 그려지지 않는다. Yardlet은 이 도구들을 `search_yardlet_tools`에서 빼고 `callTool()`에서도 거절해 모델이 직접 호출하게 둔다.
+스크립트 브리지는 출력을 JSON으로 추리면서 스크린샷 같은 이미지를 빼고, 내부 호출을 대화 화면에서 `run_script` 한 줄로 접어 버린다. 호출 자체로 화면에 UI를 그리는 작업 제안 칩(`spawn_task`)이나 인라인 HTML 위젯(`show_widget`)은 스크립트 안에서 부르면 그려지지 않는다. Yardlet은 이 도구들을 `search_yardlet_tools`에서 빼고 `callTool()`에서도 거절해 모델이 직접 호출하게 둔다.
 
 ## 언제 무엇을 쓸 것인가
 

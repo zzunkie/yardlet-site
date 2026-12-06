@@ -42,7 +42,7 @@
 <meta name="twitter:description" content="11월 9일과 10일, MacBook Pro 한 대에서 Yardlet 0.11.10과 다른 코딩 에이전트 앱 일곱 개를 측정했다. 첫 실행 대기 상태, 10개 작업 동시 스트리밍, 브라우저 탭 20개, 그리고 1시간 연속 사용 수치와 Yardlet이 뒤처진 부분, 표에 담기지 않은 맥락, 원본 데이터를 함께 공개한다.">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/agent-apps-memory-cpu.png">
 <meta name="twitter:image:alt" content="Mac 한 대에서 측정한 코딩 에이전트 앱 여덟 개의 메모리와 CPU">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ko", "headline": "Mac 한 대에서 측정한 코딩 에이전트 앱 여덟 개의 메모리와 CPU", "description": "11월 9일과 10일, MacBook Pro 한 대에서 Yardlet 0.11.10과 다른 코딩 에이전트 앱 일곱 개를 측정했다. 첫 실행 대기 상태, 10개 작업 동시 스트리밍, 브라우저 탭 20개, 그리고 1시간 연속 사용 수치와 Yardlet이 뒤처진 부분, 표에 담기지 않은 맥락, 원본 데이터를 함께 공개한다.", "datePublished": "2026-11-11", "dateModified": "2026-11-11", "wordCount": 2697, "url": "https://yardlet.app/ko/blog/agent-apps-memory-cpu.html", "image": "https://yardlet.app/blog/og/agent-apps-memory-cpu.png", "mainEntityOfPage": "https://yardlet.app/ko/blog/agent-apps-memory-cpu.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ko", "headline": "Mac 한 대에서 측정한 코딩 에이전트 앱 여덟 개의 메모리와 CPU", "description": "11월 9일과 10일, MacBook Pro 한 대에서 Yardlet 0.11.10과 다른 코딩 에이전트 앱 일곱 개를 측정했다. 첫 실행 대기 상태, 10개 작업 동시 스트리밍, 브라우저 탭 20개, 그리고 1시간 연속 사용 수치와 Yardlet이 뒤처진 부분, 표에 담기지 않은 맥락, 원본 데이터를 함께 공개한다.", "datePublished": "2026-11-11", "dateModified": "2026-11-11", "wordCount": 2698, "url": "https://yardlet.app/ko/blog/agent-apps-memory-cpu.html", "image": "https://yardlet.app/blog/og/agent-apps-memory-cpu.png", "mainEntityOfPage": "https://yardlet.app/ko/blog/agent-apps-memory-cpu.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -175,7 +175,7 @@
 <ul>
 <li>대기 상태에서 Superset의 로그인 화면이 Yardlet보다 CPU를 덜 썼다(0.16% 대 0.48%).</li>
 <li>이 앱들 가운데 켜자마자 에이전트 CLI를 띄우는 앱은 Yardlet뿐이다. 계정 정보를 읽으려고 Codex app-server를 시작하는데, 이번에는 대역 스크립트라서 합계에서 뺐다. 실제 CLI라면 그만큼 메모리를 더 쓴다.</li>
-<li>탭 20개를 열었을 때 Yardlet은 2.5 GB를 썼고 대부분이 브라우저 웹 렌더러 몫이었다. 같은 페이지에서 4.2 GB를 쓴 Paseo보다는 적지만, 이 글에서 Yardlet이 기록한 가장 큰 수치다. 탭 없이 Yardlet의 1시간 세션을 따로 돌리지는 않았으므로, 브라우저를 전혀 열지 않았을 때의 1시간 수치는 표에 없다.</li>
+<li>탭 20개를 열었을 때 Yardlet은 2.5 GB를 썼고 대부분을 브라우저 웹 렌더러가 차지했다. 같은 페이지에서 4.2 GB를 쓴 Paseo보다는 적지만, 이 글에서 Yardlet이 기록한 가장 큰 수치다. 탭 없이 Yardlet의 1시간 세션을 따로 돌리지는 않았으므로, 브라우저를 전혀 열지 않았을 때의 1시간 수치는 표에 없다.</li>
 <li>2시간 세션 동안 Yardlet의 메인 스레드가 0.25초 이상 막힌 일이 264회(첫 1시간에 122회) 있었다. 중앙값은 0.28초, 최장은 0.44초였다. Yardlet은 이런 멈춤을 스스로 기록하지만 다른 앱은 기록하지 않아서 비교할 수 없었다.</li>
 </ul>
 <h2 id="이-측정으로-알-수-없는-것"><a class="anchor" href="#이-측정으로-알-수-없는-것" aria-hidden="true">#</a>이 측정으로 알 수 없는 것</h2>

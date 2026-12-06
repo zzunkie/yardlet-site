@@ -42,7 +42,7 @@
 <meta name="twitter:description" content="swift-winrt에 다섯 줄짜리 수정 PR을 올리기 전에 Claude Code가 쓴 패치를 Codex에게 세 번 리뷰시켰다. 두 건은 실제 회귀 버그였지만 세 번째는 틀린 지적이었고, 이를 쫓느라 불필요한 수정을 두 번 했다.">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png">
 <meta name="twitter:image:alt" content="Codex가 Claude Code의 패치를 세 번 리뷰했다: 실제 회귀 두 건과 오판 한 건">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ko", "headline": "Codex가 Claude Code의 패치를 세 번 리뷰했다: 실제 회귀 두 건과 오판 한 건", "description": "swift-winrt에 다섯 줄짜리 수정 PR을 올리기 전에 Claude Code가 쓴 패치를 Codex에게 세 번 리뷰시켰다. 두 건은 실제 회귀 버그였지만 세 번째는 틀린 지적이었고, 이를 쫓느라 불필요한 수정을 두 번 했다.", "datePublished": "2026-11-08", "dateModified": "2026-11-08", "wordCount": 1918, "url": "https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html", "image": "https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png", "mainEntityOfPage": "https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ko", "headline": "Codex가 Claude Code의 패치를 세 번 리뷰했다: 실제 회귀 두 건과 오판 한 건", "description": "swift-winrt에 다섯 줄짜리 수정 PR을 올리기 전에 Claude Code가 쓴 패치를 Codex에게 세 번 리뷰시켰다. 두 건은 실제 회귀 버그였지만 세 번째는 틀린 지적이었고, 이를 쫓느라 불필요한 수정을 두 번 했다.", "datePublished": "2026-11-08", "dateModified": "2026-11-08", "wordCount": 1920, "url": "https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html", "image": "https://yardlet.app/blog/og/codex-reviewed-claude-codes-patch.png", "mainEntityOfPage": "https://yardlet.app/ko/blog/codex-reviewed-claude-codes-patch.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -169,14 +169,14 @@
 <p>재현도 됐다. <code>toABI</code>와 <code>GetRuntimeClassName</code> 수정만 넣고 이 부분은 그대로 둔 채 돌리자, <code class="long">testResolveProjectedClass</code>가 시작하자마자 프로세스가 테스트 요약도 남기지 않고 액세스 위반 코드 <code>0xC0000005</code>로 죽었다. <code>Resolve</code>가 <code>toABI</code>가 돌려준 포인터의 vtable로 <code>QueryInterface</code>를 부르도록 바꿨고, 테스트 컴포넌트에 새 런타임 클래스 <code>ReferenceTarget</code>을 넣어 이 경로를 확인했다.</p>
 <h2 id="3-getweakreference"><a class="anchor" href="#3-getweakreference" aria-hidden="true">#</a>3차 리뷰, <code>GetWeakReference</code>를 잘못 짚다</h2>
 <p>15:27 UTC의 세 번째 리뷰에서 세 번째 치명적 지적이 나왔다. <code>GetWeakReference</code>는 Swift 전용 인터페이스를 묻는 <code>QueryInterface</code>로 객체를 언래핑하므로 이제 실패할 것이고, 그러니 이 경로에서는 "모든 테스트 통과"라는 결과가 맞을 수 없다는 주장이었다.</p>
-<p>코드와 CI로 확인해 보니 틀린 주장이어서 기각했다. 그런데 그 주장을 쫓는 동안 필요 없는 수정이 두 개 들어갔고, 둘 다 되돌려야 했다.</p>
+<p>코드와 CI로 확인해 보니 틀린 주장이어서 반영하지 않았다. 그런데 그 주장을 쫓는 동안 필요 없는 수정이 두 개 들어갔고, 둘 다 되돌려야 했다.</p>
 <h2 id="현재-상태"><a class="anchor" href="#현재-상태" aria-hidden="true">#</a>현재 상태</h2>
 <p>같은 날 17:33 UTC에 풀 리퀘스트 <a href="https://github.com/thebrowsercompany/swift-winrt/pull/272">"Pass projected runtime classes as themselves where WinRT takes an Object"</a>를 올렸다. 다섯 줄이던 변경은 테스트와 다시 생성한 테스트 바인딩이 붙어 16개 파일, +179 −6으로 커졌다. GitHub Actions Windows 러너에서 테스트 앱은 디버그 모드 Swift 6.2와 릴리스 모드 Swift 6.4.1 모두 112개 테스트 중 1건 건너뜀, 실패 0건으로 통과한다(<code>main</code> 기준 110개).</p>
 <p>PR에는 동작이 어떻게 바뀌는지도 적었다. Swift 하위 클래스가 아닌 프로젝션 객체를 <code>Object</code> 매개변수로 넘기면 이제 WinRT 객체 자체가 넘어간다. 그래서 다시 읽어 오면 다른 Swift 인스턴스가 되고(<code>===</code>는 false), <code>==</code>는 COM identity를 비교한다.</p>
 <p>Yardlet에 적용해 둔 패치도 리뷰를 마친 버전으로 바꿨다. 11월 8일 현재 PR에는 아직 댓글도 리뷰도 없고 정적 분석만 돌았다. 포크 저장소에서는 빌드·테스트 워크플로가 아직 실행되지 않았다.</p>
 <h2 id="이제-내가-일하는-방식"><a class="anchor" href="#이제-내가-일하는-방식" aria-hidden="true">#</a>이제 내가 일하는 방식</h2>
 <p>코드를 쓴 에이전트에게 다시 검토하라고 하면 자기가 세운 전제를 그대로 다시 확인하곤 한다. 두 번째 에이전트는 코드와 테스트 결과에서 출발했고, 작성 세션과 통과한 테스트 스위트가 놓친 실제 버그 두 건(하나는 크래시)을 찾아냈다.</p>
-<p>그래서 이제 리뷰 에이전트에게는 내 결론을 빼고 diff와 테스트 결과만 넘긴다. 다만 리뷰어는 맞을 때와 똑같은 확신으로 틀리기도 한다. 치명적 지적은 받아들이든 기각하든 반드시 재현하거나 CI로 확인한다. 세 번째 라운드의 오판은 확인하는 데 시간이 들었고, 되돌려야 할 수정도 두 개나 남겼다.</p>
+<p>그래서 이제 리뷰 에이전트에게는 내 결론을 빼고 diff와 테스트 결과만 넘긴다. 다만 리뷰어는 맞을 때와 똑같은 확신으로 틀리기도 한다. 치명적 지적은 받아들이든 넘기든 반드시 재현하거나 CI로 확인한다. 세 번째 라운드의 오판은 확인하는 데 시간이 들었고, 되돌려야 할 수정도 두 개나 남겼다.</p>
 <h2 id="실행-환경"><a class="anchor" href="#실행-환경" aria-hidden="true">#</a>실행 환경</h2>
 <p>Yardlet에서는 두 에이전트 모두 이미 로그인해 둔 각자의 CLI로 실행된다. Claude Code 작업 안에서 <code>run_agent</code>로 Codex를 서브에이전트로 불러 같은 대화에서 답을 받거나, 두 작업을 분할 화면에 나란히 띄울 수 있다. Git 저장소에서는 작업마다 독립된 worktree에서 시작할 수 있다. 설정 방법은 <a href="https://github.com/zzunkie/yardlet">README</a>에 있고, <code class="long">brew install --cask zzunkie/tap/yardlet</code>으로 설치한다.</p>
 </div>
