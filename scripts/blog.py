@@ -856,6 +856,276 @@ def gws_mcp_tracks_html(lang="en"):
     )
 
 
+PROTOCOL_LAYERS = {
+    "en": {
+        "aria": "Two protocol boundaries in a coding agent workspace: Host-to-Agent wire protocols across 10 CLIs, and Agent-to-Tool per-session MCP injection",
+        "d_title": "Host-to-Agent Layer (4 wire families across 10 CLIs)",
+        "d_meta": "JSON-RPC / NDJSON over stdio",
+        "d_n1_title": "Editor / Desktop Host",
+        "d_n1_code": "UI, approvals, worktrees",
+        "d_n1_sub": "One internal contract",
+        "d_n2_title": "4 Wire Families",
+        "d_n2_code": "ACP (6) · App Server · Stream-JSON (2) · Pi RPC",
+        "d_n2_sub": "Typed events, not PTY scraping",
+        "d_n3_title": "Native Agent CLI",
+        "d_n3_code": "Own sign-in & session store",
+        "d_n3_sub": "No config files mutated",
+        "c_title": "Agent-to-Tool Layer (Zero-mutation per-session MCP)",
+        "c_meta": "No writes to ~/.claude.json or config.toml",
+        "c_n1_title": "Per-Session Injection",
+        "c_n1_code": "--mcp-config · thread config · mcpServers · -e .cjs",
+        "c_n1_sub": "Task-scoped token per run",
+        "c_n2_title": "MCP Broker & Approvals",
+        "c_n2_code": "5-tool gateway (~1.2k tokens)",
+        "c_n2_sub": "Per-inner-call write checks",
+        "c_n3_title": "Local & Remote Tools",
+        "c_n3_code": "Browser, GitHub, Slack, Workspace",
+        "c_n3_sub": "stdio / HTTP / stateless /mcp/v1",
+    },
+    "ko": {
+        "aria": "코딩 에이전트 작업 환경의 두 프로토콜 경계: 10종 CLI의 호스트-에이전트 4개 계열과 설정 수정 없는 세션별 MCP 도구 주입",
+        "d_title": "호스트-에이전트 계층 (10종 CLI의 4개 프로토콜 계열)",
+        "d_meta": "stdio 기반 JSON-RPC / NDJSON",
+        "d_n1_title": "에디터 / 데스크톱 앱",
+        "d_n1_code": "UI, 승인 카드, worktree",
+        "d_n1_sub": "내부 계약 층으로 통일",
+        "d_n2_title": "4개 통신 계열",
+        "d_n2_code": "ACP(6) · App Server · Stream-JSON(2) · Pi RPC",
+        "d_n2_sub": "PTY 파싱 대신 구조화 이벤트",
+        "d_n3_title": "순정 에이전트 CLI",
+        "d_n3_code": "자체 로그인·세션 저장소",
+        "d_n3_sub": "전역 설정 파일 미수정",
+        "c_title": "에이전트-도구 계층 (설정 파일 수정 없는 세션별 MCP)",
+        "c_meta": "~/.claude.json·config.toml 미수정",
+        "c_n1_title": "세션별 주입 경로",
+        "c_n1_code": "--mcp-config · 스레드 config · mcpServers · -e .cjs",
+        "c_n1_sub": "작업마다 별도 토큰 발급",
+        "c_n2_title": "MCP 브로커·승인 경계",
+        "c_n2_code": "5개 관문 표면(약 1.2k 토큰)",
+        "c_n2_sub": "내부 호출별 쓰기 승인 검사",
+        "c_n3_title": "로컬·원격 도구",
+        "c_n3_code": "브라우저, GitHub, Slack, Workspace",
+        "c_n3_sub": "stdio / HTTP / 무상태 /mcp/v1",
+    },
+    "ja": {
+        "aria": "コーディングエージェント環境の2つのプロトコル境界: 10種のCLIのホスト-エージェント4系統と設定変更なしのセッション別MCP注入",
+        "d_title": "ホスト-エージェント層 (10種のCLI・4つの通信系統)",
+        "d_meta": "stdio上のJSON-RPC / NDJSON",
+        "d_n1_title": "エディタ / デスクトップアプリ",
+        "d_n1_code": "UI、承認カード、worktree",
+        "d_n1_sub": "単一の内部コントラクト",
+        "d_n2_title": "4つの通信系統",
+        "d_n2_code": "ACP(6) · App Server · Stream-JSON(2) · Pi RPC",
+        "d_n2_sub": "PTYパース不要の型付きイベント",
+        "d_n3_title": "純正エージェントCLI",
+        "d_n3_code": "独自のログイン・セッション保存先",
+        "d_n3_sub": "設定ファイルを書き換えない",
+        "c_title": "エージェント-ツール層 (設定非変更のセッション別MCP)",
+        "c_meta": "~/.claude.jsonやconfig.tomlを変更しない",
+        "c_n1_title": "セッション別注入ルート",
+        "c_n1_code": "--mcp-config · thread config · mcpServers · -e .cjs",
+        "c_n1_sub": "タスク単位の専用トークン",
+        "c_n2_title": "MCPブローカー・承認境界",
+        "c_n2_code": "5ツール構成のゲートウェイ(約1.2kトークン)",
+        "c_n2_sub": "内部呼び出しごとに書き込み承認",
+        "c_n3_title": "ローカル・リモートツール",
+        "c_n3_code": "ブラウザ、GitHub、Slack、Workspace",
+        "c_n3_sub": "stdio / HTTP / ステートレス /mcp/v1",
+    },
+    "zh-Hans": {
+        "aria": "编程智能体工作区的两道协议边界: 10款CLI的宿主-智能体4大协议族与不改配置的按会话MCP注入",
+        "d_title": "宿主-智能体层 (10款CLI的4大通信协议族)",
+        "d_meta": "基于stdio的JSON-RPC / NDJSON",
+        "d_n1_title": "编辑器 / 桌面宿主",
+        "d_n1_code": "UI、审批卡片、worktree",
+        "d_n1_sub": "统一的内部协议契约",
+        "d_n2_title": "4大协议族",
+        "d_n2_code": "ACP(6) · App Server · Stream-JSON(2) · Pi RPC",
+        "d_n2_sub": "结构化事件，取代PTY抓取",
+        "d_n3_title": "原生智能体CLI",
+        "d_n3_code": "保留原登录与本地会话存储",
+        "d_n3_sub": "不修改全局配置文件",
+        "c_title": "智能体-工具层 (零配置改动的按会话MCP注入)",
+        "c_meta": "不写入~/.claude.json或config.toml",
+        "c_n1_title": "按会话注入路径",
+        "c_n1_code": "--mcp-config · thread config · mcpServers · -e .cjs",
+        "c_n1_sub": "每个任务独立令牌",
+        "c_n2_title": "MCP代理与审批边界",
+        "c_n2_code": "5工具网关表面(约1.2k令牌)",
+        "c_n2_sub": "按内部调用逐次校验写权限",
+        "c_n3_title": "本地与远程工具",
+        "c_n3_code": "浏览器、GitHub、Slack、Workspace",
+        "c_n3_sub": "stdio / HTTP / 无状态 /mcp/v1",
+    },
+    "zh-Hant": {
+        "aria": "程式設計代理工作區的兩道協定邊界: 10款CLI的宿主-代理4大協定族與不改設定的單一工作階段MCP注入",
+        "d_title": "宿主-代理層 (10款CLI的4大通訊協定族)",
+        "d_meta": "基於stdio的JSON-RPC / NDJSON",
+        "d_n1_title": "編輯器 / 桌面宿主",
+        "d_n1_code": "UI、核准卡片、worktree",
+        "d_n1_sub": "單一內部契約層",
+        "d_n2_title": "4大協定族",
+        "d_n2_code": "ACP(6) · App Server · Stream-JSON(2) · Pi RPC",
+        "d_n2_sub": "結構化事件，取代PTY擷取",
+        "d_n3_title": "原生代理CLI",
+        "d_n3_code": "沿用原登入與本機工作階段儲存",
+        "d_n3_sub": "不改動全域設定檔",
+        "c_title": "代理-工具層 (不改設定檔的單一工作階段MCP)",
+        "c_meta": "不寫入~/.claude.json或config.toml",
+        "c_n1_title": "按工作階段注入路徑",
+        "c_n1_code": "--mcp-config · thread config · mcpServers · -e .cjs",
+        "c_n1_sub": "每個任務獨立權杖",
+        "c_n2_title": "MCP代理與核准邊界",
+        "c_n2_code": "5工具閘道表面(約1.2k權杖)",
+        "c_n2_sub": "逐一檢查內部寫入呼叫",
+        "c_n3_title": "本機與遠端工具",
+        "c_n3_code": "瀏覽器、GitHub、Slack、Workspace",
+        "c_n3_sub": "stdio / HTTP / 無狀態 /mcp/v1",
+    },
+    "es": {
+        "aria": "Dos fronteras de protocolo en un entorno de agentes de código: 4 familias Host-a-Agente en 10 CLIs e inyección MCP por sesión sin editar configuración",
+        "d_title": "Capa Host-a-Agente (4 familias de protocolo en 10 CLIs)",
+        "d_meta": "JSON-RPC / NDJSON sobre stdio",
+        "d_n1_title": "Editor / App de escritorio",
+        "d_n1_code": "UI, aprobaciones, worktrees",
+        "d_n1_sub": "Un contrato interno común",
+        "d_n2_title": "4 familias de protocolo",
+        "d_n2_code": "ACP (6) · App Server · Stream-JSON (2) · Pi RPC",
+        "d_n2_sub": "Eventos tipados, sin raspar PTY",
+        "d_n3_title": "CLI nativo del agente",
+        "d_n3_code": "Sesión e inicio propios",
+        "d_n3_sub": "Sin alterar archivos de config",
+        "c_title": "Capa Agente-a-Herramientas (MCP por sesión sin editar config)",
+        "c_meta": "Sin escribir en ~/.claude.json ni config.toml",
+        "c_n1_title": "Inyección por sesión",
+        "c_n1_code": "--mcp-config · thread config · mcpServers · -e .cjs",
+        "c_n1_sub": "Token aislado por tarea",
+        "c_n2_title": "Broker MCP y aprobaciones",
+        "c_n2_code": "Pasarela de 5 herramientas (~1.2k tokens)",
+        "c_n2_sub": "Revisión de escritura por llamada",
+        "c_n3_title": "Herramientas locales y remotas",
+        "c_n3_code": "Navegador, GitHub, Slack, Workspace",
+        "c_n3_sub": "stdio / HTTP / /mcp/v1 sin estado",
+    },
+    "de": {
+        "aria": "Zwei Protokollgrenzen in einem Coding-Agent-Workspace: 4 Host-zu-Agent-Familien über 10 CLIs und sitzungsbezogene MCP-Injektion ohne Konfigurationsänderung",
+        "d_title": "Host-zu-Agent-Schicht (4 Protokollfamilien über 10 CLIs)",
+        "d_meta": "JSON-RPC / NDJSON über stdio",
+        "d_n1_title": "Editor / Desktop-Host",
+        "d_n1_code": "UI, Freigaben, Worktrees",
+        "d_n1_sub": "Ein interner Vertrag",
+        "d_n2_title": "4 Protokollfamilien",
+        "d_n2_code": "ACP (6) · App Server · Stream-JSON (2) · Pi RPC",
+        "d_n2_sub": "Typisierte Events statt PTY-Parsing",
+        "d_n3_title": "Natives Agent-CLI",
+        "d_n3_code": "Eigener Login & Session-Store",
+        "d_n3_sub": "Keine Konfigurationsdateien geändert",
+        "c_title": "Agent-zu-Tool-Schicht (Sitzungsbezogenes MCP ohne Config-Edits)",
+        "c_meta": "Kein Schreiben in ~/.claude.json oder config.toml",
+        "c_n1_title": "Injektion pro Sitzung",
+        "c_n1_code": "--mcp-config · thread config · mcpServers · -e .cjs",
+        "c_n1_sub": "Eigenes Token pro Aufgabe",
+        "c_n2_title": "MCP-Broker & Freigaben",
+        "c_n2_code": "5-Tool-Gateway (~1,2k Tokens)",
+        "c_n2_sub": "Schreibprüfung je innerem Aufruf",
+        "c_n3_title": "Lokale & entfernte Tools",
+        "c_n3_code": "Browser, GitHub, Slack, Workspace",
+        "c_n3_sub": "stdio / HTTP / zustandsloses /mcp/v1",
+    },
+    "fr": {
+        "aria": "Deux frontières de protocole dans un espace d'agents de code : 4 familles Hôte-vers-Agent sur 10 CLI et injection MCP par session sans modifier la configuration",
+        "d_title": "Couche Hôte-vers-Agent (4 familles sur 10 CLI)",
+        "d_meta": "JSON-RPC / NDJSON sur stdio",
+        "d_n1_title": "Éditeur / App desktop",
+        "d_n1_code": "UI, validations, worktrees",
+        "d_n1_sub": "Un contrat interne unique",
+        "d_n2_title": "4 familles de protocoles",
+        "d_n2_code": "ACP (6) · App Server · Stream-JSON (2) · Pi RPC",
+        "d_n2_sub": "Événements typés, sans parsing PTY",
+        "d_n3_title": "CLI natif de l'agent",
+        "d_n3_code": "Connexion et sessions propres",
+        "d_n3_sub": "Aucune config utilisateur modifiée",
+        "c_title": "Couche Agent-vers-Outils (MCP par session sans toucher la config)",
+        "c_meta": "Aucune écriture dans ~/.claude.json ou config.toml",
+        "c_n1_title": "Injection par session",
+        "c_n1_code": "--mcp-config · thread config · mcpServers · -e .cjs",
+        "c_n1_sub": "Jeton isolé par tâche",
+        "c_n2_title": "Broker MCP et validations",
+        "c_n2_code": "Passerelle 5 outils (~1,2k jetons)",
+        "c_n2_sub": "Contrôle d'écriture par appel interne",
+        "c_n3_title": "Outils locaux et distants",
+        "c_n3_code": "Navigateur, GitHub, Slack, Workspace",
+        "c_n3_sub": "stdio / HTTP / /mcp/v1 sans état",
+    },
+    "pt-BR": {
+        "aria": "Duas fronteiras de protocolo em um workspace de agentes de código: 4 famílias Host-para-Agente em 10 CLIs e injeção MCP por sessão sem editar configurações",
+        "d_title": "Camada Host-para-Agente (4 famílias em 10 CLIs)",
+        "d_meta": "JSON-RPC / NDJSON via stdio",
+        "d_n1_title": "Editor / App desktop",
+        "d_n1_code": "UI, aprovações, worktrees",
+        "d_n1_sub": "Um contrato interno único",
+        "d_n2_title": "4 famílias de protocolo",
+        "d_n2_code": "ACP (6) · App Server · Stream-JSON (2) · Pi RPC",
+        "d_n2_sub": "Eventos tipados, sem raspar PTY",
+        "d_n3_title": "CLI nativo do agente",
+        "d_n3_code": "Login e sessões próprios",
+        "d_n3_sub": "Sem alterar arquivos de config",
+        "c_title": "Camada Agente-para-Ferramentas (MCP por sessão sem editar config)",
+        "c_meta": "Sem gravar em ~/.claude.json ou config.toml",
+        "c_n1_title": "Injeção por sessão",
+        "c_n1_code": "--mcp-config · thread config · mcpServers · -e .cjs",
+        "c_n1_sub": "Token isolado por tarefa",
+        "c_n2_title": "Broker MCP e aprovações",
+        "c_n2_code": "Gateway de 5 ferramentas (~1,2k tokens)",
+        "c_n2_sub": "Validação de escrita por chamada",
+        "c_n3_title": "Ferramentas locais e remotas",
+        "c_n3_code": "Navegador, GitHub, Slack, Workspace",
+        "c_n3_sub": "stdio / HTTP / /mcp/v1 sem estado",
+    },
+}
+
+
+def protocol_layers_html(lang="en"):
+    c = PROTOCOL_LAYERS.get(lang, PROTOCOL_LAYERS["en"])
+    def node(cls, title, code, sub):
+        return (
+            f'<div class="mode-node {cls}">'
+            f'<span class="mode-node-title">{html.escape(title)}</span>'
+            f'<span class="mode-node-code">{html.escape(code)}</span>'
+            f'<span class="mode-node-sub">{html.escape(sub)}</span>'
+            f'</div>'
+        )
+    arrow = '<span class="mode-arrow" aria-hidden="true">→</span>'
+    host_layer = (
+        '<div class="mode-track direct">'
+        f'<div class="mode-head"><span class="mode-title">{html.escape(c["d_title"])}</span>'
+        f'<span class="mode-meta">{html.escape(c["d_meta"])}</span></div>'
+        '<div class="mode-flow">'
+        + node("model", c["d_n1_title"], c["d_n1_code"], c["d_n1_sub"])
+        + arrow
+        + node("step", c["d_n2_title"], c["d_n2_code"], c["d_n2_sub"])
+        + arrow
+        + node("light", c["d_n3_title"], c["d_n3_code"], c["d_n3_sub"])
+        + '</div></div>'
+    )
+    tool_layer = (
+        '<div class="mode-track codemode">'
+        f'<div class="mode-head"><span class="mode-title">{html.escape(c["c_title"])}</span>'
+        f'<span class="mode-meta">{html.escape(c["c_meta"])}</span></div>'
+        '<div class="mode-flow">'
+        + node("model", c["c_n1_title"], c["c_n1_code"], c["c_n1_sub"])
+        + arrow
+        + node("sandbox", c["c_n2_title"], c["c_n2_code"], c["c_n2_sub"])
+        + arrow
+        + node("light", c["c_n3_title"], c["c_n3_code"], c["c_n3_sub"])
+        + '</div></div>'
+    )
+    return (
+        f'<figure class="modes-diagram" role="img" aria-label="{html.escape(c["aria"], quote=True)}">'
+        + host_layer + tool_layer + '</figure>'
+    )
+
+
 def media_html(alt, src, caption=""):
     dims = ""
     if src.startswith("/"):
@@ -972,6 +1242,8 @@ def body_html(markdown, lang="en", ui=None, blog_ui=None, localized_slugs=None):
                 blocks.append(tool_calling_modes_html(lang))
             elif lang_name == "diagram" and given.strip() == "gws-mcp-tracks":
                 blocks.append(gws_mcp_tracks_html(lang))
+            elif lang_name == "diagram" and given.strip() == "protocol-layers":
+                blocks.append(protocol_layers_html(lang))
             else:
                 default_label = output_label if lang_name in ("", "text") else LANGUAGE_NAMES.get(lang_name, lang_name.capitalize())
                 label = given.strip() or default_label

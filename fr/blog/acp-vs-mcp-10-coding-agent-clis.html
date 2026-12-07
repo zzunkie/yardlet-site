@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ACP, MCP et protocoles natifs : comment 10 CLI d&#x27;agents de codage parlent aux éditeurs et applications de bureau · Blog Yardlet</title>
+<meta name="description" content="La plupart des explications s&#x27;arrêtent à « MCP pour les outils, ACP pour les éditeurs ». L&#x27;examen de 10 CLI d&#x27;agents de codage en production montre quatre familles de protocoles, les écarts entre implémentations ACP sur l&#x27;injection MCP et les permissions, et comment brancher des outils sans éditer la configuration utilisateur.">
+<link rel="canonical" href="https://yardlet.app/fr/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" type="application/atom+xml" title="Blog Yardlet" href="https://yardlet.app/fr/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/fr/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<meta property="og:title" content="ACP, MCP et protocoles natifs : comment 10 CLI d&#x27;agents de codage parlent aux éditeurs et applications de bureau">
+<meta property="og:description" content="La plupart des explications s&#x27;arrêtent à « MCP pour les outils, ACP pour les éditeurs ». L&#x27;examen de 10 CLI d&#x27;agents de codage en production montre quatre familles de protocoles, les écarts entre implémentations ACP sur l&#x27;injection MCP et les permissions, et comment brancher des outils sans éditer la configuration utilisateur.">
+<meta property="og:image" content="https://yardlet.app/blog/og/acp-vs-mcp-10-coding-agent-clis.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ACP, MCP et protocoles natifs : comment 10 CLI d&#x27;agents de codage parlent aux éditeurs et applications de bureau">
+<meta property="article:published_time" content="2026-12-07">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ACP, MCP et protocoles natifs : comment 10 CLI d&#x27;agents de codage parlent aux éditeurs et applications de bureau">
+<meta name="twitter:description" content="La plupart des explications s&#x27;arrêtent à « MCP pour les outils, ACP pour les éditeurs ». L&#x27;examen de 10 CLI d&#x27;agents de codage en production montre quatre familles de protocoles, les écarts entre implémentations ACP sur l&#x27;injection MCP et les permissions, et comment brancher des outils sans éditer la configuration utilisateur.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/acp-vs-mcp-10-coding-agent-clis.png">
+<meta name="twitter:image:alt" content="ACP, MCP et protocoles natifs : comment 10 CLI d&#x27;agents de codage parlent aux éditeurs et applications de bureau">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "fr", "headline": "ACP, MCP et protocoles natifs : comment 10 CLI d'agents de codage parlent aux éditeurs et applications de bureau", "description": "La plupart des explications s'arrêtent à « MCP pour les outils, ACP pour les éditeurs ». L'examen de 10 CLI d'agents de codage en production montre quatre familles de protocoles, les écarts entre implémentations ACP sur l'injection MCP et les permissions, et comment brancher des outils sans éditer la configuration utilisateur.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "wordCount": 2700, "url": "https://yardlet.app/fr/blog/acp-vs-mcp-10-coding-agent-clis.html", "image": "https://yardlet.app/blog/og/acp-vs-mcp-10-coding-agent-clis.png", "mainEntityOfPage": "https://yardlet.app/fr/blog/acp-vs-mcp-10-coding-agent-clis.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "ACP vs MCP, Agent Client Protocol, protocole CLI agent de codage, Claude Code stream-json, Codex app-server, OpenCode ACP, Antigravity ACP, Pi RPC, injection MCP par session, Yardlet"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Sections">
+      <div class="side-inner">
+        <a class="brand" href="/fr/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Sections de la page d&#x27;accueil">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/fr/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Qu&#x27;est-ce que Yardlet</a></li>
+            <li><a class="task" href="/fr/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Limites de chaque compte</a></li>
+            <li><a class="task" href="/fr/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agents qui collaborent</a></li>
+            <li><a class="task" href="/fr/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Chaque agent, mêmes contrôles</a></li>
+            <li><a class="task" href="/fr/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Approbations dans vos mots</a></li>
+            <li><a class="task" href="/fr/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Relire, puis fusionner</a></li>
+            <li><a class="task" href="/fr/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>Un navigateur pour agents</a></li>
+            <li><a class="task" href="/fr/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Connecteurs pour chaque agent</a></li>
+            <li><a class="task" href="/fr/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>Depuis votre téléphone</a></li>
+            <li><a class="task" href="/fr/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Sans risque à essayer</a></li>
+            <li><a class="task" href="/fr/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Installer</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Documents">
+          <p class="group">Documents</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Politique de confidentialité</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Conditions d&#x27;utilisation</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Journal des modifications</a></li>
+            <li><a class="task" href="/fr/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Gratuit et open source, licence MIT</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/fr/#what">Qu&#x27;est-ce que Yardlet</a></li>
+            <li><a href="/fr/#accounts">Limites de chaque compte</a></li>
+            <li><a href="/fr/#together">Agents qui collaborent</a></li>
+            <li><a href="/fr/#agents">Chaque agent, mêmes contrôles</a></li>
+            <li><a href="/fr/#approvals">Approbations dans vos mots</a></li>
+            <li><a href="/fr/#review">Relire, puis fusionner</a></li>
+            <li><a href="/fr/#browser">Un navigateur pour agents</a></li>
+            <li><a href="/fr/#connectors">Connecteurs pour chaque agent</a></li>
+            <li><a href="/fr/#phone">Depuis votre téléphone</a></li>
+            <li><a href="/fr/#trust">Sans risque à essayer</a></li>
+            <li><a href="/fr/#install">Installer</a></li>
+            <li class="sep"><a href="/privacy.html">Politique de confidentialité</a></li>
+            <li><a href="/terms.html">Conditions d&#x27;utilisation</a></li>
+            <li><a href="/changelog.html">Journal des modifications</a></li>
+            <li><a href="/fr/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Code source sur GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Site">
+          <details class="lang-switch">
+            <summary aria-label="Langue: Français" title="Langue"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">FR</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="fr" lang="fr" aria-current="page">Français</a></li>
+              <li><a href="/pt-BR/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/fr/">Accueil</a>
+          <a class="btn btn-small btn-github bar-gh" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Télécharger</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">Ingénierie</span><span><time datetime="2026-12-07">7 décembre 2026</time></span><span>12 min de lecture</span></p>
+<h1>ACP, MCP et protocoles natifs : comment 10 CLI d'agents de codage parlent aux éditeurs et applications de bureau</h1>
+<p class="dek">La plupart des explications s'arrêtent à « MCP pour les outils, ACP pour les éditeurs ». L'examen de 10 CLI d'agents de codage en production montre quatre familles de protocoles, les écarts entre implémentations ACP sur l'injection MCP et les permissions, et comment brancher des outils sans éditer la configuration utilisateur.</p>
+</header>
+<div class="post-body">
+<p>La plupart des articles qui comparent <strong>ACP (Agent Client Protocol)</strong> et <strong>MCP (Model Context Protocol)</strong> s'arrêtent à un schéma propre : MCP relie un agent à des outils et des données, tandis qu'ACP relie un éditeur de code ou une application de bureau à l'agent lui-même.</p>
+<p>Sur le papier, cette séparation tient. Dès que vous reliez dix CLI d'agents de codage dans une même application de bureau native sans modifier les fichiers de configuration de chaque CLI, la réalité devient plus contrastée. Seules six des dix CLI parlent ACP, les deux plus répandues (<strong>Claude Code</strong> et <strong>Codex</strong>) emploient chacune leur propre protocole JSON, et même parmi les six implémentations ACP, l'injection MCP par session, le chargement différé des outils, les permissions et les mises à jour de plan diffèrent assez pour casser un client naïf.</p>
+<figure class="modes-diagram" role="img" aria-label="Deux frontières de protocole dans un espace d&#x27;agents de code : 4 familles Hôte-vers-Agent sur 10 CLI et injection MCP par session sans modifier la configuration"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">Couche Hôte-vers-Agent (4 familles sur 10 CLI)</span><span class="mode-meta">JSON-RPC / NDJSON sur stdio</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">Éditeur / App desktop</span><span class="mode-node-code">UI, validations, worktrees</span><span class="mode-node-sub">Un contrat interne unique</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">4 familles de protocoles</span><span class="mode-node-code">ACP (6) · App Server · Stream-JSON (2) · Pi RPC</span><span class="mode-node-sub">Événements typés, sans parsing PTY</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">CLI natif de l&#x27;agent</span><span class="mode-node-code">Connexion et sessions propres</span><span class="mode-node-sub">Aucune config utilisateur modifiée</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">Couche Agent-vers-Outils (MCP par session sans toucher la config)</span><span class="mode-meta">Aucune écriture dans ~/.claude.json ou config.toml</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">Injection par session</span><span class="mode-node-code">--mcp-config · thread config · mcpServers · -e .cjs</span><span class="mode-node-sub">Jeton isolé par tâche</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node sandbox"><span class="mode-node-title">Broker MCP et validations</span><span class="mode-node-code">Passerelle 5 outils (~1,2k jetons)</span><span class="mode-node-sub">Contrôle d&#x27;écriture par appel interne</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">Outils locaux et distants</span><span class="mode-node-code">Navigateur, GitHub, Slack, Workspace</span><span class="mode-node-sub">stdio / HTTP / /mcp/v1 sans état</span></div></div></div></figure>
+<h2 id="pourquoi-les-protocoles-structur-s-ont-remplac-la-lecture-du-terminal"><a class="anchor" href="#pourquoi-les-protocoles-structur-s-ont-remplac-la-lecture-du-terminal" aria-hidden="true">#</a>Pourquoi les protocoles structurés ont remplacé la lecture du terminal</h2>
+<p>Les premiers espaces de travail multi-agents lançaient chaque CLI dans un pseudo-terminal (PTY) et analysaient la sortie d'écran ANSI. Un wrapper PTY va vite à prototyper, mais il montre ses limites dès qu'une application hôte veut afficher des diffs natifs, des cartes d'approbation structurées, la consommation de jetons par tour ou l'avancement d'une liste de tâches. Chaque CLI remanie régulièrement sa mise en page dans le terminal, et un flux PTY ne sépare pas proprement les arguments d'outils, les choix de permission et le texte de l'assistant.</p>
+<p>Les protocoles structurés sur stdio règlent ce contrat. L'application hôte lance le binaire CLI installé par l'utilisateur avec une option lisible par machine, échange des trames JSON sur <code>stdin</code> et <code>stdout</code>, et laisse <code>stderr</code> aux diagnostics. L'agent garde sa propre connexion, sa boucle modèle et son stockage de sessions natif, tandis que l'hôte reçoit des événements typés pour les fragments de texte, les appels d'outils, les demandes de permission et les étapes de plan.</p>
+<h2 id="comment-10-cli-d-agents-de-codage-parlent-r-ellement-un-h-te"><a class="anchor" href="#comment-10-cli-d-agents-de-codage-parlent-r-ellement-un-h-te" aria-hidden="true">#</a>Comment 10 CLI d'agents de codage parlent réellement à un hôte</h2>
+<p>L'examen des binaires installés, du code source et des adaptateurs en production sur 10 CLI d'agents de codage (au début décembre 2026, lors du développement de <a href="https://github.com/zzunkie/yardlet">Yardlet</a>) fait apparaître quatre familles de protocoles distinctes plutôt qu'un standard unique :</p>
+<div class="table wrap" role="region" aria-label="Tableau" tabindex="0"><table><thead><tr><th>CLI (vérifiée déc. 2026)</th><th>Commande de lancement</th><th>Protocole filaire</th><th>Voie MCP par session (sans éditer la config)</th><th>Instructions système par session</th><th>Événement de plan / liste de tâches</th></tr></thead><tbody><tr><td data-label="CLI (vérifiée déc. 2026)"><span><strong>Codex</strong> (<code>0.174.0</code>)</span></td><td data-label="Commande de lancement"><span><code>codex app-server --stdio</code></span></td><td data-label="Protocole filaire"><span>JSON-RPC spécifique (<code>app-server</code>)</span></td><td data-label="Voie MCP par session (sans éditer la config)"><span><code>config</code> de thread (<code>mcp_servers</code>) dans <code>thread/start</code>, <code>resume</code>, <code>fork</code></span></td><td data-label="Instructions système par session"><span>Champ d'instructions du thread</span></td><td data-label="Événement de plan / liste de tâches"><span><code>tools.update_plan</code> (désactivé par défaut depuis <code>0.152.0</code>)</span></td></tr><tr><td data-label="CLI (vérifiée déc. 2026)"><span><strong>Claude Code</strong> (<code>2.1.337</code>)</span></td><td data-label="Commande de lancement"><span><code class="long">claude --input-format stream-json --output-format stream-json --permission-prompt-tool stdio</code></span></td><td data-label="Protocole filaire"><span>NDJSON spécifique (<code>stream-json</code>)</span></td><td data-label="Voie MCP par session (sans éditer la config)"><span><code class="long">--mcp-config &lt;private.json&gt;</code> + <code>--settings</code> (<code>deniedMcpServers</code>)</span></td><td data-label="Instructions système par session"><span><code>--append-system-prompt</code></span></td><td data-label="Événement de plan / liste de tâches"><span>Appels natifs à l'outil <code>TaskCreate</code></span></td></tr><tr><td data-label="CLI (vérifiée déc. 2026)"><span><strong>OpenCode</strong> (<code>2.4.5</code>)</span></td><td data-label="Commande de lancement"><span><code>opencode acp</code></span></td><td data-label="Protocole filaire"><span>ACP (JSON-RPC / stdio)</span></td><td data-label="Voie MCP par session (sans éditer la config)"><span><code>mcpServers</code> dans <code>session/new</code> et <code>session/load</code> (<code>stdio</code>, <code>http</code>)</span></td><td data-label="Instructions système par session"><span>Aucune sans fichiers</span></td><td data-label="Événement de plan / liste de tâches"><span>Mise à jour ACP standard <code>plan</code></span></td></tr><tr><td data-label="CLI (vérifiée déc. 2026)"><span><strong>Antigravity CLI</strong> (<code>1.5.25</code>)</span></td><td data-label="Commande de lancement"><span><code>agy acp</code> (à partir de <code>1.4.11+</code>)</span></td><td data-label="Protocole filaire"><span>ACP (JSON-RPC / stdio)</span></td><td data-label="Voie MCP par session (sans éditer la config)"><span><code>mcpServers</code> dans <code>session/new</code> et <code>session/load</code></span></td><td data-label="Instructions système par session"><span><code>systemPrompt.append</code></span></td><td data-label="Événement de plan / liste de tâches"><span>Appels à l'outil <code>update_steps</code> (pas <code>plan</code> ACP)</span></td></tr><tr><td data-label="CLI (vérifiée déc. 2026)"><span><strong>Kimi Code</strong> (<code>0.36.0</code>)</span></td><td data-label="Commande de lancement"><span><code>kimi acp</code></span></td><td data-label="Protocole filaire"><span>ACP (JSON-RPC / stdio)</span></td><td data-label="Voie MCP par session (sans éditer la config)"><span><code>mcpServers</code> éphémères dans <code>session/new</code> (<code>session/fork</code> les ignore)</span></td><td data-label="Instructions système par session"><span>Aucune sans fichiers</span></td><td data-label="Événement de plan / liste de tâches"><span>Mise à jour ACP standard <code>plan</code></span></td></tr><tr><td data-label="CLI (vérifiée déc. 2026)"><span><strong>Grok Build</strong> (<code>1.0.104</code>)</span></td><td data-label="Commande de lancement"><span><code>grok agent stdio</code> (aussi <code>serve</code> / <code>headless</code> / <code>leader</code>)</span></td><td data-label="Protocole filaire"><span>ACP (JSON-RPC / stdio)</span></td><td data-label="Voie MCP par session (sans éditer la config)"><span><code>mcpServers</code> dans <code>session/new</code> et <code>session/load</code> ; <code>--plugin-dir</code> par processus</span></td><td data-label="Instructions système par session"><span><code>_meta.rules</code> (ACP) / <code>--rules</code></span></td><td data-label="Événement de plan / liste de tâches"><span>Mise à jour ACP standard <code>plan</code></span></td></tr><tr><td data-label="CLI (vérifiée déc. 2026)"><span><strong>Hermes Agent</strong> (<code>0.21.2</code>)</span></td><td data-label="Commande de lancement"><span><code>hermes acp</code></span></td><td data-label="Protocole filaire"><span>ACP (JSON-RPC / stdio)</span></td><td data-label="Voie MCP par session (sans éditer la config)"><span><code>mcpServers</code> dans <code>session/new</code>, <code>load</code>, <code>resume</code> (portée session)</span></td><td data-label="Instructions système par session"><span>Aucune sans fichiers</span></td><td data-label="Événement de plan / liste de tâches"><span>Mise à jour ACP standard <code>plan</code></span></td></tr><tr><td data-label="CLI (vérifiée déc. 2026)"><span><strong>Kiro CLI</strong> (<code>3.8.2</code>, V3)</span></td><td data-label="Commande de lancement"><span><code class="long">kiro-cli acp --agent-engine v3</code></span></td><td data-label="Protocole filaire"><span>ACP (JSON-RPC / stdio)</span></td><td data-label="Voie MCP par session (sans éditer la config)"><span><code>mcpServers</code> dans <code>session/new</code> et <code>session/load</code></span></td><td data-label="Instructions système par session"><span>Aucune sans fichiers</span></td><td data-label="Événement de plan / liste de tâches"><span>Mise à jour ACP standard <code>plan</code></span></td></tr><tr><td data-label="CLI (vérifiée déc. 2026)"><span><strong>Pi</strong> (<code>1.6.1</code>)</span></td><td data-label="Commande de lancement"><span><code>pi --mode rpc</code></span></td><td data-label="Protocole filaire"><span>JSON-RPC spécifique (<code>--mode rpc</code>)</span></td><td data-label="Voie MCP par session (sans éditer la config)"><span><code>pi -e &lt;private.cjs&gt;</code> appelant <code>pi.registerMcpServer()</code></span></td><td data-label="Instructions système par session"><span><code>--append-system-prompt</code></span></td><td data-label="Événement de plan / liste de tâches"><span>Événements d'extension / d'outils</span></td></tr><tr><td data-label="CLI (vérifiée déc. 2026)"><span><strong>Cursor CLI</strong> (<code>agent</code> / <code>cursor-agent</code>, <code>2026.11.22</code>)</span></td><td data-label="Commande de lancement"><span><code class="long">agent --print --output-format stream-json</code> (plus <code>agent acp</code> masqué)</span></td><td data-label="Protocole filaire"><span>NDJSON spécifique (<code>stream-json</code>) + sous-commande ACP masquée</span></td><td data-label="Voie MCP par session (sans éditer la config)"><span>Aucune en mode <code>--print</code> (<code>agent acp</code> accepte <code>mcpServers</code>)</span></td><td data-label="Instructions système par session"><span>Aucune en mode <code>--print</code></span></td><td data-label="Événement de plan / liste de tâches"><span>Événements de flux d'outils</span></td></tr></tbody></table></div>
+<p>Deux constats ressortent tout de suite de ce tableau. D'abord, <strong>JSON-RPC sur stdio a remporté la couche transport</strong>, même là où les schémas diffèrent. Ensuite, <strong>les instructions système par session restent rares</strong> : seules cinq des dix CLI laissent un hôte transmettre des consignes temporaires pour la session sans écrire de fichiers dans le dépôt ou dans le répertoire personnel de l'utilisateur.</p>
+<h2 id="l-o-les-impl-mentations-acp-divergent-en-pratique"><a class="anchor" href="#l-o-les-impl-mentations-acp-divergent-en-pratique" aria-hidden="true">#</a>Là où les implémentations ACP divergent en pratique</h2>
+<p>ACP spécifie un cycle de vie clair (<code>initialize</code>, <code>session/new</code>, <code>session/load</code>, <code>session/prompt</code>, <code>session/cancel</code> et <code class="long">session/request_permission</code>) et exige des serveurs MCP stdio dans <code>mcpServers</code>. Faire tourner six CLI ACP côte à côte met au jour cinq écarts concrets dont la spécification seule ne prévient pas.</p>
+<h3>1. OpenCode rattache les serveurs MCP ACP au dossier, pas à la session</h3>
+<p>ACP passe <code>mcpServers</code> dans <code>session/new</code>, ce qui laisse attendre une isolation par session. Dans OpenCode <code>2.4.1</code>, <code>sessions.ts</code> enregistre ces serveurs via <code class="long">mcp.add({ server, location: { directory: cwd }, config })</code> et stocke les surcharges dans une table par répertoire, indexée par nom de serveur (<code class="long">overrides.set(name, config)</code>).</p>
+<p>Si un hôte de bureau partage un seul processus <code>opencode acp</code> entre deux tâches situées dans le même dépôt, le <code>session/new</code> de la seconde tâche écrase silencieusement la configuration MCP <code>yardlet</code> et le jeton de tâche de la première. Comme OpenCode partage aussi les listes d'outils par répertoire, renommer le serveur par tâche laisse malgré tout les sessions voisines voir les outils les unes des autres. La seule parade fiable côté hôte consiste à lancer un processus <code>opencode acp</code> distinct pour chaque tâche concurrente dans un même espace de travail. Surveillez aussi les types de transport : le service ACP d'OpenCode accepte <code>stdio</code> et <code>http</code>, et rejette la requête entière dès qu'une entrée <code>sse</code> y figure.</p>
+<h3>2. Antigravity ACP contourne le chargement différé MCP et applique un budget commun de 20k jetons</h3>
+<p>Antigravity CLI (<code>1.5.17</code>) prend en charge le chargement différé MCP (<code>call_mcp_tool</code>) pour les serveurs déclarés dans <code class="long">~/.gemini/config/mcp_config.json</code>. Quand un serveur arrive via ACP <code>session/new</code> à la place, le chargement différé ne s'active pas : chaque schéma d'outil charge d'emblée au premier tour.</p>
+<p>En parallèle, la CLI applique un <code class="long">customization-token-budget</code> partagé (20,000 jetons par défaut) qui cumule les skills, les workflows, les sous-agents et l'ensemble des serveurs MCP. Quand le total des déclarations dépasse ce budget, sa routine de troncature supprime d'abord les éléments les plus volumineux. Ajouter quelques centaines d'octets dans des descriptions d'outils a suffi une fois à faire déborder notre surface de 52 outils au-delà du budget restant et à supprimer silencieusement nos 12 plus gros outils (<code>create_task</code>, <code>spawn_task</code>, <code>run_agent</code>, <code>browser_snapshot</code> et huit autres) sans aucune erreur visible. Ramener nos outils principaux à une passerelle de 5 outils (environ 1.2k jetons) a éliminé ce seuil sans toucher à <code class="long">~/.gemini/config/mcp_config.json</code>.</p>
+<h3>3. Kimi Code oublie <code>mcpServers</code> lors de <code>session/fork</code> et charge tous les schémas immédiatement</h3>
+<p>Kimi Code (<code>0.36.0</code>) implémente proprement <code>mcpServers</code> en ACP sous forme de serveurs éphémères par session qui ne sont jamais écrits sur disque. Deux pièges accompagnent ce comportement : <code>session/fork</code> ignore complètement <code>mcpServers</code> (les sessions dérivées perdent donc les outils injectés par l'hôte si on ne les rattache pas autrement), et le chargement différé des outils (<code>tool-select</code>) reste désactivé par défaut derrière une option expérimentale. Envoyer 50 à 60 outils MCP à plat à Kimi ajoute environ 12k à 16k jetons à chaque requête.</p>
+<h3>4. Les tours en arrière-plan et le mode Bypass brisent l'hypothèse d'un processus ACP unique</h3>
+<p>Dans <code>agy acp</code>, <code class="long">session/request_permission</code> n'est diffusé que tant qu'une requête <code>session/prompt</code> est active, et les tours autonomes déclenchés entre deux prompts utilisateur (comme le réveil d'une tâche en arrière-plan ou le retour d'un sous-agent) ne passent pas du tout sur ACP. Pour garder la chronologie à jour, notre adaptateur lit en continu le stockage local des conversations d'Antigravity entre les prompts. De même, faire tourner une session en mode Bypass pendant qu'une autre demande confirmation impose des voies de processus ACP séparées (<code>agy acp</code> contre <code class="long">agy acp --dangerously-skip-permissions</code>), car la politique de permissions est figée au démarrage du processus.</p>
+<h3>5. ACP ne propose pas encore de champ pour plusieurs racines d'espace de travail</h3>
+<p>Le travail sur un monorepo ou sur plusieurs dépôts rattache souvent deux ou trois dossiers à une même tâche. Claude Code, Cursor CLI (<code>agent</code>) et Grok Build au niveau racine acceptent tous <code>--add-dir</code>, et Codex gère plusieurs racines. ACP <code>session/new</code> ne prend toujours qu'un seul chemin <code>cwd</code>, sans champ standard pour des dossiers supplémentaires. Une tâche multi-racines sur ACP doit donc se rabattre sur des références de chemins explicites ou des consignes fournies par l'hôte.</p>
+<h2 id="brancher-des-outils-mcp-sans-modifier-la-configuration-utilisateur"><a class="anchor" href="#brancher-des-outils-mcp-sans-modifier-la-configuration-utilisateur" aria-hidden="true">#</a>Brancher des outils MCP sans modifier la configuration utilisateur</h2>
+<p>Un raccourci courant dans les wrappers de bureau consiste à inscrire leur propre serveur MCP dans <code>~/.claude.json</code>, <code>~/.codex/config.toml</code> ou <code>~/.cursor/mcp.json</code>. Cette méthode pose vite problème : elle modifie la CLI autonome de l'utilisateur en dehors de l'application, laisse des réglages obsolètes si l'application est désinstallée et partage un unique jeton statique entre toutes les tâches.</p>
+<p>Sur les dix CLI, quatre schémas d'injection sans écriture dans la configuration globale fonctionnent proprement par session.</p>
+<h3>Claude Code (<code>--mcp-config &lt;file&gt;</code>)</h3>
+<p>Écrivez l'entrée du serveur stdio et le jeton propre à la tâche dans un fichier JSON temporaire lisible uniquement par l'utilisateur (<code>0600</code>) au lieu de passer du JSON brut en ligne de commande, ce qui exposerait le jeton dans <code>ps</code>. Associez-le à <code>--settings</code> (<code>deniedMcpServers</code>) quand un connecteur de l'hôte remplace un serveur MCP distant en doublon pour ce processus uniquement.</p>
+<h3>Codex (<code>config</code> par thread)</h3>
+<p>Passez <code>mcp_servers</code> dans <code>thread/start</code>, <code>thread/resume</code> et <code>thread/fork</code>, avec <code>tool_timeout_sec</code> (le délai par défaut de Codex est trop court pour les actions lentes dans le navigateur ou les attentes inter-tâches). Une subtilité dans Codex <code>0.174.0</code> : la <code>config</code> du thread surcharge <code>~/.codex/config.toml</code>. Quand nous avons réactivé <code class="long">tools.update_plan.enabled = true</code> (que Codex a désactivé par défaut dans <code>0.152.0</code>), nous avons dû lire <code>~/.codex/config.toml</code> au préalable afin de ne l'activer que si l'utilisateur n'a pas explicitement écrit <code>enabled = false</code>.</p>
+<h3>ACP (<code>mcpServers</code> dans <code>session/new</code> et <code>session/load</code>)</h3>
+<p>Passez directement le descripteur stdio dans les paramètres JSON-RPC, en gardant le jeton dans les variables d'environnement du processus sans rien écrire sur disque.</p>
+<h3>Pi (<code>pi -e &lt;file.cjs&gt;</code>)</h3>
+<p>Le mode RPC de Pi n'a pas de paramètre <code>mcpServers</code> ; l'hôte génère donc une minuscule extension temporaire qui appelle <code class="long">pi.registerMcpServer(name, config)</code>. Veillez à nommer le fichier en <code>.cjs</code> (CommonJS). Lors de nos tests avec des extensions en module ES, le chargeur <code>jiti</code> de Pi écrivait des copies transpilées contenant le jeton de tâche dans le cache partagé <code>$TMPDIR/jiti</code> ; CommonJS se charge directement sans laisser de copie en cache.</p>
+<p>Cursor CLI (<code>agent</code>, anciennement <code>cursor-agent</code>, <code>2026.11.22</code>) reste le cas à part en mode <code class="long">--print --output-format stream-json</code> : elle n'expose aucune option MCP par session, et son chemin <code>--plugin-dir</code> est bloqué par une règle de refus systématique en mode print. Pour y prendre en charge des outils par session, il faut passer à <code>agent acp</code> (absent de la section <code>Commands:</code> de <code>agent --help</code>, bien que <code>agent acp --help</code> confirme qu'il lance un serveur ACP), qui continue toutefois d'écrire des fichiers JSON de schémas d'outils sous <code>~/.cursor/projects/</code>.</p>
+<h2 id="approbations-et-plans-les-deux-couches-qui-trahissent-le-protocole"><a class="anchor" href="#approbations-et-plans-les-deux-couches-qui-trahissent-le-protocole" aria-hidden="true">#</a>Approbations et plans : les deux couches qui trahissent le protocole</h2>
+<p>Même quand le transport et l'injection MCP fonctionnent, deux fonctions d'interface exposent aussitôt les coutures entre protocoles.</p>
+<h3>Approbations</h3>
+<p>Sous Claude Code (<code class="long">--permission-prompt-tool stdio</code>), la CLI émet des requêtes de contrôle <code>can_use_tool</code> sur <code>stream-json</code>. Sous Codex, <code>app-server</code> envoie des requêtes d'approbation JSON-RPC typées (<code>command</code>, <code>fileChange</code>, <code>mcpToolCall</code>). Sous ACP, l'agent envoie <code class="long">session/request_permission</code> avec des identifiants d'options choisis par le fournisseur. Le piège apparaît dès qu'on introduit un outil MCP enveloppe (comme un lanceur de scripts Code Mode ou une passerelle à appel unique) : la CLI ne voit que le nom de l'enveloppe externe, donc autoriser cette enveloppe pour toute la session contourne silencieusement les validations d'écriture sur les appels internes. L'hôte doit autoriser automatiquement l'enveloppe externe à la frontière de la CLI et appliquer les approbations par appel interne dans son propre broker MCP.</p>
+<h3>Listes de tâches et plans</h3>
+<p>Une application hôte qui affiche une liste de tâches en direct doit relier quatre dialectes différents : la notification standard <code>plan</code> d'ACP (OpenCode, Kimi, Grok, Hermes, Kiro), les appels <code>update_steps</code> d'Antigravity, <code>tools.update_plan</code> de Codex (sur option depuis <code>0.152.0</code>) et l'outil intégré <code>TaskCreate</code> de Claude Code. Après la mise en ligne de notre panneau de suivi, nous avons constaté que la plomberie protocolaire seule ne suffisait pas : sur 469 longues sessions Claude Code en cinq jours, <code>TaskCreate</code> s'est déclenché <strong>0 fois</strong> alors que <code>ToolSearch</code> s'est déclenché <strong>745 fois</strong>, parce que 56 outils MCP hôtes à plat évinçaient les outils natifs de Claude Code dans la liste différée. Réduire notre surface MCP (de 52 à 60 outils) à 5 (<code>spawn_task</code>, <code>show_widget</code>, <code>search_yardlet_tools</code>, <code>call_yardlet_tool</code>, <code>run_yardlet_script</code>) a rétabli la découverte des outils intégrés dans Claude Code et libéré du même coup le budget de jetons immédiat d'Antigravity.</p>
+<h2 id="liste-de-contr-le-pratique-si-vous-construisez-un-h-te-ou-une-cli"><a class="anchor" href="#liste-de-contr-le-pratique-si-vous-construisez-un-h-te-ou-une-cli" aria-hidden="true">#</a>Liste de contrôle pratique si vous construisez un hôte ou une CLI</h2>
+<p>Si vous construisez une <strong>CLI d'agent de codage</strong> :</p>
+<ul>
+<li>Proposez ACP sur stdio (<code>&lt;cli&gt; acp</code>), prenez en charge <code>session/load</code> et <code>session/fork</code> avec <code>mcpServers</code>, et isolez <code>mcpServers</code> par <strong>identifiant de session</strong>, pas par répertoire de travail.</li>
+<li>Appliquez aux serveurs <code>session/new</code> d'ACP le même chargement différé MCP qu'aux serveurs issus des fichiers de configuration.</li>
+<li>Ajoutez un champ temporaire d'instructions système par session ainsi que le support de plusieurs racines d'espace de travail, afin que les applications hôtes n'aient jamais à modifier le fichier <code>AGENTS.md</code> ni la configuration de l'utilisateur.</li>
+</ul>
+<p>Si vous construisez un <strong>plugin d'éditeur ou un hôte de bureau</strong> :</p>
+<ul>
+<li>Gardez un petit contrat interne dans votre application hôte (dans <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, nous avons documenté le nôtre sous le nom <a href="https://github.com/zzunkie/yardlet/blob/main/docs/YARDLET_HARNESS_PROTOCOL_V1.md">Yardlet Harness Protocol v1</a>) pour que votre interface ne dépende jamais directement des particularités d'ACP, de <code>stream-json</code> ou d'<code>app-server</code>.</li>
+<li>N'écrivez jamais de serveurs MCP de l'hôte dans les configurations CLI globales lorsqu'une voie par session existe, et gardez le nombre d'outils MCP injectés petit (à un chiffre) pour ne pas évincer les outils intégrés de l'agent ni saturer des budgets cachés de chargement immédiat.</li>
+<li>Placez les approbations d'écriture dans votre broker MCP dès qu'une enveloppe ou une passerelle relaie plusieurs actions internes.</li>
+</ul>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/fr/">Yardlet</a></strong> est une application Mac native, gratuite et open source, qui exécute les véritables CLI de Claude Code, Codex et d'autres agents de codage côte à côte, chacun avec sa propre connexion et son historique.</p>
+<p class="links"><a class="btn btn-small" href="/fr/#install">Télécharger pour Mac</a><a class="btn btn-small btn-github" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Voir sur GitHub</a></p></div>
+</div>
+<nav class="post-nav" aria-label="Articles"><a href="./">← Tous les articles</a><a href="feed.xml">Flux</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Pied de page">
+            <a href="/fr/">Accueil</a>
+            <a href="/privacy.html">Politique de confidentialité</a>
+            <a href="/terms.html">Conditions d&#x27;utilisation</a>
+            <a href="/changelog.html">Journal des modifications</a>
+            <a href="/fr/blog/">Blog</a>
+            <a href="/support.html">Assistance</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet est un projet personnel open source, distribué sous licence MIT. Ce site n’utilise ni cookies ni traceurs tiers, seulement des compteurs anonymes de visites et de téléchargements.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

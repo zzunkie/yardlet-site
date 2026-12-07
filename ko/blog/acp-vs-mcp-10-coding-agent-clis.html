@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ACP vs. MCP vs. 네이티브 프로토콜: 코딩 에이전트 CLI 10종이 에디터·데스크톱 앱과 통신하는 법 · Yardlet 블로그</title>
+<meta name="description" content="대부분의 설명은 &#x27;MCP는 도구용, ACP는 에디터용&#x27;에서 멈춥니다. 코딩 에이전트 CLI 10종을 실제 앱에 연동하며 확인한 4가지 프로토콜 계열, ACP 구현체끼리 갈리는 MCP 주입·권한·예산 함정, 사용자 설정을 건드리지 않고 도구를 붙이는 방법을 정리했습니다.">
+<link rel="canonical" href="https://yardlet.app/ko/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 블로그" href="https://yardlet.app/ko/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/ko/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<meta property="og:title" content="ACP vs. MCP vs. 네이티브 프로토콜: 코딩 에이전트 CLI 10종이 에디터·데스크톱 앱과 통신하는 법">
+<meta property="og:description" content="대부분의 설명은 &#x27;MCP는 도구용, ACP는 에디터용&#x27;에서 멈춥니다. 코딩 에이전트 CLI 10종을 실제 앱에 연동하며 확인한 4가지 프로토콜 계열, ACP 구현체끼리 갈리는 MCP 주입·권한·예산 함정, 사용자 설정을 건드리지 않고 도구를 붙이는 방법을 정리했습니다.">
+<meta property="og:image" content="https://yardlet.app/blog/og/acp-vs-mcp-10-coding-agent-clis.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ACP vs. MCP vs. 네이티브 프로토콜: 코딩 에이전트 CLI 10종이 에디터·데스크톱 앱과 통신하는 법">
+<meta property="article:published_time" content="2026-12-07">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ACP vs. MCP vs. 네이티브 프로토콜: 코딩 에이전트 CLI 10종이 에디터·데스크톱 앱과 통신하는 법">
+<meta name="twitter:description" content="대부분의 설명은 &#x27;MCP는 도구용, ACP는 에디터용&#x27;에서 멈춥니다. 코딩 에이전트 CLI 10종을 실제 앱에 연동하며 확인한 4가지 프로토콜 계열, ACP 구현체끼리 갈리는 MCP 주입·권한·예산 함정, 사용자 설정을 건드리지 않고 도구를 붙이는 방법을 정리했습니다.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/acp-vs-mcp-10-coding-agent-clis.png">
+<meta name="twitter:image:alt" content="ACP vs. MCP vs. 네이티브 프로토콜: 코딩 에이전트 CLI 10종이 에디터·데스크톱 앱과 통신하는 법">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ko", "headline": "ACP vs. MCP vs. 네이티브 프로토콜: 코딩 에이전트 CLI 10종이 에디터·데스크톱 앱과 통신하는 법", "description": "대부분의 설명은 'MCP는 도구용, ACP는 에디터용'에서 멈춥니다. 코딩 에이전트 CLI 10종을 실제 앱에 연동하며 확인한 4가지 프로토콜 계열, ACP 구현체끼리 갈리는 MCP 주입·권한·예산 함정, 사용자 설정을 건드리지 않고 도구를 붙이는 방법을 정리했습니다.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "wordCount": 4068, "url": "https://yardlet.app/ko/blog/acp-vs-mcp-10-coding-agent-clis.html", "image": "https://yardlet.app/blog/og/acp-vs-mcp-10-coding-agent-clis.png", "mainEntityOfPage": "https://yardlet.app/ko/blog/acp-vs-mcp-10-coding-agent-clis.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "ACP vs MCP, Agent Client Protocol, 코딩 에이전트 CLI 프로토콜, Claude Code stream-json, Codex app-server, OpenCode ACP, Antigravity ACP, Pi RPC, MCP 세션별 주입, Yardlet"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="섹션">
+      <div class="side-inner">
+        <a class="brand" href="/ko/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="홈페이지 섹션">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/ko/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 소개</a></li>
+            <li><a class="task" href="/ko/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>계정별 한도</a></li>
+            <li><a class="task" href="/ko/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>협업하는 에이전트</a></li>
+            <li><a class="task" href="/ko/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>어느 에이전트든 같은 조작</a></li>
+            <li><a class="task" href="/ko/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>내가 쓴 말 그대로 승인</a></li>
+            <li><a class="task" href="/ko/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>리뷰 후 병합</a></li>
+            <li><a class="task" href="/ko/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>에이전트용 브라우저</a></li>
+            <li><a class="task" href="/ko/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>모든 에이전트를 위한 커넥터</a></li>
+            <li><a class="task" href="/ko/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>휴대폰에서</a></li>
+            <li><a class="task" href="/ko/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>부담 없이 시작</a></li>
+            <li><a class="task" href="/ko/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>설치</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="문서">
+          <p class="group">문서</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>개인정보 처리방침</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>이용약관</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>변경 이력</a></li>
+            <li><a class="task" href="/ko/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>블로그</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>무료 오픈 소스, MIT 라이선스</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">블로그</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/ko/#what">Yardlet 소개</a></li>
+            <li><a href="/ko/#accounts">계정별 한도</a></li>
+            <li><a href="/ko/#together">협업하는 에이전트</a></li>
+            <li><a href="/ko/#agents">어느 에이전트든 같은 조작</a></li>
+            <li><a href="/ko/#approvals">내가 쓴 말 그대로 승인</a></li>
+            <li><a href="/ko/#review">리뷰 후 병합</a></li>
+            <li><a href="/ko/#browser">에이전트용 브라우저</a></li>
+            <li><a href="/ko/#connectors">모든 에이전트를 위한 커넥터</a></li>
+            <li><a href="/ko/#phone">휴대폰에서</a></li>
+            <li><a href="/ko/#trust">부담 없이 시작</a></li>
+            <li><a href="/ko/#install">설치</a></li>
+            <li class="sep"><a href="/privacy.html">개인정보 처리방침</a></li>
+            <li><a href="/terms.html">이용약관</a></li>
+            <li><a href="/changelog.html">변경 이력</a></li>
+            <li><a href="/ko/blog/">블로그</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 소스 코드</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">블로그</span></p>
+        <nav class="bar-links" aria-label="사이트">
+          <details class="lang-switch">
+            <summary aria-label="언어: 한국어" title="언어"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">한국어</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="ko" lang="ko" aria-current="page">한국어</a></li>
+              <li><a href="/ja/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/ko/">홈</a>
+          <a class="btn btn-small btn-github bar-gh" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">다운로드</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">엔지니어링</span><span><time datetime="2026-12-07">2026년 12월 7일</time></span><span>10분 읽기</span></p>
+<h1>ACP vs. MCP vs. 네이티브 프로토콜: 코딩 에이전트 CLI 10종이 에디터·데스크톱 앱과 통신하는 법</h1>
+<p class="dek">대부분의 설명은 'MCP는 도구용, ACP는 에디터용'에서 멈춥니다. 코딩 에이전트 CLI 10종을 실제 앱에 연동하며 확인한 4가지 프로토콜 계열, ACP 구현체끼리 갈리는 MCP 주입·권한·예산 함정, 사용자 설정을 건드리지 않고 도구를 붙이는 방법을 정리했습니다.</p>
+</header>
+<div class="post-body">
+<p><strong>ACP(Agent Client Protocol)</strong>와 <strong>MCP(Model Context Protocol)</strong>를 비교하는 설명 글은 흔히 깔끔한 그림 하나로 끝납니다. MCP는 에이전트와 외부 도구·데이터를 잇는 규약이고, ACP는 코드 에디터나 데스크톱 앱이 에이전트 자체와 대화하는 규약이라는 식입니다.</p>
+<p>문서 위에서는 그 구분이 맞습니다. 그런데 코딩 에이전트 CLI 10종을 사용자 설정 파일에 한 줄도 쓰지 않고 하나의 네이티브 데스크톱 앱에 직접 붙여 보면 현실은 훨씬 복잡합니다. 10종 중 ACP를 쓰는 CLI는 6종뿐이고, 가장 많이 쓰이는 <strong>Claude Code</strong>와 <strong>Codex</strong>는 각자 독자 JSON 프로토콜을 씁니다. 심지어 같은 ACP를 구현한 6종 사이에서도 세션별 MCP 주입 범위, 지연 로딩 적용 여부, 권한 요청 시점, 계획(plan) 이벤트 형식이 제각각이라 스펙만 믿고 클라이언트를 짜면 금방 어긋납니다.</p>
+<figure class="modes-diagram" role="img" aria-label="코딩 에이전트 작업 환경의 두 프로토콜 경계: 10종 CLI의 호스트-에이전트 4개 계열과 설정 수정 없는 세션별 MCP 도구 주입"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">호스트-에이전트 계층 (10종 CLI의 4개 프로토콜 계열)</span><span class="mode-meta">stdio 기반 JSON-RPC / NDJSON</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">에디터 / 데스크톱 앱</span><span class="mode-node-code">UI, 승인 카드, worktree</span><span class="mode-node-sub">내부 계약 층으로 통일</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">4개 통신 계열</span><span class="mode-node-code">ACP(6) · App Server · Stream-JSON(2) · Pi RPC</span><span class="mode-node-sub">PTY 파싱 대신 구조화 이벤트</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">순정 에이전트 CLI</span><span class="mode-node-code">자체 로그인·세션 저장소</span><span class="mode-node-sub">전역 설정 파일 미수정</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">에이전트-도구 계층 (설정 파일 수정 없는 세션별 MCP)</span><span class="mode-meta">~/.claude.json·config.toml 미수정</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">세션별 주입 경로</span><span class="mode-node-code">--mcp-config · 스레드 config · mcpServers · -e .cjs</span><span class="mode-node-sub">작업마다 별도 토큰 발급</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node sandbox"><span class="mode-node-title">MCP 브로커·승인 경계</span><span class="mode-node-code">5개 관문 표면(약 1.2k 토큰)</span><span class="mode-node-sub">내부 호출별 쓰기 승인 검사</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">로컬·원격 도구</span><span class="mode-node-code">브라우저, GitHub, Slack, Workspace</span><span class="mode-node-sub">stdio / HTTP / 무상태 /mcp/v1</span></div></div></div></figure>
+<h2 id="pty"><a class="anchor" href="#pty" aria-hidden="true">#</a>터미널 화면 파싱(PTY)에서 구조화 프로토콜로 넘어온 이유</h2>
+<p>초기 멀티 에이전트 작업 환경은 각 CLI를 가상 터미널(PTY) 안에서 띄우고 ANSI 출력 문자열을 긁어 화면을 그렸습니다. 프로토타입을 빨리 만들기에는 좋지만, 네이티브 diff 뷰나 구조화된 승인 카드, 턴별 토큰 사용량, 할 일 체크리스트를 그리려 들면 금방 한계가 옵니다. CLI가 터미널 출력 레이아웃을 바꿀 때마다 파서가 깨지고, PTY 바이트 스트림만으로는 도구 인자와 권한 선택지, 일반 응답 문장을 안정적으로 가를 수 없습니다.</p>
+<p>구조화된 stdio 프로토콜을 쓰면 이 제약이 사라집니다. 호스트 앱이 사용자가 이미 설치한 CLI를 기계 판독 플래그로 실행해 <code>stdin</code>/<code>stdout</code>으로 JSON 프레임을 주고받고, <code>stderr</code>는 진단 로그로만 남깁니다. 에이전트는 자기 로그인과 모델 루프, 로컬 세션 저장소를 그대로 유지하고, 호스트 앱은 텍스트 스트리밍, 도구 호출, 권한 승인 요청, 작업 계획 이벤트를 타입이 있는 구조로 받습니다.</p>
+<h2 id="cli-10"><a class="anchor" href="#cli-10" aria-hidden="true">#</a>코딩 에이전트 CLI 10종의 실제 통신 규격</h2>
+<p><a href="https://github.com/zzunkie/yardlet">Yardlet</a>에 10종 CLI 어댑터를 직접 붙이며 설치된 바이너리, 공개 소스, 실제 동작을 대조해 본 결과(2026년 12월 초 기준) 통신 방식은 네 가지 프로토콜 계열로 나뉩니다.</p>
+<div class="table wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>CLI (2026년 12월 확인)</th><th>실행 명령</th><th>통신 프로토콜</th><th>설정 파일 수정 없는 세션별 MCP 주입</th><th>세션별 임시 시스템 지시</th><th>계획·체크리스트 이벤트</th></tr></thead><tbody><tr><td data-label="CLI (2026년 12월 확인)"><span><strong>Codex</strong> (<code>0.174.0</code>)</span></td><td data-label="실행 명령"><span><code>codex app-server --stdio</code></span></td><td data-label="통신 프로토콜"><span>독자 JSON-RPC (<code>app-server</code>)</span></td><td data-label="설정 파일 수정 없는 세션별 MCP 주입"><span><code>thread/start</code>·<code>resume</code>·<code>fork</code>의 <code>config</code> (<code>mcp_servers</code>)</span></td><td data-label="세션별 임시 시스템 지시"><span>스레드 instructions 필드</span></td><td data-label="계획·체크리스트 이벤트"><span><code>tools.update_plan</code> (<code>0.152.0</code>부터 기본 꺼짐)</span></td></tr><tr><td data-label="CLI (2026년 12월 확인)"><span><strong>Claude Code</strong> (<code>2.1.337</code>)</span></td><td data-label="실행 명령"><span><code class="long">claude --input-format stream-json --output-format stream-json --permission-prompt-tool stdio</code></span></td><td data-label="통신 프로토콜"><span>독자 NDJSON (<code>stream-json</code>)</span></td><td data-label="설정 파일 수정 없는 세션별 MCP 주입"><span><code>--mcp-config &lt;비공개.json&gt;</code> + <code>--settings</code> (<code>deniedMcpServers</code>)</span></td><td data-label="세션별 임시 시스템 지시"><span><code>--append-system-prompt</code></span></td><td data-label="계획·체크리스트 이벤트"><span>내장 <code>TaskCreate</code> 도구 호출</span></td></tr><tr><td data-label="CLI (2026년 12월 확인)"><span><strong>OpenCode</strong> (<code>2.4.5</code>)</span></td><td data-label="실행 명령"><span><code>opencode acp</code></span></td><td data-label="통신 프로토콜"><span>ACP (JSON-RPC / stdio)</span></td><td data-label="설정 파일 수정 없는 세션별 MCP 주입"><span><code>session/new</code>·<code>session/load</code>의 <code>mcpServers</code> (<code>stdio</code>, <code>http</code>)</span></td><td data-label="세션별 임시 시스템 지시"><span>파일 없이 불가</span></td><td data-label="계획·체크리스트 이벤트"><span>표준 ACP <code>plan</code> 업데이트</span></td></tr><tr><td data-label="CLI (2026년 12월 확인)"><span><strong>Antigravity CLI</strong> (<code>1.5.25</code>)</span></td><td data-label="실행 명령"><span><code>agy acp</code> (<code>1.4.11+</code>부터)</span></td><td data-label="통신 프로토콜"><span>ACP (JSON-RPC / stdio)</span></td><td data-label="설정 파일 수정 없는 세션별 MCP 주입"><span><code>session/new</code>·<code>session/load</code>의 <code>mcpServers</code></span></td><td data-label="세션별 임시 시스템 지시"><span><code>systemPrompt.append</code></span></td><td data-label="계획·체크리스트 이벤트"><span><code>update_steps</code> 도구 호출 (ACP <code>plan</code> 미사용)</span></td></tr><tr><td data-label="CLI (2026년 12월 확인)"><span><strong>Kimi Code</strong> (<code>0.36.0</code>)</span></td><td data-label="실행 명령"><span><code>kimi acp</code></span></td><td data-label="통신 프로토콜"><span>ACP (JSON-RPC / stdio)</span></td><td data-label="설정 파일 수정 없는 세션별 MCP 주입"><span>임시 <code>session/new</code> <code>mcpServers</code> (<code>session/fork</code>는 무시)</span></td><td data-label="세션별 임시 시스템 지시"><span>파일 없이 불가</span></td><td data-label="계획·체크리스트 이벤트"><span>표준 ACP <code>plan</code> 업데이트</span></td></tr><tr><td data-label="CLI (2026년 12월 확인)"><span><strong>Grok Build</strong> (<code>1.0.104</code>)</span></td><td data-label="실행 명령"><span><code>grok agent stdio</code> (<code>serve</code>·<code>headless</code>·<code>leader</code> 별도)</span></td><td data-label="통신 프로토콜"><span>ACP (JSON-RPC / stdio)</span></td><td data-label="설정 파일 수정 없는 세션별 MCP 주입"><span><code>session/new</code>·<code>session/load</code>의 <code>mcpServers</code>, 프로세스별 <code>--plugin-dir</code></span></td><td data-label="세션별 임시 시스템 지시"><span><code>_meta.rules</code> (ACP) / <code>--rules</code></span></td><td data-label="계획·체크리스트 이벤트"><span>표준 ACP <code>plan</code> 업데이트</span></td></tr><tr><td data-label="CLI (2026년 12월 확인)"><span><strong>Hermes Agent</strong> (<code>0.21.2</code>)</span></td><td data-label="실행 명령"><span><code>hermes acp</code></span></td><td data-label="통신 프로토콜"><span>ACP (JSON-RPC / stdio)</span></td><td data-label="설정 파일 수정 없는 세션별 MCP 주입"><span><code>session/new</code>·<code>load</code>·<code>resume</code>의 <code>mcpServers</code> (세션 격리)</span></td><td data-label="세션별 임시 시스템 지시"><span>파일 없이 불가</span></td><td data-label="계획·체크리스트 이벤트"><span>표준 ACP <code>plan</code> 업데이트</span></td></tr><tr><td data-label="CLI (2026년 12월 확인)"><span><strong>Kiro CLI</strong> (<code>3.8.2</code>, V3)</span></td><td data-label="실행 명령"><span><code class="long">kiro-cli acp --agent-engine v3</code></span></td><td data-label="통신 프로토콜"><span>ACP (JSON-RPC / stdio)</span></td><td data-label="설정 파일 수정 없는 세션별 MCP 주입"><span><code>session/new</code>·<code>session/load</code>의 <code>mcpServers</code></span></td><td data-label="세션별 임시 시스템 지시"><span>파일 없이 불가</span></td><td data-label="계획·체크리스트 이벤트"><span>표준 ACP <code>plan</code> 업데이트</span></td></tr><tr><td data-label="CLI (2026년 12월 확인)"><span><strong>Pi</strong> (<code>1.6.1</code>)</span></td><td data-label="실행 명령"><span><code>pi --mode rpc</code></span></td><td data-label="통신 프로토콜"><span>독자 JSON-RPC (<code>--mode rpc</code>)</span></td><td data-label="설정 파일 수정 없는 세션별 MCP 주입"><span><code>pi -e &lt;비공개.cjs&gt;</code>에서 <code>pi.registerMcpServer()</code> 호출</span></td><td data-label="세션별 임시 시스템 지시"><span><code>--append-system-prompt</code></span></td><td data-label="계획·체크리스트 이벤트"><span>확장·도구 이벤트</span></td></tr><tr><td data-label="CLI (2026년 12월 확인)"><span><strong>Cursor CLI</strong> (<code>agent</code> / <code>cursor-agent</code>, <code>2026.11.22</code>)</span></td><td data-label="실행 명령"><span><code class="long">agent --print --output-format stream-json</code> (숨은 <code>agent acp</code> 존재)</span></td><td data-label="통신 프로토콜"><span>독자 NDJSON (<code>stream-json</code>) + 숨은 ACP 하위 명령</span></td><td data-label="설정 파일 수정 없는 세션별 MCP 주입"><span><code>--print</code> 모드 경로 없음 (<code>agent acp</code>는 <code>mcpServers</code> 수신)</span></td><td data-label="세션별 임시 시스템 지시"><span><code>--print</code> 모드 불가</span></td><td data-label="계획·체크리스트 이벤트"><span>도구 스트림 이벤트</span></td></tr></tbody></table></div>
+<p>이 표에서 두 가지가 분명해집니다. 스키마는 달라도 <strong>전송 계층은 JSON-RPC / NDJSON over stdio로 수렴</strong>했습니다. 반면 <strong>임시 시스템 지시문 전달</strong>은 아직 절반(10종 중 5종)만 지원해서, 나머지 CLI에 앱 고유 지침을 주려면 결국 저장소나 홈 폴더에 파일을 쓰지 않고는 방법이 없습니다.</p>
+<h2 id="acp-5"><a class="anchor" href="#acp-5" aria-hidden="true">#</a>같은 ACP인데 구현체마다 깨지는 5가지 지점</h2>
+<p>ACP 스펙은 <code>initialize</code>, <code>session/new</code>, <code>session/load</code>, <code>session/prompt</code>, <code>session/cancel</code>, <code class="long">session/request_permission</code>이라는 깔끔한 수명 주기를 정의하고, <code>mcpServers</code>로 stdio MCP 서버를 받도록 정합니다. 하지만 ACP CLI 6종을 나란히 돌려 보면 스펙 문서에는 나오지 않는 다섯 가지 차이가 드러납니다.</p>
+<h3>1. OpenCode의 폴더 단위 MCP 등록</h3>
+<p>ACP는 <code>session/new</code> 요청 안에 <code>mcpServers</code>를 넣기 때문에 당연히 세션별 격리를 기대하게 됩니다. 그러나 OpenCode <code>2.4.1</code> 소스(<code>sessions.ts</code>, <code>mcp/index.ts</code>)를 보면 서버를 세션 ID 대신 작업 폴더 단위로 등록합니다(<code class="long">location: { directory: cwd }</code>, 내부 <code class="long">overrides.set(name, config)</code>).</p>
+<p>그래서 데스크톱 앱이 <code>opencode acp</code> 프로세스 하나로 같은 저장소의 작업 두 개를 동시에 돌리면, 두 번째 작업의 <code>session/new</code>가 첫 번째 작업의 <code>yardlet</code> MCP 설정과 작업 토큰을 덮어씁니다. 도구 목록도 폴더 단위로 공유돼 서버 이름만 바꿔도 서로의 도구가 노출됩니다. 호스트 쪽에서 확실히 막으려면 같은 작업 폴더에서 동시에 여는 OpenCode 작업마다 별도 프로세스를 띄워야 합니다. 전송 타입도 <code>stdio</code>와 <code>http</code>만 허용하며, <code>sse</code>가 섞이면 요청 전체가 실패합니다.</p>
+<h3>2. Antigravity의 ACP 지연 로딩 미적용과 2만 토큰 공유 예산</h3>
+<p>Antigravity CLI(<code>1.5.17</code>)는 <code class="long">~/.gemini/config/mcp_config.json</code>에 등록된 서버에는 지연 로딩(<code>call_mcp_tool</code>)을 적용합니다. 하지만 ACP <code>session/new</code>로 받은 서버에는 지연 로딩이 작동하지 않아 모든 도구 스키마가 첫 턴에 통째로 올라갑니다.</p>
+<p>동시에 Antigravity는 스킬, 워크플로, 하위 에이전트, 모든 MCP 서버를 합쳐 기본 20,000토큰의 공유 예산(<code class="long">customization-token-budget</code>)을 두고, 예산이 넘치면 크기가 큰 항목부터 차례로 빼 버립니다. 도구 설명에 몇백 바이트만 보탰는데 전체 선언이 남은 예산을 넘으면서 <code>create_task</code>, <code>spawn_task</code>, <code>run_agent</code>, <code>browser_snapshot</code> 등 가장 큰 도구 12개가 아무 오류 없이 빠져 버린 적이 있습니다. <code>mcp_config.json</code>을 건드리지 않고 이 문제를 풀려면 ACP에 넘기는 도구 표면을 5개 관문(약 1.2k 토큰)으로 줄여야 했습니다.</p>
+<h3>3. Kimi Code의 <code>session/fork</code> 누락과 매 턴 전체 스키마 전송</h3>
+<p>Kimi Code(<code>0.36.0</code>)는 <code>session/new</code>의 <code>mcpServers</code>를 디스크에 남기지 않는 임시 세션 서버로 깔끔하게 처리합니다. 다만 두 가지 제약이 붙습니다. <code>session/fork</code> 호출에서는 <code>mcpServers</code>를 아예 무시하기 때문에 분기한 세션은 호스트 도구를 잃어버리고, 지연 로딩(<code>tool-select</code>)이 실험 플래그 뒤에 꺼져 있어 기본 상태에서는 50~60개 MCP 도구가 매 요청마다 약 12k~16k 토큰을 차지합니다.</p>
+<h3>4. 프롬프트 바깥 턴과 Bypass 권한의 프로세스 분리</h3>
+<p><code>agy acp</code>에서는 사용자가 보낸 <code>session/prompt</code>가 스트리밍되는 동안에만 <code class="long">session/request_permission</code>이 내려오고, 백그라운드 작업 완료 알림이나 하위 에이전트 보고로 프롬프트 사이에 시작된 자율 턴은 ACP 스트림으로 나오지 않습니다. 타임라인을 놓치지 않으려면 호스트가 프롬프트 사이 구간에서 로컬 대화 저장소를 직접 따라 읽어야 합니다. 권한 모드도 마찬가지여서, 한 세션은 승인을 묻고 다른 세션은 Bypass 권한으로 돌리려면 <code>agy acp</code>와 <code class="long">agy acp --dangerously-skip-permissions</code>를 별도 프로세스 레인으로 나눠 띄워야 합니다.</p>
+<h3>5. 멀티 루트 워크스페이스 필드 부재</h3>
+<p>실무에서는 한 작업에 저장소 두세 개를 묶어 두는 일이 잦습니다. Claude Code, Cursor CLI(<code>agent</code>), 상위 <code>grok</code> 명령은 모두 <code>--add-dir</code>를 지원하고 Codex도 복수 루트를 받지만, ACP <code>session/new</code>에는 단일 <code>cwd</code> 필드만 있고 추가 루트를 넘기는 표준 필드가 없습니다. ACP 하네스에서 멀티 루트 작업을 돌리려면 추가 경로를 별도 안내로 넘겨야 합니다.</p>
+<h2 id="mcp-4"><a class="anchor" href="#mcp-4" aria-hidden="true">#</a>사용자 설정 파일을 건드리지 않고 MCP 도구를 붙이는 4가지 경로</h2>
+<p>데스크톱 래퍼 앱이 흔히 택하는 지름길은 <code>~/.claude.json</code>, <code>~/.codex/config.toml</code>, <code>~/.cursor/mcp.json</code>에 자기 MCP 서버를 써 넣는 방식입니다. 이렇게 하면 앱 밖에서 단독 CLI를 쓸 때도 설정이 꼬이고, 앱을 지워도 찌꺼기가 남으며, 작업마다 토큰을 분리하기도 어렵습니다.</p>
+<p>10종 CLI를 점검해 보니 설정 파일을 수정하지 않고 세션 단위로 도구를 붙이는 경로는 네 가지입니다.</p>
+<h3>Claude Code (<code>--mcp-config &lt;파일&gt;</code>)</h3>
+<p>명령줄 인자에 JSON을 직접 넘기면 <code>ps</code> 목록에 작업 토큰이 노출됩니다. 사용자만 읽을 수 있는(<code>0600</code>) 비공개 임시 JSON 파일에 stdio 서버와 작업 토큰을 써서 넘기고, 호스트 커넥터가 기존 원격 MCP 서버를 대신할 때는 <code>--settings</code>의 <code>deniedMcpServers</code>로 그 프로세스에서만 중복 서버를 제외합니다.</p>
+<h3>Codex (스레드별 <code>config</code>)</h3>
+<p><code>thread/start</code>, <code>thread/resume</code>, <code>thread/fork</code>의 <code>config</code>에 <code>mcp_servers</code>와 <code>tool_timeout_sec</code>(긴 브라우저 대기·작업 대기를 위해 기본값보다 넉넉하게 설정)를 함께 넘깁니다. Codex <code>0.174.0</code>에서 확인한 주의점이 하나 있습니다. 스레드 <code>config</code>가 사용자 <code>~/.codex/config.toml</code> 위에 덮어씌워집니다. <code>0.152.0</code>부터 기본 꺼짐으로 바뀐 <code>tools.update_plan</code>을 복구할 때도, 사용자가 <code>config.toml</code>에 직접 <code>enabled = false</code>를 적어 둔 경우를 덮어쓰지 않도록 파일을 먼저 읽고 명시적 설정이 없을 때만 <code>true</code>를 넘겨야 합니다.</p>
+<h3>ACP (<code>session/new</code>·<code>session/load</code>의 <code>mcpServers</code>)</h3>
+<p>JSON-RPC 파라미터로 stdio 실행 정보를 직접 넘깁니다. 토큰이 디스크 파일 없이 자식 프로세스 환경 변수로만 전달됩니다.</p>
+<h3>Pi (<code>pi -e &lt;파일.cjs&gt;</code>)</h3>
+<p>Pi RPC 모드에는 <code>mcpServers</code> 파라미터가 없지만 <code>-e</code> 플래그로 임시 확장 파일을 불러와 <code class="long">pi.registerMcpServer(name, config)</code>를 호출하면 설정 파일에 저장되지 않고 그 세션에만 붙습니다. 여기서 확장자는 반드시 CommonJS(<code>.cjs</code>)여야 합니다. ES 모듈로 넘기면 Pi의 <code>jiti</code> 로더가 작업 토큰이 들어간 변환본을 공용 <code>$TMPDIR/jiti</code> 캐시에 남기기 때문입니다.</p>
+<p>예외는 Cursor CLI(<code>agent</code>, 구 <code>cursor-agent</code>, <code>2026.11.22</code>)의 <code class="long">--print --output-format stream-json</code> 모드입니다. 세션별 MCP 인자가 없고, <code>--plugin-dir</code>도 출력 모드의 무조건 거절 결정기에 막힙니다. 세션별 주입이 필요하면 <code>agent acp</code>로 옮겨야 하는데(상위 <code>agent --help</code> 명령 목록에는 빠져 있지만 <code>agent acp --help</code>로 ACP 서버 모드가 확인됩니다), 이 경로는 <code>~/.cursor/projects/</code> 아래에 도구 스키마 JSON 파일을 직접 남깁니다.</p>
+<h2 id="프로토콜을-넘어-화면에서-바로-드러나는-두-가지-틈-승인과-체크리스트"><a class="anchor" href="#프로토콜을-넘어-화면에서-바로-드러나는-두-가지-틈-승인과-체크리스트" aria-hidden="true">#</a>프로토콜을 넘어 화면에서 바로 드러나는 두 가지 틈: 승인과 체크리스트</h2>
+<p>전송과 MCP 주입을 끝내도 실제 UX에서는 두 지점에서 프로토콜 차이가 그대로 드러납니다.</p>
+<h3>도구 승인 경계</h3>
+<p>Claude Code는 <code>stream-json</code>의 <code>can_use_tool</code> 제어 요청으로, Codex는 <code>app-server</code>의 타입별 RPC 요청(<code>command</code>, <code>fileChange</code>, <code>mcpToolCall</code>)으로, ACP는 <code class="long">session/request_permission</code>과 제공자별 옵션 ID로 승인을 묻습니다. 문제는 코드 모드 스크립트 실행기나 단일 호출 관문 같은 래퍼 MCP 도구를 도입할 때 생깁니다. CLI는 바깥 래퍼 이름 하나만 보기 때문에 사용자가 읽기 작업 한 번에 "세션 허용"을 누르면 그다음 쓰기 호출도 CLI 승인을 그대로 통과합니다. 따라서 바깥 래퍼 자체는 CLI에서 통과시키되, 안쪽 개별 도구 호출의 쓰기 승인과 읽기 전용 차단은 반드시 호스트의 MCP 브로커가 직접 판단해야 합니다.</p>
+<h3>작업 계획과 체크리스트</h3>
+<p>채팅창 위에 체크리스트 도크를 그리려면 네 가지 방언을 한 화면으로 모아야 합니다. 표준 ACP <code>plan</code> 알림(OpenCode·Kimi·Grok·Hermes·Kiro), Antigravity의 <code>update_steps</code> 도구 호출, Codex의 <code>tools.update_plan</code>(<code>0.152.0</code>부터 기본 꺼짐), Claude Code의 내장 <code>TaskCreate</code>입니다. 게다가 프로토콜 연결만으로는 부족했습니다. 체크리스트 도크를 붙인 뒤 닷새 동안 Claude Code 장기 세션 469개를 확인해 보니 <code>TaskCreate</code> 호출은 <strong>0회</strong>였고 대신 <code>ToolSearch</code>가 <strong>745회</strong> 불렸습니다. 평면으로 넘긴 호스트 MCP 도구 56개가 지연 목록을 채우면서 하네스 자체 내장 도구가 가려졌기 때문입니다. 호스트 MCP 도구를 52~60개에서 5개(<code>spawn_task</code>, <code>show_widget</code>, <code>search_yardlet_tools</code>, <code>call_yardlet_tool</code>, <code>run_yardlet_script</code>)로 줄이고 나서야 Claude Code의 내장 도구 탐색과 Antigravity의 2만 토큰 예산 문제가 함께 풀렸습니다.</p>
+<h2 id="cli"><a class="anchor" href="#cli" aria-hidden="true">#</a>CLI나 호스트 앱을 만든다면 챙길 체크리스트</h2>
+<h3>코딩 에이전트 CLI를 만든다면</h3>
+<ul>
+<li>stdio 기반 ACP(<code>&lt;cli&gt; acp</code>)를 제공하고, <code>session/new</code>·<code>session/load</code>·<code>session/fork</code> 모두에서 <code>mcpServers</code>를 <strong>작업 폴더 대신 세션 ID 단위</strong>로 격리하는 편이 안전합니다.</li>
+<li>설정 파일 MCP 서버에 적용하는 지연 로딩을 ACP <code>session/new</code> 서버에도 똑같이 적용해야 합니다.</li>
+<li>호스트 앱이 사용자 <code>AGENTS.md</code>나 설정 파일을 건드리지 않도록 임시 시스템 지시 필드와 복수 워크스페이스 루트 전달 경로를 열어 두면 연동 품질이 크게 올라갑니다.</li>
+</ul>
+<h3>에디터 플러그인이나 데스크톱 호스트를 만든다면</h3>
+<ul>
+<li>앱 UI가 ACP·<code>stream-json</code>·<code>app-server</code>의 세부 방언에 직접 묶이지 않도록 호스트 내부 계약 층을 하나 두는 편이 관리하기 쉽습니다(<a href="https://github.com/zzunkie/yardlet">Yardlet</a>에서는 <a href="https://github.com/zzunkie/yardlet/blob/main/docs/YARDLET_HARNESS_PROTOCOL_V1.md">Yardlet Harness Protocol v1</a>로 분리했습니다).</li>
+<li>세션별 주입 경로가 있는 CLI에서는 전역 설정 파일을 건드리지 말고, 처음부터 노출하는 MCP 도구 수는 한 자릿수로 줄여 하네스 자체 도구와 공유 토큰 예산을 압박하지 않아야 합니다.</li>
+<li>래퍼나 게이트웨이 도구가 여러 내부 호출을 대리한다면 쓰기 승인 판단을 CLI에 맡기지 말고 MCP 브로커 안쪽으로 옮겨야 합니다.</li>
+</ul>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/ko/">Yardlet</a></strong>은 Claude Code, Codex 같은 코딩 에이전트의 실제 CLI를 로그인과 기록은 그대로 둔 채 나란히 실행하는 무료 오픈 소스 네이티브 Mac 앱입니다.</p>
+<p class="links"><a class="btn btn-small" href="/ko/#install">Mac용 다운로드</a><a class="btn btn-small btn-github" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub에서 보기</a></p></div>
+</div>
+<nav class="post-nav" aria-label="글 탐색"><a href="./">← 전체 글</a><a href="feed.xml">피드</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="바닥글">
+            <a href="/ko/">홈</a>
+            <a href="/privacy.html">개인정보 처리방침</a>
+            <a href="/terms.html">이용약관</a>
+            <a href="/changelog.html">변경 이력</a>
+            <a href="/ko/blog/">블로그</a>
+            <a href="/support.html">지원</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet은 MIT 라이선스로 배포되는 개인 오픈 소스 프로젝트입니다. 이 사이트는 쿠키나 서드파티 추적기 없이 익명 방문·다운로드 수만 집계합니다.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

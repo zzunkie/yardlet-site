@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ACP vs. MCP vs. 原生協定：10 款編碼代理 CLI 如何與編輯器和桌面應用程式溝通 · Yardlet 部落格</title>
+<meta name="description" content="多數介紹只停在「MCP 接工具、ACP 接編輯器」。實地檢查 10 款編碼代理 CLI 後可以看到，底層分成 4 套協定家族，同為 ACP 的實作在 MCP 注入與權限處理上也各有分歧。本文整理實際差異，並說明不修改使用者設定檔的工作階段工具掛載做法。">
+<link rel="canonical" href="https://yardlet.app/zh-Hant/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 部落格" href="https://yardlet.app/zh-Hant/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/zh-Hant/blog/acp-vs-mcp-10-coding-agent-clis.html">
+<meta property="og:title" content="ACP vs. MCP vs. 原生協定：10 款編碼代理 CLI 如何與編輯器和桌面應用程式溝通">
+<meta property="og:description" content="多數介紹只停在「MCP 接工具、ACP 接編輯器」。實地檢查 10 款編碼代理 CLI 後可以看到，底層分成 4 套協定家族，同為 ACP 的實作在 MCP 注入與權限處理上也各有分歧。本文整理實際差異，並說明不修改使用者設定檔的工作階段工具掛載做法。">
+<meta property="og:image" content="https://yardlet.app/blog/og/acp-vs-mcp-10-coding-agent-clis.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ACP vs. MCP vs. 原生協定：10 款編碼代理 CLI 如何與編輯器和桌面應用程式溝通">
+<meta property="article:published_time" content="2026-12-07">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ACP vs. MCP vs. 原生協定：10 款編碼代理 CLI 如何與編輯器和桌面應用程式溝通">
+<meta name="twitter:description" content="多數介紹只停在「MCP 接工具、ACP 接編輯器」。實地檢查 10 款編碼代理 CLI 後可以看到，底層分成 4 套協定家族，同為 ACP 的實作在 MCP 注入與權限處理上也各有分歧。本文整理實際差異，並說明不修改使用者設定檔的工作階段工具掛載做法。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/acp-vs-mcp-10-coding-agent-clis.png">
+<meta name="twitter:image:alt" content="ACP vs. MCP vs. 原生協定：10 款編碼代理 CLI 如何與編輯器和桌面應用程式溝通">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hant", "headline": "ACP vs. MCP vs. 原生協定：10 款編碼代理 CLI 如何與編輯器和桌面應用程式溝通", "description": "多數介紹只停在「MCP 接工具、ACP 接編輯器」。實地檢查 10 款編碼代理 CLI 後可以看到，底層分成 4 套協定家族，同為 ACP 的實作在 MCP 注入與權限處理上也各有分歧。本文整理實際差異，並說明不修改使用者設定檔的工作階段工具掛載做法。", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "wordCount": 3505, "url": "https://yardlet.app/zh-Hant/blog/acp-vs-mcp-10-coding-agent-clis.html", "image": "https://yardlet.app/blog/og/acp-vs-mcp-10-coding-agent-clis.png", "mainEntityOfPage": "https://yardlet.app/zh-Hant/blog/acp-vs-mcp-10-coding-agent-clis.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "ACP vs MCP, Agent Client Protocol, 編碼代理 CLI 協定, Claude Code stream-json, Codex app-server, OpenCode ACP, Antigravity ACP, Pi RPC, MCP 工作階段注入, Yardlet"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章節">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hant/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首頁章節">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hant/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>什麼是 Yardlet</a></li>
+            <li><a class="task" href="/zh-Hant/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>掌握各帳號額度</a></li>
+            <li><a class="task" href="/zh-Hant/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>讓代理協同作業</a></li>
+            <li><a class="task" href="/zh-Hant/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>各家代理，統一操作</a></li>
+            <li><a class="task" href="/zh-Hant/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原句傳遞你的核准</a></li>
+            <li><a class="task" href="/zh-Hant/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>審查後直接合併</a></li>
+            <li><a class="task" href="/zh-Hant/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理專用的瀏覽器</a></li>
+            <li><a class="task" href="/zh-Hant/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>所有代理共用的連結器</a></li>
+            <li><a class="task" href="/zh-Hant/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>用手機隨時掌握</a></li>
+            <li><a class="task" href="/zh-Hant/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>安心試用</a></li>
+            <li><a class="task" href="/zh-Hant/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安裝</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文件">
+          <p class="group">文件</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隱私權政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用條款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日誌</a></li>
+            <li><a class="task" href="/zh-Hant/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>部落格</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免費且開源，MIT 授權</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">部落格</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hant/#what">什麼是 Yardlet</a></li>
+            <li><a href="/zh-Hant/#accounts">掌握各帳號額度</a></li>
+            <li><a href="/zh-Hant/#together">讓代理協同作業</a></li>
+            <li><a href="/zh-Hant/#agents">各家代理，統一操作</a></li>
+            <li><a href="/zh-Hant/#approvals">原句傳遞你的核准</a></li>
+            <li><a href="/zh-Hant/#review">審查後直接合併</a></li>
+            <li><a href="/zh-Hant/#browser">代理專用的瀏覽器</a></li>
+            <li><a href="/zh-Hant/#connectors">所有代理共用的連結器</a></li>
+            <li><a href="/zh-Hant/#phone">用手機隨時掌握</a></li>
+            <li><a href="/zh-Hant/#trust">安心試用</a></li>
+            <li><a href="/zh-Hant/#install">安裝</a></li>
+            <li class="sep"><a href="/privacy.html">隱私權政策</a></li>
+            <li><a href="/terms.html">使用條款</a></li>
+            <li><a href="/changelog.html">更新日誌</a></li>
+            <li><a href="/zh-Hant/blog/">部落格</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 原始碼</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">部落格</span></p>
+        <nav class="bar-links" aria-label="網站導覽">
+          <details class="lang-switch">
+            <summary aria-label="語言: 繁體中文" title="語言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">繁體</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a></li>
+              <li><a href="/es/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/acp-vs-mcp-10-coding-agent-clis.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hant/">首頁</a>
+          <a class="btn btn-small btn-github bar-gh" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下載</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-12-07">2026年12月7日</time></span><span>閱讀約 9 分鐘</span></p>
+<h1>ACP vs. MCP vs. 原生協定：10 款編碼代理 CLI 如何與編輯器和桌面應用程式溝通</h1>
+<p class="dek">多數介紹只停在「MCP 接工具、ACP 接編輯器」。實地檢查 10 款編碼代理 CLI 後可以看到，底層分成 4 套協定家族，同為 ACP 的實作在 MCP 注入與權限處理上也各有分歧。本文整理實際差異，並說明不修改使用者設定檔的工作階段工具掛載做法。</p>
+</header>
+<div class="post-body">
+<p>多數比較 <strong>ACP（Agent Client Protocol）</strong> 與 <strong>MCP（Model Context Protocol）</strong> 的文章，畫完一張整齊的分層圖就結束了：MCP 把代理連到外部工具與資料，ACP 把程式碼編輯器或桌面應用程式連到代理本體。</p>
+<p>這樣的分工在紙面上說得通。但真的把 10 款編碼代理 CLI 接進同一款原生桌面應用程式，而且不去改動任何一款 CLI 的設定檔時，底層協定的現況要雜亂得多。10 款之中只有 6 款支援 ACP，最多人用的兩款（<strong>Claude Code</strong> 與 <strong>Codex</strong>）跑的都是各自的 JSON 協定；就算在支援 ACP 的 6 款之間，逐工作階段注入 MCP、延遲載入工具、權限核准與計畫更新的行為也差到足以讓照規範寫的用戶端出錯。</p>
+<figure class="modes-diagram" role="img" aria-label="程式設計代理工作區的兩道協定邊界: 10款CLI的宿主-代理4大協定族與不改設定的單一工作階段MCP注入"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">宿主-代理層 (10款CLI的4大通訊協定族)</span><span class="mode-meta">基於stdio的JSON-RPC / NDJSON</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">編輯器 / 桌面宿主</span><span class="mode-node-code">UI、核准卡片、worktree</span><span class="mode-node-sub">單一內部契約層</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">4大協定族</span><span class="mode-node-code">ACP(6) · App Server · Stream-JSON(2) · Pi RPC</span><span class="mode-node-sub">結構化事件，取代PTY擷取</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">原生代理CLI</span><span class="mode-node-code">沿用原登入與本機工作階段儲存</span><span class="mode-node-sub">不改動全域設定檔</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">代理-工具層 (不改設定檔的單一工作階段MCP)</span><span class="mode-meta">不寫入~/.claude.json或config.toml</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">按工作階段注入路徑</span><span class="mode-node-code">--mcp-config · thread config · mcpServers · -e .cjs</span><span class="mode-node-sub">每個任務獨立權杖</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node sandbox"><span class="mode-node-title">MCP代理與核准邊界</span><span class="mode-node-code">5工具閘道表面(約1.2k權杖)</span><span class="mode-node-sub">逐一檢查內部寫入呼叫</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">本機與遠端工具</span><span class="mode-node-code">瀏覽器、GitHub、Slack、Workspace</span><span class="mode-node-sub">stdio / HTTP / 無狀態 /mcp/v1</span></div></div></div></figure>
+<h2 id="結構化協定為何取代終端機畫面擷取"><a class="anchor" href="#結構化協定為何取代終端機畫面擷取" aria-hidden="true">#</a>結構化協定為何取代終端機畫面擷取</h2>
+<p>早期的多代理工作區會在偽終端機（PTY）裡啟動各款 CLI，再解析 ANSI 畫面輸出。包一層 PTY 做原型很快，但只要主程式想繪製原生 diff 檢視、結構化核准卡片、單輪 token 用量或檢查清單進度，這套做法馬上撐不住。每款 CLI 都會定期改版終端機排版，PTY 字元流也切不開工具參數、權限選項與模型回覆文字。</p>
+<p>結構化 stdio 協定把這層契約定清楚了。主程式帶上機器可讀旗標啟動本機安裝好的 CLI 執行檔，透過 <code>stdin</code> 與 <code>stdout</code> 交換 JSON 訊框，把 <code>stderr</code> 留給診斷紀錄。代理繼續管理自己的登入狀態、模型迴圈與本機工作階段儲存，主程式則直接收到帶型別的事件，包括文字增量、工具呼叫、權限請求與計畫步驟。</p>
+<h2 id="10-cli"><a class="anchor" href="#10-cli" aria-hidden="true">#</a>10 款編碼代理 CLI 與主程式的實際通訊方式</h2>
+<p>開發 <a href="https://github.com/zzunkie/yardlet">Yardlet</a> 期間，截至 2026 年 12 月初，我們核對了 10 款編碼代理 CLI 的本機執行檔、原始碼與正式環境轉接層。實際上並沒有收斂成單一標準，而是分成 4 套通訊協定家族：</p>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>CLI（2026 年 12 月驗證）</th><th>啟動指令</th><th>通訊協定</th><th>逐工作階段注入 MCP（不改設定檔）</th><th>逐工作階段系統指令</th><th>計畫 / 檢查清單事件</th></tr></thead><tbody><tr><td data-label="CLI（2026 年 12 月驗證）"><span><strong>Codex</strong> (<code>0.174.0</code>)</span></td><td data-label="啟動指令"><span><code>codex app-server --stdio</code></span></td><td data-label="通訊協定"><span>自訂 JSON-RPC (<code>app-server</code>)</span></td><td data-label="逐工作階段注入 MCP（不改設定檔）"><span><code>thread/start</code>、<code>resume</code>、<code>fork</code> 的 thread <code>config</code> (<code>mcp_servers</code>)</span></td><td data-label="逐工作階段系統指令"><span>thread 的 instructions 欄位</span></td><td data-label="計畫 / 檢查清單事件"><span><code>tools.update_plan</code>（<code>0.152.0</code> 起預設關閉）</span></td></tr><tr><td data-label="CLI（2026 年 12 月驗證）"><span><strong>Claude Code</strong> (<code>2.1.337</code>)</span></td><td data-label="啟動指令"><span><code class="long">claude --input-format stream-json --output-format stream-json --permission-prompt-tool stdio</code></span></td><td data-label="通訊協定"><span>自訂 NDJSON (<code>stream-json</code>)</span></td><td data-label="逐工作階段注入 MCP（不改設定檔）"><span><code class="long">--mcp-config &lt;private.json&gt;</code> + <code>--settings</code> (<code>deniedMcpServers</code>)</span></td><td data-label="逐工作階段系統指令"><span><code>--append-system-prompt</code></span></td><td data-label="計畫 / 檢查清單事件"><span>原生 <code>TaskCreate</code> 工具呼叫</span></td></tr><tr><td data-label="CLI（2026 年 12 月驗證）"><span><strong>OpenCode</strong> (<code>2.4.5</code>)</span></td><td data-label="啟動指令"><span><code>opencode acp</code></span></td><td data-label="通訊協定"><span>ACP (JSON-RPC / stdio)</span></td><td data-label="逐工作階段注入 MCP（不改設定檔）"><span><code>session/new</code> 與 <code>session/load</code> 的 <code>mcpServers</code> (<code>stdio</code>, <code>http</code>)</span></td><td data-label="逐工作階段系統指令"><span>不寫檔案就不支援</span></td><td data-label="計畫 / 檢查清單事件"><span>標準 ACP <code>plan</code> 更新</span></td></tr><tr><td data-label="CLI（2026 年 12 月驗證）"><span><strong>Antigravity CLI</strong> (<code>1.5.25</code>)</span></td><td data-label="啟動指令"><span><code>agy acp</code>（<code>1.4.11+</code> 起）</span></td><td data-label="通訊協定"><span>ACP (JSON-RPC / stdio)</span></td><td data-label="逐工作階段注入 MCP（不改設定檔）"><span><code>session/new</code> 與 <code>session/load</code> 的 <code>mcpServers</code></span></td><td data-label="逐工作階段系統指令"><span><code>systemPrompt.append</code></span></td><td data-label="計畫 / 檢查清單事件"><span><code>update_steps</code> 工具呼叫（非 ACP <code>plan</code>）</span></td></tr><tr><td data-label="CLI（2026 年 12 月驗證）"><span><strong>Kimi Code</strong> (<code>0.36.0</code>)</span></td><td data-label="啟動指令"><span><code>kimi acp</code></span></td><td data-label="通訊協定"><span>ACP (JSON-RPC / stdio)</span></td><td data-label="逐工作階段注入 MCP（不改設定檔）"><span>暫時性 <code>session/new</code> 的 <code>mcpServers</code>（<code>session/fork</code> 會忽略）</span></td><td data-label="逐工作階段系統指令"><span>不寫檔案就不支援</span></td><td data-label="計畫 / 檢查清單事件"><span>標準 ACP <code>plan</code> 更新</span></td></tr><tr><td data-label="CLI（2026 年 12 月驗證）"><span><strong>Grok Build</strong> (<code>1.0.104</code>)</span></td><td data-label="啟動指令"><span><code>grok agent stdio</code>（另有 <code>serve</code> / <code>headless</code> / <code>leader</code>）</span></td><td data-label="通訊協定"><span>ACP (JSON-RPC / stdio)</span></td><td data-label="逐工作階段注入 MCP（不改設定檔）"><span><code>session/new</code> 與 <code>session/load</code> 的 <code>mcpServers</code>；逐行程傳 <code>--plugin-dir</code></span></td><td data-label="逐工作階段系統指令"><span><code>_meta.rules</code> (ACP) / <code>--rules</code></span></td><td data-label="計畫 / 檢查清單事件"><span>標準 ACP <code>plan</code> 更新</span></td></tr><tr><td data-label="CLI（2026 年 12 月驗證）"><span><strong>Hermes Agent</strong> (<code>0.21.2</code>)</span></td><td data-label="啟動指令"><span><code>hermes acp</code></span></td><td data-label="通訊協定"><span>ACP (JSON-RPC / stdio)</span></td><td data-label="逐工作階段注入 MCP（不改設定檔）"><span><code>session/new</code>、<code>load</code>、<code>resume</code> 的 <code>mcpServers</code>（工作階段範圍）</span></td><td data-label="逐工作階段系統指令"><span>不寫檔案就不支援</span></td><td data-label="計畫 / 檢查清單事件"><span>標準 ACP <code>plan</code> 更新</span></td></tr><tr><td data-label="CLI（2026 年 12 月驗證）"><span><strong>Kiro CLI</strong> (<code>3.8.2</code>, V3)</span></td><td data-label="啟動指令"><span><code class="long">kiro-cli acp --agent-engine v3</code></span></td><td data-label="通訊協定"><span>ACP (JSON-RPC / stdio)</span></td><td data-label="逐工作階段注入 MCP（不改設定檔）"><span><code>session/new</code> 與 <code>session/load</code> 的 <code>mcpServers</code></span></td><td data-label="逐工作階段系統指令"><span>不寫檔案就不支援</span></td><td data-label="計畫 / 檢查清單事件"><span>標準 ACP <code>plan</code> 更新</span></td></tr><tr><td data-label="CLI（2026 年 12 月驗證）"><span><strong>Pi</strong> (<code>1.6.1</code>)</span></td><td data-label="啟動指令"><span><code>pi --mode rpc</code></span></td><td data-label="通訊協定"><span>自訂 JSON-RPC (<code>--mode rpc</code>)</span></td><td data-label="逐工作階段注入 MCP（不改設定檔）"><span><code>pi -e &lt;private.cjs&gt;</code> 呼叫 <code>pi.registerMcpServer()</code></span></td><td data-label="逐工作階段系統指令"><span><code>--append-system-prompt</code></span></td><td data-label="計畫 / 檢查清單事件"><span>擴充套件 / 工具事件</span></td></tr><tr><td data-label="CLI（2026 年 12 月驗證）"><span><strong>Cursor CLI</strong> (<code>agent</code> / <code>cursor-agent</code>, <code>2026.11.22</code>)</span></td><td data-label="啟動指令"><span><code class="long">agent --print --output-format stream-json</code>（另有隱藏的 <code>agent acp</code>）</span></td><td data-label="通訊協定"><span>自訂 NDJSON (<code>stream-json</code>) + 隱藏 ACP 子指令</span></td><td data-label="逐工作階段注入 MCP（不改設定檔）"><span><code>--print</code> 模式不支援（<code>agent acp</code> 接受 <code>mcpServers</code>）</span></td><td data-label="逐工作階段系統指令"><span><code>--print</code> 模式不支援</span></td><td data-label="計畫 / 檢查清單事件"><span>工具串流事件</span></td></tr></tbody></table></div>
+<p>這張表裡有兩件事很明顯。第一，就算各家的訊息結構不同，<strong>stdio 上的 JSON-RPC 已經成為傳輸層主流</strong>。第二，<strong>逐工作階段傳入系統指令仍然少見</strong>：10 款之中只有 5 款允許主程式在不寫入儲存庫或使用者家目錄檔案的情況下，臨時附帶工作階段指令。</p>
+<h2 id="acp"><a class="anchor" href="#acp" aria-hidden="true">#</a>ACP 實作在實務上的分歧</h2>
+<p>ACP 定義了一套簡潔的核心生命週期（<code>initialize</code>、<code>session/new</code>、<code>session/load</code>、<code>session/prompt</code>、<code>session/cancel</code>、<code class="long">session/request_permission</code>），並要求 <code>mcpServers</code> 支援 stdio MCP 伺服器。把 6 款 ACP CLI 並排跑起來後，有 5 個實務落差是只看規格書不會先提醒你的。</p>
+<h3>1. OpenCode 是以資料夾而非工作階段隔離 ACP MCP 伺服器</h3>
+<p>ACP 把 <code>mcpServers</code> 放在 <code>session/new</code> 裡，看起來像是逐工作階段隔離。但在 OpenCode <code>2.4.1</code> 中，<code>sessions.ts</code> 是用 <code class="long">mcp.add({ server, location: { directory: cwd }, config })</code> 註冊伺服器，並把覆寫設定存進以目錄為單位、伺服器名稱為鍵的 map（<code class="long">overrides.set(name, config)</code>）。</p>
+<p>如果桌面主程式在同一個儲存庫裡只開一個共用的 <code>opencode acp</code> 行程跑兩項任務，第二項任務的 <code>session/new</code> 會直接蓋掉第一項任務的 <code>yardlet</code> MCP 設定與任務 token，而且不會顯示錯誤。因為 OpenCode 的工具清單同樣以目錄共用，就算每項任務改用不同伺服器名稱，同目錄的相鄰工作階段依然能看到彼此的工具。主程式端唯一穩當的做法，是為同一個工作區內同時執行的每項任務各自啟動獨立的 <code>opencode acp</code> 行程。傳輸類型也得留意：OpenCode 的 ACP 服務只接受 <code>stdio</code> 與 <code>http</code>，只要請求裡夾帶 <code>sse</code> 項目，整筆請求就會被拒絕。</p>
+<h3>2. Antigravity ACP 跳過 MCP 延遲載入，並套用共用的 20k token 上限</h3>
+<p>Antigravity CLI（<code>1.5.17</code>）對寫在 <code class="long">~/.gemini/config/mcp_config.json</code> 裡的伺服器支援 MCP 延遲載入（<code>call_mcp_tool</code>）。但如果伺服器是經由 ACP <code>session/new</code> 傳入，延遲載入不會啟動，所有工具 Schema 都會在第一輪直接全部載入。</p>
+<p>這款 CLI 還對 skills、workflows、subagents 與所有 MCP 伺服器共用同一個 <code class="long">customization-token-budget</code>（預設 20,000 token）。宣告總量一旦超過預算，截斷程序會先丟掉體積最大的項目。我們曾經只替工具說明多加幾百位元組，52 個工具就把剩餘預算撐滿，體積最大的 12 個工具（<code>create_task</code>、<code>spawn_task</code>、<code>run_agent</code>、<code>browser_snapshot</code> 以及另外 8 個）直接被移除，畫面上沒有任何錯誤提示。後來把核心工具收整成 5 工具閘道（約 1.2k token），不動 <code class="long">~/.gemini/config/mcp_config.json</code> 就避開了這道上限。</p>
+<h3>3. Kimi Code 在 <code>session/fork</code> 會丟掉 <code>mcpServers</code>，且預設全量載入 Schema</h3>
+<p>Kimi Code（<code>0.36.0</code>）把 ACP <code>mcpServers</code> 做得很乾淨，屬於不寫入磁碟的暫時性工作階段伺服器。不過旁邊緊跟著兩個陷阱：<code>session/fork</code> 完全忽略 <code>mcpServers</code>（分支出來的工作階段除非改由其他路徑重新掛載，否則會失去主程式注入的工具）；延遲工具載入（<code>tool-select</code>）則藏在實驗性旗標後面，預設關閉。直接把 50 到 60 個扁平 MCP 工具送給 Kimi，每一次請求都會多出大約 12k 到 16k token。</p>
+<h3>4. 背景輪次與 Bypass 權限打破單一行程 ACP 的假設</h3>
+<p>在 <code>agy acp</code> 裡，<code class="long">session/request_permission</code> 只在 <code>session/prompt</code> 請求執行期間串流，使用者兩次提問之間觸發的自主輪次（例如背景任務喚醒或子代理回呼）完全不會透過 ACP 傳送。為了讓時間軸保持即時，我們的轉接層會在兩次 prompt 之間持續讀取 Antigravity 本機對話儲存區的新增內容。權限設定也是如此：一個工作階段跑 Bypass 權限、另一個工作階段要求手動核准時，由於權限模式綁在行程啟動當下，必須拆成兩條 ACP 行程通道（<code>agy acp</code> 與 <code class="long">agy acp --dangerously-skip-permissions</code>）。</p>
+<h3>5. ACP 還沒有多根目錄工作區欄位</h3>
+<p>現代 monorepo 或跨儲存庫作業常需要替單一任務掛上兩三個資料夾。Claude Code、Cursor CLI（<code>agent</code>）與頂層 Grok Build 都支援 <code>--add-dir</code>，Codex 也接受多個根目錄。ACP 的 <code>session/new</code> 目前仍只收單一 <code>cwd</code> 路徑，沒有標準的額外工作區根目錄欄位，跑多根目錄任務只能退回明確路徑參照或主程式端補充指令。</p>
+<h2 id="mcp"><a class="anchor" href="#mcp" aria-hidden="true">#</a>不修改使用者設定檔如何掛載 MCP 工具</h2>
+<p>桌面外殼常見的捷徑，是把自己的 MCP 伺服器設定直接寫進 <code>~/.claude.json</code>、<code>~/.codex/config.toml</code> 或 <code>~/.cursor/mcp.json</code>。這條路很快會出問題：使用者在應用程式外面單獨跑 CLI 時行為會被改亂、解除安裝後會殘留舊設定，所有任務還會共用同一個靜態 token。</p>
+<p>跨過這 10 款 CLI，有 4 種不改動設定檔的逐工作階段注入方式能穩定運作。</p>
+<h3>Claude Code（<code>--mcp-config &lt;file&gt;</code>）</h3>
+<p>把 stdio 伺服器設定與每項任務獨立的 token 寫進僅限本人讀取（<code>0600</code>）的暫存 JSON 檔，不要直接把原始 JSON 塞在指令列參數裡，免得 <code>ps</code> 露出 token。如果主程式連接器要在該行程內暫時替代重複的遠端 MCP 伺服器，可搭配 <code>--settings</code>（<code>deniedMcpServers</code>）。</p>
+<h3>Codex（逐 thread 傳 <code>config</code>）</h3>
+<p>在 <code>thread/start</code>、<code>thread/resume</code> 與 <code>thread/fork</code> 裡傳入 <code>mcp_servers</code>，同時設定 <code>tool_timeout_sec</code>（Codex 的預設逾時太短，撐不住慢速瀏覽器操作或跨任務等待）。Codex <code>0.174.0</code> 有個細節：thread 的 <code>config</code> 會覆寫 <code>~/.codex/config.toml</code>。我們要恢復 <code class="long">tools.update_plan.enabled = true</code>（Codex 從 <code>0.152.0</code> 起預設關閉）時，得先讀取 <code>~/.codex/config.toml</code>，只在使用者沒有明寫 <code>enabled = false</code> 的情況下才開啟。</p>
+<h3>ACP（<code>session/new</code> 與 <code>session/load</code> 的 <code>mcpServers</code>）</h3>
+<p>直接在 JSON-RPC 參數中傳入 stdio 啟動描述，讓 token 留在行程環境變數裡，完全不寫入磁碟。</p>
+<h3>Pi（<code>pi -e &lt;file.cjs&gt;</code>）</h3>
+<p>Pi 的 RPC 模式沒有 <code>mcpServers</code> 參數，所以由主程式產生一個極短的暫存擴充檔，呼叫 <code class="long">pi.registerMcpServer(name, config)</code>。副檔名務必使用 <code>.cjs</code>（CommonJS）。我們測試 ES module 擴充檔時，Pi 的 <code>jiti</code> 載入器會把含任務 token 的轉譯複本寫進共用的 <code>$TMPDIR/jiti</code> 快取目錄；改用 CommonJS 就能直接載入，不留快取複本。</p>
+<p>Cursor CLI（<code>agent</code>，原 <code>cursor-agent</code>，<code>2026.11.22</code>）在 <code class="long">--print --output-format stream-json</code> 模式下是個例外：沒有提供逐工作階段的 MCP 旗標，<code>--plugin-dir</code> 路徑在 print 模式下也會被一律拒絕的判定器擋下。想在那裡支援逐工作階段工具，得改用 <code>agent acp</code>（頂層 <code>agent --help</code> 的 <code>Commands:</code> 沒有列出，但執行 <code>agent acp --help</code> 可確認它會啟動 ACP 伺服器），不過這個模式仍會在 <code>~/.cursor/projects/</code> 下寫入工具 Schema JSON 檔。</p>
+<h2 id="核准與計畫-最容易露出協定接縫的兩層"><a class="anchor" href="#核准與計畫-最容易露出協定接縫的兩層" aria-hidden="true">#</a>核准與計畫：最容易露出協定接縫的兩層</h2>
+<p>就算傳輸層與 MCP 注入都打通了，仍有兩項介面功能會立刻讓底層協定差異浮上檯面。</p>
+<h3>核准流程</h3>
+<p>Claude Code（<code class="long">--permission-prompt-tool stdio</code>）透過 <code>stream-json</code> 送出 <code>can_use_tool</code> 控制請求；Codex 的 <code>app-server</code> 送出帶型別的 JSON-RPC 核准請求（<code>command</code>、<code>fileChange</code>、<code>mcpToolCall</code>）；ACP 則送出附帶各家自訂選項 ID 的 <code class="long">session/request_permission</code>。一旦你加上一層包裝型 MCP 工具（例如 Code Mode 腳本執行器或單一呼叫閘道），陷阱就來了：CLI 只看得到外層包裝名稱，只要替外層工具按下工作階段全面允許，內部的寫入呼叫就會連帶繞過核准。主程式必須在 CLI 邊界自動放行外層包裝工具，並把每次內部呼叫的核准收進自己的 MCP broker 內把關。</p>
+<h3>檢查清單與計畫</h3>
+<p>主程式若要顯示即時檢查清單面板，得橋接 4 種方言：ACP 標準的 <code>plan</code> 通知（OpenCode、Kimi、Grok、Hermes、Kiro）、Antigravity 的 <code>update_steps</code> 工具呼叫、Codex 的 <code>tools.update_plan</code>（<code>0.152.0</code> 起改為手動啟用），以及 Claude Code 內建的 <code>TaskCreate</code>。但檢查清單面板上線後我們發現，光把協定接好並不夠：統計 5 天內 469 個較長的 Claude Code 工作階段，<code>TaskCreate</code> 觸發了 <strong>0 次</strong>，<code>ToolSearch</code> 卻觸發了 <strong>745 次</strong>，因為 56 個扁平的主程式 MCP 工具在延遲工具清單裡把 Claude Code 自己的內建工具擠掉了。把 MCP 工具面從 52 到 60 個縮減成 5 個（<code>spawn_task</code>、<code>show_widget</code>、<code>search_yardlet_tools</code>、<code>call_yardlet_tool</code>、<code>run_yardlet_script</code>）後，Claude Code 恢復了內建工具探索，同時也清掉了 Antigravity 的全量載入 token 預算壓力。</p>
+<h2 id="cli"><a class="anchor" href="#cli" aria-hidden="true">#</a>給主程式與 CLI 開發者的實作清單</h2>
+<p>如果你正在開發 <strong>編碼代理 CLI</strong>：</p>
+<ul>
+<li>提供 stdio 上的 ACP（<code>&lt;cli&gt; acp</code>），讓 <code>session/load</code> 與 <code>session/fork</code> 都支援 <code>mcpServers</code>，並以 <strong>session ID</strong> 而非工作目錄隔離 <code>mcpServers</code>。</li>
+<li>對 ACP <code>session/new</code> 傳入的伺服器套用與設定檔伺服器相同的延遲載入機制。</li>
+<li>支援暫時性的逐工作階段系統指令欄位與多工作區根目錄，讓主程式不必去改使用者的 <code>AGENTS.md</code> 或設定檔。</li>
+</ul>
+<p>如果你正在開發 <strong>編輯器外掛或桌面主程式</strong>：</p>
+<ul>
+<li>在主程式內保留一層精簡的內部契約（<a href="https://github.com/zzunkie/yardlet">Yardlet</a> 把這層契約整理成 <a href="https://github.com/zzunkie/yardlet/blob/main/docs/YARDLET_HARNESS_PROTOCOL_V1.md">Yardlet Harness Protocol v1</a>），別讓介面直接耦合 ACP、<code>stream-json</code> 或 <code>app-server</code> 的零散差異。</li>
+<li>只要有逐工作階段注入路徑，就不要把主程式的 MCP 伺服器寫進全域 CLI 設定；注入的 MCP 工具數量也維持在個位數，避免擠掉代理內建工具或踩到隱藏的全量載入 token 預算。</li>
+<li>只要包裝工具或閘道工具代理了多個內部動作，就把寫入核准放進自己的 MCP broker 內處理。</li>
+</ul>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hant/">Yardlet</a></strong> 是一款免費、開源的原生 Mac 應用程式，可並行執行真正的 Claude Code、Codex 與其他編碼代理 CLI，各自保留原有的登入狀態與對話紀錄。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hant/#install">下載 Mac 版</a><a class="btn btn-small btn-github" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>在 GitHub 檢視</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章導覽"><a href="./">← 所有文章</a><a href="feed.xml">Feed</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="頁尾">
+            <a href="/zh-Hant/">首頁</a>
+            <a href="/privacy.html">隱私權政策</a>
+            <a href="/terms.html">使用條款</a>
+            <a href="/changelog.html">更新日誌</a>
+            <a href="/zh-Hant/blog/">部落格</a>
+            <a href="/support.html">支援</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是以 MIT 授權釋出的個人開源專案。本網站不使用 Cookie 或第三方追蹤器，僅做匿名的造訪與下載計數。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
