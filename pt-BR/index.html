@@ -336,6 +336,13 @@
               </div>
             </section>
             </div>
+            <p class="demo-row">
+              <a class="demo-trigger" href="#demo-video" data-demo-open>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z"/></svg>
+                <span>Ver demo de 36 s</span>
+                <small>0:36 · Áudio</small>
+              </a>
+            </p>
             </div>
           </div>
           <section class="beside" aria-label="Dois agentes trabalhando, gravados no Yardlet"><div class="beside-in">
@@ -377,6 +384,11 @@
               <p class="note">Os números de memória não incluem as CLIs dos próprios agentes e foram medidos com o Yardlet 0.11.10 em um MacBook Pro M1 Pro com macOS 15.6 em novembro de 2026. <a href="/pt-BR/blog/agent-apps-memory-cpu.html">Como foi medido</a>.</p>
             </section>
             <p class="about">O Yardlet é um app nativo gratuito e de código aberto para macOS feito para rodar agentes de programação lado a lado em uma única janela de projetos e tarefas. Ele inicia as CLIs reais do Claude Code, Codex e outros agentes. Cada agente mantém seu próprio loop, login e histórico de sessões; o Yardlet não adiciona nenhuma camada de agente nem grava nada nas configurações deles.</p>
+            <figure class="demo-stage" id="demo-video">
+              <video controls playsinline preload="metadata" poster="/screens/yardlet-demo-poster.jpg" width="1920" height="1080">
+                <source src="/screens/yardlet-demo.mp4" type="video/mp4">
+              </video>
+            </figure>
           </div>
         </article>
 
@@ -711,5 +723,16 @@ O Yardlet encontrou estas palavras na mensagem da própria pessoa na tarefa 5C0A
     </div>
   </div>
 </div>
+<dialog class="demo-modal" aria-label="Ver demo de 36 s">
+  <div class="demo-modal-bar">
+    <span>Yardlet · 0:36 · Áudio</span>
+    <button class="demo-modal-close" type="button" data-demo-close aria-label="Fechar demo">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+  </div>
+  <video controls playsinline preload="none" poster="/screens/yardlet-demo-poster.jpg" width="1920" height="1080">
+    <source src="/screens/yardlet-demo.mp4" type="video/mp4">
+  </video>
+</dialog>
 </body>
 </html>

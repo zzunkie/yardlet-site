@@ -336,6 +336,13 @@
               </div>
             </section>
             </div>
+            <p class="demo-row">
+              <a class="demo-trigger" href="#demo-video" data-demo-open>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z"/></svg>
+                <span>36초 데모 보기</span>
+                <small>0:36 · 사운드</small>
+              </a>
+            </p>
             </div>
           </div>
           <section class="beside" aria-label="Yardlet에서 나란히 일하는 두 에이전트 녹화 화면"><div class="beside-in">
@@ -377,6 +384,11 @@
               <p class="note">메모리 수치는 에이전트 CLI를 뺀 값이며, 2026년 11월 macOS 15.6을 설치한 M1 Pro MacBook Pro에서 Yardlet 0.11.10으로 측정했습니다. <a href="/ko/blog/agent-apps-memory-cpu.html">측정 방법 보기</a>.</p>
             </section>
             <p class="about">Yardlet은 프로젝트와 작업이 모인 창 하나에서 코딩 에이전트를 나란히 실행하는 무료 오픈 소스 네이티브 macOS 앱입니다. Claude Code, Codex 같은 에이전트의 실제 CLI를 실행하므로 에이전트 루프, 로그인, 세션 기록은 에이전트마다 그대로 남습니다. 에이전트 위에 다른 계층을 덧씌우지 않고, 에이전트 설정에도 아무것도 쓰지 않습니다.</p>
+            <figure class="demo-stage" id="demo-video">
+              <video controls playsinline preload="metadata" poster="/screens/yardlet-demo-poster.jpg" width="1920" height="1080">
+                <source src="/screens/yardlet-demo.mp4" type="video/mp4">
+              </video>
+            </figure>
           </div>
         </article>
 
@@ -711,5 +723,16 @@ Yardlet이 작업 5C0A5E00-0000-0000-0000-000000000001에서 2026-10-28T09:12:40
     </div>
   </div>
 </div>
+<dialog class="demo-modal" aria-label="36초 데모 보기">
+  <div class="demo-modal-bar">
+    <span>Yardlet · 0:36 · 사운드</span>
+    <button class="demo-modal-close" type="button" data-demo-close aria-label="데모 닫기">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+  </div>
+  <video controls playsinline preload="none" poster="/screens/yardlet-demo-poster.jpg" width="1920" height="1080">
+    <source src="/screens/yardlet-demo.mp4" type="video/mp4">
+  </video>
+</dialog>
 </body>
 </html>

@@ -350,6 +350,13 @@ def render_home(lang, d, available_codes):
               </div>
             </section>
             </div>
+            <p class="demo-row">
+              <a class="demo-trigger" href="#demo-video" data-demo-open>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z"/></svg>
+                <span>{html.escape(w["demo_btn"])}</span>
+                <small>{html.escape(w["demo_meta"])}</small>
+              </a>
+            </p>
             </div>
           </div>
           <section class="beside" aria-label="{esc(w["beside_aria"])}"><div class="beside-in">
@@ -391,6 +398,11 @@ def render_home(lang, d, available_codes):
               <p class="note">{rich(w["measured_note"], lang)}</p>
             </section>
             <p class="about">{rich(w["about"], lang)}</p>
+            <figure class="demo-stage" id="demo-video">
+              <video controls playsinline preload="metadata" poster="/screens/yardlet-demo-poster.jpg" width="1920" height="1080">
+                <source src="/screens/yardlet-demo.mp4" type="video/mp4">
+              </video>
+            </figure>
           </div>
         </article>
 
@@ -696,6 +708,17 @@ def render_home(lang, d, available_codes):
     </div>
   </div>
 </div>
+<dialog class="demo-modal" aria-label="{esc(w["demo_btn"])}">
+  <div class="demo-modal-bar">
+    <span>Yardlet · {html.escape(w["demo_meta"])}</span>
+    <button class="demo-modal-close" type="button" data-demo-close aria-label="{esc(w["demo_close"])}">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+  </div>
+  <video controls playsinline preload="none" poster="/screens/yardlet-demo-poster.jpg" width="1920" height="1080">
+    <source src="/screens/yardlet-demo.mp4" type="video/mp4">
+  </video>
+</dialog>
 </body>
 </html>
 '''

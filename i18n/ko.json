@@ -148,7 +148,10 @@
       "measured_3_dt": "훅 없음",
       "measured_3_dd": "래퍼도, 에이전트 설정 변경도 없음",
       "measured_note": "메모리 수치는 에이전트 CLI를 뺀 값이며, 2026년 11월 macOS 15.6을 설치한 M1 Pro MacBook Pro에서 Yardlet 0.11.10으로 측정했습니다. [측정 방법 보기](blog:agent-apps-memory-cpu).",
-      "about": "Yardlet은 프로젝트와 작업이 모인 창 하나에서 코딩 에이전트를 나란히 실행하는 무료 오픈 소스 네이티브 macOS 앱입니다. Claude Code, Codex 같은 에이전트의 실제 CLI를 실행하므로 에이전트 루프, 로그인, 세션 기록은 에이전트마다 그대로 남습니다. 에이전트 위에 다른 계층을 덧씌우지 않고, 에이전트 설정에도 아무것도 쓰지 않습니다."
+      "about": "Yardlet은 프로젝트와 작업이 모인 창 하나에서 코딩 에이전트를 나란히 실행하는 무료 오픈 소스 네이티브 macOS 앱입니다. Claude Code, Codex 같은 에이전트의 실제 CLI를 실행하므로 에이전트 루프, 로그인, 세션 기록은 에이전트마다 그대로 남습니다. 에이전트 위에 다른 계층을 덧씌우지 않고, 에이전트 설정에도 아무것도 쓰지 않습니다.",
+      "demo_btn": "36초 데모 보기",
+      "demo_meta": "0:36 · 사운드",
+      "demo_close": "데모 닫기"
     },
     "agents": {
       "ask": "Codex, Claude Code, OpenCode 작업을 나란히 실행해 주세요.",

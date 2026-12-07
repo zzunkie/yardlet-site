@@ -148,7 +148,10 @@
       "measured_3_dt": "無 Hooks",
       "measured_3_dd": "不包 wrapper，也不會寫入代理設定檔",
       "measured_note": "記憶體數據不包含各代理 CLI 本身，量測環境為 2026 年 11 月、搭載 macOS 15.6 的 M1 Pro MacBook Pro，版本為 Yardlet 0.11.10。[量測方式](blog:agent-apps-memory-cpu)。",
-      "about": "Yardlet 是一款免費、開源的原生 macOS 應用程式，讓你在單一視窗中管理專案並並行執行多個編碼代理。它直接啟動 Claude Code、Codex 與其他代理真正的 CLI，各自保留原有的代理迴圈、登入狀態與工作階段紀錄；Yardlet 不會額外套上代理層，也不會寫入代理設定檔。"
+      "about": "Yardlet 是一款免費、開源的原生 macOS 應用程式，讓你在單一視窗中管理專案並並行執行多個編碼代理。它直接啟動 Claude Code、Codex 與其他代理真正的 CLI，各自保留原有的代理迴圈、登入狀態與工作階段紀錄；Yardlet 不會額外套上代理層，也不會寫入代理設定檔。",
+      "demo_btn": "觀看 36 秒示範",
+      "demo_meta": "0:36 · 含音訊",
+      "demo_close": "關閉示範"
     },
     "agents": {
       "ask": "同時並行執行 Codex、Claude Code 和 OpenCode 的任務。",

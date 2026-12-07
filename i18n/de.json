@@ -148,7 +148,10 @@
       "measured_3_dt": "Ohne Hooks",
       "measured_3_dd": "Keine Wrapper und keine Änderungen an ihren Einstellungen",
       "measured_note": "Die Speicherwerte schließen die eigenen CLIs der Agents aus und wurden im November 2026 mit Yardlet 0.11.10 auf einem MacBook Pro (M1 Pro) unter macOS 15.6 gemessen. [Messmethode](blog:agent-apps-memory-cpu).",
-      "about": "Yardlet ist eine kostenlose, quelloffene native macOS-App, mit der du Coding-Agents parallel in einem Fenster aus Projekten und Aufgaben betreibst. Es startet die echten CLIs von Claude Code, Codex und weiteren Agents. Jeder Agent behält seinen eigenen Agent-Loop, sein Login und seinen Sitzungsverlauf; Yardlet setzt keine eigene Agent-Schicht davor und schreibt nichts in die Einstellungen der Agents."
+      "about": "Yardlet ist eine kostenlose, quelloffene native macOS-App, mit der du Coding-Agents parallel in einem Fenster aus Projekten und Aufgaben betreibst. Es startet die echten CLIs von Claude Code, Codex und weiteren Agents. Jeder Agent behält seinen eigenen Agent-Loop, sein Login und seinen Sitzungsverlauf; Yardlet setzt keine eigene Agent-Schicht davor und schreibt nichts in die Einstellungen der Agents.",
+      "demo_btn": "36-Sek.-Demo ansehen",
+      "demo_meta": "0:36 · Ton",
+      "demo_close": "Demo schließen"
     },
     "agents": {
       "ask": "Führe Aufgaben mit Codex, Claude Code und OpenCode parallel aus.",

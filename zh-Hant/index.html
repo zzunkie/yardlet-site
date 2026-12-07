@@ -336,6 +336,13 @@
               </div>
             </section>
             </div>
+            <p class="demo-row">
+              <a class="demo-trigger" href="#demo-video" data-demo-open>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z"/></svg>
+                <span>觀看 36 秒示範</span>
+                <small>0:36 · 含音訊</small>
+              </a>
+            </p>
             </div>
           </div>
           <section class="beside" aria-label="兩個代理在 Yardlet 中同時運作的錄影"><div class="beside-in">
@@ -377,6 +384,11 @@
               <p class="note">記憶體數據不包含各代理 CLI 本身，量測環境為 2026 年 11 月、搭載 macOS 15.6 的 M1 Pro MacBook Pro，版本為 Yardlet 0.11.10。<a href="/zh-Hant/blog/agent-apps-memory-cpu.html">量測方式</a>。</p>
             </section>
             <p class="about">Yardlet 是一款免費、開源的原生 macOS 應用程式，讓你在單一視窗中管理專案並並行執行多個編碼代理。它直接啟動 Claude Code、Codex 與其他代理真正的 CLI，各自保留原有的代理迴圈、登入狀態與工作階段紀錄；Yardlet 不會額外套上代理層，也不會寫入代理設定檔。</p>
+            <figure class="demo-stage" id="demo-video">
+              <video controls playsinline preload="metadata" poster="/screens/yardlet-demo-poster.jpg" width="1920" height="1080">
+                <source src="/screens/yardlet-demo.mp4" type="video/mp4">
+              </video>
+            </figure>
           </div>
         </article>
 
@@ -711,5 +723,16 @@ Yardlet 在任務 5C0A5E00-0000-0000-0000-000000000001 的使用者訊息（傳�
     </div>
   </div>
 </div>
+<dialog class="demo-modal" aria-label="觀看 36 秒示範">
+  <div class="demo-modal-bar">
+    <span>Yardlet · 0:36 · 含音訊</span>
+    <button class="demo-modal-close" type="button" data-demo-close aria-label="關閉示範">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+  </div>
+  <video controls playsinline preload="none" poster="/screens/yardlet-demo-poster.jpg" width="1920" height="1080">
+    <source src="/screens/yardlet-demo.mp4" type="video/mp4">
+  </video>
+</dialog>
 </body>
 </html>

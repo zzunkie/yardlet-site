@@ -336,6 +336,13 @@
               </div>
             </section>
             </div>
+            <p class="demo-row">
+              <a class="demo-trigger" href="#demo-video" data-demo-open>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z"/></svg>
+                <span>Ver demo de 36 s</span>
+                <small>0:36 · Audio</small>
+              </a>
+            </p>
             </div>
           </div>
           <section class="beside" aria-label="Dos agentes trabajando, grabados en Yardlet"><div class="beside-in">
@@ -377,6 +384,11 @@
               <p class="note">Las cifras de memoria no incluyen las CLI de los agentes y se midieron con Yardlet 0.11.10 en un MacBook Pro con M1 Pro y macOS 15.6 en noviembre de 2026. <a href="/es/blog/agent-apps-memory-cpu.html">Cómo se midió</a>.</p>
             </section>
             <p class="about">Yardlet es una app nativa para macOS, gratuita y de código abierto, para ejecutar agentes de programación en paralelo en una sola ventana de proyectos y tareas. Inicia las CLI reales de Claude Code, Codex y otros agentes. Cada agente conserva su propio bucle, inicio de sesión e historial; Yardlet no añade ninguna capa de agente ni escribe nada en su configuración.</p>
+            <figure class="demo-stage" id="demo-video">
+              <video controls playsinline preload="metadata" poster="/screens/yardlet-demo-poster.jpg" width="1920" height="1080">
+                <source src="/screens/yardlet-demo.mp4" type="video/mp4">
+              </video>
+            </figure>
           </div>
         </article>
 
@@ -711,5 +723,16 @@ Yardlet encontró estas palabras en el propio mensaje de la persona en la tarea 
     </div>
   </div>
 </div>
+<dialog class="demo-modal" aria-label="Ver demo de 36 s">
+  <div class="demo-modal-bar">
+    <span>Yardlet · 0:36 · Audio</span>
+    <button class="demo-modal-close" type="button" data-demo-close aria-label="Cerrar demo">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+  </div>
+  <video controls playsinline preload="none" poster="/screens/yardlet-demo-poster.jpg" width="1920" height="1080">
+    <source src="/screens/yardlet-demo.mp4" type="video/mp4">
+  </video>
+</dialog>
 </body>
 </html>

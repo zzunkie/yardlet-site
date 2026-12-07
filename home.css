@@ -270,6 +270,42 @@ html:not(:lang(en)) .measured dt { font-size: clamp(20px, 4.4cqw, 25px); }
 .measured .note { padding: 10px 16px 11px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.5; color: var(--text-3); }
 .about { margin-top: 22px; font-size: 15px; line-height: 1.6; color: var(--text-2); }
 
+/* Launch demo trigger, inline player, and lightbox */
+.demo-row { margin-top: 14px; }
+.demo-trigger {
+  display: inline-flex; align-items: center; gap: 9px; height: 38px; padding: 0 14px 0 12px; border-radius: 10px;
+  background: var(--quiet); box-shadow: inset 0 0 0 1px var(--card-ring); color: var(--text); text-decoration: none;
+  font: 500 14px/1 var(--font); transition: background-color 0.15s;
+}
+.demo-trigger:hover { background: var(--quiet-hover); color: var(--text); text-decoration: none; }
+.demo-trigger svg { width: 14px; height: 14px; flex: none; fill: currentColor; stroke: none; }
+.demo-trigger small { margin-left: 2px; font-size: 12.5px; font-weight: 500; color: var(--text-3); }
+
+.demo-stage {
+  margin: 22px 0 0; border-radius: 14px; overflow: hidden; background: #07090f;
+  box-shadow: 0 0 0 1px var(--card-ring), 0 10px 28px rgb(15 25 45 / 0.14);
+}
+.demo-stage video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #07090f; }
+
+.demo-modal {
+  width: min(1080px, 92vw); max-width: none; max-height: 92vh; margin: auto; padding: 0; border: 0;
+  border-radius: 16px; background: #07090f; color: #f1f1f3; overflow: hidden;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 28px 90px rgb(0 0 0 / 0.72);
+}
+.demo-modal::backdrop { background: rgb(4 7 14 / 0.78); backdrop-filter: blur(8px); }
+.demo-modal-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px 10px 16px; border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  background: #0e1118; font: 500 13.5px/1 var(--font); color: #c3c4ca;
+}
+.demo-modal-close {
+  display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border: 0;
+  border-radius: 8px; background: rgb(255 255 255 / 0.08); color: #f1f1f3; cursor: pointer;
+}
+.demo-modal-close:hover { background: rgb(255 255 255 / 0.16); }
+.demo-modal-close svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 1.8; fill: none; }
+.demo-modal video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: calc(92vh - 52px); background: #07090f; }
+
 /* Work a task folds: what an answer rests on, one line until it is opened. */
 .work { margin-top: 18px; }
 .work summary {

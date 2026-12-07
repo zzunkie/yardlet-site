@@ -148,7 +148,10 @@
       "measured_3_dt": "Sem hooks",
       "measured_3_dd": "Sem wrappers e sem gravar nada nas configurações deles",
       "measured_note": "Os números de memória não incluem as CLIs dos próprios agentes e foram medidos com o Yardlet 0.11.10 em um MacBook Pro M1 Pro com macOS 15.6 em novembro de 2026. [Como foi medido](blog:agent-apps-memory-cpu).",
-      "about": "O Yardlet é um app nativo gratuito e de código aberto para macOS feito para rodar agentes de programação lado a lado em uma única janela de projetos e tarefas. Ele inicia as CLIs reais do Claude Code, Codex e outros agentes. Cada agente mantém seu próprio loop, login e histórico de sessões; o Yardlet não adiciona nenhuma camada de agente nem grava nada nas configurações deles."
+      "about": "O Yardlet é um app nativo gratuito e de código aberto para macOS feito para rodar agentes de programação lado a lado em uma única janela de projetos e tarefas. Ele inicia as CLIs reais do Claude Code, Codex e outros agentes. Cada agente mantém seu próprio loop, login e histórico de sessões; o Yardlet não adiciona nenhuma camada de agente nem grava nada nas configurações deles.",
+      "demo_btn": "Ver demo de 36 s",
+      "demo_meta": "0:36 · Áudio",
+      "demo_close": "Fechar demo"
     },
     "agents": {
       "ask": "Rode tarefas do Codex, Claude Code e OpenCode lado a lado.",

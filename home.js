@@ -80,7 +80,8 @@
 
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href^="#"]');
-    const view = link && document.getElementById(link.hash.slice(1))?.closest('.view');
+    if (!link || link.hasAttribute('data-demo-open')) return;
+    const view = document.getElementById(link.hash.slice(1))?.closest('.view');
     if (!view) return;
     // Shown once the link has been followed, since the composer's own link changes with it.
     heading = view;
@@ -127,4 +128,35 @@
     const at = video.currentTime;
     for (const tab of tabs) tab.dataset.state = at >= Number(tab.dataset.done) && at < again ? 'done' : 'running';
   });
+
+  // Launch demo modal: plays the 36-second demo with audio and pauses background loops while open.
+  const demoModal = document.querySelector('.demo-modal');
+  const demoVideo = demoModal?.querySelector('video');
+  const inlineDemo = document.querySelector('#demo-video video');
+  if (demoModal && demoVideo) {
+    const closeDemo = () => {
+      demoVideo.pause();
+      if (demoModal.open) demoModal.close();
+      film();
+    };
+    for (const trigger of document.querySelectorAll('[data-demo-open]')) {
+      trigger.addEventListener('click', (event) => {
+        if (typeof demoModal.showModal !== 'function') return;
+        event.preventDefault();
+        video.pause();
+        inlineDemo?.pause();
+        demoModal.showModal();
+        demoVideo.currentTime = 0;
+        demoVideo.play().catch(() => {});
+      });
+    }
+    demoModal.querySelector('[data-demo-close]')?.addEventListener('click', closeDemo);
+    demoModal.addEventListener('click', (event) => {
+      if (event.target === demoModal) closeDemo();
+    });
+    demoModal.addEventListener('close', () => {
+      demoVideo.pause();
+      film();
+    });
+  }
 }
