@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Yardlet: Schlanke, unaufdringliche ADE für Claude Code und Codex",
+    "title": "Yardlet: Die leichteste Desktop-App für Coding-Agents",
     "description": "Yardlet ist eine native macOS-ADE (Agentic Development Environment) und ein Coding-Agent-Multiplexer, der Claude Code, Codex und weitere Agent-CLIs parallel ausführt, ohne Hooks, ohne Wrapper und ohne Änderungen an ihren Einstellungen.",
-    "og_title": "Yardlet: Schlanke, unaufdringliche und vielseitige ADE",
+    "og_title": "Yardlet: Die leichteste Desktop-App für Coding-Agents",
     "og_description": "Führe Claude Code, Codex und Antigravity parallel in einer nativen Mac-App aus, ohne Hooks, ohne Wrapper und ohne Änderungen an ihren Einstellungen. Kostenlos und Open Source.",
     "og_image_alt": "Yardlet: Schlanke, unaufdringliche und vielseitige ADE. Eine native Mac-App ohne Hooks, ohne Wrapper und ohne Änderungen an ihren Einstellungen. Im Fenster ist eine Codex-Aufgabe geöffnet."
   },
@@ -132,7 +132,7 @@
   "home": {
     "what": {
       "ask": "Ich nutze schon Codex und Claude Code.\nWas ändert Yardlet?",
-      "h1": "Schlanke,\nunaufdringliche und\nvielseitige ADE.",
+      "h1": "Die leichteste\nDesktop-App für\nCoding-Agents.",
       "lead": "Yardlet führt Claude Code, Codex und weitere Agent-CLIs parallel in einer nativen Mac-App aus, ohne Hooks, ohne Wrapper und ohne Änderungen an ihren Einstellungen.",
       "approve_title": "Yardlet installieren?",
       "approve_version": "Version 0.11.27",

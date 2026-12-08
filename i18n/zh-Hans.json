@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Yardlet：适用于 Claude Code 和 Codex 的轻量、无侵入 ADE",
+    "title": "Yardlet: 最轻量的编程智能体桌面应用",
     "description": "Yardlet 是一款原生 macOS 代理式开发环境（ADE）与编程代理多路复用器，可并行运行 Claude Code、Codex 及其他代理 CLI，无需 Hook、无需命令包装器，也不写入它们的任何配置文件。",
-    "og_title": "Yardlet：轻量、无侵入，却功能完备的 ADE",
+    "og_title": "Yardlet: 最轻量的编程智能体桌面应用",
     "og_description": "在一个原生 Mac 应用中并行运行 Claude Code、Codex 与 Antigravity，无需 Hook、无需命令包装器，不改写代理设置。免费且开源。",
     "og_image_alt": "Yardlet：轻量、无侵入，却功能完备的 ADE。一款无需 Hook、无需命令包装器、也不写入代理配置的原生 Mac 应用。窗口中正打开着一个 Codex 任务。"
   },
@@ -132,7 +132,7 @@
   "home": {
     "what": {
       "ask": "我已经在用 Codex 和 Claude Code 了。\nYardlet 能带来什么改变？",
-      "h1": "轻量、无侵入，\n却功能完备的\nADE。",
+      "h1": "最轻量的\n编程智能体\n桌面应用。",
       "lead": "Yardlet 在一个原生 Mac 应用中并行运行 Claude Code、Codex 及其他代理 CLI，无需 Hook、无需命令包装器，也不会向它们的配置文件写入任何内容。",
       "approve_title": "安装 Yardlet？",
       "approve_version": "0.11.27 版本",

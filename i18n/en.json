@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Yardlet: Lightweight, non-intrusive ADE for Claude Code and Codex",
+    "title": "Yardlet: The lightest desktop app for coding agents",
     "description": "Yardlet is a native macOS Agentic Development Environment (ADE) and coding agent multiplexer that runs Claude Code, Codex and other agent CLIs side by side, with no hooks, no wrappers and nothing written into their settings.",
-    "og_title": "Yardlet: Lightweight, non-intrusive, yet versatile ADE",
+    "og_title": "Yardlet: The lightest desktop app for coding agents",
     "og_description": "Run Claude Code, Codex and Antigravity side by side in one native Mac app, with no hooks, no wrappers and nothing written into their settings. Free and open source.",
     "og_image_alt": "Yardlet: Lightweight, non-intrusive, yet versatile ADE. A native Mac app with no hooks, no wrappers and nothing written into their settings. A Codex task is open in its window."
   },
@@ -132,7 +132,7 @@
   "home": {
     "what": {
       "ask": "I already use Codex and Claude Code.\nWhat does Yardlet change?",
-      "h1": "Lightweight,\nnon-intrusive, yet\nversatile ADE.",
+      "h1": "The lightest\ndesktop app for\ncoding agents.",
       "lead": "Yardlet runs Claude Code, Codex and other agent CLIs side by side in one native Mac app, with no hooks, no wrappers and nothing written into their settings.",
       "approve_title": "Install Yardlet?",
       "approve_version": "Version 0.11.27",

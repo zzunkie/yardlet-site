@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Yardlet: Claude CodeとCodexのための軽量・非侵襲ADE",
+    "title": "Yardlet: 最も軽快なコーディングエージェント デスクトップアプリ",
     "description": "Claude CodeやCodexなどのコーディングエージェントCLIを並べて動かせる、ネイティブmacOS向けのADE（Agentic Development Environment）・エージェントマルチプレクサです。フックもラッパーも不要で、各エージェントの設定ファイルには一切書き込みません。",
-    "og_title": "Yardlet: 軽量・非侵襲で多機能なADE",
+    "og_title": "Yardlet: 最も軽快なコーディングエージェント デスクトップアプリ",
     "og_description": "Claude Code、Codex、Antigravityを1つのネイティブMacアプリで並列実行。フック不要、ラッパー不要、エージェント設定への書き込みなし。無料・オープンソース。",
     "og_image_alt": "Yardletの画面。フックやラッパーを使わずエージェント設定にも書き込まない、軽量・非侵襲で多機能なネイティブMac向けADE。ウィンドウ内でCodexのタスクが開いています。"
   },
@@ -132,7 +132,7 @@
   "home": {
     "what": {
       "ask": "すでにCodexとClaude Codeを使っています。\nYardletを入れると何が変わりますか？",
-      "h1": "軽くて、\n邪魔にならず、\n多機能なADE。",
+      "h1": "最も軽快な\nコーディングエージェント\nデスクトップアプリ。",
       "lead": "Claude CodeやCodexなどのエージェントCLIを、1つのネイティブMacアプリで並べて動かせます。フックもラッパーも不要で、各エージェントの設定には一切書き込みません。",
       "approve_title": "Yardletをインストールしますか？",
       "approve_version": "バージョン 0.11.27",
