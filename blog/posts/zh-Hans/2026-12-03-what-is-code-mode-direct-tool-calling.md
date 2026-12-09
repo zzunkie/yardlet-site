@@ -2,6 +2,7 @@
 title: "什么是“Code Mode”？10 款编程代理 CLI 中的直接工具调用与沙盒脚本对比"
 slug: what-is-code-mode-direct-tool-calling
 date: 2026-12-03
+updated: 2026-12-09
 keywords: "什么是 code mode, MCP Code Mode, Claude Code code mode, CLAUDE_CODE_EXPERIMENTAL_CODE_MODE, 直接工具调用, 编程代理 CLI, ToolSearch, Codex, OpenCode, token 效率, Yardlet"
 description: "Anthropic 在 Claude Code（v2.1.323）中加入了实验性 Code Mode，而 Codex、OpenCode 和 Pi 早已默认内置。本文拆解 Code Mode 的本质、10 款编程代理 CLI 如何加载 MCP 工具，以及 Yardlet 在生产环境中 4,459 次运行的实测数据。"
 ---
@@ -51,6 +52,8 @@ Code Mode（在沙盒内执行多次调用，提炼后的 JSON 进入 LLM 上下
 | **Kimi Code** (0.36.0) | **全量直接调用（Eager Direct）** | 可选实验特性 `tool-select`（`KIMI_CODE_EXPERIMENTAL_TOOL_SELECT`） | 除非同时开启实验开关且提供方支持，否则每轮都会发送全部 MCP 工具 Schema |
 
 Antigravity ACP 的这个细节很容易被忽略，直到把线上会话直接弄坏。因为那份 20,000 token 的共享预算同时覆盖技能、工作流、子代理和 MCP 服务器，而截断逻辑优先删掉体积最大的条目，我们曾仅仅给参数描述增加了几百字节，就把核心工具顶出了剩余预算，结果最大的 12 个工具（`create_task`、`create_scheduled_task`、`spawn_task`、`run_agent`、`browser_snapshot`、`list_tasks` 以及另外 6 个）在没有任何报错的情况下被静默丢弃。
+
+> **12 月 9 日更新：** 上表中仅有的两个例外此后均已改为默认延迟加载。从 **Antigravity CLI 1.5.26** 起，通过 ACP `session/new` 传入的 MCP 服务器也默认经由 `call_mcp_tool` 按需加载，确需全量加载的服务器可通过 `_meta.antigravity.eagerMcpServers` 显式声明。**Kimi Code CLI 2.9.0**（12 月 3 日发布）同样将 MCP 工具改为默认按需加载（[Kimi Code CLI 更新日志](https://www.kimi.com/code/docs/en/kimi-code-cli/changelog)）。目前表中全部 10 款 CLI 在默认配置下均采用延迟加载或原生 Code Mode。
 
 ## Yardlet 的 MCP Code Mode 与 9 天实测结果
 

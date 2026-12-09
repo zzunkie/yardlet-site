@@ -2,6 +2,7 @@
 title: "What Is \"Code Mode\"? Direct Tool Calling vs. Sandboxed Scripts Across 10 Coding Agent CLIs"
 slug: what-is-code-mode-direct-tool-calling
 date: 2026-12-03
+updated: 2026-12-09
 keywords: "what is code mode, MCP Code Mode, Claude Code code mode, CLAUDE_CODE_EXPERIMENTAL_CODE_MODE, direct tool calling, coding agent CLI, ToolSearch, Codex, OpenCode, token efficiency, Yardlet"
 description: "Anthropic added experimental Code Mode to Claude Code (v2.1.323), while Codex, OpenCode, and Pi already ship it by default. What Code Mode is, how 10 coding agent CLIs handle MCP tools, and what 4,459 production runs in Yardlet measured."
 ---
@@ -51,6 +52,8 @@ Before deciding whether an MCP server or workspace should add Code Mode, it help
 | **Kimi Code** (0.36.0) | **Eager Direct** | Opt-in experimental `tool-select` (`KIMI_CODE_EXPERIMENTAL_TOOL_SELECT`) | Sends every MCP tool schema on every turn unless the experimental flag and provider capability are enabled |
 
 That Antigravity ACP detail is easy to miss until it breaks a live session. Because its shared 20,000-token budget covers skills, workflows, subagents, and MCP servers together, and its truncation routine drops the largest items first, adding a few hundred bytes to parameter descriptions once pushed our core tools over the remaining budget and silently dropped our 12 largest tools (`create_task`, `create_scheduled_task`, `spawn_task`, `run_agent`, `browser_snapshot`, `list_tasks`, and six more) with no error.
+
+> **Update, December 9:** Both exceptions in the table above have since switched to lazy loading by default. In **Antigravity CLI 1.5.26**, MCP servers passed over ACP `session/new` now load lazily through `call_mcp_tool` by default, with `_meta.antigravity.eagerMcpServers` available for clients that explicitly opt a server into eager loading. In **Kimi Code CLI 2.9.0** (released December 3), MCP tools now load on demand by default as well ([Kimi Code CLI changelog](https://www.kimi.com/code/docs/en/kimi-code-cli/changelog)). All 10 CLIs in the table now default to deferred loading or native Code Mode.
 
 ## Yardlet's MCP Code Mode and what 9 days of measurements showed
 

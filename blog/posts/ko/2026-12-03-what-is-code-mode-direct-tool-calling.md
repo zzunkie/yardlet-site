@@ -2,6 +2,7 @@
 title: "\"코드 모드\"란 무엇인가? 코딩 에이전트 10종의 직접 도구 호출 vs. 코드 모드 실측"
 slug: what-is-code-mode-direct-tool-calling
 date: 2026-12-03
+updated: 2026-12-09
 keywords: "코드 모드란, MCP 코드 모드, Claude Code 코드 모드, CLAUDE_CODE_EXPERIMENTAL_CODE_MODE, 직접 도구 호출, 코딩 에이전트 CLI, ToolSearch, Codex, OpenCode, 토큰 절감, Yardlet"
 description: "Anthropic이 Claude Code(v2.1.323)에 실험적 코드 모드를 추가했고, Codex·OpenCode·Pi는 이미 기본으로 지원한다. 코드 모드가 무엇인지, 주요 하네스 10종이 MCP 도구를 어떻게 처리하는지, 그리고 Yardlet 9일 실측 4,459회의 결과를 정리했다."
 ---
@@ -51,6 +52,8 @@ MCP 서버나 작업 공간에 코드 모드를 얹을지 정하려면 먼저 CL
 | **Kimi Code** (0.36.0) | **즉시 직접 호출** | 실험 플래그 `tool-select`(`KIMI_CODE_EXPERIMENTAL_TOOL_SELECT`)로 지연 로딩 지원 | 실험 플래그와 공급자 지원이 켜지지 않으면 매 턴 모든 MCP 스키마를 그대로 실음 |
 
 이 가운데 Antigravity의 ACP 동작은 직접 겪기 전에는 놓치기 쉽다. 스킬, 워크플로, 하위 에이전트, 모든 MCP 서버가 공유 예산 2만 토큰을 함께 쓰고 넘치면 큰 항목부터 통째로 버린다. 우리는 파라미터 설명에 몇백 바이트를 더했을 뿐인데 남은 예산을 넘겼고 핵심 도구 중 가장 큰 12개(`create_task`, `create_scheduled_task`, `spawn_task`, `run_agent`, `browser_snapshot`, `list_tasks` 등)가 오류 메시지 하나 없이 세션에서 사라졌다.
+
+> **업데이트(12월 9일):** 표에서 예외였던 두 CLI 모두 이후 기본값이 지연 로딩으로 바뀌었다. **Antigravity CLI 1.5.26**부터 ACP `session/new`로 넘긴 MCP 서버도 기본으로 `call_mcp_tool` 지연 로딩을 쓰며, 즉시 로딩이 꼭 필요한 서버만 `_meta.antigravity.eagerMcpServers`로 따로 지정할 수 있게 바뀌었다. **Kimi Code CLI 2.9.0**(12월 3일 릴리스) 역시 MCP 도구를 기본 지연 로딩으로 전환했다([Kimi Code CLI 변경 이력](https://www.kimi.com/code/docs/en/kimi-code-cli/changelog)). 현재 기준으로는 표의 CLI 10종 모두 기본값에서 지연 로딩이나 네이티브 코드 모드로 동작한다.
 
 ## Yardlet의 MCP 코드 모드와 9일 실측 결과
 

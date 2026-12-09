@@ -2,6 +2,7 @@
 title: "Qu'est-ce que « Code Mode » ? Appel direct d'outils contre scripts en bac à sable dans 10 CLI d'agents de codage"
 slug: what-is-code-mode-direct-tool-calling
 date: 2026-12-03
+updated: 2026-12-09
 keywords: "qu est-ce que code mode, MCP Code Mode, Claude Code code mode, CLAUDE_CODE_EXPERIMENTAL_CODE_MODE, direct tool calling, appel direct d outils, CLI d agent de codage, ToolSearch, Codex, OpenCode, efficacité en jetons, Yardlet"
 description: "Anthropic a ajouté un Code Mode expérimental à Claude Code (v2.1.323), tandis que Codex, OpenCode et Pi l'incluent déjà par défaut. Ce qu'est vraiment Code Mode, comment 10 CLI d'agents de codage gèrent les outils MCP et ce que 4,459 exécutions en production dans Yardlet ont mesuré."
 ---
@@ -51,6 +52,8 @@ Avant de décider si un serveur MCP ou un espace de travail devrait ajouter Code
 | **Kimi Code** (0.36.0) | **Direct immédiat** | `tool-select` expérimental sur option (`KIMI_CODE_EXPERIMENTAL_TOOL_SELECT`) | Envoie tous les schémas d'outils MCP à chaque tour sauf si l'indicateur expérimental et la capacité du fournisseur sont activés |
 
 Ce détail d'Antigravity sur ACP passe facilement inaperçu jusqu'au jour où il casse une session en direct. Comme son budget partagé de 20,000 jetons couvre ensemble les skills, les workflows, les sous-agents et les serveurs MCP, et que sa routine de troncature supprime d'abord les éléments les plus gros, l'ajout de quelques centaines d'octets dans des descriptions de paramètres a suffi une fois à faire dépasser le budget restant et à supprimer silencieusement nos 12 outils les plus volumineux (`create_task`, `create_scheduled_task`, `spawn_task`, `run_agent`, `browser_snapshot`, `list_tasks` et six autres) sans aucune erreur.
+
+> **Mise à jour du 9 décembre :** Les deux exceptions du tableau ci-dessus sont depuis passées au chargement différé par défaut. Dans **Antigravity CLI 1.5.26**, les serveurs MCP transmis via ACP `session/new` se chargent désormais à la demande via `call_mcp_tool` par défaut, avec `_meta.antigravity.eagerMcpServers` pour les clients qui souhaitent garder un serveur précis en chargement immédiat. Dans **Kimi Code CLI 2.9.0** (publié le 3 décembre), les outils MCP se chargent également à la demande par défaut ([journal des modifications de Kimi Code CLI](https://www.kimi.com/code/docs/en/kimi-code-cli/changelog)). Les 10 CLI du tableau utilisent désormais toutes le chargement différé ou un Code Mode natif par défaut.
 
 ## Le MCP Code Mode de Yardlet et ce que 9 jours de mesures ont montré
 

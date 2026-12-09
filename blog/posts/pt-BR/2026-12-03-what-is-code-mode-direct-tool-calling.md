@@ -2,6 +2,7 @@
 title: "O que é \"Code Mode\"? Direct Tool Calling vs. scripts em sandbox em 10 CLIs de agentes de programação"
 slug: what-is-code-mode-direct-tool-calling
 date: 2026-12-03
+updated: 2026-12-09
 keywords: "o que é code mode, MCP Code Mode, Claude Code code mode, CLAUDE_CODE_EXPERIMENTAL_CODE_MODE, direct tool calling, chamada direta de ferramentas, CLI de agentes de programação, ToolSearch, Codex, OpenCode, eficiência de tokens, Yardlet"
 description: "A Anthropic adicionou um Code Mode experimental ao Claude Code (v2.1.323), enquanto Codex, OpenCode e Pi já vêm com ele por padrão. O que é o Code Mode na prática, como 10 CLIs de agentes de programação lidam com ferramentas MCP e o que 4,459 execuções em produção no Yardlet mediram."
 ---
@@ -51,6 +52,8 @@ Antes de decidir se um servidor MCP ou workspace deve adicionar Code Mode, vale 
 | **Kimi Code** (0.36.0) | **Direto imediato (Eager)** | `tool-select` experimental opcional (`KIMI_CODE_EXPERIMENTAL_TOOL_SELECT`) | Envia todos os schemas de ferramentas MCP em todos os turnos, salvo se a flag experimental e a capacidade do provedor estiverem ativadas |
 
 Esse detalhe do Antigravity via ACP passa fácil despercebido até quebrar uma sessão em produção. Como o limite compartilhado de 20,000 tokens cobre skills, workflows, subagentes e servidores MCP juntos, e o corte remove os maiores itens primeiro, bastou adicionar algumas centenas de bytes às descrições de parâmetros para nossas ferramentas principais estourarem o espaço restante. Ele descartou em silêncio nossas 12 maiores ferramentas (`create_task`, `create_scheduled_task`, `spawn_task`, `run_agent`, `browser_snapshot`, `list_tasks` e mais seis), sem nenhum erro.
+
+> **Atualização, 9 de dezembro:** As duas exceções da tabela acima passaram a usar carregamento sob demanda por padrão. No **Antigravity CLI 1.5.26**, os servidores MCP passados via ACP `session/new` agora carregam sob demanda por `call_mcp_tool` por padrão, com `_meta.antigravity.eagerMcpServers` disponível para clientes que precisem manter um servidor específico em carregamento imediato. No **Kimi Code CLI 2.9.0** (lançado em 3 de dezembro), as ferramentas MCP também passaram a carregar sob demanda por padrão ([changelog do Kimi Code CLI](https://www.kimi.com/code/docs/en/kimi-code-cli/changelog)). Com isso, todas as 10 CLIs da tabela agora usam carregamento diferido ou Code Mode nativo por padrão.
 
 ## O MCP Code Mode do Yardlet e o que 9 dias de medições mostraram
 

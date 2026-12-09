@@ -2,6 +2,7 @@
 title: "「Code Mode」とは何か？10のコーディングエージェントCLIに見るDirect Tool Callingとサンドボックススクリプト"
 slug: what-is-code-mode-direct-tool-calling
 date: 2026-12-03
+updated: 2026-12-09
 keywords: "Code Mode とは, MCP Code Mode, Claude Code code mode, CLAUDE_CODE_EXPERIMENTAL_CODE_MODE, Direct Tool Calling, コーディングエージェント CLI, ToolSearch, Codex, OpenCode, トークン効率, Yardlet"
 description: "AnthropicはClaude Code（v2.1.323）に実験的なCode Modeを追加した。一方、Codex・OpenCode・Piはすでに標準搭載している。Code Modeの仕組み、10のコーディングエージェントCLIにおけるMCPツールの扱い、Yardletでの本番4,459回実行の計測結果をまとめる。"
 ---
@@ -51,6 +52,8 @@ MCPサーバーやワークスペース側でCode Modeを足すべきか決め�
 | **Kimi Code** (0.36.0) | **即時Direct（Eager Direct）** | オプトインの実験的`tool-select`（`KIMI_CODE_EXPERIMENTAL_TOOL_SELECT`） | 実験フラグとプロバイダ機能が有効でない限り、毎ターン全MCPツールスキーマを送信する |
 
 AntigravityのACP周りの仕様は、実際のセッションが壊れるまで気づきにくい。20,000トークンの共有予算をスキル、ワークフロー、サブエージェント、MCPサーバー全体で分け合っており、切り詰め処理は最も大きい項目から順に落とす。以前、パラメータ説明に数百バイト足しただけでコアツールが残り予算を超え、エラーも出ないまま最大サイズの12ツール（`create_task`、`create_scheduled_task`、`spawn_task`、`run_agent`、`browser_snapshot`、`list_tasks`ほか6つ）が黙って消えたことがあった。
+
+> **2026年12月9日追記** 上の表で例外だった2つのCLIはいずれもその後、デフォルトが遅延読み込みに切り替わった。**Antigravity CLI 1.5.26**からはACP `session/new`経由のMCPサーバーもデフォルトで`call_mcp_tool`による遅延読み込みになり、即時読み込みが必要なサーバーだけを`_meta.antigravity.eagerMcpServers`で明示指定できる。**Kimi Code CLI 2.9.0**（12月3日リリース）も同様にMCPツールをデフォルトでオンデマンド読み込みに変更した（[Kimi Code CLI変更履歴](https://www.kimi.com/code/docs/en/kimi-code-cli/changelog)）。現在では表の10種すべてがデフォルトで遅延読み込みまたはネイティブCode Modeで動作する。
 
 ## YardletのMCP Code Modeと9日間の計測結果
 
