@@ -3,6 +3,62 @@
     <channel>
         <title>Yardlet</title>
         <item>
+            <title>0.11.28</title>
+            <pubDate>Thu, 10 Dec 2026 10:28:25 +0900</pubDate>
+            <link>https://yardlet.app</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>50</sparkle:version>
+            <sparkle:shortVersionString>0.11.28</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[## Personal agents
+
+- Personal agents now have their own **Personal agents** section in the sidebar and open as window tabs or in a split view beside a task, with a messenger-style room.
+- Hermes Agent joins as a personal agent provider through its gateway, with a memory editor in the right panel.
+- Request cards follow shared safety rules: sensitive writes are allowed once, a changed amount, recipient or target asks again, and stale requests expire.
+
+## Connectors and outside agents
+
+- Agents on the same Mac but outside Yardlet, such as Claude Desktop, Hermes or OpenClaw, can read your tasks and hand work to Yardlet through a local MCP bridge. Turn it on in Settings › Connectors › External agents; it is off by default.
+- Perplexity Computer joins the connector directory. Hermes Agent and OpenClaw appear in Add connector when they are installed.
+
+## Browser
+
+- Open Chrome DevTools for a tab (⌥⌘I or Inspect Element), pop a browser out into its own window, and give agents network tools.
+- Choose a task's browser profile: shared, named or private.
+- Tabs that play sound show a speaker you can click to mute. Tabs the agent uses start muted (Settings › Browser).
+- Each window tab keeps its own Back and Forward history. Tabs can be pinned, and Close Tabs to the Right is in the tab menu.
+- Agent snapshots can be trimmed to save tokens, screenshots can mark elements, and the agent's cursor shows on the page.
+- Password prompts in reauthentication dialogs are recognized.
+
+## Computer Use
+
+- A first, observation-only stage of Computer Use lets agents see Mac apps' windows through a separate helper. Turn it on in Settings › General › Computer Use; it is off by default.
+
+## Harnesses
+
+- Install a missing harness CLI from Settings › Harnesses with its official command, shown before it runs.
+- Updated account and usage reading for current OpenCode, Cursor Agent, Grok Build and Kiro CLI releases. Grok Build is found in its installer folder and shows its plan usage.
+- Claude Code: answer an MCP server's input form in the conversation, and move a running shell command or subagent to the background.
+- Antigravity CLI 1.5.26: Yardlet's tools load right away again, and context compactions show as compaction markers.
+- The live thinking line opens on its thought.
+
+## iPhone and paired devices
+
+- Give each paired device Full access or Basic.
+- Reply to or deny an approval from an iPhone notification.
+- Unsent messages wait on the iPhone and go once when the Mac is back. A paired phone can type a handed browser tab's one-time code.
+- The remote browser can use a mobile or desktop page size.
+
+## Other
+
+- Problem reports preview the redacted error text they include, and provider server errors are named in the conversation.
+- The menu bar icon is drawn at its intended size.
+- Tightened how the app starts its bundled helpers.
+]]></description>
+            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.28/Yardlet-0.11.28.dmg" length="199881109" type="application/octet-stream" sparkle:edSignature="VoD9UjTejVDGnhtcMX13c0PHYpuXA1Gx9StcuNCYbRUPycmIKyr5BQGU6gUb8IzFNglUqMAzkHqDp18gtj9DCw=="/>
+        </item>
+        <item>
             <title>0.11.27</title>
             <pubDate>Mon, 07 Dec 2026 07:34:16 +0900</pubDate>
             <link>https://yardlet.app</link>
@@ -59,40 +115,6 @@
 - Yardlet recognizes an expired Codex refresh token and shows the account as signed out. A Codex task's resource usage now includes its own subagents and the processes they rename. (#1218, #1227)
 ]]></description>
             <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.26/Yardlet-0.11.26.dmg" length="195493428" type="application/octet-stream" sparkle:edSignature="XsHHnYeGhO7d/f7Uvv+xSdu7CqZgZRGDvcDy8ToI3TrsKqTlXbxD1Tuv8O6/xjc9gSRre3/cLcdJFuYX85poBw=="/>
-        </item>
-        <item>
-            <title>0.11.25</title>
-            <pubDate>Fri, 04 Dec 2026 04:20:24 +0900</pubDate>
-            <link>https://yardlet.app</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>47</sparkle:version>
-            <sparkle:shortVersionString>0.11.25</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[# Yardlet 0.11.25
-
-## Memory and performance
-
-- Idle Claude Code CLIs off screen are now held to 10, as Codex threads already were, instead of piling up for hours. Under memory pressure Yardlet lets more idle agents go: half as many under a warning, all of them under critical pressure. Tasks on screen, running a turn, asking a question or waiting on children are never touched. (#1208)
-- When the Mac is under strain (memory pressure, a critical thermal state or a high load), tasks share one limit on running child tasks and subagents instead of each having its own. A task with nothing running can still start one, so a task that waits on its own child never waits for good. (#1208)
-- With many tabs open, moving the pointer or updating a tab no longer stalls the window: Yardlet asks the window server what is under the pointer only from the tab the pointer is on. (#1212)
-- The browser host no longer crashes when it is asked to quit. (#1211)
-- After Yardlet stops unexpectedly, Claude Code left running under Yardlet Agents is recognized as Yardlet's own leftover and ended, so its conversation is no longer blocked as if another app held it. (#1206)
-
-## Files and workspace
-
-- Markdown files open as documents: front matter is listed as fields above the text, the reading column has its own heading sizes and spacing, and emphasis next to Korean, Japanese and Chinese words, such as `**100%**가`, now shows in files and in the conversation. Files up to 1 MiB preview, and long lists and tables stay smooth to scroll. (#1205)
-- Each task keeps the session rail as you last saw it, across relaunches and when another tab turns the rail on or off. (#1209)
-- The "could not complete the request" card offers **Retry** for every harness once the task is idle, except for a missing sign-in, a plan limit or a full Codex context window. (#1204)
-
-## Agents, usage and the browser
-
-- When an agent hands a browser page to you and its turn ends, the handoff bar now stays until you choose **Done** or **Decline**, and your answer is passed on to the idle task. Approval cards a task left up are taken down when its turn ends. (#1210)
-- Antigravity CLI limits are read with `agy usage` on Antigravity CLI 1.5.22 and later, spent 5-hour limits no longer show as 100% left, and usage summaries keep every model group. (#1200)
-- Settings › Usage, the home band and the menus now count tokens for Antigravity CLI, OpenCode and Grok Build next to Claude Code and Codex, from the files each harness writes. (#1203)
-- Task resources split the Codex App Server and the Antigravity ACP server by task, so each task's commands and subagents count for the task that ran them, and the Antigravity ACP server has its own row. (#1202)
-]]></description>
-            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.25/Yardlet-0.11.25.dmg" length="195602419" type="application/octet-stream" sparkle:edSignature="PPczt+ms2M2gCbYpeC7WuaWDs4xJAPWvz1B5KZmOQYgoDnV02VYjsaLuZV2mscNqm1KBSLHnXnBY/AHYL3CUAA=="/>
         </item>
     </channel>
 </rss>

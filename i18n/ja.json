@@ -135,7 +135,7 @@
       "h1": "最も軽快な\nコーディングエージェント\nデスクトップアプリ。",
       "lead": "Claude CodeやCodexなどのエージェントCLIを、1つのネイティブMacアプリで並べて動かせます。フックもラッパーも不要で、各エージェントの設定には一切書き込みません。",
       "approve_title": "Yardletをインストールしますか？",
-      "approve_version": "バージョン 0.11.27",
+      "approve_version": "バージョン 0.11.28",
       "approve_macos": "macOS 15以降",
       "approve_arch": "Appleシリコンまたは[Intel](dl_intel)",
       "approve_homebrew_sr": "Homebrewでインストールする場合：",

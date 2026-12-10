@@ -102,6 +102,56 @@
     <h1>Yardlet Changelog</h1>
     <p class="summary">What changed in each version of the Yardlet app. Yardlet updates itself, and <a href="https://github.com/zzunkie/yardlet/releases">GitHub Releases</a> has the downloads. Changes on <code>main</code> that are not released yet are not listed.</p>
 
+    <section class="release" id="v0.11.28" aria-labelledby="v0.11.28-title">
+      <h2 id="v0.11.28-title">Yardlet 0.11.28</h2>
+      <p class="updated"><time datetime="2026-12-10">December 10, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.28">Release on GitHub</a></p>
+      <h3>Personal agents</h3>
+      <ul>
+        <li>Personal agents now have their own <strong>Personal agents</strong> section in the sidebar and open as window tabs or in a split view beside a task, with a messenger-style room.</li>
+        <li>Hermes Agent joins as a personal agent provider through its gateway, with a memory editor in the right panel.</li>
+        <li>Request cards follow shared safety rules: sensitive writes are allowed once, a changed amount, recipient or target asks again, and stale requests expire.</li>
+      </ul>
+      <h3>Connectors and outside agents</h3>
+      <ul>
+        <li>Agents on the same Mac but outside Yardlet, such as Claude Desktop, Hermes or OpenClaw, can read your tasks and hand work to Yardlet through a local MCP bridge. Turn it on in Settings › Connectors › External agents; it is off by default.</li>
+        <li>Perplexity Computer joins the connector directory. Hermes Agent and OpenClaw appear in Add connector when they are installed.</li>
+      </ul>
+      <h3>Browser</h3>
+      <ul>
+        <li>Open Chrome DevTools for a tab (⌥⌘I or Inspect Element), pop a browser out into its own window, and give agents network tools.</li>
+        <li>Choose a task's browser profile: shared, named or private.</li>
+        <li>Tabs that play sound show a speaker you can click to mute. Tabs the agent uses start muted (Settings › Browser).</li>
+        <li>Each window tab keeps its own Back and Forward history. Tabs can be pinned, and Close Tabs to the Right is in the tab menu.</li>
+        <li>Agent snapshots can be trimmed to save tokens, screenshots can mark elements, and the agent's cursor shows on the page.</li>
+        <li>Password prompts in reauthentication dialogs are recognized.</li>
+      </ul>
+      <h3>Computer Use</h3>
+      <ul>
+        <li>A first, observation-only stage of Computer Use lets agents see Mac apps' windows through a separate helper. Turn it on in Settings › General › Computer Use; it is off by default.</li>
+      </ul>
+      <h3>Harnesses</h3>
+      <ul>
+        <li>Install a missing harness CLI from Settings › Harnesses with its official command, shown before it runs.</li>
+        <li>Updated account and usage reading for current OpenCode, Cursor Agent, Grok Build and Kiro CLI releases. Grok Build is found in its installer folder and shows its plan usage.</li>
+        <li>Claude Code: answer an MCP server's input form in the conversation, and move a running shell command or subagent to the background.</li>
+        <li>Antigravity CLI 1.5.26: Yardlet's tools load right away again, and context compactions show as compaction markers.</li>
+        <li>The live thinking line opens on its thought.</li>
+      </ul>
+      <h3>iPhone and paired devices</h3>
+      <ul>
+        <li>Give each paired device Full access or Basic.</li>
+        <li>Reply to or deny an approval from an iPhone notification.</li>
+        <li>Unsent messages wait on the iPhone and go once when the Mac is back. A paired phone can type a handed browser tab's one-time code.</li>
+        <li>The remote browser can use a mobile or desktop page size.</li>
+      </ul>
+      <h3>Other</h3>
+      <ul>
+        <li>Problem reports preview the redacted error text they include, and provider server errors are named in the conversation.</li>
+        <li>The menu bar icon is drawn at its intended size.</li>
+        <li>Tightened how the app starts its bundled helpers.</li>
+      </ul>
+    </section>
+
     <section class="release" id="v0.11.27" aria-labelledby="v0.11.27-title">
       <h2 id="v0.11.27-title">Yardlet 0.11.27</h2>
       <p class="updated"><time datetime="2026-12-06">December 6, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.27">Release on GitHub</a></p>

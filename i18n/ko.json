@@ -135,7 +135,7 @@
       "h1": "가장 가벼운\n코딩 에이전트\n데스크톱 앱.",
       "lead": "Yardlet은 Claude Code, Codex 같은 에이전트 CLI 여러 개를 네이티브 Mac 앱 하나에서 나란히 실행합니다. 훅이나 래퍼를 쓰지 않고, 에이전트 설정에도 아무것도 쓰지 않습니다.",
       "approve_title": "Yardlet을 설치할까요?",
-      "approve_version": "버전 0.11.27",
+      "approve_version": "버전 0.11.28",
       "approve_macos": "macOS 15 이상",
       "approve_arch": "Apple Silicon 또는 [Intel](dl_intel)",
       "approve_homebrew_sr": "또는 Homebrew로 설치: ",
