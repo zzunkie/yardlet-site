@@ -399,9 +399,11 @@ def render_home(lang, d, available_codes):
             </section>
             <p class="about">{rich(w["about"], lang)}</p>
             <figure class="demo-stage" id="demo-video">
-              <video controls playsinline preload="metadata" poster="/screens/yardlet-demo-poster.jpg" width="1920" height="1080">
-                <source src="/screens/yardlet-demo.mp4" type="video/mp4">
-              </video>
+              <a class="demo-card" href="/screens/yardlet-demo.mp4" data-demo-open aria-label="{esc(w["demo_btn"])}">
+                <img src="/screens/yardlet-demo-poster.jpg" alt="{esc(w["demo_btn"])}" width="1920" height="1080" loading="lazy">
+                <span class="demo-card-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 3.2v9.6L12.5 8z"/></svg></span>
+                <span class="demo-card-badge">{html.escape(w["demo_meta"])}</span>
+              </a>
             </figure>
           </div>
         </article>

@@ -285,7 +285,37 @@ html:not(:lang(en)) .measured dt { font-size: clamp(20px, 4.4cqw, 25px); }
   margin: 22px 0 0; border-radius: 14px; overflow: hidden; background: #07090f;
   box-shadow: 0 0 0 1px var(--card-ring), 0 10px 28px rgb(15 25 45 / 0.14);
 }
-.demo-stage video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #07090f; }
+.demo-card {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+  background: #07090f; color: #f4f6fa; text-decoration: none; cursor: pointer;
+}
+.demo-card img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+}
+.demo-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 52%, rgb(4 7 15 / 0.34) 0%, rgb(4 7 15 / 0.06) 58%, rgb(4 7 15 / 0.26) 100%);
+  transition: opacity 0.25s ease;
+}
+.demo-card:hover img { transform: scale(1.02); filter: brightness(1.04); }
+.demo-card:hover::after { opacity: 0.78; }
+.demo-card-play {
+  position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px;
+  border-radius: 999px; background: rgb(255 255 255 / 0.94); color: #0b101c;
+  box-shadow: 0 8px 26px rgb(0 0 0 / 0.42), 0 0 0 1px rgb(255 255 255 / 0.9);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+.demo-card:hover .demo-card-play { transform: translate(-50%, -50%) scale(1.07); background: #ffffff; }
+.demo-card-play svg { width: 20px; height: 20px; margin-left: 2px; fill: currentColor; stroke: none; }
+.demo-card-badge {
+  position: absolute; right: 12px; bottom: 12px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+  background: rgb(9 12 20 / 0.84); backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  font: 500 12px/1 var(--font); color: #eef0f5;
+}
 
 .demo-modal {
   width: min(1080px, 92vw); max-width: none; max-height: 92vh; margin: auto; padding: 0; border: 0;
