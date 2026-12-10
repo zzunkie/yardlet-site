@@ -102,6 +102,25 @@
     <h1>Yardlet Changelog</h1>
     <p class="summary">What changed in each version of the Yardlet app. Yardlet updates itself, and <a href="https://github.com/zzunkie/yardlet/releases">GitHub Releases</a> has the downloads. Changes on <code>main</code> that are not released yet are not listed.</p>
 
+    <section class="release" id="v0.11.29" aria-labelledby="v0.11.29-title">
+      <h2 id="v0.11.29-title">Yardlet 0.11.29</h2>
+      <p class="updated"><time datetime="2026-12-10">December 10, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.29">Release on GitHub</a></p>
+      <h3>Fixes</h3>
+      <ul>
+        <li>Antigravity: each task now uses its own Yardlet tool server, so one task's browser and session tools no longer act in another task that shares the same Antigravity process.</li>
+        <li>The memory saver now also releases idle Antigravity and other ACP sessions, along with their tool servers, instead of keeping them loaded for hours.</li>
+        <li>Codex CLI 0.175.0 removed <code>codex cloud</code>. Yardlet stops listing Codex Cloud tasks with that CLI instead of retrying a failing command on every refresh. Earlier Codex CLIs work as before.</li>
+      </ul>
+      <h3>Attachments</h3>
+      <ul>
+        <li>Agents that accept media in their prompts, such as Antigravity CLI 1.5.27, now receive attached audio, video and PDF files.</li>
+      </ul>
+      <h3>Release checks</h3>
+      <ul>
+        <li>Each release's browser host is now checked by starting it from Yardlet itself on macOS 15 and 26, on Apple silicon and Intel, before the release is published.</li>
+      </ul>
+    </section>
+
     <section class="release" id="v0.11.28" aria-labelledby="v0.11.28-title">
       <h2 id="v0.11.28-title">Yardlet 0.11.28</h2>
       <p class="updated"><time datetime="2026-12-10">December 10, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.28">Release on GitHub</a></p>

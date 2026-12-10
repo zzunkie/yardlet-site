@@ -135,7 +135,7 @@
       "h1": "La app de escritorio\nmás ligera para\nagentes de código.",
       "lead": "Yardlet ejecuta Claude Code, Codex y otras CLI de agentes en paralelo en una sola app nativa para Mac, sin hooks, sin wrappers y sin escribir nada en su configuración.",
       "approve_title": "¿Instalar Yardlet?",
-      "approve_version": "Versión 0.11.28",
+      "approve_version": "Versión 0.11.29",
       "approve_macos": "macOS 15 o posterior",
       "approve_arch": "Apple Silicon o [Intel](dl_intel)",
       "approve_homebrew_sr": "O con Homebrew: ",

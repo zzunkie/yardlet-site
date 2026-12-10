@@ -3,6 +3,30 @@
     <channel>
         <title>Yardlet</title>
         <item>
+            <title>0.11.29</title>
+            <pubDate>Thu, 10 Dec 2026 17:47:46 +0900</pubDate>
+            <link>https://yardlet.app</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>51</sparkle:version>
+            <sparkle:shortVersionString>0.11.29</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Fixes
+
+- Antigravity: each task now uses its own Yardlet tool server, so one task's browser and session tools no longer act in another task that shares the same Antigravity process.
+- The memory saver now also releases idle Antigravity and other ACP sessions, along with their tool servers, instead of keeping them loaded for hours.
+- Codex CLI 0.175.0 removed `codex cloud`. Yardlet stops listing Codex Cloud tasks with that CLI instead of retrying a failing command on every refresh. Earlier Codex CLIs work as before.
+
+## Attachments
+
+- Agents that accept media in their prompts, such as Antigravity CLI 1.5.27, now receive attached audio, video and PDF files.
+
+## Release checks
+
+- Each release's browser host is now checked by starting it from Yardlet itself on macOS 15 and 26, on Apple silicon and Intel, before the release is published.
+]]></description>
+            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.29/Yardlet-0.11.29-x86_64.dmg" length="217463917" type="application/octet-stream" sparkle:edSignature="G/YcpYvNjxHllDVlwfQRUonVgITEUH2TDnMwuJT6rc2R4805Jd1hLVw08dTtKImeu8eLABmvPuxedU5DSZdlDQ=="/>
+        </item>
+        <item>
             <title>0.11.28</title>
             <pubDate>Thu, 10 Dec 2026 10:32:24 +0900</pubDate>
             <link>https://yardlet.app</link>
@@ -83,35 +107,6 @@
 - Use the optional `clean` setting on `run_agent` for a Claude Code run without workspace customizations, Yardlet instructions or MCP servers. The run keeps the selected account and the caller's permission limits.
 ]]></description>
             <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.27/Yardlet-0.11.27-x86_64.dmg" length="213518650" type="application/octet-stream" sparkle:edSignature="IcEqGACBh0JlyectkPILqTuZIBfKsYVenwfwwE1oSCdXK2geV9JiSkEImbh0Qx2Yrbsmgb+0JnH4e4tE/xptDw=="/>
-        </item>
-        <item>
-            <title>0.11.26</title>
-            <pubDate>Mon, 07 Dec 2026 02:50:36 +0900</pubDate>
-            <link>https://yardlet.app</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>48</sparkle:version>
-            <sparkle:shortVersionString>0.11.26</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# Yardlet 0.11.26
-
-## Writing and task checklists
-
-- Switching quickly between Korean and English could freeze the composer. Switching input methods, cancelling a composition or moving to another task now keeps the draft in sync. (#1230)
-- Codex task checklists are back. Antigravity plans now appear above the composer and in the task rail as the agent updates its steps. (#1226, #1231)
-- **Fork task** and side chats can now branch from the full session of an Agent Client Protocol (ACP) agent that supports native forks, including Antigravity CLI 1.5.23 and later. The branch starts with the same workspace and account. (#1217)
-
-## Browser and remote control
-
-- A remote device can see when an agent is using a browser tab and choose **Take control**. The first scroll moves the page immediately, and queued scrolls are combined so the page can keep up. The remote task rail also makes fewer repeat requests while a task runs. (#1215, #1222, #1223)
-- Browser dropdowns open on the correct monitor. The vault shows the account it found before saving a password or setting up a one-time code, including on sign-in pages that put the username and password on separate steps. (#1220, #1221)
-
-## Agent tools and accounts
-
-- In Auto mode, agents that use Yardlet's tool search start with five tools. They can find and call one tool directly or combine calls in a script. Codex and Pi keep their own tool discovery, and Antigravity retains its compact connector and simulator controls. (#1228, #1231)
-- In a task configured to run without asking, Yardlet answers a Google Workspace permission prompt with **Allow once** when Google offers it. Longer-lived grants still require a person's choice. (#1229)
-- Yardlet recognizes an expired Codex refresh token and shows the account as signed out. A Codex task's resource usage now includes its own subagents and the processes they rename. (#1218, #1227)
-]]></description>
-            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.26/Yardlet-0.11.26-x86_64.dmg" length="212740968" type="application/octet-stream" sparkle:edSignature="x5vmeXa+dWhHoofEyDBmvcspwbpsctrsxfRZC5H/mKIEcEU/hlgscMeE6Zs5IUV/jFzmb7aAXLxtZuS+oUbmBg=="/>
         </item>
     </channel>
 </rss>
