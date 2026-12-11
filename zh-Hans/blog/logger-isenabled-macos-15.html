@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>macOS 15 缺少一个 Logger 符号，导致我的 Mac 应用连续四天启动即闪退 · Yardlet 博客</title>
 <meta name="description" content="连续四天里，Yardlet 在 macOS 15 上一启动就会闪退。SDK 标明 Logger.isEnabled(type:) 自 macOS 11 起可用，但 macOS 15.6.1 的 libswiftos 实际并不导出这个符号。">
 <link rel="canonical" href="https://yardlet.app/zh-Hans/blog/logger-isenabled-macos-15.html">

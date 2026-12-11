@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>macOS 15に存在しないLoggerシンボルでMacアプリが起動直後に落ちていた話 · Yardletブログ</title>
 <meta name="description" content="4日間、YardletはmacOS 15で起動直後に落ちていた。SDK上ではLogger.isEnabled(type:)がmacOS 11から使えることになっているのに、macOS 15.6.1のlibswiftosには存在しなかった。">
 <link rel="canonical" href="https://yardlet.app/ja/blog/logger-isenabled-macos-15.html">

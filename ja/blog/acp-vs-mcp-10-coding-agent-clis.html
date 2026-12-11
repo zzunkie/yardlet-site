@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>ACP vs. MCP vs. 独自プロトコル：10のコーディングエージェントCLIはエディタやデスクトップアプリとどう通信しているか · Yardletブログ</title>
 <meta name="description" content="「MCPはツール用、ACPはエディタ用」で終わる解説が多い。本番環境で10のコーディングエージェントCLIを調べると、通信プロトコルは4系統に分かれ、ACP実装どうしでもMCP注入や権限処理の挙動が食い違っていた。ユーザー設定を書き換えずにツールを繋ぐ方法までまとめる。">
 <link rel="canonical" href="https://yardlet.app/ja/blog/acp-vs-mcp-10-coding-agent-clis.html">
