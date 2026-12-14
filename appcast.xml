@@ -3,6 +3,29 @@
     <channel>
         <title>Yardlet</title>
         <item>
+            <title>0.11.31</title>
+            <pubDate>Mon, 14 Dec 2026 18:41:20 +0900</pubDate>
+            <link>https://yardlet.app</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>53</sparkle:version>
+            <sparkle:shortVersionString>0.11.31</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[### Highlights
+- **Move a removed Codex account's tasks in bulk:** Removing a saved Codex account from Settings › Harness Accounts can now move all of its active, archived, and scheduled tasks to the default Codex login or another saved Codex account, copying each thread's rollout and keeping conversation history intact (#1321).
+- **Prevent main-thread freezes on task creation:** Offload Git workspace origin and repository checks off the main thread so slow disk I/O or macOS folder permission prompts cannot freeze the app, schedules, or remote connections (#1320).
+- **More reliable scheduled continuations:** Repeating schedules that continue a busy task now defer and retry instead of immediately skipping the whole period, and slots are claimed only when sending begins so quitting mid-preparation does not lose a run (#1319).
+
+### Performance & Fixes
+- **Faster startup & tool JSON decoding:** Decode tool JSON without cascading failed type checks and prevent launch views from eagerly triggering a main-thread connector reload before background preload finishes (#1316).
+- **Faster conversation streaming:** Short-circuit non-widget tool calls before scanning inputs in the conversation projection (#1318).
+- **Reclaim replaced CLI runtimes:** End old-version CLI runtimes (such as Antigravity CLI) once tasks that were busy during a CLI update settle (#1317).
+- **Cleaner browser tab speaker button:** Show the speaker/mute button on browser tabs and panel headers only for tabs that have played audio while keeping the right-click Mute/Unmute Tab menu for all tabs (#1315).
+- **Localization:** Synced new strings across Korean, Japanese, and Simplified Chinese (#1322).
+]]></description>
+            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.31/Yardlet-0.11.31.dmg" length="200319572" type="application/octet-stream" sparkle:edSignature="ARDLtwgiQjyXvnnN0YtDjRXmeYF+mWMipVe1eMrrP7GwOdorvCHql4W3EwnAbuhatAvhN05DN5yEGk31/2wxAg=="/>
+        </item>
+        <item>
             <title>0.11.30</title>
             <pubDate>Sun, 13 Dec 2026 02:48:34 +0900</pubDate>
             <link>https://yardlet.app</link>
@@ -60,62 +83,6 @@
 - Each release's browser host is now checked by starting it from Yardlet itself on macOS 15 and 26, on Apple silicon and Intel, before the release is published.
 ]]></description>
             <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.29/Yardlet-0.11.29.dmg" length="199891074" type="application/octet-stream" sparkle:edSignature="1hI4urumZ6FA66VxfhZX1m4KPbkl713jCwH3OsvDyws3ygCkVgyLWNT6rRkp9Ugz+G9GRlx20w/8ivfoI4qBBw=="/>
-        </item>
-        <item>
-            <title>0.11.28</title>
-            <pubDate>Thu, 10 Dec 2026 10:28:25 +0900</pubDate>
-            <link>https://yardlet.app</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>50</sparkle:version>
-            <sparkle:shortVersionString>0.11.28</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## Personal agents
-
-- Personal agents now have their own **Personal agents** section in the sidebar and open as window tabs or in a split view beside a task, with a messenger-style room.
-- Hermes Agent joins as a personal agent provider through its gateway, with a memory editor in the right panel.
-- Request cards follow shared safety rules: sensitive writes are allowed once, a changed amount, recipient or target asks again, and stale requests expire.
-
-## Connectors and outside agents
-
-- Agents on the same Mac but outside Yardlet, such as Claude Desktop, Hermes or OpenClaw, can read your tasks and hand work to Yardlet through a local MCP bridge. Turn it on in Settings › Connectors › External agents; it is off by default.
-- Perplexity Computer joins the connector directory. Hermes Agent and OpenClaw appear in Add connector when they are installed.
-
-## Browser
-
-- Open Chrome DevTools for a tab (⌥⌘I or Inspect Element), pop a browser out into its own window, and give agents network tools.
-- Choose a task's browser profile: shared, named or private.
-- Tabs that play sound show a speaker you can click to mute. Tabs the agent uses start muted (Settings › Browser).
-- Each window tab keeps its own Back and Forward history. Tabs can be pinned, and Close Tabs to the Right is in the tab menu.
-- Agent snapshots can be trimmed to save tokens, screenshots can mark elements, and the agent's cursor shows on the page.
-- Password prompts in reauthentication dialogs are recognized.
-
-## Computer Use
-
-- A first, observation-only stage of Computer Use lets agents see Mac apps' windows through a separate helper. Turn it on in Settings › General › Computer Use; it is off by default.
-
-## Harnesses
-
-- Install a missing harness CLI from Settings › Harnesses with its official command, shown before it runs.
-- Updated account and usage reading for current OpenCode, Cursor Agent, Grok Build and Kiro CLI releases. Grok Build is found in its installer folder and shows its plan usage.
-- Claude Code: answer an MCP server's input form in the conversation, and move a running shell command or subagent to the background.
-- Antigravity CLI 1.5.26: Yardlet's tools load right away again, and context compactions show as compaction markers.
-- The live thinking line opens on its thought.
-
-## iPhone and paired devices
-
-- Give each paired device Full access or Basic.
-- Reply to or deny an approval from an iPhone notification.
-- Unsent messages wait on the iPhone and go once when the Mac is back. A paired phone can type a handed browser tab's one-time code.
-- The remote browser can use a mobile or desktop page size.
-
-## Other
-
-- Problem reports preview the redacted error text they include, and provider server errors are named in the conversation.
-- The menu bar icon is drawn at its intended size.
-- Tightened how the app starts its bundled helpers.
-]]></description>
-            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.28/Yardlet-0.11.28.dmg" length="199881109" type="application/octet-stream" sparkle:edSignature="VoD9UjTejVDGnhtcMX13c0PHYpuXA1Gx9StcuNCYbRUPycmIKyr5BQGU6gUb8IzFNglUqMAzkHqDp18gtj9DCw=="/>
         </item>
     </channel>
 </rss>

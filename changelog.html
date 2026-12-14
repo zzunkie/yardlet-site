@@ -102,6 +102,25 @@
     <h1>Yardlet Changelog</h1>
     <p class="summary">What changed in each version of the Yardlet app. Yardlet updates itself, and <a href="https://github.com/zzunkie/yardlet/releases">GitHub Releases</a> has the downloads. Changes on <code>main</code> that are not released yet are not listed.</p>
 
+    <section class="release" id="v0.11.31" aria-labelledby="v0.11.31-title">
+      <h2 id="v0.11.31-title">Yardlet 0.11.31</h2>
+      <p class="updated"><time datetime="2026-12-14">December 14, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.31">Release on GitHub</a></p>
+      <p>### Highlights</p>
+      <ul>
+        <li><strong>Move a removed Codex account's tasks in bulk:</strong> Removing a saved Codex account from Settings › Harness Accounts can now move all of its active, archived, and scheduled tasks to the default Codex login or another saved Codex account, copying each thread's rollout and keeping conversation history intact (#1321).</li>
+        <li><strong>Prevent main-thread freezes on task creation:</strong> Offload Git workspace origin and repository checks off the main thread so slow disk I/O or macOS folder permission prompts cannot freeze the app, schedules, or remote connections (#1320).</li>
+        <li><strong>More reliable scheduled continuations:</strong> Repeating schedules that continue a busy task now defer and retry instead of immediately skipping the whole period, and slots are claimed only when sending begins so quitting mid-preparation does not lose a run (#1319).</li>
+      </ul>
+      <p>### Performance &amp; Fixes</p>
+      <ul>
+        <li><strong>Faster startup &amp; tool JSON decoding:</strong> Decode tool JSON without cascading failed type checks and prevent launch views from eagerly triggering a main-thread connector reload before background preload finishes (#1316).</li>
+        <li><strong>Faster conversation streaming:</strong> Short-circuit non-widget tool calls before scanning inputs in the conversation projection (#1318).</li>
+        <li><strong>Reclaim replaced CLI runtimes:</strong> End old-version CLI runtimes (such as Antigravity CLI) once tasks that were busy during a CLI update settle (#1317).</li>
+        <li><strong>Cleaner browser tab speaker button:</strong> Show the speaker/mute button on browser tabs and panel headers only for tabs that have played audio while keeping the right-click Mute/Unmute Tab menu for all tabs (#1315).</li>
+        <li><strong>Localization:</strong> Synced new strings across Korean, Japanese, and Simplified Chinese (#1322).</li>
+      </ul>
+    </section>
+
     <section class="release" id="v0.11.30" aria-labelledby="v0.11.30-title">
       <h2 id="v0.11.30-title">Yardlet 0.11.30</h2>
       <p class="updated"><time datetime="2026-12-12">December 12, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.30">Release on GitHub</a></p>
