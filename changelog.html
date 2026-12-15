@@ -102,6 +102,21 @@
     <h1>Yardlet Changelog</h1>
     <p class="summary">What changed in each version of the Yardlet app. Yardlet updates itself, and <a href="https://github.com/zzunkie/yardlet/releases">GitHub Releases</a> has the downloads. Changes on <code>main</code> that are not released yet are not listed.</p>
 
+    <section class="release" id="v0.11.32" aria-labelledby="v0.11.32-title">
+      <h2 id="v0.11.32-title">Yardlet 0.11.32</h2>
+      <p class="updated"><time datetime="2026-12-15">December 15, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.32">Release on GitHub</a></p>
+      <h3>Highlights</h3>
+      <ul>
+        <li><strong>Ask how to handle running tasks on Sparkle update:</strong> Clicking Install and Relaunch while tasks are running now brings Yardlet forward with choices to restart when tasks finish, install and restart now, or cancel (#1324).</li>
+        <li><strong>Reliable IMAP draft cleanup and Naver Mail reads:</strong> Sending an IMAP draft reconnects if the connection dropped during SMTP delivery, removes Gmail drafts through Trash, warns if cleanup still fails so drafts are not resent, and accepts <code>UIDVALIDITY 0</code> mailboxes (#1326).</li>
+      </ul>
+      <h3>Windows &amp; Localization</h3>
+      <ul>
+        <li><strong>Windows permission confirmations, column width, and question focus:</strong> Fixed confirmation-gated permission changes and weak WinUI wrapper captures (#1323), aligned conversation cards, request dock, and composer on one 704px column, and preserved question input focus during streaming (#1325).</li>
+        <li><strong>Localization:</strong> Synced the new update prompt strings across Korean, Japanese, and Simplified Chinese (#1327).</li>
+      </ul>
+    </section>
+
     <section class="release" id="v0.11.31" aria-labelledby="v0.11.31-title">
       <h2 id="v0.11.31-title">Yardlet 0.11.31</h2>
       <p class="updated"><time datetime="2026-12-14">December 14, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.31">Release on GitHub</a></p>

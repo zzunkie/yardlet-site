@@ -3,6 +3,24 @@
     <channel>
         <title>Yardlet</title>
         <item>
+            <title>0.11.32</title>
+            <pubDate>Tue, 15 Dec 2026 18:48:50 +0900</pubDate>
+            <link>https://yardlet.app</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>54</sparkle:version>
+            <sparkle:shortVersionString>0.11.32</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[### Highlights
+- **Ask how to handle running tasks on Sparkle update:** Clicking Install and Relaunch while tasks are running now brings Yardlet forward with choices to restart when tasks finish, install and restart now, or cancel (#1324).
+- **Reliable IMAP draft cleanup and Naver Mail reads:** Sending an IMAP draft reconnects if the connection dropped during SMTP delivery, removes Gmail drafts through Trash, warns if cleanup still fails so drafts are not resent, and accepts `UIDVALIDITY 0` mailboxes (#1326).
+
+### Windows & Localization
+- **Windows permission confirmations, column width, and question focus:** Fixed confirmation-gated permission changes and weak WinUI wrapper captures (#1323), aligned conversation cards, request dock, and composer on one 704px column, and preserved question input focus during streaming (#1325).
+- **Localization:** Synced the new update prompt strings across Korean, Japanese, and Simplified Chinese (#1327).
+]]></description>
+            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.32/Yardlet-0.11.32-x86_64.dmg" length="217945069" type="application/octet-stream" sparkle:edSignature="RlH0rmdpQJDynK7bRx7cXiOdEAMeIZPMn1ktIE3SZT0+6Cl2f5UxNFkSW7E7S7oZCXqdM177zDch5GgnPGcCDg=="/>
+        </item>
+        <item>
             <title>0.11.31</title>
             <pubDate>Mon, 14 Dec 2026 18:56:02 +0900</pubDate>
             <link>https://yardlet.app</link>
@@ -56,30 +74,6 @@
 - Synced Korean, Japanese, and Simplified Chinese translations for all new strings.
 ]]></description>
             <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.30/Yardlet-0.11.30-x86_64.dmg" length="218552258" type="application/octet-stream" sparkle:edSignature="o317EGDvEhkzD7S59dA5o4tAPBcm9Ppa2/h10ZmyJHdQBQ37rzSvlB3XHTCOzJ59IEONVsjr1ioUZ32LKI28Cg=="/>
-        </item>
-        <item>
-            <title>0.11.29</title>
-            <pubDate>Thu, 10 Dec 2026 17:47:46 +0900</pubDate>
-            <link>https://yardlet.app</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>51</sparkle:version>
-            <sparkle:shortVersionString>0.11.29</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[## Fixes
-
-- Antigravity: each task now uses its own Yardlet tool server, so one task's browser and session tools no longer act in another task that shares the same Antigravity process.
-- The memory saver now also releases idle Antigravity and other ACP sessions, along with their tool servers, instead of keeping them loaded for hours.
-- Codex CLI 0.175.0 removed `codex cloud`. Yardlet stops listing Codex Cloud tasks with that CLI instead of retrying a failing command on every refresh. Earlier Codex CLIs work as before.
-
-## Attachments
-
-- Agents that accept media in their prompts, such as Antigravity CLI 1.5.27, now receive attached audio, video and PDF files.
-
-## Release checks
-
-- Each release's browser host is now checked by starting it from Yardlet itself on macOS 15 and 26, on Apple silicon and Intel, before the release is published.
-]]></description>
-            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.29/Yardlet-0.11.29-x86_64.dmg" length="217463917" type="application/octet-stream" sparkle:edSignature="G/YcpYvNjxHllDVlwfQRUonVgITEUH2TDnMwuJT6rc2R4805Jd1hLVw08dTtKImeu8eLABmvPuxedU5DSZdlDQ=="/>
         </item>
     </channel>
 </rss>
