@@ -300,7 +300,7 @@
       "testing": "Android 应用目前在 Google Play 上开放测试，支持 Android 10 及以上版本。请先用手机上的 Google 账号加入测试组，再前往 Google Play 打开测试页安装；后续由 Google Play 自动更新。通过这种方式参与测试，也能帮助应用早日正式上架 Play Store。",
       "btn_group": "加入测试组",
       "btn_play": "前往 Google Play 获取",
-      "apk_alt": "如果你不愿加入测试组，或手机没有 Google Play，也可以直接[下载 APK](android_apk) 或[不含 Google Play 服务的版本](android_foss)。更新时直接覆盖安装新版，或在 Obtainium 中订阅 `android-v` 发布标签即可。[0.3.15 版本](android_release) · 校验和与签名证书见发布页。",
+      "apk_alt": "如果你不愿加入测试组，或手机没有 Google Play，也可以直接[下载 APK](android_apk) 或[不含 Google Play 服务的版本](android_foss)。更新时直接覆盖安装新版，或在 Obtainium 中订阅 `android-v` 发布标签即可。[0.3.17 版本](android_release) · 校验和与签名证书见发布页。",
       "pair": "配对方法：在 Mac 版 Yardlet 中打开“设置 › 远程”，开启“允许远程连接”，点击“配对设备”旁的“配对…”，然后用手机应用扫描二维码即可。",
       "beside_aria": "手机如何连接到你的 Mac",
       "beside_pill": "远程",

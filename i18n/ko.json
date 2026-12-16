@@ -300,7 +300,7 @@
       "testing": "Android 앱은 Android 10 이상을 대상으로 Google Play에서 테스트하고 있습니다. 휴대폰의 Google 계정으로 테스터 그룹에 가입한 뒤 Google Play 테스트 페이지에서 설치하면, Play가 알아서 최신 버전으로 유지합니다. 이렇게 설치해 주시면 Play Store 정식 출시에도 도움이 됩니다.",
       "btn_group": "테스터 그룹 가입",
       "btn_play": "Google Play에서 설치",
-      "apk_alt": "그룹에 가입하지 않거나 휴대폰에 Google Play가 없다면 [APK 다운로드](android_apk)나 [Google Play 서비스 제외 빌드](android_foss)를 받으세요. 업데이트는 새 버전을 덮어 설치하거나 Obtainium에서 `android-v` 릴리스를 구독하면 됩니다. [버전 0.3.15](android_release) · 체크섬과 서명 인증서는 릴리스 페이지에 있습니다.",
+      "apk_alt": "그룹에 가입하지 않거나 휴대폰에 Google Play가 없다면 [APK 다운로드](android_apk)나 [Google Play 서비스 제외 빌드](android_foss)를 받으세요. 업데이트는 새 버전을 덮어 설치하거나 Obtainium에서 `android-v` 릴리스를 구독하면 됩니다. [버전 0.3.17](android_release) · 체크섬과 서명 인증서는 릴리스 페이지에 있습니다.",
       "pair": "페어링하려면 Mac의 Yardlet에서 설정 › 원격(Settings › Remote)을 열고 원격 연결 허용(Allow remote connections)을 켠 뒤 기기 페어링 옆의 페어링…(Pair…)을 눌러 앱으로 QR 코드를 스캔하세요.",
       "beside_aria": "휴대폰이 Mac에 연결되는 경로",
       "beside_pill": "원격",

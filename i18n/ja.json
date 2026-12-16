@@ -300,7 +300,7 @@
       "testing": "Androidアプリ（Android 10以降対応）はGoogle Playでテスト公開中です。スマートフォンで使っているGoogleアカウントでテスターグループに参加したあと、Google Playのテストページからインストールしてください。アップデートもGoogle Play経由で自動で届きます。この手順でテスト参加してもらえると、Playストアでの一般公開にもつながります。",
       "btn_group": "テスターグループに参加",
       "btn_play": "Google Playで入手",
-      "apk_alt": "グループ参加を控えたい場合やGoogle Playのない端末では、[APKをダウンロード](android_apk)するか、[Google Play開発者サービス不要のビルド](android_foss)をご利用ください。更新は新しい版を上書きインストールするか、Obtainiumで`android-v`リリースを追跡できます。[バージョン 0.3.15](android_release) · チェックサムと署名証明書はリリースページに記載しています。",
+      "apk_alt": "グループ参加を控えたい場合やGoogle Playのない端末では、[APKをダウンロード](android_apk)するか、[Google Play開発者サービス不要のビルド](android_foss)をご利用ください。更新は新しい版を上書きインストールするか、Obtainiumで`android-v`リリースを追跡できます。[バージョン 0.3.17](android_release) · チェックサムと署名証明書はリリースページに記載しています。",
       "pair": "ペアリングするには、Mac側Yardletの「Settings › Remote」で「Allow remote connections」をオンにし、「Pair a device」横の「Pair…」をクリックして、表示されたQRコードをアプリで読み取ってください。",
       "beside_aria": "スマートフォンがMacに接続する経路",
       "beside_pill": "リモート",

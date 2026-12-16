@@ -300,7 +300,7 @@
       "testing": "La app de Android está en fase de pruebas en Google Play, para Android 10 y posteriores. Únete al grupo de evaluadores con la cuenta de Google de tu teléfono, luego abre la prueba en Google Play e instálala ahí; Play la mantiene actualizada. Quienes la instalan así también ayudan a que llegue a la Play Store.",
       "btn_group": "Unirse al grupo de evaluadores",
       "btn_play": "Luego descárgala en Google Play",
-      "apk_alt": "Si prefieres no unirte o tu teléfono no tiene Google Play, [descarga el APK](android_apk) o la [compilación sin servicios de Google Play](android_foss). Para actualizarla, instala una versión más reciente sobre la anterior o sigue los lanzamientos `android-v` en Obtainium. [Versión 0.3.15](android_release) · las sumas de verificación y el certificado de firma están en la página del lanzamiento.",
+      "apk_alt": "Si prefieres no unirte o tu teléfono no tiene Google Play, [descarga el APK](android_apk) o la [compilación sin servicios de Google Play](android_foss). Para actualizarla, instala una versión más reciente sobre la anterior o sigue los lanzamientos `android-v` en Obtainium. [Versión 0.3.17](android_release) · las sumas de verificación y el certificado de firma están en la página del lanzamiento.",
       "pair": "Para vincularlo, abre Ajustes › Remoto en Yardlet en tu Mac, activa Permitir conexiones remotas, haz clic en Vincular… junto a Vincular un dispositivo y escanea el código con la app.",
       "beside_aria": "Cómo llega el teléfono a tu Mac",
       "beside_pill": "Remoto",

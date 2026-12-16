@@ -300,7 +300,7 @@
       "testing": "The Android app is in testing on Google Play, for Android 10 and later. Join the testers group with the Google account on your phone, then open the test on Google Play and install it there; Play keeps it up to date. Testers who install it this way also help it reach the Play Store.",
       "btn_group": "Join the testers group",
       "btn_play": "Then get it on Google Play",
-      "apk_alt": "If you would rather not join, or your phone has no Google Play, [download the APK](android_apk) or the [build without Google Play services](android_foss) instead. To update it, install a newer one over it or follow the `android-v` releases in Obtainium. [Version 0.3.15](android_release) · checksums and the signing certificate are on the release page.",
+      "apk_alt": "If you would rather not join, or your phone has no Google Play, [download the APK](android_apk) or the [build without Google Play services](android_foss) instead. To update it, install a newer one over it or follow the `android-v` releases in Obtainium. [Version 0.3.17](android_release) · checksums and the signing certificate are on the release page.",
       "pair": "To pair it, open Settings › Remote in Yardlet on your Mac, turn on Allow remote connections, click Pair… beside Pair a device and scan the code with the app.",
       "beside_aria": "How the phone reaches your Mac",
       "beside_pill": "Remote",

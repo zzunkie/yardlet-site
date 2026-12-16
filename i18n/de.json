@@ -300,7 +300,7 @@
       "testing": "Die Android-App ist für Android 10 und neuer im Test bei Google Play. Tritt der Tester-Gruppe mit dem Google-Konto auf deinem Smartphone bei, öffne danach den Test bei Google Play und installiere die App dort; Play hält sie automatisch aktuell. Wer sie so installiert, hilft zugleich beim Start im Play Store.",
       "btn_group": "Tester-Gruppe beitreten",
       "btn_play": "Dann bei Google Play laden",
-      "apk_alt": "Wenn du lieber nicht beitreten möchtest oder dein Smartphone kein Google Play hat, [lade die APK](android_apk) oder den [Build ohne Google-Play-Dienste](android_foss) herunter. Zum Aktualisieren installierst du einfach eine neuere Version darüber oder folgst den `android-v`-Releases in Obtainium. [Version 0.3.15](android_release) · Prüfsummen und Signaturzertifikat stehen auf der Release-Seite.",
+      "apk_alt": "Wenn du lieber nicht beitreten möchtest oder dein Smartphone kein Google Play hat, [lade die APK](android_apk) oder den [Build ohne Google-Play-Dienste](android_foss) herunter. Zum Aktualisieren installierst du einfach eine neuere Version darüber oder folgst den `android-v`-Releases in Obtainium. [Version 0.3.17](android_release) · Prüfsummen und Signaturzertifikat stehen auf der Release-Seite.",
       "pair": "Zum Koppeln öffne in Yardlet auf deinem Mac „Einstellungen › Remote“, aktiviere „Remote-Verbindungen erlauben“, klicke neben „Gerät koppeln“ auf „Koppeln…“ und scanne den Code mit der App.",
       "beside_aria": "Wie das Smartphone deinen Mac erreicht",
       "beside_pill": "Remote",

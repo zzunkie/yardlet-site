@@ -300,7 +300,7 @@
       "testing": "O app para Android está em testes no Google Play, para Android 10 ou posterior. Entre no grupo de testadores com a conta Google do seu celular, abra o teste no Google Play e instale por lá; o Play mantém o app atualizado. Quem instala assim também ajuda o app a chegar à Play Store.",
       "btn_group": "Entrar no grupo de testadores",
       "btn_play": "Depois baixar no Google Play",
-      "apk_alt": "Se preferir não entrar no grupo, ou se seu celular não tiver Google Play, [baixe o APK](android_apk) ou o [build sem serviços do Google Play](android_foss). Para atualizar, instale a versão mais recente por cima ou acompanhe os lançamentos `android-v` no Obtainium. [Versão 0.3.15](android_release) · checksums e o certificado de assinatura estão na página do lançamento.",
+      "apk_alt": "Se preferir não entrar no grupo, ou se seu celular não tiver Google Play, [baixe o APK](android_apk) ou o [build sem serviços do Google Play](android_foss). Para atualizar, instale a versão mais recente por cima ou acompanhe os lançamentos `android-v` no Obtainium. [Versão 0.3.17](android_release) · checksums e o certificado de assinatura estão na página do lançamento.",
       "pair": "Para parear, abra Configurações › Remoto no Yardlet no seu Mac, ative Permitir conexões remotas, clique em Parear… ao lado de Parear um dispositivo e escaneie o código com o app.",
       "beside_aria": "Como o celular alcança o seu Mac",
       "beside_pill": "Remoto",

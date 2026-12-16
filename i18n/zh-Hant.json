@@ -300,7 +300,7 @@
       "testing": "Android 應用程式目前在 Google Play 開放測試，支援 Android 10 及以上版本。請使用手機上的 Google 帳號加入測試者群組，接著開啟 Google Play 測試頁面安裝，後續由 Play 商店自動更新。透過這種方式參與測試，也能幫助這款應用程式早日正式上架 Play 商店。",
       "btn_group": "加入測試者群組",
       "btn_play": "接著前往 Google Play 下載",
-      "apk_alt": "如果你不想加入群組，或手機沒有 Google Play，也可以改為[下載 APK](android_apk) 或[不含 Google Play 服務的版本](android_foss)。若要更新，直接安裝新版覆蓋，或在 Obtainium 中追蹤 `android-v` 發行版本即可。[版本 0.3.15](android_release) · 發行頁面附有雜湊校驗碼與簽署憑證。",
+      "apk_alt": "如果你不想加入群組，或手機沒有 Google Play，也可以改為[下載 APK](android_apk) 或[不含 Google Play 服務的版本](android_foss)。若要更新，直接安裝新版覆蓋，或在 Obtainium 中追蹤 `android-v` 發行版本即可。[版本 0.3.17](android_release) · 發行頁面附有雜湊校驗碼與簽署憑證。",
       "pair": "配對方式：在 Mac 上的 Yardlet 開啟「設定 › Remote」，開啟「Allow remote connections」，點選「Pair a device」旁的「Pair…」，再用手機應用程式掃描 QR code。",
       "beside_aria": "手機如何連線到你的 Mac",
       "beside_pill": "遠端連線",

@@ -300,7 +300,7 @@
       "testing": "L'application Android est en phase de test sur Google Play, pour Android 10 et ultérieur. Rejoignez le groupe de testeurs avec le compte Google de votre téléphone, puis ouvrez le programme de test sur Google Play pour l'installer ; Play la maintient à jour. Les testeurs qui l'installent par ce biais l'aident aussi à arriver sur le Play Store.",
       "btn_group": "Rejoindre le groupe de testeurs",
       "btn_play": "Puis l'installer sur Google Play",
-      "apk_alt": "Si vous préférez ne pas rejoindre le groupe, ou si votre téléphone n'a pas Google Play, [téléchargez l'APK](android_apk) ou la [version sans services Google Play](android_foss). Pour la mettre à jour, installez une version plus récente par-dessus ou suivez les versions `android-v` dans Obtainium. [Version 0.3.15](android_release) · les sommes de contrôle et le certificat de signature figurent sur la page de publication.",
+      "apk_alt": "Si vous préférez ne pas rejoindre le groupe, ou si votre téléphone n'a pas Google Play, [téléchargez l'APK](android_apk) ou la [version sans services Google Play](android_foss). Pour la mettre à jour, installez une version plus récente par-dessus ou suivez les versions `android-v` dans Obtainium. [Version 0.3.17](android_release) · les sommes de contrôle et le certificat de signature figurent sur la page de publication.",
       "pair": "Pour l'associer, ouvrez Réglages › Accès distant dans Yardlet sur votre Mac, activez Autoriser les connexions distantes, cliquez sur Associer… à côté d'Associer un appareil et scannez le code avec l'application.",
       "beside_aria": "Comment le téléphone joint votre Mac",
       "beside_pill": "Accès distant",
