@@ -100,7 +100,7 @@
 <main class="doc" id="main">
   <div class="narrow">
     <h1>Yardlet Privacy Policy</h1>
-    <p class="updated">Last updated: December 4, 2026</p>
+    <p class="updated">Last updated: December 17, 2026</p>
 
     <p class="summary">Yardlet runs your agents on your Mac. Yardlet Remote lets you use those tasks from a
       paired phone. Task contents are encrypted between your devices. This policy explains what stays on each
@@ -211,6 +211,16 @@
     <p>If you turn on the mailbox, it works the same way for Outlook and IMAP accounts: Yardlet reads mail from the
       service when it is shown and keeps it in memory only. An IMAP account's app password is stored in the macOS
       Keychain.</p>
+
+    <h2 id="active-counts">Anonymous active counts</h2>
+    <p>Once a day, unless you turn it off in Settings &gt; General (<strong>Send anonymous usage counts</strong>), a
+      signed macOS or Windows release of Yardlet that has been open for 5 minutes sends a single request to
+      <code>https://yardlet.app/_p</code>. The request carries only the platform (<code>macos</code> or
+      <code>windows</code>), architecture (<code>arm64</code> or <code>x86_64</code>), Yardlet version, and three
+      yes-or-no flags showing whether it is the app's first report of the current UTC day, ISO week, or month.</p>
+    <p>The app stores only those last-reported period markers locally on your Mac or PC; turning the setting off stops
+      further checks and deletes them. The request carries no device or installation ID, account, or conversation data,
+      and the Cloudflare Worker stores no IP address or headers. Development builds, QA runs, and CI never send it.</p>
 
     <h2 id="updates">Updates</h2>
     <p>Once a day, unless you turn it off in Settings &gt; General, Yardlet reads <code>https://yardlet.app/appcast.xml</code>
