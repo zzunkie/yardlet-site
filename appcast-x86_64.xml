@@ -3,6 +3,20 @@
     <channel>
         <title>Yardlet</title>
         <item>
+            <title>0.11.33</title>
+            <pubDate>Fri, 18 Dec 2026 03:23:33 +0900</pubDate>
+            <link>https://yardlet.app</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>55</sparkle:version>
+            <sparkle:shortVersionString>0.11.33</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Highlights
+- **Anonymous active usage counts (opt-out):** Signed releases now report at most once per UTC day whether it is the first use of the day, ISO week, or month, along with platform, architecture, and version only. No device ID, IP address, account, or conversation data is recorded, and you can turn it off anytime in Settings › General (#1328).
+- **Localization:** Synced the new usage count setting strings across Korean, Japanese, and Simplified Chinese (#1334).
+]]></description>
+            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.33/Yardlet-0.11.33-x86_64.dmg" length="217948207" type="application/octet-stream" sparkle:edSignature="djC3lMcy4qDp+K/lIPydGHdO/qP0GLIKhhhE3/Xy7MpiyHQRTFDvp/FHYgZP7PaxzNd7hmznOhqJk9uSccA9AA=="/>
+        </item>
+        <item>
             <title>0.11.32</title>
             <pubDate>Tue, 15 Dec 2026 18:48:50 +0900</pubDate>
             <link>https://yardlet.app</link>
@@ -41,39 +55,6 @@
 - **Localization:** Synced new strings across Korean, Japanese, and Simplified Chinese (#1322).
 ]]></description>
             <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.31/Yardlet-0.11.31-x86_64.dmg" length="217900570" type="application/octet-stream" sparkle:edSignature="VIME7nscN0gYsKQ3k6gFC1S7uHyAbFiVBTj5lZp9mv50+6OMzS1wJPQwQhB3jC90AUT5dk/unvX8WXLNVL2IBg=="/>
-        </item>
-        <item>
-            <title>0.11.30</title>
-            <pubDate>Sun, 13 Dec 2026 03:14:23 +0900</pubDate>
-            <link>https://yardlet.app</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>52</sparkle:version>
-            <sparkle:criticalUpdate sparkle:version="52"/>
-            <sparkle:shortVersionString>0.11.30</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[## Multi-computer sidebar and navigation
-
-- Paired computers now appear directly in the main sidebar with their connection state, cached offline task lists, and inline remote tasks and split panes.
-- Home no longer occupies a window tab, keeping open tabs intact while visiting Home, Mail, Calendar, Schedules, or Archived tasks, and removing the top-row jump on those screens.
-- Removed the standalone Cloud section from the sidebar; Personal agents remain under their own section.
-
-## Accounts, limits, and Codex
-
-- Codex tasks can now switch between signed-in accounts on the same thread without a proxy or shared SQLite database, including returning to the default login and queuing sends during a pending switch.
-- Exhausted plan limits (100% used before reset) now pause sends before extra usage credits can be drawn silently: automated runs wait or move to an account with headroom, and direct sends show an inline banner with Switch account and one-time Send anyway actions.
-- Added the Persistent reasoning effort label and ordering (after Ultra) for Codex.
-- Settings › Accounts now labels single-harness account groups by harness name and member rows by saved account name.
-- Fixed Codex async question cards so skipping no longer sends empty reply tags or reopens the prompt, and answering in regular chat closes the card.
-
-## Updates and reliability
-
-- Fixed Sparkle update checks and relaunch waits after Cancel Update, disabled Check for Updates while a background update is busy in both menus, and surfaced ready Sparkle updates in the sidebar strip and menu bar.
-- Fixed Yardlet's own automated handoff and restart messages appearing as editable user bubbles; they now render as system notices across Mac, Windows, and iPhone.
-- Fixed the Personal agents sidebar account menu overlapping its section title.
-- Fixed Browser Host crashes during large file uploads.
-- Synced Korean, Japanese, and Simplified Chinese translations for all new strings.
-]]></description>
-            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.30/Yardlet-0.11.30-x86_64.dmg" length="218552258" type="application/octet-stream" sparkle:edSignature="o317EGDvEhkzD7S59dA5o4tAPBcm9Ppa2/h10ZmyJHdQBQ37rzSvlB3XHTCOzJ59IEONVsjr1ioUZ32LKI28Cg=="/>
         </item>
     </channel>
 </rss>
