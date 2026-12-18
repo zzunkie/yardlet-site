@@ -16,7 +16,7 @@ import sitemap
 ROOT = Path(__file__).resolve().parent.parent
 I18N_DIR = ROOT / "i18n"
 SITE = locales.SITE
-APP_VERSION = "0.11.33"
+APP_VERSION = "0.11.34"
 ANDROID_VERSION = "0.3.17"
 
 STATIC_LINKS = {

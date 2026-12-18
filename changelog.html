@@ -102,6 +102,22 @@
     <h1>Yardlet Changelog</h1>
     <p class="summary">What changed in each version of the Yardlet app. Yardlet updates itself, and <a href="https://github.com/zzunkie/yardlet/releases">GitHub Releases</a> has the downloads. Changes on <code>main</code> that are not released yet are not listed.</p>
 
+    <section class="release" id="v0.11.34" aria-labelledby="v0.11.34-title">
+      <h2 id="v0.11.34-title">Yardlet 0.11.34</h2>
+      <p class="updated"><time datetime="2026-12-18">December 18, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.34">Release on GitHub</a></p>
+      <h3>Highlights</h3>
+      <ul>
+        <li><strong>Steer and continue <code>run_agent</code> subagents:</strong> <code>send_message_to_task</code> now accepts a <code>run_agent</code> subagent's <code>agent_id</code> to steer it mid-run or continue a completed subagent in the same headless session for follow-up turns, while keeping it out of the sidebar and automatically reclaiming idle handles after 15 minutes or above the 4-handle LRU cap (#1344).</li>
+        <li><strong>Faster update checks:</strong> Automatic update checks now run every four hours instead of once a day on both macOS and Windows (#1342).</li>
+      </ul>
+      <h3>Fixes &amp; Polish</h3>
+      <ul>
+        <li><strong>Legacy scrollbar layout on macOS:</strong> Aligned the conversation timeline with the composer (#1340) and made the session rail and Dot details panel adapt to the scroll view's viewport width (#1341) when macOS shows permanent scrollbars (e.g. with an external mouse or "Show scroll bars: Always").</li>
+        <li><strong>Browser agent-hold pill:</strong> Gave the "Take control" button a concentric capsule shape and balanced padding on macOS and iOS (#1343).</li>
+        <li><strong>Localization:</strong> Synced the updated 4-hour update-check string across Korean, Japanese, and Simplified Chinese (#1345).</li>
+      </ul>
+    </section>
+
     <section class="release" id="v0.11.33" aria-labelledby="v0.11.33-title">
       <h2 id="v0.11.33-title">Yardlet 0.11.33</h2>
       <p class="updated"><time datetime="2026-12-17">December 17, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.33">Release on GitHub</a></p>
