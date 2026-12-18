@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>AI 代理浏览器登录：不暴露密码处理 2FA、通行密钥与 Cookie · Yardlet 博客</title>
+<meta name="description" content="如何让编程代理登录真实网站，同时不把密码、TOTP 密钥或通行密钥私钥放进 LLM 上下文：封堵自动填充后的 6 条侧信道泄漏、临时 CDP WebAuthn 通行密钥，以及 Chromium Cookie 陷阱。">
+<link rel="canonical" href="https://yardlet.app/zh-Hans/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 博客" href="https://yardlet.app/zh-Hans/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/zh-Hans/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<meta property="og:title" content="AI 代理浏览器登录：不暴露密码处理 2FA、通行密钥与 Cookie">
+<meta property="og:description" content="如何让编程代理登录真实网站，同时不把密码、TOTP 密钥或通行密钥私钥放进 LLM 上下文：封堵自动填充后的 6 条侧信道泄漏、临时 CDP WebAuthn 通行密钥，以及 Chromium Cookie 陷阱。">
+<meta property="og:image" content="https://yardlet.app/blog/og/ai-agent-browser-login-vault-passkeys-cookie-isolation.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 代理浏览器登录：不暴露密码处理 2FA、通行密钥与 Cookie">
+<meta property="article:published_time" content="2026-12-18">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 代理浏览器登录：不暴露密码处理 2FA、通行密钥与 Cookie">
+<meta name="twitter:description" content="如何让编程代理登录真实网站，同时不把密码、TOTP 密钥或通行密钥私钥放进 LLM 上下文：封堵自动填充后的 6 条侧信道泄漏、临时 CDP WebAuthn 通行密钥，以及 Chromium Cookie 陷阱。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/ai-agent-browser-login-vault-passkeys-cookie-isolation.png">
+<meta name="twitter:image:alt" content="AI 代理浏览器登录：不暴露密码处理 2FA、通行密钥与 Cookie">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hans", "headline": "AI 代理浏览器登录：不暴露密码处理 2FA、通行密钥与 Cookie", "description": "如何让编程代理登录真实网站，同时不把密码、TOTP 密钥或通行密钥私钥放进 LLM 上下文：封堵自动填充后的 6 条侧信道泄漏、临时 CDP WebAuthn 通行密钥，以及 Chromium Cookie 陷阱。", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "wordCount": 4458, "url": "https://yardlet.app/zh-Hans/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html", "image": "https://yardlet.app/blog/og/ai-agent-browser-login-vault-passkeys-cookie-isolation.png", "mainEntityOfPage": "https://yardlet.app/zh-Hans/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "AI 代理浏览器登录不暴露密码, Playwright MCP 登录凭证, 浏览器代理 Cookie 隔离, AI 代理 WebAuthn 通行密钥, AI 浏览器代理 2FA CAPTCHA, CDP 虚拟认证器, Chromium 仅限主机 Cookie"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至正文</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章节导航">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hans/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首页章节">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hans/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 是什么</a></li>
+            <li><a class="task" href="/zh-Hans/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>各账号限额一览</a></li>
+            <li><a class="task" href="/zh-Hans/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>代理协同工作</a></li>
+            <li><a class="task" href="/zh-Hans/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>不同代理，统一操作</a></li>
+            <li><a class="task" href="/zh-Hans/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原话传递审批</a></li>
+            <li><a class="task" href="/zh-Hans/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>审查并合并</a></li>
+            <li><a class="task" href="/zh-Hans/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理专用浏览器</a></li>
+            <li><a class="task" href="/zh-Hans/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>全代理共享连接器</a></li>
+            <li><a class="task" href="/zh-Hans/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>手机远程操控</a></li>
+            <li><a class="task" href="/zh-Hans/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>放心试用</a></li>
+            <li><a class="task" href="/zh-Hans/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安装</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文档">
+          <p class="group">文档</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隐私政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用条款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日志</a></li>
+            <li><a class="task" href="/zh-Hans/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>博客</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免费开源，MIT 许可证</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">博客</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hans/#what">Yardlet 是什么</a></li>
+            <li><a href="/zh-Hans/#accounts">各账号限额一览</a></li>
+            <li><a href="/zh-Hans/#together">代理协同工作</a></li>
+            <li><a href="/zh-Hans/#agents">不同代理，统一操作</a></li>
+            <li><a href="/zh-Hans/#approvals">原话传递审批</a></li>
+            <li><a href="/zh-Hans/#review">审查并合并</a></li>
+            <li><a href="/zh-Hans/#browser">代理专用浏览器</a></li>
+            <li><a href="/zh-Hans/#connectors">全代理共享连接器</a></li>
+            <li><a href="/zh-Hans/#phone">手机远程操控</a></li>
+            <li><a href="/zh-Hans/#trust">放心试用</a></li>
+            <li><a href="/zh-Hans/#install">安装</a></li>
+            <li class="sep"><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/terms.html">使用条款</a></li>
+            <li><a href="/changelog.html">更新日志</a></li>
+            <li><a href="/zh-Hans/blog/">博客</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 源码</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">博客</span></p>
+        <nav class="bar-links" aria-label="站点导航">
+          <details class="lang-switch">
+            <summary aria-label="语言: 简体中文" title="语言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">简体</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hans/">首页</a>
+          <a class="btn btn-small btn-github bar-gh" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下载</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">工程实践</span><span><time datetime="2026-12-18">2026年12月18日</time></span><span>阅读约 9 分钟</span></p>
+<h1>AI 代理浏览器登录：不暴露密码处理 2FA、通行密钥与 Cookie</h1>
+<p class="dek">如何让编程代理登录真实网站，同时不把密码、TOTP 密钥或通行密钥私钥放进 LLM 上下文：封堵自动填充后的 6 条侧信道泄漏、临时 CDP WebAuthn 通行密钥，以及 Chromium Cookie 陷阱。</p>
+</header>
+<div class="post-body">
+<p>大多数通过 Playwright MCP 给 Claude Code 或 Codex 接入浏览器的方案，处理登录时基本只有两种做法：导出一份明文 <code>auth.json</code> Cookie 文件，令牌一轮换就失效，还明文躺在磁盘上；或者把账号密码塞进提示词和环境变量里，让凭据永久留在模型服务商的对话日志中。</p>
+<p>只要代理开始碰工作后台、预发布环境和多因素登录，这两种捷径很快就会失灵。在为编程代理开发内嵌 Chromium 宿主（<a href="https://github.com/zzunkie/yardlet">Yardlet</a>）的过程中，我们碰到了所有浏览器代理架构都会遇到的三个问题：封堵自动填充后的侧信道泄漏、在不碰硬件密钥的前提下支持通行密钥，以及防止并发代理登录互相弄坏跨会话 Cookie。</p>
+<h2 id="代理与人工介入的边界该划在哪里"><a class="anchor" href="#代理与人工介入的边界该划在哪里" aria-hidden="true">#</a>代理与人工介入的边界该划在哪里</h2>
+<p>很多团队习惯按“模型能不能做到”来切分浏览器自动化，把 CAPTCHA 和通行密钥留给人。这套划分过时得很快。前沿模型已经能识别大量图片和文字 CAPTCHA，代理也能通过 Chrome DevTools Protocol（CDP）完成软件通行密钥签名。按“密钥由谁保管”和“账号封禁风险”来划界，站得住脚得多。</p>
+<figure class="modes-diagram" role="img" aria-label="AI 代理浏览器认证的三层边界"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">1. 代理与宿主保险库</span><span class="mode-meta">模型看不到值与长度</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">AI 代理</span><span class="mode-node-code">快照 (&lt;redacted&gt;)</span><span class="mode-node-sub">调用保险库或人工接管</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">宿主系统钥匙串</span><span class="mode-node-code">隔离 DOM + CDP</span><span class="mode-node-sub">密码、TOTP、软件通行密钥</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">目标 HTTPS 站点</span><span class="mode-node-code">eTLD+1 与祖先框架</span><span class="mode-node-sub">原生 setter + 单次签名</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">2. 人工接管</span><span class="mode-meta">策略限定本人操作</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">Touch ID / 手机密钥</span><span class="mode-node-code">平台 WebAuthn</span><span class="mode-node-sub">绝不暴露给代理</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node sandbox"><span class="mode-node-title">支付卡与已跑 JS 页面</span><span class="mode-node-code">不提供卡片工具</span><span class="mode-node-sub">跑过 JS 即拒自动填充</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node light"><span class="mode-node-title">CAPTCHA 与反机器人</span><span class="mode-node-code">账号封禁风险</span><span class="mode-node-sub">留在人工接管范围</span></div></div></div></figure>
+<p>为了收窄提示词注入的波及范围，有两类凭据最好从一开始就排除在代理保险库之外。</p>
+<p>第一类是 API 密钥和 Shell 凭据。浏览器表单只会在通过域名校验后，把密码发给对应的 HTTPS 源一次；但交给编程代理 Shell 的 API 密钥，只要一次顺手的 <code>echo</code> 或 <code>curl</code> 调试输出，就会永久落进无法编辑的服务商对话记录里。用本地 TLS 代理拦截 HTTPS 请求固然能兜住，代价却是在用户机器上留下一张受信任的根证书。</p>
+<p>第二类是整库同步 1Password 或 Bitwarden。让自主运行的编程循环拿到所有银行登录和个人敏感凭据，一次提示词注入就足以演变成全账号事故。在操作系统钥匙串里单独维护一个小巧的委托保险库，并对敏感账号逐条加上生物识别确认，才能把风险关在笼子里。</p>
+<h2 id="6"><a class="anchor" href="#6" aria-hidden="true">#</a>宿主填完密码后必须封住的 6 条侧信道泄漏</h2>
+<p>宿主代填密码后只向模型返回一句简短确认（“已在 github.com 填入登录信息并提交，值未显示。”），确实能拦住模型直接看到输入内容，但秘密此刻已经躺在 DOM 里。只要下面这 6 条路径没有一起封死，被注入的网页或后续工具调用依然能把值读出来。</p>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>侧信道泄漏</th><th>封堵方式</th></tr></thead><tbody><tr><td data-label="侧信道泄漏"><span>JS <code>eval</code> 读取 <code>.value</code> 或调用 <code>fetch()</code></span></td><td data-label="封堵方式"><span>在已填充的文档以及通过 <code>window.opener</code> 关联的标签页上，拒绝一切代理 JS 执行，直到主框架跳转或刷新。如果<strong>填充前代理已经在该页面运行过 JS</strong>，它可能提前埋了监听器，此时应直接拒绝自动填充并要求人工确认。</span></td></tr><tr><td data-label="侧信道泄漏"><span>点击“显示密码”后截图</span></td><td data-label="封堵方式"><span>在已填充文档的同一生命周期内禁止截图，与禁用 JS 执行保持一致。如果页面上检测到双因素认证配置二维码，同样扣留截图，防止 TOTP 种子外泄。</span></td></tr><tr><td data-label="侧信道泄漏"><span>无障碍树快照</span></td><td data-label="封堵方式"><span>Blink 会把密码框的值替换成等长的 <code>•</code> 圆点，直接暴露精确长度。将密码输入框和已填充敏感值的节点（包括拆成 6 格的 OTP 输入框）统一替换成 <code>&lt;redacted&gt;</code>，同时隐藏内容与长度。</span></td></tr><tr><td data-label="侧信道泄漏"><span>控制台日志与文本工具输出</span></td><td data-label="封堵方式"><span>丢弃已填充文档的控制台日志，并在所有文本类工具输出（URL、标题、网络日志、弹窗、报错）出口加一层统一清洗器：把过去 30 分钟内填过的任何敏感值，连同原文、JSON 转义、base64、hex 以及单重/双重百分号编码变体一并遮蔽。</span></td></tr><tr><td data-label="侧信道泄漏"><span>URL 重定向与 <code>GET</code> 表单提交</span></td><td data-label="封堵方式"><span>填充前检查表单的 <code>action</code> 和每个提交按钮的 <code>formaction</code>，确认目标属于该条目的 HTTPS 域名；绝不自动提交 <code>GET</code> 密码表单（包括漏写 <code>method="post"</code> 的表单）。在浏览器导航钩子（<code>OnBeforeBrowse</code>）里，只要 URL 夹带了已填充密码，就在发包前直接拦下跳转或重定向。</span></td></tr><tr><td data-label="侧信道泄漏"><span>嵌入正规登录 iframe 的钓鱼页面</span></td><td data-label="封堵方式"><span>当输入框位于 iframe 内时，忽略模型传入的 URL，直接从 CDP <code>Page.getFrameTree</code> 读取 <code>securityOrigin</code>，沿着<strong>直到主框架的整条祖先链</strong>逐层校验，确保每一层都落在条目的可注册域名（<code>eTLD+1</code>）内。</span></td></tr></tbody></table></div>
+<p>至于填充动作本身，在 <code>Page.createIsolatedWorld</code> 里调用原生 HTML <code>value</code> setter，再派发 <code>input</code> 和 <code>change</code> 事件，就能稳稳写入 React 受控输入框，不必退回到模拟按键（<code>Input.insertText</code>）。这种方式把 DOM 节点直接绑定到当前文档，万一填充中途页面发生跳转，也会干净失败，不会误输到别处。</p>
+<h2 id="不碰硬件密钥-让代理用上通行密钥"><a class="anchor" href="#不碰硬件密钥-让代理用上通行密钥" aria-hidden="true">#</a>不碰硬件密钥，让代理用上通行密钥</h2>
+<p>通行密钥看起来天生排斥无人值守代理，因为平台认证器（Touch ID、Windows Hello、同步的 iCloud 密钥）都需要本人在场确认。遇到通行密钥就全交给人，自动化会频繁中断；把通行密钥关掉，账号安全又会倒退。</p>
+<p>Chrome DevTools Protocol 提供了 <strong><code class="long">WebAuthn.addVirtualAuthenticator</code></strong>，让宿主可以在用户硬件密钥之外并行运行专用的软件通行密钥。</p>
+<ol>
+<li>把人类通行密钥和代理通行密钥分开。现有的 Touch ID 和手机通行密钥继续只供本人登录使用。在需要代理无人值守登录的网站上，额外注册第二把专用软件通行密钥：先短暂挂载一个空的 CDP 虚拟认证器，点击网站的“添加通行密钥”，通过 <code>WebAuthn.credentialAdded</code> 和 <code>getCredentials</code> 拿回新建凭据，把私钥本地存进操作系统钥匙串（<code>attestation: "none"</code>，关闭可备份标记，不同步），随即卸载虚拟认证器。在网站的安全设置页里，它会作为一把独立通行密钥显示，随时可以单独撤销，完全不影响硬件密钥。</li>
+<li>每次只为单次签名临时挂载。代理请求通行密钥登录时，宿主先核对 RP ID 与标签页源站是否匹配，再挂载一个临时的 <code>ctap2</code> 内部虚拟认证器（开启 resident key 与用户验证），里面只放这一条凭据。等待最多 60 秒捕获一次 <code class="long">WebAuthn.credentialAsserted</code> 事件后，递增签名计数器，立刻销毁虚拟认证器。挂载期间，虚拟认证器会遮蔽该标签页上的 Touch ID 和手机通行密钥，所以签完立即拆除非常关键。</li>
+<li>不向代理开放原始 CDP。只要代理工具不暴露原始 CDP 命令，页面里的 JavaScript 就调不到 <code>WebAuthn.getCredentials</code>，也读不到私钥。要求强制硬件证明（attestation）的企业站点会按规范拒掉 <code>"none"</code> 证明，让高安全等级账号自然留在人工接管范围内。</li>
+</ol>
+<h2 id="处理登录框跨域名或分步骤的真实网站"><a class="anchor" href="#处理登录框跨域名或分步骤的真实网站" aria-hidden="true">#</a>处理登录框跨域名或分步骤的真实网站</h2>
+<p>为了防住提示词注入，严格的域名绑定和字段类型校验必不可少，而大型生产站点的登录流程很快会从三个方向撞上边界情况。</p>
+<h3>1. 跨域名登录框、OOPIF 与 Public Suffix 边界</h3>
+<p><strong>Apple</strong> 把登录表单放在嵌入 <code>account.apple.com</code> 和 <code>icloud.com</code> 的 <code>idmsa.apple.com</code> 跨进程 iframe（OOPIF）里。因为 OOPIF 运行在独立的 Chromium 渲染进程和 DevTools 会话中，它自己的 <code>Page.getFrameTree</code> 里没有父框架信息。如果校验采取“失败即拦截”策略，就会把它当成孤立框架，把所有 Apple 登录全部挡掉。解决办法是记录挂载时的父 DevTools 会话，到父会话的 <code>Page.getFrameTree</code> 里查该 OOPIF 的 frame ID；当 Chromium 省略了 <code>RemoteFrame</code> 条目时，再回退到 <code>DOM.getFrameOwner</code> 配合 <code>DOM.getDocument</code> 反查外层文档。</p>
+<p>跨域名嵌入还带来第二个策略抉择。面向普通用户的密码管理器要么只核对 iframe 自身的源站（Chrome，靠人工点击兜底），要么弹窗问用户（Bitwarden）。到了无人值守代理这里，从输入框所在框架一路到顶层主框架的每一个源站，都必须属于该条目明确允许的站点列表，否则钓鱼页面就能套壳正规登录 iframe。遇到登录流程横跨多个域名的服务，比如 <code>icloud.com</code> 嵌入 <code>apple.com</code>，或者 <strong>AWS</strong>（按 Public Suffix List，<code class="long">ap-northeast-1.signin.aws</code> 归到 <code>signin.aws</code>，而 <code>signin.aws.amazon.com</code> 归到 <code>amazon.com</code>），直接在保险库条目里明列两个站点，比顺着重定向链去猜域名等价关系稳妥得多。</p>
+<h3>2. 分步登录与多敏感字段企业表单</h3>
+<p>Google、Microsoft、Apple 这类两步登录流程里，隐藏输入框经常绊倒简单的单表单选择器。第一步的 DOM 里常藏着 <code>display: none</code> 或 <code>opacity: 0</code> 的密码框，第二步又常把邮箱藏在不可见的 <code>autocomplete="username"</code> 字段里。自动填充需要在第一步跳过不可见字段，并按标签页和域名把刚提交的用户名在内存中缓存约 5 分钟，这样走到第二步时依然知道该填或更新哪个账号。</p>
+<p>企业表单还会加入额外字段和多个掩码密码框。<strong>AWS IAM</strong> 登录除了 IAM 用户名和密码，还要填 Account ID 或别名；如果两个账号的用户名都叫 <code>dev</code>，不把非敏感附加字段（<code>id</code>、<code>name</code>、<code>label</code>）连同登录条目一起存下来做匹配，就会撞车。不少企业应用还会把两个掩码框放在同一页（先填组织密码、再填用户 ID、再填个人密码）。如果见了两个密码框就一律按改密页面处理，就会覆盖掉错误的密码；把带 <code>new-password</code> 属性或两值一致的组合识别为改密，把中间夹了普通文本框的双密码框识别为多密码登录，两种场景都能正常跑通。</p>
+<h3>3. 被误判成手机号的双因素验证码框（<code class="long">input__phone_verification_pin</code>）</h3>
+<p>为了阻止提示词注入把密码或验证码写进随便哪个文本框，我们的 TOTP 匹配器会拒绝手机号字段。结果 LinkedIn 的两步验证次次失败，翻开 DOM 一看就明白了：</p>
+<figure class="code"><figcaption><span>Html</span><button class="copy" type="button" data-label-copy="复制" data-label-copied="已复制" data-label-fallback="选中并复制" hidden>复制</button></figcaption><pre><code>&lt;input id="input__phone_verification_pin" name="pin" aria-label="Enter code" /&gt;</code></pre></figure>
+<p>因为 <code>id</code> 里带了 <code>phone</code>，手机号排除规则抢先命中，把正规的验证器码输入框拒掉了。我们只好显式把 <code>"verification pin"</code> 认作一次性验证码，同时继续拦截 PIN 设置确认页常用的 <code>"verify PIN"</code>。提取用户名时也有同样的 DOM 噪音：如果不排除 <code>type="search"</code>、OTP 框、<code>tel-*</code> 字段和支付/地址字段，登录框旁边的搜索栏很容易覆盖掉已保存的用户名。</p>
+<h2 id="cookie"><a class="anchor" href="#cookie" aria-hidden="true">#</a>并发代理会话之间的 Cookie 隔离</h2>
+<p>代理登录成功后，会话状态就落在 Cookie 里。同时运行多个代理任务时，怎么共享或隔离这些 Cookie 是另一道坎。</p>
+<p>多数团队最先想到的方案，是给每个任务分配一个独立的 Chromium 磁盘配置目录，再把人工登录后的 Cookie 复制到所有打开的任务目录里。放到 Chromium 和 CEF 里真跑起来，这套设计会撞上两类故障。</p>
+<h3>Cookie 复制风暴与消失的多账号会话</h3>
+<p>如果每个打开的任务都在监听 Cookie 变化来捕获新登录，并向其他任务广播，很快就会卷进反馈循环。把任务 A 的 Cookie 复制进任务 B 到 F 时，它们的 Cookie 摘要一变，就会误把这次复制当成新登录，转头再广播给其他所有任务。</p>
+<p>更麻烦的是，更新 Cookie 罐时要先删旧 Cookie 再写新 Cookie，并发读取刚好可能撞上另一个配置目录写到一半的空罐或半截罐，再把残缺数据广播给所有人。Google 这类服务把浏览器里所有已登录账号都放进同一份共享 Cookie 包里，一次空读取就能把所有打开任务里的账号瞬间全踢下线。在 5 个任务的多账号复现测试中，新增 1 个账号触发了 <strong>7 次广播，而不是 1 次</strong>；生产日志里甚至抓到过 1 分钟内跨越 11 到 13 个配置目录的 <strong>8 次以上</strong>级联复制，Cookie 数量在 <code>65</code>、<code>35</code>、<code>41</code>、<code>43</code> 之间来回跳。就算把循环停掉，拿一份缺少刚新增账号的 Cookie 罐去覆盖别的目录，还是会悄无声息地把那个新账号抹掉。</p>
+<h3>Chromium 的仅限主机 Cookie 陷阱（<code>cef_cookie_t.domain</code>）</h3>
+<p>哪怕复制时机完全干净，Chromium 的 Cookie 模型里还藏着一个细微的 API 陷阱：</p>
+<ul>
+<li>Chromium 存储<strong>仅限主机（host-only）</strong>Cookie 时，域名不带前导点（<code>accounts.google.com</code>）。</li>
+<li>CEF 的 <code>set_cookie</code> 只有在 <code>cef_cookie_t.domain</code> 为<strong>空字符串（<code>""</code>）</strong>时才会创建仅限主机 Cookie；如果把读出来的 <code>accounts.google.com</code> 原样传进去，它会变成匹配子域名的<strong>域 Cookie</strong>（<code>.accounts.google.com</code>）。</li>
+</ul>
+<p>只要复制把仅限主机 Cookie 变成了域 Cookie，网站服务端就再也无法替换或删除它，因为服务端发出的 <code>Set-Cookie</code> 响应头始终针对仅限主机 Cookie。等网站再次下发该 Cookie 时，浏览器就会把<strong>两个同名 Cookie</strong> 一起发回去（旧的域 Cookie 排在前面），直接让 Google OAuth 和账号流程报 <code>/CookieMismatch</code>。在 Porkbun 上，点击“Show Password Field”会删除仅限主机的 <code>npw</code> Cookie 并刷新页面，但复制变身出来的 <code>.porkbun.com</code> 域 Cookie 躲过了删除，页面就一直卡在无密码登录界面出不来。</p>
+<h3>默认共享，按需延迟拆分</h3>
+<p>彻底砍掉 Cookie 广播，两个问题一起消失了。</p>
+<figure class="modes-diagram" role="img" aria-label="并发代理任务的浏览器配置目录延迟拆分"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">默认：共享配置目录</span><span class="mode-meta">人工浏览期间 0 次 Cookie 复制</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">任务 A / B / C</span><span class="mode-node-code">人工登录</span><span class="mode-node-sub">共用一个 Chromium 目录</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">不做广播</span><span class="mode-node-code">0 复制风暴</span><span class="mode-node-sub">多账号 Cookie 完整保留</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">立即可用</span><span class="mode-node-code">全部打开的任务</span><span class="mode-node-sub">0 额外磁盘目录</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">代理登录时：延迟拆分</span><span class="mode-meta">代理认证前仅分叉一次</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">代理触发认证</span><span class="mode-node-code">保险库填充 / 密码 / JS</span><span class="mode-node-sub">仅该任务分叉一次</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node sandbox"><span class="mode-node-title">精确克隆 Cookie</span><span class="mode-node-code">domain == &quot;&quot; (仅限主机)</span><span class="mode-node-sub">跳过 CHIPS、无形态冲突</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">独立任务配置目录</span><span class="mode-node-code">就地重开标签页</span><span class="mode-node-sub">不影响其他任务</span></div></div></div></figure>
+<p>所有新任务默认共享同一个浏览器配置目录。人工浏览全程 0 次 Cookie 复制、0 竞态，也不多占额外的磁盘目录。隔离推迟到代理准备自主认证的那一刻才触发：宿主把该任务分叉进专属磁盘配置目录，严格保留仅限主机语义来克隆初始 Cookie（跳过分区 CHIPS Cookie，不破坏其分区属性），就地重新打开一次该任务的标签页，再让代理完成登录，全程不波及其他任务。</p>
+<h2 id="小结"><a class="anchor" href="#小结" aria-hidden="true">#</a>小结</h2>
+<p>如果你准备为编程代理做浏览器认证，先把下面四条规则立住，能避开大部分硬骨头。</p>
+<ol>
+<li>填充完成后锁住整个文档。光遮蔽工具输出远远不够，JS 执行、截图、控制台日志、无障碍节点（<code>&lt;redacted&gt;</code>）和夹带密码的 URL 跳转必须一起封住。</li>
+<li>通过 DevTools 校验完整祖先框架链，覆盖跨进程 iframe（OOPIF），只要解析不出父框架就按失败拦截。</li>
+<li>把代理通行密钥和硬件平台通行密钥分开。用临时的 CDP <code class="long">WebAuthn.addVirtualAuthenticator</code> 在指定站点上跑通无人值守 WebAuthn，既不碰 Touch ID 密钥，也能单独撤销。</li>
+<li>不要在运行中的配置目录之间广播 Cookie。人工浏览共用默认配置目录，等到代理即将登录时再延迟拆分，克隆 Chromium Cookie 罐时务必分清仅限主机（<code>domain == ""</code>）与域 Cookie 的形态。</li>
+</ol>
+<p>这些做法背后的完整威胁模型、实现细节和 Chromium QA 检查项都已经开源，收录在 <a href="https://github.com/zzunkie/yardlet/blob/main/docs/BROWSER_VAULT_DESIGN.md">BROWSER_VAULT_DESIGN.md</a> 和 <a href="https://github.com/zzunkie/yardlet/blob/main/docs/BROWSER_SESSION_ISOLATION.md">BROWSER_SESSION_ISOLATION.md</a> 中。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hans/">Yardlet</a></strong> 是一款免费开源的原生 Mac 应用，可并行运行真正的 Claude Code、Codex 及其他编程代理 CLI，各自保留原有的登录态与会话历史。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hans/#install">下载 Mac 版</a><a class="btn btn-small btn-github" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>在 GitHub 上查看</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章导航"><a href="./">← 所有文章</a><a href="feed.xml">订阅源</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="页脚">
+            <a href="/zh-Hans/">首页</a>
+            <a href="/privacy.html">隐私政策</a>
+            <a href="/terms.html">使用条款</a>
+            <a href="/changelog.html">更新日志</a>
+            <a href="/zh-Hans/blog/">博客</a>
+            <a href="/support.html">支持</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是一个基于 MIT 许可证发布的个人开源项目。本网站不使用 Cookie 或第三方追踪器，仅做匿名的访问与下载计数。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

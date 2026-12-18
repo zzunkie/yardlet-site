@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>AI Agent Browser Login Without Exposing Passwords: 2FA, Passkeys, and Cookies · Yardlet blog</title>
+<meta name="description" content="How to let coding agents log into real websites without leaking passwords, TOTP seeds, or passkey private keys into LLM context: blocking 6 side-channel leaks, ephemeral CDP WebAuthn passkeys, and Chromium cookie traps.">
+<link rel="canonical" href="https://yardlet.app/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet blog" href="https://yardlet.app/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<meta property="og:title" content="AI Agent Browser Login Without Exposing Passwords: 2FA, Passkeys, and Cookies">
+<meta property="og:description" content="How to let coding agents log into real websites without leaking passwords, TOTP seeds, or passkey private keys into LLM context: blocking 6 side-channel leaks, ephemeral CDP WebAuthn passkeys, and Chromium cookie traps.">
+<meta property="og:image" content="https://yardlet.app/blog/og/ai-agent-browser-login-vault-passkeys-cookie-isolation.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Agent Browser Login Without Exposing Passwords: 2FA, Passkeys, and Cookies">
+<meta property="article:published_time" content="2026-12-18">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Agent Browser Login Without Exposing Passwords: 2FA, Passkeys, and Cookies">
+<meta name="twitter:description" content="How to let coding agents log into real websites without leaking passwords, TOTP seeds, or passkey private keys into LLM context: blocking 6 side-channel leaks, ephemeral CDP WebAuthn passkeys, and Chromium cookie traps.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/ai-agent-browser-login-vault-passkeys-cookie-isolation.png">
+<meta name="twitter:image:alt" content="AI Agent Browser Login Without Exposing Passwords: 2FA, Passkeys, and Cookies">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "en", "headline": "AI Agent Browser Login Without Exposing Passwords: 2FA, Passkeys, and Cookies", "description": "How to let coding agents log into real websites without leaking passwords, TOTP seeds, or passkey private keys into LLM context: blocking 6 side-channel leaks, ephemeral CDP WebAuthn passkeys, and Chromium cookie traps.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "wordCount": 2414, "url": "https://yardlet.app/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html", "image": "https://yardlet.app/blog/og/ai-agent-browser-login-vault-passkeys-cookie-isolation.png", "mainEntityOfPage": "https://yardlet.app/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "AI agent browser login without exposing passwords, Playwright MCP login credentials, browser agent cookie isolation, WebAuthn passkey for AI agents, AI browser agent 2FA CAPTCHA, CDP virtual authenticator, Chromium host-only cookie"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Sections">
+      <div class="side-inner">
+        <a class="brand" href="/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Home page sections">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>What Yardlet is</a></li>
+            <li><a class="task" href="/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Every account&#x27;s limits</a></li>
+            <li><a class="task" href="/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agents that work together</a></li>
+            <li><a class="task" href="/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Any agent, same controls</a></li>
+            <li><a class="task" href="/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Approvals in your words</a></li>
+            <li><a class="task" href="/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Review, then merge</a></li>
+            <li><a class="task" href="/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>A browser for agents</a></li>
+            <li><a class="task" href="/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Connectors for every agent</a></li>
+            <li><a class="task" href="/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>From your phone</a></li>
+            <li><a class="task" href="/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Safe to try</a></li>
+            <li><a class="task" href="/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Install</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Documents">
+          <p class="group">Documents</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Privacy policy</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Terms of use</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Changelog</a></li>
+            <li><a class="task" href="/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Free and open source, MIT License</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/#what">What Yardlet is</a></li>
+            <li><a href="/#accounts">Every account&#x27;s limits</a></li>
+            <li><a href="/#together">Agents that work together</a></li>
+            <li><a href="/#agents">Any agent, same controls</a></li>
+            <li><a href="/#approvals">Approvals in your words</a></li>
+            <li><a href="/#review">Review, then merge</a></li>
+            <li><a href="/#browser">A browser for agents</a></li>
+            <li><a href="/#connectors">Connectors for every agent</a></li>
+            <li><a href="/#phone">From your phone</a></li>
+            <li><a href="/#trust">Safe to try</a></li>
+            <li><a href="/#install">Install</a></li>
+            <li class="sep"><a href="/privacy.html">Privacy policy</a></li>
+            <li><a href="/terms.html">Terms of use</a></li>
+            <li><a href="/changelog.html">Changelog</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Source on GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Site">
+          <details class="lang-switch">
+            <summary aria-label="Language: English" title="Language"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">EN</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="en" lang="en" aria-current="page">English</a></li>
+              <li><a href="/ko/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/">Home</a>
+          <a class="btn btn-small btn-github bar-gh" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Download</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">Engineering</span><span><time datetime="2026-12-18">December 18, 2026</time></span><span>10 min read</span></p>
+<h1>AI Agent Browser Login Without Exposing Passwords: 2FA, Passkeys, and Cookies</h1>
+<p class="dek">How to let coding agents log into real websites without leaking passwords, TOTP seeds, or passkey private keys into LLM context: blocking 6 side-channel leaks, ephemeral CDP WebAuthn passkeys, and Chromium cookie traps.</p>
+</header>
+<div class="post-body">
+<p>Most setups that give Claude Code or Codex a browser via Playwright MCP handle login in one of two ways: exporting a plaintext <code>auth.json</code> cookie dump that breaks on token rotation and sits unencrypted on disk, or passing credentials through prompts and environment variables where they stay in provider conversation logs permanently.</p>
+<p>Both shortcuts break down once agents touch work dashboards, staging environments, and multi-factor logins. While building an embedded Chromium host for coding agents (<a href="https://github.com/zzunkie/yardlet">Yardlet</a>), we ran into three problems that show up in any browser-agent stack: blocking side-channel leaks after autofill, supporting passkeys without touching hardware keys, and keeping parallel agent logins from corrupting cookies across sessions.</p>
+<h2 id="where-to-draw-the-line-between-agent-and-human"><a class="anchor" href="#where-to-draw-the-line-between-agent-and-human" aria-hidden="true">#</a>Where to Draw the Line Between Agent and Human</h2>
+<p>Teams often split browser automation by what models supposedly cannot do, leaving CAPTCHAs and passkeys for the human. That split ages quickly. Frontier models already read many image and text CAPTCHAs, and an agent can sign software passkeys over Chrome DevTools Protocol (CDP). Dividing the boundary by secret custody and account-ban risk holds up much better.</p>
+<figure class="modes-diagram" role="img" aria-label="Three-way boundary for AI agent browser authentication"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">1. Agent &amp; Host Vault</span><span class="mode-meta">Model never sees values or length</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">AI agent</span><span class="mode-node-code">snapshots (&lt;redacted&gt;)</span><span class="mode-node-sub">Calls vault or handoff</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">Host OS keychain</span><span class="mode-node-code">isolated DOM + CDP</span><span class="mode-node-sub">Passwords, TOTP, software passkeys</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">Target HTTPS site</span><span class="mode-node-code">eTLD+1 &amp; ancestor frames</span><span class="mode-node-sub">Native setter + single assertion</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">2. Human Handoff</span><span class="mode-meta">Person-only by policy</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">Touch ID / phone keys</span><span class="mode-node-code">Platform WebAuthn</span><span class="mode-node-sub">Never exposed to agents</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node sandbox"><span class="mode-node-title">Cards &amp; pre-scripted pages</span><span class="mode-node-code">No agent card tool</span><span class="mode-node-sub">Refuse autofill after JS eval</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node light"><span class="mode-node-title">CAPTCHAs &amp; anti-bot</span><span class="mode-node-code">Account-ban risk</span><span class="mode-node-sub">Keep behind human handoff</span></div></div></div></figure>
+<p>To limit what a prompt injection can reach, two categories are better left out of an agent vault altogether:</p>
+<ul>
+<li><strong>API keys and shell secrets.</strong> A browser form sends a password once to a domain-checked HTTPS origin. An API key handed to a coding agent shell gets printed by a stray <code>echo</code> or <code>curl</code> debug trace and lands forever in unedited provider transcripts. Intercepting HTTPS through a local TLS proxy solves that problem at the cost of leaving a trusted root certificate on the user's machine.</li>
+<li><strong>Whole 1Password or Bitwarden vault sync.</strong> Giving an autonomous coding loop access to every bank login and personal secret turns a single prompt injection into a full-account incident. Keeping a small delegation vault in the OS keychain, with per-item biometric confirmation for sensitive accounts, limits exposure.</li>
+</ul>
+<h2 id="six-side-channel-leaks-after-the-host-fills-a-password"><a class="anchor" href="#six-side-channel-leaks-after-the-host-fills-a-password" aria-hidden="true">#</a>Six Side-Channel Leaks After the Host Fills a Password</h2>
+<p>Having the host fill a password and return a short confirmation without the value ("Filled the login on github.com and submitted it. Values are not shown.") stops the model from seeing the input, but the secret is now sitting in the DOM. Any injected page or follow-up tool call can read it back unless six channels are closed together:</p>
+<div class="table wrap" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th>Side-channel leak</th><th>How to block it</th></tr></thead><tbody><tr><td data-label="Side-channel leak"><span>JS <code>eval</code> reading <code>.value</code> or calling <code>fetch()</code></span></td><td data-label="How to block it"><span>Refuse agent JS execution on any filled document and any <code>window.opener</code>-linked tab until main-frame navigation or reload. If <strong>the agent already ran JS on the page before filling</strong>, it could have planted a listener, so refuse automatic fill and require human confirmation.</span></td></tr><tr><td data-label="Side-channel leak"><span>Screenshots after clicking "show password"</span></td><td data-label="How to block it"><span>Block screenshots on filled documents for the same lifetime as JS execution. Also withhold screenshots if a two-factor setup QR code is detected on screen so the TOTP seed never leaks.</span></td></tr><tr><td data-label="Side-channel leak"><span>Accessibility tree snapshots</span></td><td data-label="How to block it"><span>Blink replaces password input values with same-length <code>•</code> bullets, leaking exact length. Replace password fields and filled secret nodes (including split six-box OTP inputs) with <code>&lt;redacted&gt;</code> to hide both value and length.</span></td></tr><tr><td data-label="Side-channel leak"><span>Console logs and text tool outputs</span></td><td data-label="How to block it"><span>Drop console logs from filled documents, and run one central scrubber over all text tool outputs (URLs, titles, network logs, dialogs, errors) that masks any value filled in the last 30 minutes across raw text, JSON-escaped, base64, hex, and single/double percent-encoded variants.</span></td></tr><tr><td data-label="Side-channel leak"><span>URL redirects and <code>GET</code> form submissions</span></td><td data-label="How to block it"><span>Inspect the form's <code>action</code> and every submit button's <code>formaction</code> before filling to verify HTTPS on the item's domain, and never auto-submit <code>GET</code> password forms (including forms missing <code>method="post"</code>). At the browser navigation hook (<code>OnBeforeBrowse</code>), block any navigation or redirect carrying a filled password in its URL before a packet leaves.</span></td></tr><tr><td data-label="Side-channel leak"><span>Phishing pages embedding a real login iframe</span></td><td data-label="How to block it"><span>When a field lives inside an iframe, ignore URLs supplied by the model and read <code>securityOrigin</code> from CDP <code>Page.getFrameTree</code> across the <strong>entire ancestor chain up to the main frame</strong>, checking every frame against the item's registrable domain (<code>eTLD+1</code>).</span></td></tr></tbody></table></div>
+<p>For the fill itself, injecting inside <code>Page.createIsolatedWorld</code> with the native HTML <code>value</code> setter plus <code>input</code> and <code>change</code> events works reliably on React-controlled inputs without falling back to synthetic keystrokes (<code>Input.insertText</code>), and binds the DOM node to that exact document so a mid-fill navigation fails cleanly.</p>
+<h2 id="agent-usable-passkeys-without-touching-hardware-keys"><a class="anchor" href="#agent-usable-passkeys-without-touching-hardware-keys" aria-hidden="true">#</a>Agent-Usable Passkeys Without Touching Hardware Keys</h2>
+<p>Passkeys look incompatible with unattended agents because platform authenticators (Touch ID, Windows Hello, synced iCloud keys) require human presence. Handing every passkey site back to the user breaks automation; turning passkeys off weakens account security.</p>
+<p>Chrome DevTools Protocol provides <strong><code class="long">WebAuthn.addVirtualAuthenticator</code></strong>, which lets a host run dedicated software passkeys alongside the user's hardware keys.</p>
+<ol>
+<li><strong>Separate human passkeys from agent passkeys.</strong> Leave existing Touch ID and phone passkeys exclusively for human sign-ins. On sites where you want unattended agent access, register a second, dedicated software passkey: attach an empty CDP virtual authenticator briefly, click the site's "Add a passkey", capture the created credential via <code>WebAuthn.credentialAdded</code> and <code>getCredentials</code>, save the private key locally in the OS keychain (<code>attestation: "none"</code>, backup-eligible flag off, never synced), and detach immediately. On the site's security settings page, it appears as an independent passkey you can revoke without touching your hardware keys.</li>
+<li><strong>Attach ephemerally for a single assertion.</strong> When an agent requests a passkey login, the host verifies the RP ID against the tab's origin, attaches a temporary <code>ctap2</code> internal virtual authenticator (resident key and user verification enabled) with only that single credential, waits up to 60 seconds for one <code class="long">WebAuthn.credentialAsserted</code> event, increments the signature counter, and immediately tears the authenticator down. While attached, a virtual authenticator masks Touch ID and phone passkeys on that tab, so immediate removal matters.</li>
+<li><strong>Keep raw CDP closed to the agent.</strong> As long as agent tools never expose raw CDP commands, page JavaScript cannot invoke <code>WebAuthn.getCredentials</code> or read the private key. Enterprise sites that enforce hardware attestation reject <code>"none"</code> attestation by design, keeping high-assurance accounts on human handoff.</li>
+</ol>
+<h2 id="handling-sites-where-login-inputs-live-apart-from-the-domain-or-split-across-steps"><a class="anchor" href="#handling-sites-where-login-inputs-live-apart-from-the-domain-or-split-across-steps" aria-hidden="true">#</a>Handling Sites Where Login Inputs Live Apart From the Domain or Split Across Steps</h2>
+<p>Strict domain binding and field-kind checks are necessary against prompt injection, and large production login flows immediately test their edge cases in three recurring ways.</p>
+<h3>1. Cross-Domain Sign-In Frames, OOPIFs, and Public Suffix Boundaries</h3>
+<p><strong>Apple</strong> renders its sign-in form inside an <code>idmsa.apple.com</code> out-of-process iframe (OOPIF) embedded in <code>account.apple.com</code> and <code>icloud.com</code>. Because an OOPIF runs in its own Chromium renderer process and DevTools session, its <code>Page.getFrameTree</code> lists no parent frame. A fail-closed ancestor check treats it as an orphan frame and blocks every Apple login. You have to track the attaching parent DevTools session, look up the OOPIF's frame ID in the parent's <code>Page.getFrameTree</code>, and fall back to <code>DOM.getFrameOwner</code> plus <code>DOM.getDocument</code> when Chromium omits the <code>RemoteFrame</code> entry.</p>
+<p>Cross-domain embeds raise a second policy question. Consumer password managers either match only the frame's own origin (Chrome, relying on a human click) or prompt the user (Bitwarden). For unattended agents, every origin from the input's frame up to the top-level main frame must belong to the item's explicitly allowed sites so a phishing page cannot wrap a real login iframe. When a service splits domains across sign-in (<code>icloud.com</code> embedding <code>apple.com</code>, or <strong>AWS</strong>, where <code class="long">ap-northeast-1.signin.aws</code> maps to <code>signin.aws</code> under the Public Suffix List while <code>signin.aws.amazon.com</code> maps to <code>amazon.com</code>), listing both sites explicitly on the vault item is safer than guessing equivalences from redirect chains.</p>
+<h3>2. Multi-Step Sign-Ins and Multi-Secret Enterprise Forms</h3>
+<p>Two-step flows (Google, Microsoft, Apple) trip naive single-form selectors with hidden inputs. Step 1 often keeps a hidden <code>display: none</code> or <code>opacity: 0</code> password field in the DOM, while step 2 hides the email inside an <code>autocomplete="username"</code> field. Autofill needs to skip invisible fields on step 1 and cache the submitted username per tab and domain (for around 5 minutes) so step 2 still knows which account to fill or update.</p>
+<p>Enterprise forms add extra fields and multiple masked secrets. <strong>AWS IAM</strong> logins take an Account ID or alias alongside the IAM username and password, so two accounts sharing the username <code>dev</code> collide unless non-secret extra fields (<code>id</code>, <code>name</code>, <code>label</code>) are stored and matched with the login. Business apps also put two masked fields on one page (an organization password, a user ID, then a personal password). Treating any two-password form as a password-change screen overwrites the wrong secret; separating <code>new-password</code> or matching-value pairs from two password inputs with a text field between them handles both cleanly.</p>
+<h3>3. Two-Factor Code Fields Named Like Phone Inputs (<code class="long">input__phone_verification_pin</code>)</h3>
+<p>To stop prompt injection from dumping passwords or codes into arbitrary text inputs, our TOTP matcher rejects phone number fields. Then LinkedIn's two-step verification failed every time. Inspecting the DOM explained why:</p>
+<figure class="code"><figcaption><span>Html</span><button class="copy" type="button" data-label-copy="Copy" data-label-copied="Copied" data-label-fallback="Select and copy" hidden>Copy</button></figcaption><pre><code>&lt;input id="input__phone_verification_pin" name="pin" aria-label="Enter code" /&gt;</code></pre></figure>
+<p>Because <code>phone</code> appeared inside the <code>id</code>, the phone-field rule matched first and rejected a legitimate authenticator code. We had to recognize <code>"verification pin"</code> explicitly as a one-time code while still blocking <code>"verify PIN"</code> (used on PIN-setup confirmation forms). Username extraction ran into similar DOM noise: without excluding <code>type="search"</code>, OTP fields, <code>tel-*</code> inputs, and payment/address fields, a search bar near a login form easily overwrote the saved username.</p>
+<h2 id="cookie-isolation-across-parallel-agent-sessions"><a class="anchor" href="#cookie-isolation-across-parallel-agent-sessions" aria-hidden="true">#</a>Cookie Isolation Across Parallel Agent Sessions</h2>
+<p>Once an agent signs in, the session lives in cookies. Running several agent tasks in parallel raises a separate question: how those cookies are shared or isolated.</p>
+<p>The first approach most teams try is giving each task its own Chromium disk profile and copying human sign-ins into all open task profiles. In Chromium and CEF, that design runs into two failures.</p>
+<h3>The Cookie Copy Storm and Vanishing Multi-Account Sessions</h3>
+<p>When open tasks watch for cookie changes to detect new sign-ins, broadcasting cookies across tasks easily triggers a feedback loop. Copying task A's cookies into tasks B through F changes their cookie digests; those tasks mistake the copy for a fresh sign-in and broadcast back to every other task.</p>
+<p>Because updating a jar deletes old cookies before inserting new ones, a concurrent read can also catch another profile mid-write with zero or partial cookies and broadcast that truncated jar everywhere. Services like Google keep all signed-in accounts for a browser inside one shared cookie bundle, so one empty read signs accounts out across every open task simultaneously. In a 5-task multi-account test, adding one account triggered <strong>7 broadcasts instead of 1</strong>; production logs captured <strong>8+ cascading copies across 11 to 13 profiles in a single minute</strong>, with cookie counts oscillating (<code>65</code>, <code>35</code>, <code>41</code>, <code>43</code>). Even after stopping the loop, copying a jar that lacked a recently added account silently wiped that account from other profiles.</p>
+<h3>Chromium's Host-Only Cookie Trap (<code>cef_cookie_t.domain</code>)</h3>
+<p>Even when a copy runs cleanly, Chromium's cookie model has a subtle API trap:</p>
+<ul>
+<li>Chromium stores a <strong>host-only</strong> cookie's domain without a leading dot (<code>accounts.google.com</code>).</li>
+<li>CEF's <code>set_cookie</code> creates a host-only cookie only when <code>cef_cookie_t.domain</code> is <strong>empty (<code>""</code>)</strong>. Passing <code>accounts.google.com</code> creates a <strong>domain cookie</strong> (<code>.accounts.google.com</code>) that also matches subdomains.</li>
+</ul>
+<p>Once a copy turns a host-only cookie into a domain cookie, the website's server can never replace or delete it, because the server always emits host-only <code>Set-Cookie</code> headers. When the site sets the cookie again, the browser sends <strong>two cookies with the same name</strong> (the stale domain cookie first), breaking Google OAuth and account flows with <code>/CookieMismatch</code>. On Porkbun, clicking "Show Password Field" deletes a host-only <code>npw</code> cookie and reloads; because the copied <code>.porkbun.com</code> domain cookie survived the delete, the page stayed stuck on passwordless login.</p>
+<h3>Share by Default, Split Lazily</h3>
+<p>Removing cookie broadcasting solved both problems.</p>
+<figure class="modes-diagram" role="img" aria-label="Lazy browser profile splitting for parallel agent tasks"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">Default: Shared Profile</span><span class="mode-meta">0 cookie copies during human browsing</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">Task A / B / C</span><span class="mode-node-code">Human sign-in</span><span class="mode-node-sub">One shared Chromium profile</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">No broadcasting</span><span class="mode-node-code">0 copy storms</span><span class="mode-node-sub">Multi-account jars stay intact</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">Instant availability</span><span class="mode-node-code">All open tasks</span><span class="mode-node-sub">Zero extra disk folders</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">On Agent Sign-In: Lazy Split</span><span class="mode-meta">Fork once right before agent auth</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">Agent triggers auth</span><span class="mode-node-code">Vault fill / password / JS</span><span class="mode-node-sub">Only that task forks once</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node sandbox"><span class="mode-node-title">Exact cookie clone</span><span class="mode-node-code">domain == &quot;&quot; (host-only)</span><span class="mode-node-sub">Drop CHIPS, no shape clash</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">Isolated task profile</span><span class="mode-node-code">Reopen tab in place</span><span class="mode-node-sub">Other tasks untouched</span></div></div></div></figure>
+<p>All new tasks share the default browser profile. Human browsing involves zero cookie copying, zero races, and zero extra disk folders. Isolation happens lazily, at the exact moment an agent is about to authenticate on its own: the host forks that task into its own disk profile, clones the starting cookies with exact host-only semantics (skipping partitioned CHIPS cookies rather than unpartitioning them), reopens that task's tabs once in place, and lets the agent sign in without affecting any other task.</p>
+<h2 id="summary"><a class="anchor" href="#summary" aria-hidden="true">#</a>Summary</h2>
+<p>If you are building browser authentication for coding agents, four rules cover most of the hard edges:</p>
+<ol>
+<li><strong>Lock down the entire document after a fill.</strong> Masking tool output alone leaves JS evaluation, screenshots, console logs, accessibility nodes (<code>&lt;redacted&gt;</code>), and URL navigations open.</li>
+<li><strong>Verify the full ancestor frame chain from DevTools</strong>, including out-of-process iframes (OOPIFs), and fail closed when a parent cannot be resolved.</li>
+<li><strong>Separate agent passkeys from hardware platform passkeys.</strong> An ephemeral CDP <code class="long">WebAuthn.addVirtualAuthenticator</code> lets unattended agents use WebAuthn on chosen sites while keeping Touch ID keys untouched and revocable independently.</li>
+<li><strong>Avoid broadcasting cookies across live profiles.</strong> Share a default profile for human browsing, split lazily right before an agent signs in, and preserve host-only (<code>domain == ""</code>) versus domain cookie shapes whenever you clone a Chromium cookie jar.</li>
+</ol>
+<p>The full threat model, implementation notes, and Chromium QA checks behind these patterns are open source in <a href="https://github.com/zzunkie/yardlet/blob/main/docs/BROWSER_VAULT_DESIGN.md">BROWSER_VAULT_DESIGN.md</a> and <a href="https://github.com/zzunkie/yardlet/blob/main/docs/BROWSER_SESSION_ISOLATION.md">BROWSER_SESSION_ISOLATION.md</a>.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/">Yardlet</a></strong> is a free, open-source native Mac app that runs the real Claude Code, Codex and other coding agent CLIs side by side, each with its own sign-in and history.</p>
+<p class="links"><a class="btn btn-small" href="/#install">Download for Mac</a><a class="btn btn-small btn-github" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>View on GitHub</a></p></div>
+</div>
+<nav class="post-nav" aria-label="Posts"><a href="./">← All posts</a><a href="feed.xml">Feed</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/privacy.html">Privacy policy</a>
+            <a href="/terms.html">Terms of use</a>
+            <a href="/changelog.html">Changelog</a>
+            <a href="/blog/">Blog</a>
+            <a href="/support.html">Support</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet is a personal open-source project, released under the MIT License. This site uses no cookies or third-party trackers, only anonymous page and download counts.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1085,6 +1085,258 @@ PROTOCOL_LAYERS = {
 }
 
 
+BROWSER_AUTH_BOUNDARY = {
+    "en": {
+        "aria": "Three-way boundary for AI agent browser authentication",
+        "t1": "1. Agent & Host Vault", "m1": "Model never sees values or length",
+        "a1": ("AI agent", "snapshots (<redacted>)", "Calls vault or handoff"),
+        "a2": ("Host OS keychain", "isolated DOM + CDP", "Passwords, TOTP, software passkeys"),
+        "a3": ("Target HTTPS site", "eTLD+1 & ancestor frames", "Native setter + single assertion"),
+        "t2": "2. Human Handoff", "m2": "Person-only by policy",
+        "b1": ("Touch ID / phone keys", "Platform WebAuthn", "Never exposed to agents"),
+        "b2": ("Cards & pre-scripted pages", "No agent card tool", "Refuse autofill after JS eval"),
+        "b3": ("CAPTCHAs & anti-bot", "Account-ban risk", "Keep behind human handoff"),
+    },
+    "ko": {
+        "aria": "AI 에이전트 브라우저 인증의 3단계 경계",
+        "t1": "1. 에이전트 · 호스트 금고", "m1": "모델에 값과 길이 미노출",
+        "a1": ("AI 에이전트", "스냅샷 (<redacted>)", "금고 채우기 또는 핸드오프 요청"),
+        "a2": ("호스트 OS 키체인", "격리 DOM + CDP", "비밀번호 · TOTP · 소프트웨어 패스키"),
+        "a3": ("대상 HTTPS 사이트", "eTLD+1 · 전체 상위 프레임", "네이티브 setter + 1회 서명"),
+        "t2": "2. 사람 직접 처리", "m2": "정책상 사람 전용 유지",
+        "b1": ("Touch ID · 휴대폰 키", "플랫폼 WebAuthn", "에이전트 접근 불가"),
+        "b2": ("결제 카드 · JS 실행 페이지", "카드 도구 없음", "사전 JS 실행 시 자동 채우기 거절"),
+        "b3": ("CAPTCHA · 봇 탐지", "계정 제재 위험", "사람 핸드오프로 유지"),
+    },
+    "ja": {
+        "aria": "AIエージェントのブラウザ認証における3段階の境界",
+        "t1": "1. エージェントとホスト金庫", "m1": "モデルには値も文字数も渡さない",
+        "a1": ("AIエージェント", "スナップショット (<redacted>)", "金庫入力か引き継ぎを要求"),
+        "a2": ("ホストOSキーチェーン", "隔離DOM + CDP", "パスワード・TOTP・仮想パスキー"),
+        "a3": ("対象HTTPSサイト", "eTLD+1・全祖先フレーム", "ネイティブsetter + 1回署名"),
+        "t2": "2. 人への引き継ぎ", "m2": "ポリシー上、人間専用",
+        "b1": ("Touch ID / スマホ鍵", "プラットフォームWebAuthn", "エージェントには非公開"),
+        "b2": ("カード・JS実行済みページ", "カード入力ツールなし", "JS実行後の自動入力を拒否"),
+        "b3": ("CAPTCHA・ボット対策", "アカウント停止リスク", "必ず人手へ引き継ぐ"),
+    },
+    "zh-Hans": {
+        "aria": "AI 代理浏览器认证的三层边界",
+        "t1": "1. 代理与宿主保险库", "m1": "模型看不到值与长度",
+        "a1": ("AI 代理", "快照 (<redacted>)", "调用保险库或人工接管"),
+        "a2": ("宿主系统钥匙串", "隔离 DOM + CDP", "密码、TOTP、软件通行密钥"),
+        "a3": ("目标 HTTPS 站点", "eTLD+1 与祖先框架", "原生 setter + 单次签名"),
+        "t2": "2. 人工接管", "m2": "策略限定本人操作",
+        "b1": ("Touch ID / 手机密钥", "平台 WebAuthn", "绝不暴露给代理"),
+        "b2": ("支付卡与已跑 JS 页面", "不提供卡片工具", "跑过 JS 即拒自动填充"),
+        "b3": ("CAPTCHA 与反机器人", "账号封禁风险", "留在人工接管范围"),
+    },
+    "zh-Hant": {
+        "aria": "AI 代理瀏覽器驗證的三層邊界",
+        "t1": "1. 代理與本機金庫", "m1": "模型看不到值與長度",
+        "a1": ("AI 代理", "快照 (<redacted>)", "呼叫金庫或人工接手"),
+        "a2": ("本機系統鑰匙圈", "隔離 DOM + CDP", "密碼、TOTP、軟體通行密鑰"),
+        "a3": ("目標 HTTPS 網站", "eTLD+1 與祖先框架", "原生 setter + 單次簽章"),
+        "t2": "2. 人工接手", "m2": "政策限定本人操作",
+        "b1": ("Touch ID / 手機金鑰", "平台 WebAuthn", "絕不開放給代理"),
+        "b2": ("付款卡與已跑 JS 頁面", "不提供卡片工具", "跑過 JS 即拒自動填入"),
+        "b3": ("CAPTCHA 與反機器人", "帳號停權風險", "保留給人工接手"),
+    },
+    "de": {
+        "aria": "Dreistufige Grenze für Browser-Login durch KI-Agenten",
+        "t1": "1. Agent & Host-Tresor", "m1": "Modell sieht weder Wert noch Länge",
+        "a1": ("KI-Agent", "Snapshots (<redacted>)", "Ruft Tresor oder Handover"),
+        "a2": ("OS-Schlüsselbund", "Isoliertes DOM + CDP", "Passwörter, TOTP, Passkeys"),
+        "a3": ("HTTPS-Zielseite", "eTLD+1 & Eltern-Frames", "Nativer Setter + 1 Assertion"),
+        "t2": "2. Menschliches Handover", "m2": "Per Richtlinie nur Mensch",
+        "b1": ("Touch ID / Handy-Keys", "Plattform-WebAuthn", "Nie für Agenten sichtbar"),
+        "b2": ("Karten & JS-Seiten", "Kein Karten-Tool", "Kein Fill nach JS-Eval"),
+        "b3": ("CAPTCHAs & Anti-Bot", "Risiko: Kontosperre", "Bleibt beim Menschen"),
+    },
+    "fr": {
+        "aria": "Frontière en trois couches pour la connexion navigateur des agents IA",
+        "t1": "1. Agent et coffre-fort hôte", "m1": "Le modèle ne voit ni valeur ni longueur",
+        "a1": ("Agent IA", "Snapshots (<redacted>)", "Appelle coffre ou reprise"),
+        "a2": ("Trousseau OS hôte", "DOM isolé + CDP", "Mots de passe, TOTP, passkeys"),
+        "a3": ("Site HTTPS cible", "eTLD+1 et frames parents", "Setter natif + 1 assertion"),
+        "t2": "2. Reprise humaine", "m2": "Réservé à l'humain par règle",
+        "b1": ("Touch ID / téléphone", "WebAuthn plateforme", "Jamais exposé aux agents"),
+        "b2": ("Cartes et pages JS", "Aucun outil carte", "Refus après eval JS"),
+        "b3": ("CAPTCHA et anti-bot", "Risque de bannissement", "Reste en reprise humaine"),
+    },
+    "es": {
+        "aria": "Frontera triple para autenticación de agentes IA en el navegador",
+        "t1": "1. Agente y bóveda local", "m1": "El modelo no ve valor ni longitud",
+        "a1": ("Agente de IA", "snapshots (<redacted>)", "Pide bóveda o entrega humana"),
+        "a2": ("Llavero del SO host", "DOM aislado + CDP", "Claves, TOTP y passkeys software"),
+        "a3": ("Sitio HTTPS destino", "eTLD+1 y marcos ancestros", "Setter nativo + una aserción"),
+        "t2": "2. Entrega humana", "m2": "Solo persona por política",
+        "b1": ("Touch ID / teléfono", "WebAuthn de plataforma", "Nunca expuestas al agente"),
+        "b2": ("Tarjetas y JS previo", "Sin herramienta de tarjetas", "Rechaza relleno tras eval JS"),
+        "b3": ("CAPTCHA y anti-bot", "Riesgo de bloqueo", "Queda en manos humanas"),
+    },
+    "pt-BR": {
+        "aria": "Fronteira tripla para autenticação de agentes de IA no navegador",
+        "t1": "1. Agente e cofre local", "m1": "Modelo nunca vê valor ou tamanho",
+        "a1": ("Agente de IA", "snapshots (<redacted>)", "Pede cofre ou entrega humana"),
+        "a2": ("Chaveiro do SO host", "DOM isolado + CDP", "Senhas, TOTP e passkeys software"),
+        "a3": ("Site HTTPS de destino", "eTLD+1 e frames ancestrais", "Setter nativo + uma asserção"),
+        "t2": "2. Entrega humana", "m2": "Só humano por política",
+        "b1": ("Touch ID / celular", "WebAuthn de plataforma", "Nunca expostas ao agente"),
+        "b2": ("Cartões e JS prévio", "Sem ferramenta de cartão", "Recusa preencher após eval JS"),
+        "b3": ("CAPTCHAs e anti-bot", "Risco de banimento", "Fica com entrega humana"),
+    },
+}
+
+LAZY_PROFILE_SPLIT = {
+    "en": {
+        "aria": "Lazy browser profile splitting for parallel agent tasks",
+        "t1": "Default: Shared Profile", "m1": "0 cookie copies during human browsing",
+        "a1": ("Task A / B / C", "Human sign-in", "One shared Chromium profile"),
+        "a2": ("No broadcasting", "0 copy storms", "Multi-account jars stay intact"),
+        "a3": ("Instant availability", "All open tasks", "Zero extra disk folders"),
+        "t2": "On Agent Sign-In: Lazy Split", "m2": "Fork once right before agent auth",
+        "b1": ("Agent triggers auth", "Vault fill / password / JS", "Only that task forks once"),
+        "b2": ("Exact cookie clone", 'domain == "" (host-only)', "Drop CHIPS, no shape clash"),
+        "b3": ("Isolated task profile", "Reopen tab in place", "Other tasks untouched"),
+    },
+    "ko": {
+        "aria": "병렬 에이전트 작업을 위한 브라우저 프로필 지연 분리",
+        "t1": "기본 상태: 공유 프로필", "m1": "사람 브라우징 중 쿠키 복사 0회",
+        "a1": ("작업 A / B / C", "사람 로그인", "공유 Chromium 프로필 1개"),
+        "a2": ("브로드캐스팅 없음", "복사 폭풍 0회", "Google 다중 계정 묶음 유지"),
+        "a3": ("모든 탭 즉시 반영", "열린 작업 전체", "추가 디스크 폴더 0개"),
+        "t2": "에이전트 로그인 시: 지연 분리", "m2": "인증 직전에 1회만 분기",
+        "b1": ("에이전트 인증 시작", "금고 · 비밀번호 · JS", "해당 작업만 최초 1회 분기"),
+        "b2": ("쿠키 모양 정확 복제", 'domain == "" (호스트 전용)', "CHIPS 제외 · 충돌 선제 삭제"),
+        "b3": ("작업 전용 디스크 프로필", "탭 제자리 1회 재오픈", "다른 작업 로그인 영향 없음"),
+    },
+    "ja": {
+        "aria": "並列エージェントタスクのブラウザプロフィール遅延分離",
+        "t1": "デフォルト：共有プロフィール", "m1": "人のブラウジング中はCookieコピー0回",
+        "a1": ("タスク A / B / C", "人間のログイン", "共有Chromiumプロフィール1つ"),
+        "a2": ("ブロードキャストなし", "コピー嵐 0回", "複数アカウントJarを保持"),
+        "a3": ("即時反映", "開いている全タスク", "余計なディスクフォルダ 0個"),
+        "t2": "エージェント認証時：遅延分離", "m2": "認証直前に1回だけ分岐",
+        "b1": ("エージェントが認証開始", "金庫入力 / パスワード / JS", "そのタスクだけ1回分岐"),
+        "b2": ("形状を保ったCookie複製", 'domain == "" (ホスト専用)', "CHIPS除外・形状衝突なし"),
+        "b3": ("独立タスクプロフィール", "タブをその場で開き直す", "他タスクには影響なし"),
+    },
+    "zh-Hans": {
+        "aria": "并发代理任务的浏览器配置目录延迟拆分",
+        "t1": "默认：共享配置目录", "m1": "人工浏览期间 0 次 Cookie 复制",
+        "a1": ("任务 A / B / C", "人工登录", "共用一个 Chromium 目录"),
+        "a2": ("不做广播", "0 复制风暴", "多账号 Cookie 完整保留"),
+        "a3": ("立即可用", "全部打开的任务", "0 额外磁盘目录"),
+        "t2": "代理登录时：延迟拆分", "m2": "代理认证前仅分叉一次",
+        "b1": ("代理触发认证", "保险库填充 / 密码 / JS", "仅该任务分叉一次"),
+        "b2": ("精确克隆 Cookie", 'domain == "" (仅限主机)', "跳过 CHIPS、无形态冲突"),
+        "b3": ("独立任务配置目录", "就地重开标签页", "不影响其他任务"),
+    },
+    "zh-Hant": {
+        "aria": "並行代理任務的瀏覽器設定檔延遲拆分",
+        "t1": "預設：共用設定檔", "m1": "人工瀏覽期間 0 次 Cookie 複製",
+        "a1": ("任務 A / B / C", "人工登入", "共用一份 Chromium 設定檔"),
+        "a2": ("不做廣播", "0 複製風暴", "多帳號 Cookie 完整保留"),
+        "a3": ("立即可用", "全部開啟的任務", "0 額外磁碟資料夾"),
+        "t2": "代理登入時：延遲拆分", "m2": "代理驗證前只分支一次",
+        "b1": ("代理觸發驗證", "金庫填入 / 密碼 / JS", "僅該任務分支一次"),
+        "b2": ("精確複製 Cookie", 'domain == "" (僅限主機)', "略過 CHIPS、無形狀衝突"),
+        "b3": ("獨立任務設定檔", "原地重開分頁", "不影響其他任務"),
+    },
+    "de": {
+        "aria": "Verzögertes Aufteilen von Browserprofilen für parallele Agenten-Tasks",
+        "t1": "Standard: Gemeinsames Profil", "m1": "0 Cookie-Kopien beim Surfen",
+        "a1": ("Task A / B / C", "Menschlicher Login", "Ein Chromium-Profil"),
+        "a2": ("Kein Broadcast", "0 Kopierstürme", "Multi-Account bleibt intakt"),
+        "a3": ("Sofort verfügbar", "Alle offenen Tasks", "Keine extra Ordner"),
+        "t2": "Bei Agenten-Login: Lazy Split", "m2": "Einmal abzweigen vor Auth",
+        "b1": ("Agent startet Auth", "Vault / Passwort / JS", "Nur dieser Task zweigt ab"),
+        "b2": ("Exakter Cookie-Klon", 'domain == "" (host-only)', "Ohne CHIPS, kein Konflikt"),
+        "b3": ("Isoliertes Task-Profil", "Tab vor Ort neu laden", "Andere Tasks unberührt"),
+    },
+    "fr": {
+        "aria": "Séparation à la demande des profils navigateur pour les tâches parallèles",
+        "t1": "Défaut : profil partagé", "m1": "0 copie de cookie en navigation humaine",
+        "a1": ("Tâche A / B / C", "Connexion humaine", "Un seul profil Chromium"),
+        "a2": ("Aucune diffusion", "0 tempête de copies", "Multi-comptes préservés"),
+        "a3": ("Dispo immédiate", "Toutes tâches ouvertes", "0 dossier disque en plus"),
+        "t2": "Connexion agent : séparation", "m2": "Fork unique avant auth agent",
+        "b1": ("L'agent lance l'auth", "Coffre / mot de passe / JS", "Seule cette tâche bifurque"),
+        "b2": ("Clone exact des cookies", 'domain == "" (host-only)', "Sans CHIPS, zéro conflit"),
+        "b3": ("Profil de tâche isolé", "Onglet rouvert sur place", "Autres tâches intactes"),
+    },
+    "es": {
+        "aria": "Separación diferida de perfiles de navegador para tareas paralelas de agentes",
+        "t1": "Por defecto: perfil común", "m1": "0 copias al navegar en modo humano",
+        "a1": ("Tarea A / B / C", "Acceso humano", "Un perfil Chromium común"),
+        "a2": ("Sin difusión", "0 tormentas de copias", "Multicuenta sigue intacta"),
+        "a3": ("Disponible al instante", "Todas las tareas abiertas", "Cero carpetas extra en disco"),
+        "t2": "Login del agente: split diferido", "m2": "Bifurca una vez antes del login",
+        "b1": ("Agente inicia acceso", "Bóveda / contraseña / JS", "Solo esa tarea se bifurca"),
+        "b2": ("Clon exacto de cookies", 'domain == "" (host-only)', "Omite CHIPS, sin choque"),
+        "b3": ("Perfil aislado de tarea", "Reabre pestaña en su sitio", "Otras tareas sin cambios"),
+    },
+    "pt-BR": {
+        "aria": "Separação sob demanda de perfis de navegador para tarefas paralelas de agentes",
+        "t1": "Padrão: perfil compartilhado", "m1": "0 cópias na navegação humana",
+        "a1": ("Tarefa A / B / C", "Login humano", "Um perfil Chromium comum"),
+        "a2": ("Sem propagação", "0 tempestades de cópia", "Multiconta segue intacta"),
+        "a3": ("Disponível na hora", "Todas as tarefas abertas", "Zero pastas extras no disco"),
+        "t2": "Login do agente: split sob demanda", "m2": "Bifurca uma vez antes do login",
+        "b1": ("Agente inicia login", "Cofre / senha / JS", "Só essa tarefa bifurca"),
+        "b2": ("Clone exato de cookies", 'domain == "" (host-only)', "Pula CHIPS, sem conflito"),
+        "b3": ("Perfil isolado da tarefa", "Reabre aba no mesmo lugar", "Outras tarefas intactas"),
+    },
+}
+
+
+def two_track_matte_diagram_html(table, lang="en", arrows=(True, True)):
+    c = table.get(lang, table["en"])
+    def node(cls, item):
+        title, code, sub = item
+        return (
+            f'<div class="mode-node {cls}">'
+            f'<span class="mode-node-title">{html.escape(title)}</span>'
+            f'<span class="mode-node-code">{html.escape(code)}</span>'
+            f'<span class="mode-node-sub">{html.escape(sub)}</span>'
+            f'</div>'
+        )
+    sep1 = '<span class="mode-arrow" aria-hidden="true">→</span>' if arrows[0] else '<span class="mode-arrow" aria-hidden="true">·</span>'
+    sep2 = '<span class="mode-arrow" aria-hidden="true">→</span>' if arrows[1] else '<span class="mode-arrow" aria-hidden="true">·</span>'
+    track1 = (
+        '<div class="mode-track direct">'
+        f'<div class="mode-head"><span class="mode-title">{html.escape(c["t1"])}</span>'
+        f'<span class="mode-meta">{html.escape(c["m1"])}</span></div>'
+        '<div class="mode-flow">'
+        + node("model", c["a1"]) + sep1
+        + node("step", c["a2"]) + sep1
+        + node("light", c["a3"])
+        + '</div></div>'
+    )
+    track2 = (
+        '<div class="mode-track codemode">'
+        f'<div class="mode-head"><span class="mode-title">{html.escape(c["t2"])}</span>'
+        f'<span class="mode-meta">{html.escape(c["m2"])}</span></div>'
+        '<div class="mode-flow">'
+        + node("model", c["b1"]) + sep2
+        + node("sandbox", c["b2"]) + sep2
+        + node("light", c["b3"])
+        + '</div></div>'
+    )
+    return (
+        f'<figure class="modes-diagram" role="img" aria-label="{html.escape(c["aria"], quote=True)}">'
+        + track1 + track2 + '</figure>'
+    )
+
+
+def browser_auth_boundary_html(lang="en"):
+    return two_track_matte_diagram_html(BROWSER_AUTH_BOUNDARY, lang, arrows=(True, False))
+
+
+def lazy_profile_split_html(lang="en"):
+    return two_track_matte_diagram_html(LAZY_PROFILE_SPLIT, lang, arrows=(True, True))
+
+
 def protocol_layers_html(lang="en"):
     c = PROTOCOL_LAYERS.get(lang, PROTOCOL_LAYERS["en"])
     def node(cls, title, code, sub):
@@ -1244,6 +1496,10 @@ def body_html(markdown, lang="en", ui=None, blog_ui=None, localized_slugs=None):
                 blocks.append(gws_mcp_tracks_html(lang))
             elif lang_name == "diagram" and given.strip() == "protocol-layers":
                 blocks.append(protocol_layers_html(lang))
+            elif lang_name == "diagram" and given.strip() == "browser-auth-boundary":
+                blocks.append(browser_auth_boundary_html(lang))
+            elif lang_name == "diagram" and given.strip() == "lazy-profile-split":
+                blocks.append(lazy_profile_split_html(lang))
             else:
                 default_label = output_label if lang_name in ("", "text") else LANGUAGE_NAMES.get(lang_name, lang_name.capitalize())
                 label = given.strip() or default_label

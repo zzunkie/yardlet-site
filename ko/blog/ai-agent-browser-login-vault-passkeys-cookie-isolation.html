@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>AI 에이전트 브라우저 로그인: 비밀번호 노출 없이 2FA·패스키·쿠키 다루기 · Yardlet 블로그</title>
+<meta name="description" content="Claude Code나 Codex에 브라우저를 붙여 실제 사이트에 로그인할 때 비밀번호·TOTP·패스키를 LLM 문맥에 넘기지 않는 호스트 측 주입 구조, 우회 유출 6가지 차단법, CDP 가상 패스키와 멀티 세션 쿠키 문제를 정리했습니다.">
+<link rel="canonical" href="https://yardlet.app/ko/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 블로그" href="https://yardlet.app/ko/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/ko/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<meta property="og:title" content="AI 에이전트 브라우저 로그인: 비밀번호 노출 없이 2FA·패스키·쿠키 다루기">
+<meta property="og:description" content="Claude Code나 Codex에 브라우저를 붙여 실제 사이트에 로그인할 때 비밀번호·TOTP·패스키를 LLM 문맥에 넘기지 않는 호스트 측 주입 구조, 우회 유출 6가지 차단법, CDP 가상 패스키와 멀티 세션 쿠키 문제를 정리했습니다.">
+<meta property="og:image" content="https://yardlet.app/blog/og/ai-agent-browser-login-vault-passkeys-cookie-isolation.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 에이전트 브라우저 로그인: 비밀번호 노출 없이 2FA·패스키·쿠키 다루기">
+<meta property="article:published_time" content="2026-12-18">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 에이전트 브라우저 로그인: 비밀번호 노출 없이 2FA·패스키·쿠키 다루기">
+<meta name="twitter:description" content="Claude Code나 Codex에 브라우저를 붙여 실제 사이트에 로그인할 때 비밀번호·TOTP·패스키를 LLM 문맥에 넘기지 않는 호스트 측 주입 구조, 우회 유출 6가지 차단법, CDP 가상 패스키와 멀티 세션 쿠키 문제를 정리했습니다.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/ai-agent-browser-login-vault-passkeys-cookie-isolation.png">
+<meta name="twitter:image:alt" content="AI 에이전트 브라우저 로그인: 비밀번호 노출 없이 2FA·패스키·쿠키 다루기">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ko", "headline": "AI 에이전트 브라우저 로그인: 비밀번호 노출 없이 2FA·패스키·쿠키 다루기", "description": "Claude Code나 Codex에 브라우저를 붙여 실제 사이트에 로그인할 때 비밀번호·TOTP·패스키를 LLM 문맥에 넘기지 않는 호스트 측 주입 구조, 우회 유출 6가지 차단법, CDP 가상 패스키와 멀티 세션 쿠키 문제를 정리했습니다.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "wordCount": 5512, "url": "https://yardlet.app/ko/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html", "image": "https://yardlet.app/blog/og/ai-agent-browser-login-vault-passkeys-cookie-isolation.png", "mainEntityOfPage": "https://yardlet.app/ko/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "AI 에이전트 브라우저 로그인, Playwright MCP 로그인 비밀번호, 브라우저 에이전트 쿠키 격리, AI 에이전트 패스키 WebAuthn, AI 에이전트 2FA CAPTCHA, CDP 가상 인증기, Chromium 호스트 전용 쿠키"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="섹션">
+      <div class="side-inner">
+        <a class="brand" href="/ko/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="홈페이지 섹션">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/ko/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 소개</a></li>
+            <li><a class="task" href="/ko/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>계정별 한도</a></li>
+            <li><a class="task" href="/ko/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>협업하는 에이전트</a></li>
+            <li><a class="task" href="/ko/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>어느 에이전트든 같은 조작</a></li>
+            <li><a class="task" href="/ko/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>내가 쓴 말 그대로 승인</a></li>
+            <li><a class="task" href="/ko/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>리뷰 후 병합</a></li>
+            <li><a class="task" href="/ko/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>에이전트용 브라우저</a></li>
+            <li><a class="task" href="/ko/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>모든 에이전트를 위한 커넥터</a></li>
+            <li><a class="task" href="/ko/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>휴대폰에서</a></li>
+            <li><a class="task" href="/ko/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>부담 없이 시작</a></li>
+            <li><a class="task" href="/ko/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>설치</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="문서">
+          <p class="group">문서</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>개인정보 처리방침</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>이용약관</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>변경 이력</a></li>
+            <li><a class="task" href="/ko/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>블로그</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>무료 오픈 소스, MIT 라이선스</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">블로그</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/ko/#what">Yardlet 소개</a></li>
+            <li><a href="/ko/#accounts">계정별 한도</a></li>
+            <li><a href="/ko/#together">협업하는 에이전트</a></li>
+            <li><a href="/ko/#agents">어느 에이전트든 같은 조작</a></li>
+            <li><a href="/ko/#approvals">내가 쓴 말 그대로 승인</a></li>
+            <li><a href="/ko/#review">리뷰 후 병합</a></li>
+            <li><a href="/ko/#browser">에이전트용 브라우저</a></li>
+            <li><a href="/ko/#connectors">모든 에이전트를 위한 커넥터</a></li>
+            <li><a href="/ko/#phone">휴대폰에서</a></li>
+            <li><a href="/ko/#trust">부담 없이 시작</a></li>
+            <li><a href="/ko/#install">설치</a></li>
+            <li class="sep"><a href="/privacy.html">개인정보 처리방침</a></li>
+            <li><a href="/terms.html">이용약관</a></li>
+            <li><a href="/changelog.html">변경 이력</a></li>
+            <li><a href="/ko/blog/">블로그</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 소스 코드</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">블로그</span></p>
+        <nav class="bar-links" aria-label="사이트">
+          <details class="lang-switch">
+            <summary aria-label="언어: 한국어" title="언어"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">한국어</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="ko" lang="ko" aria-current="page">한국어</a></li>
+              <li><a href="/ja/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/ko/">홈</a>
+          <a class="btn btn-small btn-github bar-gh" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">다운로드</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">엔지니어링</span><span><time datetime="2026-12-18">2026년 12월 18일</time></span><span>11분 읽기</span></p>
+<h1>AI 에이전트 브라우저 로그인: 비밀번호 노출 없이 2FA·패스키·쿠키 다루기</h1>
+<p class="dek">Claude Code나 Codex에 브라우저를 붙여 실제 사이트에 로그인할 때 비밀번호·TOTP·패스키를 LLM 문맥에 넘기지 않는 호스트 측 주입 구조, 우회 유출 6가지 차단법, CDP 가상 패스키와 멀티 세션 쿠키 문제를 정리했습니다.</p>
+</header>
+<div class="post-body">
+<p>Claude Code나 Codex에 Playwright MCP 브라우저를 붙여 쓰는 구성을 보면 로그인은 대개 두 가지 중 하나로 해결합니다. 평문 쿠키 파일(<code>auth.json</code>)을 떠 두고 토큰이 만료될 때마다 다시 로그인하거나, 프롬프트와 환경 변수에 계정 정보를 넣어 제공자 대화 기록에 비밀번호를 그대로 남기는 방식입니다.</p>
+<p>사내 대시보드나 업무 계정, 2단계 인증이 걸린 사이트에서 에이전트를 실제로 돌려 보면 두 방식 모두 금방 한계에 부딪힙니다. 코딩 에이전트용 내장 Chromium 브라우저(<a href="https://github.com/zzunkie/yardlet">Yardlet</a>)를 만들며 정리한 세 가지 문제(비밀값 우회 유출 차단, 에이전트 전용 패스키, 병렬 세션 쿠키 격리)와 실제 운영에서 겪은 Chromium·DOM 예외를 정리했습니다.</p>
+<h2 id="자동화와-사람-개입의-경계"><a class="anchor" href="#자동화와-사람-개입의-경계" aria-hidden="true">#</a>자동화와 사람 개입의 경계</h2>
+<p>에이전트 브라우저에서 어디까지 자동화하고 어디서 사람에게 넘길지 정할 때, 흔히 CAPTCHA나 패스키처럼 모델이 못 풀 법한 작업만 사람 몫으로 둡니다. 하지만 최신 모델은 이미지·텍스트 CAPTCHA를 상당수 풀어내고, 소프트웨어 패스키도 Chrome DevTools Protocol(CDP)로 서명할 수 있습니다. 모델 능력으로 선을 긋기보다 <strong>비밀값을 어디에 보관할지, 어느 단계부터 계정 제재 위험을 피할지</strong>로 나누는 편이 오래 갑니다.</p>
+<figure class="modes-diagram" role="img" aria-label="AI 에이전트 브라우저 인증의 3단계 경계"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">1. 에이전트 · 호스트 금고</span><span class="mode-meta">모델에 값과 길이 미노출</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">AI 에이전트</span><span class="mode-node-code">스냅샷 (&lt;redacted&gt;)</span><span class="mode-node-sub">금고 채우기 또는 핸드오프 요청</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">호스트 OS 키체인</span><span class="mode-node-code">격리 DOM + CDP</span><span class="mode-node-sub">비밀번호 · TOTP · 소프트웨어 패스키</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">대상 HTTPS 사이트</span><span class="mode-node-code">eTLD+1 · 전체 상위 프레임</span><span class="mode-node-sub">네이티브 setter + 1회 서명</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">2. 사람 직접 처리</span><span class="mode-meta">정책상 사람 전용 유지</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">Touch ID · 휴대폰 키</span><span class="mode-node-code">플랫폼 WebAuthn</span><span class="mode-node-sub">에이전트 접근 불가</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node sandbox"><span class="mode-node-title">결제 카드 · JS 실행 페이지</span><span class="mode-node-code">카드 도구 없음</span><span class="mode-node-sub">사전 JS 실행 시 자동 채우기 거절</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node light"><span class="mode-node-title">CAPTCHA · 봇 탐지</span><span class="mode-node-code">계정 제재 위험</span><span class="mode-node-sub">사람 핸드오프로 유지</span></div></div></div></figure>
+<p>프롬프트 인젝션 피해를 줄이려면 두 가지는 처음부터 에이전트 금고에서 빼는 편이 안전합니다.</p>
+<ul>
+<li><strong>API 키와 셸 비밀값.</strong> 브라우저 폼은 도메인 검증을 거친 HTTPS 원본에 비밀번호를 한 번 보냅니다. 코딩 에이전트 셸에 API 키를 넘기면 무심코 찍힌 <code>echo</code>나 <code>curl</code> 디버그 출력 하나만으로 수정할 수 없는 제공자 대화 기록에 키가 남습니다. 로컬 TLS 프록시로 요청을 가로채 치환하는 방식도 있지만, 사용자 장비에 신뢰된 루트 인증서를 설치해 두는 부담이 큽니다.</li>
+<li><strong>개인 비밀번호 관리자(1Password·Bitwarden) 전체 연동.</strong> 자율적으로 도는 코딩 루프가 은행 계좌와 개인 계정 전체에 닿으면 프롬프트 인젝션 한 번의 피해가 너무 커집니다. 에이전트에 맡길 계정만 따로 추려 OS 키체인에 두고, 민감한 계정은 매번 생체 인증을 거치게 나누는 편이 현실적입니다.</li>
+</ul>
+<h2 id="6"><a class="anchor" href="#6" aria-hidden="true">#</a>비밀번호를 채운 직후 막아야 하는 우회 유출 6가지</h2>
+<p>호스트가 비밀번호를 대신 채워 주고 모델에는 <code class="long">"github.com에 로그인했습니다. 값은 표시되지 않습니다."</code> 같은 짧은 결과만 돌려줘도, DOM에 값이 들어간 직후 다른 도구 호출로 비밀값이 빠져나갈 수 있습니다. 프롬프트 인젝션이 심어진 페이지나 에이전트의 후속 호출이 값을 읽지 못하게 여섯 경로를 함께 잠가야 합니다.</p>
+<div class="table wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>우회 유출 경로</th><th>차단 방법</th></tr></thead><tbody><tr><td data-label="우회 유출 경로"><span>JS 실행으로 <code>.value</code> 읽기 또는 외부 <code>fetch()</code></span></td><td data-label="차단 방법"><span>값이 들어간 문서와 <code>window.opener</code>로 연결된 탭에서는 메인 프레임 이동·새로고침 전까지 에이전트의 JS 실행을 막습니다. 반대로 <strong>채우기 전에 에이전트가 이미 페이지에서 JS를 실행했다면</strong> 이벤트 리스너를 심어 뒀을 수 있으므로, 자동 채우기를 거절하고 사람 확인을 거칩니다.</span></td></tr><tr><td data-label="우회 유출 경로"><span>"비밀번호 보기" 클릭 후 스크린샷</span></td><td data-label="차단 방법"><span>값이 들어간 문서에서는 JS 실행과 같은 기간 동안 스크린샷을 막습니다. 2단계 인증 설정 QR 코드가 뜬 화면도 캡처를 넘기지 않아야 시드가 새지 않습니다.</span></td></tr><tr><td data-label="우회 유출 경로"><span>접근성 트리 스냅샷</span></td><td data-label="차단 방법"><span>Blink는 비밀번호 입력란의 접근성 값을 같은 길이의 <code>•</code>로 치환해 글자 수를 드러냅니다. 비밀번호 입력란과 값이 들어간 비밀 노드(한 글자씩 쪼개진 6칸 OTP 포함)는 <code>&lt;redacted&gt;</code>로 바꿔 길이까지 숨깁니다.</span></td></tr><tr><td data-label="우회 유출 경로"><span>콘솔 로그와 텍스트 도구 결과</span></td><td data-label="차단 방법"><span>값이 들어간 문서의 콘솔 로그는 버립니다. 최근 30분 안에 채운 비밀값을 메모리에 들고 있다가 URL, 페이지 제목, 네트워크 로그, 대화상자, 오류 메시지 등 모든 텍스트 출력 직전에 <code>[saved value]</code>로 치환합니다. 원문뿐 아니라 JSON 이스케이프, base64, hex, 1중·2중 URL 인코딩까지 함께 지워야 우회가 안 됩니다.</span></td></tr><tr><td data-label="우회 유출 경로"><span>URL 리다이렉트·<code>GET</code> 폼 전송 유출</span></td><td data-label="차단 방법"><span>채우기 전에 폼의 <code>action</code>과 제출 버튼의 <code>formaction</code>이 허용된 HTTPS 도메인으로 향하는지 확인하고, <code>GET</code> 방식 비밀번호 폼(<code>method="post"</code> 누락 포함)은 자동 제출하지 않습니다. 브라우저 네비게이션 훅(<code>OnBeforeBrowse</code>)에서 URL에 비밀번호가 실린 이동·리다이렉트를 전송 전에 차단합니다.</span></td></tr><tr><td data-label="우회 유출 경로"><span>피싱 페이지의 iframe 끼워 넣기</span></td><td data-label="차단 방법"><span>입력란이 iframe 안에 있으면 모델이 준 URL 대신 CDP <code>Page.getFrameTree</code>에서 읽은 <code>securityOrigin</code>으로 <strong>해당 프레임부터 메인 프레임까지 모든 상위 프레임</strong>이 허용된 등록 가능 도메인(<code>eTLD+1</code>)인지 확인합니다.</span></td></tr></tbody></table></div>
+<p>값 주입 자체도 키 입력 모방(<code>Input.insertText</code>) 대신 <code>Page.createIsolatedWorld</code>에서 네이티브 HTML <code>value</code> setter를 호출한 뒤 <code>input</code>·<code>change</code> 이벤트를 보내는 방식이 안정적입니다. React 제어 입력란에도 그대로 들어가고, 노드 참조가 해당 문서에 묶여 있어 도중에 페이지가 이동하면 엉뚱한 곳에 타이핑되지 않습니다.</p>
+<h2 id="touch-id-cdp"><a class="anchor" href="#touch-id-cdp" aria-hidden="true">#</a>개인 Touch ID 키를 건드리지 않는 CDP 가상 패스키</h2>
+<p>패스키는 Touch ID나 Windows Hello, iCloud 키체인 같은 플랫폼 인증기에 묶여 있어 무인 에이전트와 맞지 않아 보입니다. 그렇다고 패스키 사이트마다 전부 사람에게 넘기면 자동화가 끊기고, 보안 수준을 낮춰 패스키를 끄는 것도 좋은 선택이 아닙니다.</p>
+<p>Chrome DevTools Protocol의 <strong><code class="long">WebAuthn.addVirtualAuthenticator</code></strong>를 쓰면 개인 하드웨어 키를 건드리지 않고 에이전트 전용 소프트웨어 패스키를 운용할 수 있습니다.</p>
+<ol>
+<li><strong>사람용 키와 에이전트용 키를 분리합니다.</strong> 기존 Touch ID·휴대폰 패스키는 사람이 직접 로그인할 때만 쓰게 두고, 에이전트가 쓸 사이트에는 별도의 소프트웨어 패스키를 하나 더 등록합니다. 빈 CDP 가상 인증기를 잠깐 붙인 뒤 사이트의 "패스키 추가"를 누르면 <code>WebAuthn.credentialAdded</code>와 <code>getCredentials</code>로 새 개인키를 받아 OS 키체인에 저장하고(백업·동기화 제외, <code>attestation: "none"</code>), 가상 인증기를 바로 뗍니다. 사이트 보안 설정에는 별도 패스키로 표시되므로 개인 키에 영향 없이 언제든 단독 해지할 수 있습니다.</li>
+<li><strong>로그인 순간에만 일회성으로 붙였다 뗍니다.</strong> 에이전트가 패스키 로그인을 요청하면 호스트는 항목의 RP ID가 현재 탭 원본과 맞는지 확인한 뒤 <code>ctap2</code> 내부 가상 인증기(resident key·사용자 검증 켜짐)를 붙이고 그 자격 증명 딱 하나만 올립니다. 최대 60초 안에 <code class="long">WebAuthn.credentialAsserted</code> 서명이 한 번 끝나면 서명 횟수를 갱신하고 가상 인증기를 즉시 제거합니다. 가상 인증기가 붙어 있는 동안에는 해당 탭에서 Touch ID와 휴대폰 패스키가 가려지기 때문에 서명 직후 바로 떼어 내야 합니다.</li>
+<li><strong>원시 CDP는 에이전트에 열지 않습니다.</strong> 에이전트 도구가 원시 CDP 명령을 노출하지 않으면 페이지 자바스크립트는 <code>WebAuthn.getCredentials</code>를 부를 수 없습니다. 하드웨어 증명서(attestation)를 필수로 요구하는 고보안 기업 사이트는 <code>"none"</code> 증명을 자연스럽게 거절하므로 그런 계정은 사람 처리 영역에 남습니다.</li>
+</ol>
+<h2 id="도메인과-폼-구조가-까다로운-실제-로그인-화면-다루기"><a class="anchor" href="#도메인과-폼-구조가-까다로운-실제-로그인-화면-다루기" aria-hidden="true">#</a>도메인과 폼 구조가 까다로운 실제 로그인 화면 다루기</h2>
+<p>도메인 검증과 입력란 검사를 엄격하게 걸어 두면 실제 대형 서비스의 특이한 인증 구조에서 자동완성이 먼저 걸립니다. 실무에서 자주 부딪히는 세 가지 경우입니다.</p>
+<h3>1. 도메인이 갈라지거나 별도 프로세스 iframe(OOPIF)으로 뜬 로그인</h3>
+<p><strong>Apple</strong>은 <code>account.apple.com</code>이나 <code>icloud.com</code> 안에 별도 Chromium 렌더러 프로세스에서 도는 <code>idmsa.apple.com</code> iframe(OOPIF, Out-Of-Process Iframe)을 띄워 로그인을 받습니다. OOPIF는 자기만의 DevTools 세션으로 응답해서 <code>Page.getFrameTree</code>에 부모 프레임이 나오지 않습니다. 실패 시 차단(fail-closed) 원칙만 적용하면 출처 불명의 단독 프레임으로 오인해 Apple 로그인이 전부 거절됩니다. 부착 시점의 부모 세션을 추적해 부모의 <code>Page.getFrameTree</code>에서 프레임 ID를 찾고, Chromium이 <code>RemoteFrame</code> 항목을 빠뜨릴 때는 <code>DOM.getFrameOwner</code>와 <code>DOM.getDocument</code>로 감싸고 있는 문서를 역추적해야 합니다.</p>
+<p>서로 다른 도메인 간 iframe도 까다롭습니다. 일반 브라우저 비밀번호 관리자는 사용자가 직접 클릭한다는 전제 아래 프레임 자체의 도메인만 보거나(<code>Chrome</code>) 사용자에게 확인을 묻습니다(<code>Bitwarden</code>). 하지만 에이전트 자동 채우기에서는 피싱 페이지가 정상 로그인 iframe을 끼워 넣는 공격을 막아야 하므로, <strong>프레임 원본부터 최상위 메인 프레임까지 모든 조상 원본이 그 항목에 등록된 허용 사이트 목록 안에 있을 때만</strong> 채워야 합니다. <code>icloud.com</code>과 <code>apple.com</code>처럼 로그인 도메인이 갈라지는 서비스나, Public Suffix List 기준 등록 가능 도메인이 <code>signin.aws</code>와 <code>amazon.com</code>으로 나뉘는 <strong>AWS(<code class="long">ap-northeast-1.signin.aws</code> vs <code>signin.aws.amazon.com</code>)</strong>는 호스트가 리다이렉트 체인으로 도메인을 추측해 합치지 말고 항목에 허용 사이트를 명시적으로 추가하는 편이 안전합니다.</p>
+<h3>2. 2단계 분리 로그인과 비밀번호 칸이 여러 개인 기업용 폼</h3>
+<p>Google·Microsoft·Apple처럼 1단계에서 이메일만 받고 2단계 페이지에서 비밀번호를 받는 흐름에서는 숨은 입력란이 자주 걸립니다. 1단계 페이지 DOM에 <code>display: none</code>이나 <code>opacity: 0</code>으로 숨겨 둔 비밀번호 입력란이 남아 있거나, 반대로 2단계 비밀번호 페이지에 앞 단계 아이디가 숨은 <code>autocomplete="username"</code> 필드로만 남아 있는 경우가 많습니다. 1단계에서는 화면에 보이는 입력란만 대상으로 삼고, 1단계 제출 시점의 아이디를 탭·도메인 단위로 5분 정도 메모리에 들고 있어야 2단계 저장과 계정 매칭이 안 끊깁니다.</p>
+<p>아이디 외에 추가 필드가 붙는 업무용 폼도 단순 선택자로는 해결되지 않습니다. <strong>AWS IAM</strong>처럼 계정 ID(또는 별칭)와 IAM 사용자 이름, 비밀번호를 한 폼에 받는 경우, 같은 <code>dev</code> 사용자 이름이 서로 다른 계정 ID로 존재할 수 있어 추가 텍스트 필드(<code>id</code>·<code>name</code>·<code>label</code>)를 함께 저장해 계정을 구분해야 합니다. 기업용 웹 앱 중에는 조직 비밀번호와 개인 비밀번호를 한 화면에 둘 다 마스킹된 입력란으로 받는 경우도 있습니다. Chrome이나 Safari처럼 비밀번호 입력란이 2개면 무조건 비밀번호 변경 폼으로 보면 엉뚱한 비밀번호가 덮어써지므로, <code>new-password</code> 속성이나 두 값이 같은 경우를 변경 폼으로 분류하고 두 비밀번호 칸 사이에 일반 입력란(사용자 ID 등)이 끼어 있으면 다중 비밀값 로그인으로 따로 다뤄야 합니다.</p>
+<h3>3. 전화번호 칸으로 오판되는 2단계 인증 코드 (<code class="long">input__phone_verification_pin</code>)</h3>
+<p>프롬프트 인젝션으로 공개 프로필 소개란이나 일반 입력창에 비밀번호·코드를 써 넣는 공격을 막으려면 입력란 종류 검사가 필수입니다. 그래서 TOTP 판별기는 전화번호 입력란을 거절하도록 짰는데, LinkedIn 2단계 인증 화면에서 에이전트 입력이 매번 실패했습니다. DOM을 열어 보니 원인이 바로 나왔습니다.</p>
+<figure class="code"><figcaption><span>Html</span><button class="copy" type="button" data-label-copy="복사" data-label-copied="복사됨" data-label-fallback="선택 후 복사" hidden>복사</button></figcaption><pre><code>&lt;input id="input__phone_verification_pin" name="pin" aria-label="Enter code" /&gt;</code></pre></figure>
+<p><code>id</code> 안에 <code>phone</code>이라는 단어가 들어 있어 전화번호 제외 규칙이 먼저 걸린 것입니다. <code>"verification pin"</code>은 일회용 코드로 허용하되, PIN 설정 확인 폼에 쓰이는 <code>"verify PIN"</code>은 계속 거절하도록 규칙을 나눴습니다. 아이디 추출에서도 로그인 페이지 옆 검색창(<code>type="search"</code>), OTP 칸, <code>tel-*</code> 필드, 결제·주소 지갑 필드를 빼지 않으면 검색어가 계정 아이디로 잘못 저장되는 일이 잦았습니다.</p>
+<h2 id="병렬-에이전트-세션의-쿠키-문제와-지연-분리"><a class="anchor" href="#병렬-에이전트-세션의-쿠키-문제와-지연-분리" aria-hidden="true">#</a>병렬 에이전트 세션의 쿠키 문제와 지연 분리</h2>
+<p>로그인을 마치고 나면 세션은 쿠키에 남습니다. 에이전트 작업을 여러 개 동시에 돌릴 때 이 쿠키를 어떻게 나눌지가 다음 문제입니다.</p>
+<p>작업마다 별도 Chromium 디스크 프로필을 두고, 사람이 한 탭에서 로그인하면 그 쿠키를 열려 있는 다른 작업 프로필로 복사해 주는 방식이 가장 먼저 떠오릅니다. 실제로 Chromium·CEF에서 이렇게 구현해 보니 두 가지 문제가 생겼습니다.</p>
+<h3>쿠키 복사 폭풍과 다중 계정 증발</h3>
+<p>열려 있는 각 작업이 쿠키 변경을 감시하다가 새 로그인이 감지되면 다른 작업으로 쿠키를 뿌리는 구조는 피드백 루프에 쉽게 빠집니다. 호스트가 A 작업의 쿠키를 B~F 작업으로 복사해 넣는 순간, B~F 작업이 자기 쿠키가 바뀐 것을 "새 로그인"으로 오인해 다시 전체 작업으로 쿠키를 되돌려 보냅니다.</p>
+<p>여기에 기존 쿠키를 지우고 새 쿠키를 넣는 사이 다른 작업이 끼어들면 빈 쿠키통을 읽어 전파하는 경쟁 조건이 겹칩니다. Google처럼 한 브라우저의 다중 계정을 쿠키 한 묶음에 같이 저장하는 서비스에서는 빈 복사 한 번에 열려 있는 모든 작업의 계정이 통째로 로그아웃됩니다. 다중 계정 쿠키 묶음을 재현한 테스트에서 작업 5개가 열려 있을 때 계정을 하나 추가하자 복사가 1번이 아니라 <strong>7번</strong> 연쇄 발생했고, 실제 운영 로그에서는 1분 사이에 11~13개 프로필로 <strong>8회 이상</strong> 연쇄 복사가 돌며 쿠키 개수가 <code>65</code>, <code>35</code>, <code>41</code>, <code>43</code>으로 들쭉날쭉했습니다. 순환 감시를 막은 뒤에도 한 작업에 새로 추가한 계정이 다른 작업 복사본에 없으면 덮어쓰기 한 번에 그 계정이 지워지는 구조적 문제는 남았습니다.</p>
+<h3>Chromium의 호스트 전용 쿠키 버그 (<code>cef_cookie_t.domain</code>)</h3>
+<p>복사 타이밍이 완벽해도 Chromium 쿠키 모델의 API 동작 차이 때문에 인증이 깨집니다.</p>
+<ul>
+<li>Chromium은 <strong>호스트 전용(host-only)</strong> 쿠키의 도메인을 앞점 없이 저장합니다(<code>accounts.google.com</code>).</li>
+<li>CEF의 <code>set_cookie</code>는 <code>cef_cookie_t.domain</code>을 <strong>빈 문자열(<code>""</code>)</strong>로 넘겨야 호스트 전용 쿠키를 만듭니다. 저장된 값 그대로 <code>accounts.google.com</code>을 넘기면 하위 도메인까지 매칭되는 <strong>도메인 쿠키</strong>(<code>.accounts.google.com</code>)로 바뀝니다.</li>
+</ul>
+<p>호스트 전용 쿠키가 복사 과정에서 도메인 쿠키로 한 번 바뀌어 버리면, 사이트 서버가 <code>Set-Cookie</code>로 덮어쓰거나 삭제해도 지워지지 않습니다. 서버는 호스트 전용 이름만 지우거나 새로 쓰기 때문입니다. 사이트가 쿠키를 다시 설정하면 브라우저는 <strong>같은 이름의 쿠키 두 개</strong>를 함께 보내고(옛 도메인 쿠키가 먼저 실림), Google OAuth와 계정 전환은 <code>/CookieMismatch</code> 오류로 막힙니다. Porkbun에서는 "Show Password Field" 버튼을 눌러 호스트 전용 <code>npw</code> 쿠키를 지우고 새로고침해도 복사된 <code>.porkbun.com</code> 도메인 쿠키가 살아남아 비밀번호 입력란이 끝내 열리지 않았습니다.</p>
+<h3>기본 공유와 지연 분리</h3>
+<p>쿠키 브로드캐스팅을 없애고 기본 공유와 지연 분리로 바꾸자 두 문제가 함께 사라졌습니다.</p>
+<figure class="modes-diagram" role="img" aria-label="병렬 에이전트 작업을 위한 브라우저 프로필 지연 분리"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">기본 상태: 공유 프로필</span><span class="mode-meta">사람 브라우징 중 쿠키 복사 0회</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">작업 A / B / C</span><span class="mode-node-code">사람 로그인</span><span class="mode-node-sub">공유 Chromium 프로필 1개</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">브로드캐스팅 없음</span><span class="mode-node-code">복사 폭풍 0회</span><span class="mode-node-sub">Google 다중 계정 묶음 유지</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">모든 탭 즉시 반영</span><span class="mode-node-code">열린 작업 전체</span><span class="mode-node-sub">추가 디스크 폴더 0개</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">에이전트 로그인 시: 지연 분리</span><span class="mode-meta">인증 직전에 1회만 분기</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">에이전트 인증 시작</span><span class="mode-node-code">금고 · 비밀번호 · JS</span><span class="mode-node-sub">해당 작업만 최초 1회 분기</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node sandbox"><span class="mode-node-title">쿠키 모양 정확 복제</span><span class="mode-node-code">domain == &quot;&quot; (호스트 전용)</span><span class="mode-node-sub">CHIPS 제외 · 충돌 선제 삭제</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">작업 전용 디스크 프로필</span><span class="mode-node-code">탭 제자리 1회 재오픈</span><span class="mode-node-sub">다른 작업 로그인 영향 없음</span></div></div></div></figure>
+<p>모든 새 작업은 기본 프로필을 같이 씁니다. 사람이 로그인할 때는 쿠키를 한 번도 복사하지 않으므로 경쟁 조건도, 불필요한 디스크 폴더도 생기지 않습니다. 격리는 <strong>에이전트가 직접 로그인하기 직전</strong>에만 지연 실행합니다. 그 순간 해당 작업만 전용 디스크 프로필을 만들어 기본 프로필의 쿠키를 호스트 전용 모양 그대로 복제하고(분할 CHIPS 쿠키는 평탄화하면 안 되므로 제외), 탭을 제자리에서 한 번 다시 연 뒤 로그인하게 합니다. 이후 에이전트의 세션은 그 작업 안에만 남고 다른 작업의 로그인을 건드리지 않습니다.</p>
+<h2 id="정리"><a class="anchor" href="#정리" aria-hidden="true">#</a>정리</h2>
+<p>에이전트용 브라우저 인증을 직접 구현한다면 네 가지를 먼저 챙겨 두는 편이 좋습니다.</p>
+<ol>
+<li><strong>값이 들어간 문서 전체를 잠급니다.</strong> 도구 반환 문자열만 가려서는 부족하고, JS 실행·스크린샷·콘솔 로그·접근성 트리(<code>&lt;redacted&gt;</code>)·비밀번호가 실린 URL 이동까지 함께 막아야 합니다.</li>
+<li><strong>iframe 검증은 DevTools 기준 상위 프레임 끝까지 확인합니다.</strong> 별도 프로세스 iframe(OOPIF)까지 부모 세션을 따라가되, 부모를 확인하지 못하면 차단해야 합니다.</li>
+<li><strong>에이전트 패스키는 개인 Touch ID 키와 따로 둡니다.</strong> 일회성 CDP 가상 인증기(<code class="long">WebAuthn.addVirtualAuthenticator</code>)로 허용한 사이트에만 소프트웨어 패스키를 붙이면 무인 로그인을 유지하면서도 개인 키에 영향 없이 단독 해지할 수 있습니다.</li>
+<li><strong>살아 있는 프로필 사이에 쿠키를 브로드캐스팅하지 않습니다.</strong> 사람 로그인은 기본 프로필로 공유하고 에이전트 로그인 직전에만 지연 분리하며, Chromium 쿠키를 복제할 때는 호스트 전용(<code>domain == ""</code>)과 도메인 쿠키 구분을 반드시 맞춰야 합니다.</li>
+</ol>
+<p>이 글에서 다룬 금고 위협 모델과 세션 격리 QA 명세 전문은 오픈소스 저장소의 <a href="https://github.com/zzunkie/yardlet/blob/main/docs/BROWSER_VAULT_DESIGN.md">BROWSER_VAULT_DESIGN.md</a>와 <a href="https://github.com/zzunkie/yardlet/blob/main/docs/BROWSER_SESSION_ISOLATION.md">BROWSER_SESSION_ISOLATION.md</a>에 공개돼 있습니다.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/ko/">Yardlet</a></strong>은 Claude Code, Codex 같은 코딩 에이전트의 실제 CLI를 로그인과 기록은 그대로 둔 채 나란히 실행하는 무료 오픈 소스 네이티브 Mac 앱입니다.</p>
+<p class="links"><a class="btn btn-small" href="/ko/#install">Mac용 다운로드</a><a class="btn btn-small btn-github" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub에서 보기</a></p></div>
+</div>
+<nav class="post-nav" aria-label="글 탐색"><a href="./">← 전체 글</a><a href="feed.xml">피드</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="바닥글">
+            <a href="/ko/">홈</a>
+            <a href="/privacy.html">개인정보 처리방침</a>
+            <a href="/terms.html">이용약관</a>
+            <a href="/changelog.html">변경 이력</a>
+            <a href="/ko/blog/">블로그</a>
+            <a href="/support.html">지원</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet은 MIT 라이선스로 배포되는 개인 오픈 소스 프로젝트입니다. 이 사이트는 쿠키나 서드파티 추적기 없이 익명 방문·다운로드 수만 집계합니다.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

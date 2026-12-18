@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>AIエージェントのブラウザログイン：パスワードを渡さずに2FA・パスキー・Cookieを扱う · Yardletブログ</title>
+<meta name="description" content="Claude CodeやCodexにブラウザを繋いで実際のサイトへログインするとき、パスワード・TOTPシード・パスキー秘密鍵をLLMのコンテキストへ漏らさない設計をまとめる。自動入力後の6つのサイドチャネル遮断、使い捨てCDP WebAuthnパスキー、ChromiumのCookieの罠まで扱う。">
+<link rel="canonical" href="https://yardlet.app/ja/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<link rel="alternate" type="application/atom+xml" title="Yardletブログ" href="https://yardlet.app/ja/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/ja/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html">
+<meta property="og:title" content="AIエージェントのブラウザログイン：パスワードを渡さずに2FA・パスキー・Cookieを扱う">
+<meta property="og:description" content="Claude CodeやCodexにブラウザを繋いで実際のサイトへログインするとき、パスワード・TOTPシード・パスキー秘密鍵をLLMのコンテキストへ漏らさない設計をまとめる。自動入力後の6つのサイドチャネル遮断、使い捨てCDP WebAuthnパスキー、ChromiumのCookieの罠まで扱う。">
+<meta property="og:image" content="https://yardlet.app/blog/og/ai-agent-browser-login-vault-passkeys-cookie-isolation.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIエージェントのブラウザログイン：パスワードを渡さずに2FA・パスキー・Cookieを扱う">
+<meta property="article:published_time" content="2026-12-18">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIエージェントのブラウザログイン：パスワードを渡さずに2FA・パスキー・Cookieを扱う">
+<meta name="twitter:description" content="Claude CodeやCodexにブラウザを繋いで実際のサイトへログインするとき、パスワード・TOTPシード・パスキー秘密鍵をLLMのコンテキストへ漏らさない設計をまとめる。自動入力後の6つのサイドチャネル遮断、使い捨てCDP WebAuthnパスキー、ChromiumのCookieの罠まで扱う。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/ai-agent-browser-login-vault-passkeys-cookie-isolation.png">
+<meta name="twitter:image:alt" content="AIエージェントのブラウザログイン：パスワードを渡さずに2FA・パスキー・Cookieを扱う">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ja", "headline": "AIエージェントのブラウザログイン：パスワードを渡さずに2FA・パスキー・Cookieを扱う", "description": "Claude CodeやCodexにブラウザを繋いで実際のサイトへログインするとき、パスワード・TOTPシード・パスキー秘密鍵をLLMのコンテキストへ漏らさない設計をまとめる。自動入力後の6つのサイドチャネル遮断、使い捨てCDP WebAuthnパスキー、ChromiumのCookieの罠まで扱う。", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "wordCount": 6477, "url": "https://yardlet.app/ja/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html", "image": "https://yardlet.app/blog/og/ai-agent-browser-login-vault-passkeys-cookie-isolation.png", "mainEntityOfPage": "https://yardlet.app/ja/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "AIエージェント ブラウザログイン パスワード非公開, Playwright MCP ログイン認証情報, ブラウザエージェント Cookie分離, AIエージェント WebAuthn パスキー, AIブラウザエージェント 2FA CAPTCHA, CDP 仮想認証器, Chromium ホスト専用Cookie"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="セクション">
+      <div class="side-inner">
+        <a class="brand" href="/ja/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="ホームページのセクション">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/ja/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardletとは</a></li>
+            <li><a class="task" href="/ja/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>全アカウントの上限を一望</a></li>
+            <li><a class="task" href="/ja/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>連携して動くエージェント</a></li>
+            <li><a class="task" href="/ja/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>全エージェント共通の操作</a></li>
+            <li><a class="task" href="/ja/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>自分の言葉で届く承認</a></li>
+            <li><a class="task" href="/ja/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>レビューしてマージ</a></li>
+            <li><a class="task" href="/ja/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>エージェント用ブラウザ</a></li>
+            <li><a class="task" href="/ja/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>全エージェント共通のコネクタ</a></li>
+            <li><a class="task" href="/ja/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>スマートフォンから操作</a></li>
+            <li><a class="task" href="/ja/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>安心して試せる理由</a></li>
+            <li><a class="task" href="/ja/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>インストール</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="ドキュメント">
+          <p class="group">ドキュメント</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>プライバシーポリシー</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>利用規約</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>変更履歴</a></li>
+            <li><a class="task" href="/ja/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>ブログ</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>無料・オープンソース、MITライセンス</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">ブログ</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/ja/#what">Yardletとは</a></li>
+            <li><a href="/ja/#accounts">全アカウントの上限を一望</a></li>
+            <li><a href="/ja/#together">連携して動くエージェント</a></li>
+            <li><a href="/ja/#agents">全エージェント共通の操作</a></li>
+            <li><a href="/ja/#approvals">自分の言葉で届く承認</a></li>
+            <li><a href="/ja/#review">レビューしてマージ</a></li>
+            <li><a href="/ja/#browser">エージェント用ブラウザ</a></li>
+            <li><a href="/ja/#connectors">全エージェント共通のコネクタ</a></li>
+            <li><a href="/ja/#phone">スマートフォンから操作</a></li>
+            <li><a href="/ja/#trust">安心して試せる理由</a></li>
+            <li><a href="/ja/#install">インストール</a></li>
+            <li class="sep"><a href="/privacy.html">プライバシーポリシー</a></li>
+            <li><a href="/terms.html">利用規約</a></li>
+            <li><a href="/changelog.html">変更履歴</a></li>
+            <li><a href="/ja/blog/">ブログ</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHubのソースコード</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">ブログ</span></p>
+        <nav class="bar-links" aria-label="サイト">
+          <details class="lang-switch">
+            <summary aria-label="言語: 日本語" title="言語"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">日本語</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="ja" lang="ja" aria-current="page">日本語</a></li>
+              <li><a href="/zh-Hans/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/ja/">ホーム</a>
+          <a class="btn btn-small btn-github bar-gh" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">ダウンロード</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">エンジニアリング</span><span><time datetime="2026-12-18">2026年12月18日</time></span><span>読了目安 13分</span></p>
+<h1>AIエージェントのブラウザログイン：パスワードを渡さずに2FA・パスキー・Cookieを扱う</h1>
+<p class="dek">Claude CodeやCodexにブラウザを繋いで実際のサイトへログインするとき、パスワード・TOTPシード・パスキー秘密鍵をLLMのコンテキストへ漏らさない設計をまとめる。自動入力後の6つのサイドチャネル遮断、使い捨てCDP WebAuthnパスキー、ChromiumのCookieの罠まで扱う。</p>
+</header>
+<div class="post-body">
+<p>Claude CodeやCodexにPlaywright MCP経由でブラウザを繋ぐ構成では、ログイン処理は大抵2パターンのどちらかに落ち着く。平文のCookieダンプ（<code>auth.json</code>）を書き出してトークン更新のたびに壊れる状態のままディスクに平文で置くか、プロンプトや環境変数に認証情報を渡してプロバイダの会話ログに永久に残すかだ。</p>
+<p>業務ダッシュボード、ステージング環境、多要素認証付きのサイトをエージェントに触らせ始めると、どちらの近道もすぐ破綻する。コーディングエージェント向けの組み込みChromiumホスト（<a href="https://github.com/zzunkie/yardlet">Yardlet</a>）を作る中で、ブラウザエージェント基盤なら必ず踏む3つの課題にぶつかった。自動入力後のサイドチャネル漏えい遮断、ハードウェアキーに触れずにパスキーを扱う仕組み、そして並列エージェントのログインでセッション間のCookieを壊さない設計だ。</p>
+<h2 id="エージェントと人の境界をどこに引くか"><a class="anchor" href="#エージェントと人の境界をどこに引くか" aria-hidden="true">#</a>エージェントと人の境界をどこに引くか</h2>
+<p>ブラウザ自動化の範囲を決めるとき、「CAPTCHAやパスキーはモデルに解けないから人間に任せる」という分け方をしがちだ。だがモデル能力ベースの線引きはすぐ古くなる。最新のフロンティアモデルは画像やテキストのCAPTCHAをかなりの割合で読み取るし、ソフトウェアパスキーもChrome DevTools Protocol（CDP）経由で署名できる。境界はモデル能力ではなく、秘密情報の保管責任とアカウント停止リスクで切るほうが長持ちする。</p>
+<figure class="modes-diagram" role="img" aria-label="AIエージェントのブラウザ認証における3段階の境界"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">1. エージェントとホスト金庫</span><span class="mode-meta">モデルには値も文字数も渡さない</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">AIエージェント</span><span class="mode-node-code">スナップショット (&lt;redacted&gt;)</span><span class="mode-node-sub">金庫入力か引き継ぎを要求</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">ホストOSキーチェーン</span><span class="mode-node-code">隔離DOM + CDP</span><span class="mode-node-sub">パスワード・TOTP・仮想パスキー</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">対象HTTPSサイト</span><span class="mode-node-code">eTLD+1・全祖先フレーム</span><span class="mode-node-sub">ネイティブsetter + 1回署名</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">2. 人への引き継ぎ</span><span class="mode-meta">ポリシー上、人間専用</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">Touch ID / スマホ鍵</span><span class="mode-node-code">プラットフォームWebAuthn</span><span class="mode-node-sub">エージェントには非公開</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node sandbox"><span class="mode-node-title">カード・JS実行済みページ</span><span class="mode-node-code">カード入力ツールなし</span><span class="mode-node-sub">JS実行後の自動入力を拒否</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node light"><span class="mode-node-title">CAPTCHA・ボット対策</span><span class="mode-node-code">アカウント停止リスク</span><span class="mode-node-sub">必ず人手へ引き継ぐ</span></div></div></div></figure>
+<p>プロンプトインジェクションの被害範囲を絞るため、エージェント用の金庫から最初から外しておくべきものが2つある。</p>
+<p>1つ目はAPIキーとシェル用の秘密情報だ。ブラウザのログインフォームは、ドメイン検証を通ったHTTPSオリジンへパスワードを一度だけ送る。一方、コーディングエージェントのシェルにAPIキーを渡すと、うっかり出た <code>echo</code> や <code>curl</code> のデバッグ出力1行だけで、編集できないプロバイダの会話ログにキーが永久に残る。ローカルのTLSプロキシでHTTPS通信を書き換える手もあるが、手元のマシンに信頼済みルート証明書を置き続ける負担が重い。</p>
+<p>2つ目は1PasswordやBitwardenの金庫丸ごと同期だ。自律的に動くコーディングループから銀行口座や個人の全アカウントへ届く状態にしてしまうと、プロンプトインジェクション1回が全アカウント侵害に直結する。エージェントに委譲する分だけ小さな金庫としてOSキーチェーンに分け、重要なアカウントは項目ごとに生体認証を挟む構成のほうが被害を小さく抑えられる。</p>
+<h2 id="6"><a class="anchor" href="#6" aria-hidden="true">#</a>ホストがパスワードを入力した後に塞ぐべき6つのサイドチャネル</h2>
+<p>ホスト側でパスワードを入力し、モデルには値を含まない短い応答（「github.comのログインを入力して送信した。値は表示しない。」）だけを返せば、入力値そのものはモデルに見えない。だがその時点で秘密値はDOMに載っている。以下の6経路をまとめて塞がない限り、悪意あるページや後続のツール呼び出しから値を読み戻される。</p>
+<div class="table wrap" role="region" aria-label="表" tabindex="0"><table><thead><tr><th>サイドチャネル漏えい</th><th>遮断方法</th></tr></thead><tbody><tr><td data-label="サイドチャネル漏えい"><span>JS <code>eval</code> による <code>.value</code> 読み取りや <code>fetch()</code> 送信</span></td><td data-label="遮断方法"><span>秘密値を入力したドキュメントと <code>window.opener</code> で繋がったタブでは、メインフレーム遷移かリロードまでエージェントのJS実行を拒否する。逆に<strong>入力前にエージェントが既にそのページでJSを実行していた場合</strong>はリスナーを仕込んでいる恐れがあるため、自動入力を断って人の確認を求める。</span></td></tr><tr><td data-label="サイドチャネル漏えい"><span>「パスワードを表示」クリック後のスクリーンショット</span></td><td data-label="遮断方法"><span>秘密値を入力したドキュメントでは、JS実行と同じ期間スクリーンショットも禁止する。二要素認証のセットアップQRコードが画面に出ているときも、TOTPシード漏えいを防ぐためキャプチャを渡さない。</span></td></tr><tr><td data-label="サイドチャネル漏えい"><span>アクセシビリティツリーのスナップショット</span></td><td data-label="遮断方法"><span>Blinkはパスワード欄の値を同じ文字数の <code>•</code> に置換するため、正確な文字数が漏れる。パスワード入力欄と秘密値が入ったノード（6マス分割のOTP入力欄を含む）は <code>&lt;redacted&gt;</code> に置き換え、値と長さの両方を隠す。</span></td></tr><tr><td data-label="サイドチャネル漏えい"><span>コンソールログとテキスト系ツール出力</span></td><td data-label="遮断方法"><span>秘密値を入力したドキュメントのコンソールログは破棄する。加えて、全テキストツール出力（URL、ページタイトル、ネットワークログ、ダイアログ、エラー）を通す共通のマスク処理を入れ、直近30分以内に入力した値を生テキスト・JSONエスケープ・base64・hex・1重/2重パーセントエンコードのすべてで伏せる。</span></td></tr><tr><td data-label="サイドチャネル漏えい"><span>URLリダイレクトと <code>GET</code> フォーム送信</span></td><td data-label="遮断方法"><span>入力前にフォームの <code>action</code> と各送信ボタンの <code>formaction</code> を調べ、対象ドメインのHTTPSであることを確かめる。<code>GET</code> 方式のパスワードフォーム（<code>method="post"</code> 欠落を含む）は自動送信しない。ブラウザのナビゲーションフック（<code>OnBeforeBrowse</code>）でも、入力済みパスワードをURLに含む遷移やリダイレクトをパケット送出前に止める。</span></td></tr><tr><td data-label="サイドチャネル漏えい"><span>正規ログインiframeを埋め込んだフィッシングページ</span></td><td data-label="遮断方法"><span>入力欄がiframe内にあるときはモデルが渡したURLを信用せず、CDPの <code>Page.getFrameTree</code> から取得した <code>securityOrigin</code> を<strong>メインフレームまでの全祖先フレーム</strong>で辿り、すべてが項目の登録可能ドメイン（<code>eTLD+1</code>）に収まるか検証する。</span></td></tr></tbody></table></div>
+<p>入力の実装自体も、疑似キー入力（<code>Input.insertText</code>）に頼らず <code>Page.createIsolatedWorld</code> の中でネイティブHTMLの <code>value</code> setterを呼んで <code>input</code> と <code>change</code> イベントを発火させるほうが安定する。React管理下の入力欄にもそのまま入り、DOMノードがそのドキュメントに紐づくため、入力途中にページ遷移が起きても別の画面へ誤入力せずに止まる。</p>
+<h2 id="ハードウェアキーに触れずにエージェント用パスキーを使う"><a class="anchor" href="#ハードウェアキーに触れずにエージェント用パスキーを使う" aria-hidden="true">#</a>ハードウェアキーに触れずにエージェント用パスキーを使う</h2>
+<p>Touch ID、Windows Hello、同期済みiCloudキーといったプラットフォーム認証器は人間の操作を前提にするため、パスキーは無人エージェントと相性が悪く見える。とはいえパスキー対応サイトをすべて人手へ戻せば自動化が途切れ、パスキー自体をオフにすればアカウントの防御が落ちる。</p>
+<p>Chrome DevTools Protocolの <strong><code class="long">WebAuthn.addVirtualAuthenticator</code></strong> を使えば、個人のハードウェアキーに触れずエージェント専用のソフトウェアパスキーを併用できる。</p>
+<ol>
+<li>人間用パスキーとエージェント用パスキーを分ける。既存のTouch IDやスマートフォンのパスキーは人間がログインするとき専用に残し、無人アクセスさせたいサイトには2本目の専用ソフトウェアパスキーを登録する。空のCDP仮想認証器を一時的に接続してサイトの「パスキーを追加」を押し、<code>WebAuthn.credentialAdded</code> と <code>getCredentials</code> で生成された認証情報を受け取る。秘密鍵はOSキーチェーンにローカル保存し（<code>attestation: "none"</code>、バックアップ対象フラグはオフ、同期なし）、仮想認証器はすぐ外す。サイトのセキュリティ設定には独立したパスキーとして並ぶため、ハードウェアキーに影響せずいつでも個別に失効できる。</li>
+<li>1回の署名のためだけに一時接続する。エージェントがパスキーログインを要求したら、ホストはタブのオリジンに対してRP IDを検証し、その認証情報1件だけを入れた一時的な <code>ctap2</code> 内部仮想認証器（resident keyとユーザー検証を有効化）を接続する。<code class="long">WebAuthn.credentialAsserted</code> イベントを最大60秒待ち、1回完了したら署名カウンタを進めて即座に仮想認証器を破棄する。仮想認証器が接続されている間はそのタブでTouch IDやスマートフォンのパスキーが隠れるため、署名直後の解除が欠かせない。</li>
+<li>生のCDPコマンドはエージェントに開かない。エージェントツールから生のCDPを呼べない設計にしておけば、ページ側のJavaScriptから <code>WebAuthn.getCredentials</code> を叩いて秘密鍵を抜き出すことはできない。ハードウェア証明書（attestation）を強制する企業サイトは <code>"none"</code> 証明を仕様どおり拒否するため、高保証アカウントはそのまま人手ハンドオフ側に残る。</li>
+</ol>
+<h2 id="ドメイン分離や多段階フォームが絡む実サイトの認証画面"><a class="anchor" href="#ドメイン分離や多段階フォームが絡む実サイトの認証画面" aria-hidden="true">#</a>ドメイン分離や多段階フォームが絡む実サイトの認証画面</h2>
+<p>プロンプトインジェクション対策として厳格なドメイン縛りとフィールド種別チェックを入れると、大手サービスのログイン画面にある癖がすぐ表面化する。繰り返し遭遇した例外は次の3つだ。</p>
+<h3>1. クロスドメインのログインフレーム、OOPIF、Public Suffixの境界</h3>
+<p><strong>Apple</strong>は <code>account.apple.com</code> や <code>icloud.com</code> の中に、別プロセスで動く <code>idmsa.apple.com</code> のiframe（OOPIF: Out-Of-Process Iframe）を埋め込んでログイン画面を描く。OOPIFは独立したChromiumレンダラプロセスとDevToolsセッションを持つため、自身の <code>Page.getFrameTree</code> に親フレームが出てこない。検証不能なら遮断するfail-closed方針のままだと孤立フレームと誤認してAppleのログインが全滅する。アタッチ時の親DevToolsセッションを追跡して親側の <code>Page.getFrameTree</code> からOOPIFのフレームIDを引き、Chromiumが <code>RemoteFrame</code> エントリを省略するケースでは <code>DOM.getFrameOwner</code> と <code>DOM.getDocument</code> にフォールバックして親文書を辿る必要がある。</p>
+<p>クロスドメイン埋め込みにはもう1つポリシー上の判断が要る。一般のパスワードマネージャは、人間のクリックを前提にフレーム自身のオリジンだけを見る（Chrome）か、都度確認を出す（Bitwarden）。無人エージェントではフィッシングページが正規ログインiframeを包む攻撃を防ぐため、入力欄のフレームからトップレベルのメインフレームまで全オリジンがその項目で明示許可されたサイトに属している必要がある。ログイン時にドメインが分かれるサービス（<code>icloud.com</code> が <code>apple.com</code> を埋め込む例や、Public Suffix List上で <code class="long">ap-northeast-1.signin.aws</code> が <code>signin.aws</code>、<code>signin.aws.amazon.com</code> が <code>amazon.com</code> に分かれる <strong>AWS</strong>）では、リダイレクト連鎖から同値性を推測するより、金庫項目に両方のサイトを明示列挙するほうが安全だ。</p>
+<h3>2. 二段階ログインと複数秘密値を持つ業務フォーム</h3>
+<p>Google、Microsoft、Appleのような2ステップ方式では、非表示の入力欄が単純なセレクタを壊す。1ステップ目のDOMに <code>display: none</code> や <code>opacity: 0</code> で隠したパスワード欄が置かれていたり、2ステップ目でメールアドレスが非表示の <code>autocomplete="username"</code> 欄に入っていたりする。1ステップ目では不可視フィールドを飛ばし、送信されたユーザー名をタブとドメイン単位で5分ほどキャッシュしておくと、2ステップ目でどのアカウントを入力・更新すべきか見失わずに済む。</p>
+<p>業務フォームには追加テキスト欄や複数のマスク入力欄も出てくる。<strong>AWS IAM</strong>のログインはIAMユーザー名とパスワードに加えてアカウントID（またはエイリアス）を要求するため、同じ <code>dev</code> というユーザー名が別アカウントIDで並んだときに衝突しないよう、非秘密の追加フィールド（<code>id</code>、<code>name</code>、<code>label</code>）もログイン情報と一緒に保存して照合する。組織パスワード、ユーザーID、個人パスワードの順にマスク欄を2つ置く業務アプリもある。パスワード欄が2つあるフォームを一律にパスワード変更画面とみなすと別の秘密値を上書きしてしまう。<code>new-password</code> 属性や値が一致するペアをパスワード変更と判定し、2つのパスワード欄の間にテキスト欄が挟まっている構成は複数秘密値ログインとして別扱いすれば両方うまく動く。</p>
+<h3>3. 電話番号欄と誤判定される二要素コード欄（<code class="long">input__phone_verification_pin</code>）</h3>
+<p>プロンプトインジェクションで無関係なテキスト欄へパスワードや認証コードを流し込まれないよう、TOTP判定では電話番号欄を弾く設計にしていた。するとLinkedInの二段階認証が毎回失敗した。DOMを見ると理由は単純だった。</p>
+<figure class="code"><figcaption><span>Html</span><button class="copy" type="button" data-label-copy="コピー" data-label-copied="コピーしました" data-label-fallback="選択してコピー" hidden>コピー</button></figcaption><pre><code>&lt;input id="input__phone_verification_pin" name="pin" aria-label="Enter code" /&gt;</code></pre></figure>
+<p><code>id</code> に <code>phone</code> が入っていたせいで電話番号除外ルールが先に当たり、正規の認証コード欄を拒否していたのだ。<code>"verification pin"</code> はワンタイムコードとして明示的に許可しつつ、PIN設定確認フォームに付く <code>"verify PIN"</code> は引き続き拒否するよう条件を分けた。ユーザー名抽出でも同じ種類のDOMノイズが出る。<code>type="search"</code>、OTP欄、<code>tel-*</code> 入力、決済・住所フィールドを除外しないと、ログインフォーム脇の検索バーが保存済みユーザー名を簡単に上書きする。</p>
+<h2 id="cookie"><a class="anchor" href="#cookie" aria-hidden="true">#</a>並列エージェントセッション間のCookie分離</h2>
+<p>ログインが終わるとセッションはCookieに乗る。複数のエージェントタスクを並行して動かすとき、このCookieをどう共有・分離するかが次の壁になる。</p>
+<p>最初に思いつくのは、タスクごとに独立したChromiumディスクプロフィールを用意し、人間がログインしたら開いている全タスクのプロフィールへCookieを配る設計だ。ChromiumとCEFでこれを組むと、2つの障害にぶつかる。</p>
+<h3>Cookieコピーの嵐と消えるマルチアカウントセッション</h3>
+<p>開いている各タスクがCookie変更を監視して新規ログインを検知し、他タスクへブロードキャストする構成はフィードバックループを起こしやすい。タスクAのCookieをタスクB〜Fへコピーした瞬間、コピー先のCookieダイジェストが変わり、タスクB〜Fがそれを「新しいログイン」と誤認して全タスクへ投げ返す。</p>
+<p>Cookieジャーの更新は古いCookieを削除してから新しいものを書き込むため、並行読み取りが書き込み途中の空ジャーや不完全なジャーを掴んで全体へ配ってしまうこともある。Googleのように1つのブラウザ内の複数アカウントを単一のCookie束で持つサービスでは、空の読み取り1回で開いている全タスクのアカウントが一斉にログアウトする。5タスクのマルチアカウント再現テストでは、アカウントを1件足しただけでブロードキャストが1回ではなく<strong>7回</strong>発火した。本番ログでも1分間に11〜13プロフィール間で<strong>8回以上</strong>の連鎖コピーが走り、Cookie件数が <code>65</code>、<code>35</code>、<code>41</code>、<code>43</code> と乱高下していた。ループ自体を止めた後も、追加直後のアカウントを含まないジャーを他プロフィールへ上書きすればそのアカウントが警告なしに消える問題は残る。</p>
+<h3>Chromiumのホスト専用Cookieの罠（<code>cef_cookie_t.domain</code>）</h3>
+<p>コピーのタイミングが噛み合っても、ChromiumのCookieモデルには分かりにくいAPIの罠がある。</p>
+<ul>
+<li>Chromiumは<strong>ホスト専用（host-only）</strong>Cookieのドメインを先頭ドットなしで保存する（<code>accounts.google.com</code>）。</li>
+<li>CEFの <code>set_cookie</code> がホスト専用Cookieを作るのは、<code>cef_cookie_t.domain</code> に<strong>空文字列（<code>""</code>）</strong>を渡したときだけだ。読み出した <code>accounts.google.com</code> をそのまま渡すと、サブドメインにも一致する<strong>ドメインCookie</strong>（<code>.accounts.google.com</code>）へ化ける。</li>
+</ul>
+<p>コピーによって一度ホスト専用CookieがドメインCookieに変わると、サイト側のサーバーは二度と上書きも削除もできない。サーバーが出す <code>Set-Cookie</code> ヘッダは常にホスト専用だからだ。サイトがCookieを再設定すると、ブラウザは<strong>同名Cookieを2つ</strong>並べて送信し（古いドメインCookieが先頭に乗る）、Google OAuthやアカウント画面が <code>/CookieMismatch</code> で壊れる。Porkbunでは「Show Password Field」を押すとホスト専用の <code>npw</code> Cookieを消してリロードする仕様だが、コピーで化けた <code>.porkbun.com</code> ドメインCookieが削除をすり抜けて残り続け、パスワードレス画面から抜け出せなくなった。</p>
+<h3>デフォルトは共有、認証の瞬間だけ遅延分離</h3>
+<p>Cookieのブロードキャストを丸ごとやめたところ、2つの問題が同時に片づいた。</p>
+<figure class="modes-diagram" role="img" aria-label="並列エージェントタスクのブラウザプロフィール遅延分離"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">デフォルト：共有プロフィール</span><span class="mode-meta">人のブラウジング中はCookieコピー0回</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">タスク A / B / C</span><span class="mode-node-code">人間のログイン</span><span class="mode-node-sub">共有Chromiumプロフィール1つ</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">ブロードキャストなし</span><span class="mode-node-code">コピー嵐 0回</span><span class="mode-node-sub">複数アカウントJarを保持</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">即時反映</span><span class="mode-node-code">開いている全タスク</span><span class="mode-node-sub">余計なディスクフォルダ 0個</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">エージェント認証時：遅延分離</span><span class="mode-meta">認証直前に1回だけ分岐</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">エージェントが認証開始</span><span class="mode-node-code">金庫入力 / パスワード / JS</span><span class="mode-node-sub">そのタスクだけ1回分岐</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node sandbox"><span class="mode-node-title">形状を保ったCookie複製</span><span class="mode-node-code">domain == &quot;&quot; (ホスト専用)</span><span class="mode-node-sub">CHIPS除外・形状衝突なし</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">独立タスクプロフィール</span><span class="mode-node-code">タブをその場で開き直す</span><span class="mode-node-sub">他タスクには影響なし</span></div></div></div></figure>
+<p>新しいタスクはすべてデフォルトのブラウザプロフィールを共有する。人間がブラウジングする間はCookieコピーが0回で、競合状態も余計なディスクフォルダも生まれない。分離を行うのは、エージェントが自力で認証しようとしたまさにその瞬間だけだ。ホストがそのタスク専用のディスクプロフィールを分岐させ、開始時点のCookieをホスト専用とドメインの形状を保ったまま複製し（パーティション済みCHIPS Cookieは非パーティション化せず除外する）、そのタスクのタブだけその場で1回開き直す。以降は他タスクに一切触れずにエージェントがログインを進められる。</p>
+<h2 id="まとめ"><a class="anchor" href="#まとめ" aria-hidden="true">#</a>まとめ</h2>
+<p>コーディングエージェント向けにブラウザ認証を組むなら、押さえておくべき原則は4つある。</p>
+<ol>
+<li>自動入力後はドキュメント全体をロックする。ツール出力の文字マスクだけでは足りず、JS実行、スクリーンショット、コンソールログ、アクセシビリティノード（<code>&lt;redacted&gt;</code>）、パスワードを含むURL遷移までまとめて塞ぐ必要がある。</li>
+<li>iframeの検証はDevToolsの祖先フレーム鎖を最後まで辿る。別プロセスiframe（OOPIF）も含めて親セッションから解決し、親を特定できないフレームは必ず拒否する。</li>
+<li>エージェント用パスキーと個人のハードウェアパスキーを分ける。使い捨てのCDP <code class="long">WebAuthn.addVirtualAuthenticator</code> を使えば、許可したサイトだけ無人WebAuthnを通しつつ、Touch IDの鍵には触れず個別に失効できる。</li>
+<li>稼働中のプロフィール間でCookieをブロードキャストしない。人間のブラウジングはデフォルトプロフィールを共有し、エージェントのログイン直前にだけ遅延分離する。ChromiumのCookieジャーを複製するときはホスト専用（<code>domain == ""</code>）とドメインCookieの形状を厳密に保つ。</li>
+</ol>
+<p>ここで触れた脅威モデル、実装メモ、ChromiumのQAチェック手順は、オープンソースの <a href="https://github.com/zzunkie/yardlet/blob/main/docs/BROWSER_VAULT_DESIGN.md">BROWSER_VAULT_DESIGN.md</a> と <a href="https://github.com/zzunkie/yardlet/blob/main/docs/BROWSER_SESSION_ISOLATION.md">BROWSER_SESSION_ISOLATION.md</a> にすべて公開している。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/ja/">Yardlet</a></strong>は、本物のClaude Code、Codex、その他のコーディングエージェントCLIを並べて動かせる、無料・オープンソースのネイティブMacアプリです。各エージェントのサインインと履歴はそのまま残ります。</p>
+<p class="links"><a class="btn btn-small" href="/ja/#install">Mac版をダウンロード</a><a class="btn btn-small btn-github" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHubで見る</a></p></div>
+</div>
+<nav class="post-nav" aria-label="記事ナビゲーション"><a href="./">← 記事一覧</a><a href="feed.xml">フィード</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="フッター">
+            <a href="/ja/">ホーム</a>
+            <a href="/privacy.html">プライバシーポリシー</a>
+            <a href="/terms.html">利用規約</a>
+            <a href="/changelog.html">変更履歴</a>
+            <a href="/ja/blog/">ブログ</a>
+            <a href="/support.html">サポート</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>YardletはMITライセンスで公開している個人のオープンソースプロジェクトです。このサイトはCookieやサードパーティのトラッカーを使わず、匿名の閲覧数とダウンロード数のみを集計しています。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
