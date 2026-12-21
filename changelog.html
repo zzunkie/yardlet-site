@@ -102,6 +102,22 @@
     <h1>Yardlet Changelog</h1>
     <p class="summary">What changed in each version of the Yardlet app. Yardlet updates itself, and <a href="https://github.com/zzunkie/yardlet/releases">GitHub Releases</a> has the downloads. Changes on <code>main</code> that are not released yet are not listed.</p>
 
+    <section class="release" id="v0.11.35" aria-labelledby="v0.11.35-title">
+      <h2 id="v0.11.35-title">Yardlet 0.11.35</h2>
+      <p class="updated"><time datetime="2026-12-21">December 21, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.35">Release on GitHub</a></p>
+      <h3>Browser profiles &amp; inheritance</h3>
+      <ul>
+        <li><strong>Three-profile browser model:</strong> Simplified built-in browser profiles to Shared, Named, and Temporary (Private), removing automatic per-task cookie cloning so Google and other rotating sessions stay signed in across tasks (#1348).</li>
+        <li><strong>Child &amp; scheduled profile inheritance:</strong> Child sessions (<code>run_agent</code> subagents and nested tasks) now inherit their parent's Named or Private browser profile, and scheduled tasks can choose or inherit a browser profile (#1348).</li>
+        <li><strong>Ghost blank tabs fixed:</strong> Blank-address browser tabs are no longer saved or left behind in a task's side panel across restarts or browser host shutdowns (#1347).</li>
+      </ul>
+      <h3>Memory &amp; performance</h3>
+      <ul>
+        <li><strong>Automatic idle ACP process recycling:</strong> Idle shared ACP processes (such as <code>agy</code>) are automatically recycled when physical footprint exceeds 1.5 GiB and all attached sessions are idle, restoring seamlessly on the next message, and off-screen idle ACP session retention is shortened (#1346).</li>
+        <li><strong>Localization:</strong> Synced the new browser profile setting label and removed obsolete per-task cookie strings across Korean, Japanese, and Simplified Chinese (#1350).</li>
+      </ul>
+    </section>
+
     <section class="release" id="v0.11.34" aria-labelledby="v0.11.34-title">
       <h2 id="v0.11.34-title">Yardlet 0.11.34</h2>
       <p class="updated"><time datetime="2026-12-18">December 18, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.34">Release on GitHub</a></p>

@@ -3,6 +3,24 @@
     <channel>
         <title>Yardlet</title>
         <item>
+            <title>0.11.35</title>
+            <pubDate>Mon, 21 Dec 2026 21:32:08 +0900</pubDate>
+            <link>https://yardlet.app</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>57</sparkle:version>
+            <sparkle:shortVersionString>0.11.35</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[### Browser profiles and inheritance
+- Simplified built-in browser profiles to Shared, Named, and Temporary (Private), removing automatic per-task cookie cloning so Google and other rotating sessions stay signed in across tasks (#1348).
+- Child sessions (`run_agent` subagents and nested tasks) now inherit their parent's Named or Private browser profile, and scheduled tasks can choose or inherit a browser profile (#1348).
+- Fixed ghost blank browser tabs that remained in a task's side panel across restarts or browser host shutdowns (#1347).
+
+### Memory and performance
+- Automatically recycle idle shared ACP processes (such as `agy`) when physical footprint exceeds 1.5 GiB and all attached sessions are idle, restoring seamlessly on the next message, and shortened off-screen idle ACP session retention (#1346).
+]]></description>
+            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.35/Yardlet-0.11.35-x86_64.dmg" length="218024515" type="application/octet-stream" sparkle:edSignature="q7Aea5gouuVL2lyQLa6wVnZN89hSP21YsMyZIRUP0RyPzoUXpq2QVPNnPYjeMBh1Go2h8nGVtHnCDcgRCZ0CAw=="/>
+        </item>
+        <item>
             <title>0.11.34</title>
             <pubDate>Sat, 19 Dec 2026 08:21:15 +0900</pubDate>
             <link>https://yardlet.app</link>
@@ -34,24 +52,6 @@
 - **Localization:** Synced the new usage count setting strings across Korean, Japanese, and Simplified Chinese (#1334).
 ]]></description>
             <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.33/Yardlet-0.11.33-x86_64.dmg" length="217948207" type="application/octet-stream" sparkle:edSignature="djC3lMcy4qDp+K/lIPydGHdO/qP0GLIKhhhE3/Xy7MpiyHQRTFDvp/FHYgZP7PaxzNd7hmznOhqJk9uSccA9AA=="/>
-        </item>
-        <item>
-            <title>0.11.32</title>
-            <pubDate>Tue, 15 Dec 2026 18:48:50 +0900</pubDate>
-            <link>https://yardlet.app</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>54</sparkle:version>
-            <sparkle:shortVersionString>0.11.32</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[### Highlights
-- **Ask how to handle running tasks on Sparkle update:** Clicking Install and Relaunch while tasks are running now brings Yardlet forward with choices to restart when tasks finish, install and restart now, or cancel (#1324).
-- **Reliable IMAP draft cleanup and Naver Mail reads:** Sending an IMAP draft reconnects if the connection dropped during SMTP delivery, removes Gmail drafts through Trash, warns if cleanup still fails so drafts are not resent, and accepts `UIDVALIDITY 0` mailboxes (#1326).
-
-### Windows & Localization
-- **Windows permission confirmations, column width, and question focus:** Fixed confirmation-gated permission changes and weak WinUI wrapper captures (#1323), aligned conversation cards, request dock, and composer on one 704px column, and preserved question input focus during streaming (#1325).
-- **Localization:** Synced the new update prompt strings across Korean, Japanese, and Simplified Chinese (#1327).
-]]></description>
-            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.32/Yardlet-0.11.32-x86_64.dmg" length="217945069" type="application/octet-stream" sparkle:edSignature="RlH0rmdpQJDynK7bRx7cXiOdEAMeIZPMn1ktIE3SZT0+6Cl2f5UxNFkSW7E7S7oZCXqdM177zDch5GgnPGcCDg=="/>
         </item>
     </channel>
 </rss>
