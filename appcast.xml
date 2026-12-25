@@ -3,6 +3,33 @@
     <channel>
         <title>Yardlet</title>
         <item>
+            <title>0.11.36</title>
+            <pubDate>Fri, 25 Dec 2026 09:04:41 +0900</pubDate>
+            <link>https://yardlet.app</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>58</sparkle:version>
+            <sparkle:shortVersionString>0.11.36</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[### Performance and responsiveness
+- Keep long conversation updates proportional to what changed with incremental turn and item projection, COW storage for turns and items, and cached rail entries to prevent UI hangs in long transcripts (#1450).
+- Encode only changed Codex cards when saving a task (#1369).
+
+### Sessions and reliability
+- In Claude Code bypass permissions mode, refuse CLI safety-check prompts automatically with rewrite guidance so unattended tasks do not stall on an approval card, while keeping user `ask` rules intact (#1462, thanks @boherna).
+- Retry the original first message and attachments when a non-Codex agent fails to start instead of sending "Try again" to a fresh session (#1355, fixes #1349, thanks @wanchenxing).
+- Show exact Claude model versions (#1351) and archive leftover Claude app conversations when archiving a task (#1352, thanks @boherna).
+- Announce finished tasks from paired computers again (#1449), keep paired windows open until closing completes (#1415), and read diffs of files with Windows line endings (#1421).
+
+### Connectors, mail, and usage
+- Disconnect and remove connectors from Slack, Zoom, App Store Connect, and Mail setup pages as well as paired devices (#1412).
+- Ask for a new sign-in when Slack or another OAuth connector refuses a refresh token (`invalid_refresh_token`, `token_revoked`, etc.) instead of treating it as a temporary outage (#1463).
+- Issue a fresh `Message-ID` when sending an IMAP draft so Gmail keeps the copy in Sent Mail (#1405).
+- Add usage pricing for Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra, and Gemini Helium (#1356, #1357).
+]]></description>
+            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.36/Yardlet-0.11.36.dmg" length="200343839" type="application/octet-stream" sparkle:edSignature="M9sEtypq7U7av1Mw7qhrZI31wxXzcfBWJ39JrcZ/KdgsDANj0CRxLCU0kVUjTVD8GG1MeP1RouHnyI+G5mv0Bg=="/>
+        </item>
+        <item>
             <title>0.11.35</title>
             <pubDate>Mon, 21 Dec 2026 21:15:14 +0900</pubDate>
             <link>https://yardlet.app</link>
@@ -40,21 +67,6 @@
 - **Localization:** Synced the updated 4-hour update-check string across Korean, Japanese, and Simplified Chinese (#1345).
 ]]></description>
             <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.34/Yardlet-0.11.34.dmg" length="200395155" type="application/octet-stream" sparkle:edSignature="ylJzw6j06eSAbaXO/Nyhp5tweLpG4XnIWCyAl8kEIiATkSsWb/gsFGN+ao8C+RE56yE06l3npEm/KZ48Teq5Bg=="/>
-        </item>
-        <item>
-            <title>0.11.33</title>
-            <pubDate>Fri, 18 Dec 2026 03:09:57 +0900</pubDate>
-            <link>https://yardlet.app</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>55</sparkle:version>
-            <sparkle:shortVersionString>0.11.33</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## Highlights
-- **Anonymous active usage counts (opt-out):** Signed releases now report at most once per UTC day whether it is the first use of the day, ISO week, or month, along with platform, architecture, and version only. No device ID, IP address, account, or conversation data is recorded, and you can turn it off anytime in Settings › General (#1328).
-- **Localization:** Synced the new usage count setting strings across Korean, Japanese, and Simplified Chinese (#1334).
-]]></description>
-            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.33/Yardlet-0.11.33.dmg" length="200468819" type="application/octet-stream" sparkle:edSignature="tUt18Uia+VrdLqGsCTn1H6baRUJ5ECW0Uxn3gy6rP40CNF9RdWieovOA0ydY4fpdUmjr0DS/EUA4Z/fcy9p0AQ=="/>
         </item>
     </channel>
 </rss>

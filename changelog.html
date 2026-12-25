@@ -102,19 +102,42 @@
     <h1>Yardlet Changelog</h1>
     <p class="summary">What changed in each version of the Yardlet app. Yardlet updates itself, and <a href="https://github.com/zzunkie/yardlet/releases">GitHub Releases</a> has the downloads. Changes on <code>main</code> that are not released yet are not listed.</p>
 
+    <section class="release" id="v0.11.36" aria-labelledby="v0.11.36-title">
+      <h2 id="v0.11.36-title">Yardlet 0.11.36</h2>
+      <p class="updated"><time datetime="2026-12-25">December 25, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.36">Release on GitHub</a></p>
+      <p>### Performance and responsiveness</p>
+      <ul>
+        <li>Keep long conversation updates proportional to what changed with incremental turn and item projection, COW storage for turns and items, and cached rail entries to prevent UI hangs in long transcripts (#1450).</li>
+        <li>Encode only changed Codex cards when saving a task (#1369).</li>
+      </ul>
+      <p>### Sessions and reliability</p>
+      <ul>
+        <li>In Claude Code bypass permissions mode, refuse CLI safety-check prompts automatically with rewrite guidance so unattended tasks do not stall on an approval card, while keeping user <code>ask</code> rules intact (#1462, thanks @boherna).</li>
+        <li>Retry the original first message and attachments when a non-Codex agent fails to start instead of sending "Try again" to a fresh session (#1355, fixes #1349, thanks @wanchenxing).</li>
+        <li>Show exact Claude model versions (#1351) and archive leftover Claude app conversations when archiving a task (#1352, thanks @boherna).</li>
+        <li>Announce finished tasks from paired computers again (#1449), keep paired windows open until closing completes (#1415), and read diffs of files with Windows line endings (#1421).</li>
+      </ul>
+      <p>### Connectors, mail, and usage</p>
+      <ul>
+        <li>Disconnect and remove connectors from Slack, Zoom, App Store Connect, and Mail setup pages as well as paired devices (#1412).</li>
+        <li>Ask for a new sign-in when Slack or another OAuth connector refuses a refresh token (<code>invalid_refresh_token</code>, <code>token_revoked</code>, etc.) instead of treating it as a temporary outage (#1463).</li>
+        <li>Issue a fresh <code>Message-ID</code> when sending an IMAP draft so Gmail keeps the copy in Sent Mail (#1405).</li>
+        <li>Add usage pricing for Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra, and Gemini Helium (#1356, #1357).</li>
+      </ul>
+    </section>
+
     <section class="release" id="v0.11.35" aria-labelledby="v0.11.35-title">
       <h2 id="v0.11.35-title">Yardlet 0.11.35</h2>
       <p class="updated"><time datetime="2026-12-21">December 21, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.35">Release on GitHub</a></p>
-      <h3>Browser profiles &amp; inheritance</h3>
+      <p>### Browser profiles and inheritance</p>
       <ul>
-        <li><strong>Three-profile browser model:</strong> Simplified built-in browser profiles to Shared, Named, and Temporary (Private), removing automatic per-task cookie cloning so Google and other rotating sessions stay signed in across tasks (#1348).</li>
-        <li><strong>Child &amp; scheduled profile inheritance:</strong> Child sessions (<code>run_agent</code> subagents and nested tasks) now inherit their parent's Named or Private browser profile, and scheduled tasks can choose or inherit a browser profile (#1348).</li>
-        <li><strong>Ghost blank tabs fixed:</strong> Blank-address browser tabs are no longer saved or left behind in a task's side panel across restarts or browser host shutdowns (#1347).</li>
+        <li>Simplified built-in browser profiles to Shared, Named, and Temporary (Private), removing automatic per-task cookie cloning so Google and other rotating sessions stay signed in across tasks (#1348).</li>
+        <li>Child sessions (<code>run_agent</code> subagents and nested tasks) now inherit their parent's Named or Private browser profile, and scheduled tasks can choose or inherit a browser profile (#1348).</li>
+        <li>Fixed ghost blank browser tabs that remained in a task's side panel across restarts or browser host shutdowns (#1347).</li>
       </ul>
-      <h3>Memory &amp; performance</h3>
+      <p>### Memory and performance</p>
       <ul>
-        <li><strong>Automatic idle ACP process recycling:</strong> Idle shared ACP processes (such as <code>agy</code>) are automatically recycled when physical footprint exceeds 1.5 GiB and all attached sessions are idle, restoring seamlessly on the next message, and off-screen idle ACP session retention is shortened (#1346).</li>
-        <li><strong>Localization:</strong> Synced the new browser profile setting label and removed obsolete per-task cookie strings across Korean, Japanese, and Simplified Chinese (#1350).</li>
+        <li>Automatically recycle idle shared ACP processes (such as <code>agy</code>) when physical footprint exceeds 1.5 GiB and all attached sessions are idle, restoring seamlessly on the next message, and shortened off-screen idle ACP session retention (#1346).</li>
       </ul>
     </section>
 
