@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>什么在消耗 Claude Code 周限额：四种 Token 逐项实测 · Yardlet 博客</title>
+<meta name="description" content="我们在 Claude Opus 5.6 和 Sonnet 5.6 上拆分测试了新增输入、1 小时缓存写入、缓存读取和输出四类 Token，并以 0.1% 精度记录周限额变化。缓存读取会计入限额，1 小时缓存写入接近 5 分钟缓存费率，Sonnet 单 Token 限额消耗约为 Opus 的 0.65x 到 0.74x。">
+<link rel="canonical" href="https://yardlet.app/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 博客" href="https://yardlet.app/zh-Hans/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html">
+<meta property="og:title" content="什么在消耗 Claude Code 周限额：四种 Token 逐项实测">
+<meta property="og:description" content="我们在 Claude Opus 5.6 和 Sonnet 5.6 上拆分测试了新增输入、1 小时缓存写入、缓存读取和输出四类 Token，并以 0.1% 精度记录周限额变化。缓存读取会计入限额，1 小时缓存写入接近 5 分钟缓存费率，Sonnet 单 Token 限额消耗约为 Opus 的 0.65x 到 0.74x。">
+<meta property="og:image" content="https://yardlet.app/blog/og/claude-code-subscription-limit-tokens-measured.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="什么在消耗 Claude Code 周限额：四种 Token 逐项实测">
+<meta property="article:published_time" content="2026-12-26">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="什么在消耗 Claude Code 周限额：四种 Token 逐项实测">
+<meta name="twitter:description" content="我们在 Claude Opus 5.6 和 Sonnet 5.6 上拆分测试了新增输入、1 小时缓存写入、缓存读取和输出四类 Token，并以 0.1% 精度记录周限额变化。缓存读取会计入限额，1 小时缓存写入接近 5 分钟缓存费率，Sonnet 单 Token 限额消耗约为 Opus 的 0.65x 到 0.74x。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/claude-code-subscription-limit-tokens-measured.png">
+<meta name="twitter:image:alt" content="什么在消耗 Claude Code 周限额：四种 Token 逐项实测">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hans", "headline": "什么在消耗 Claude Code 周限额：四种 Token 逐项实测", "description": "我们在 Claude Opus 5.6 和 Sonnet 5.6 上拆分测试了新增输入、1 小时缓存写入、缓存读取和输出四类 Token，并以 0.1% 精度记录周限额变化。缓存读取会计入限额，1 小时缓存写入接近 5 分钟缓存费率，Sonnet 单 Token 限额消耗约为 Opus 的 0.65x 到 0.74x。", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "wordCount": 3224, "url": "https://yardlet.app/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html", "image": "https://yardlet.app/blog/og/claude-code-subscription-limit-tokens-measured.png", "mainEntityOfPage": "https://yardlet.app/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "Claude Code 限额, Claude Code 周限额, Claude Code 缓存读取限额, Opus 5.6 Sonnet 5.6 订阅限额对比, Claude Code utilization_precise, Claude Code Token 权重"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至正文</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章节导航">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hans/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首页章节">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hans/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 是什么</a></li>
+            <li><a class="task" href="/zh-Hans/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>各账号限额一览</a></li>
+            <li><a class="task" href="/zh-Hans/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>代理协同工作</a></li>
+            <li><a class="task" href="/zh-Hans/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>不同代理，统一操作</a></li>
+            <li><a class="task" href="/zh-Hans/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原话传递审批</a></li>
+            <li><a class="task" href="/zh-Hans/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>审查并合并</a></li>
+            <li><a class="task" href="/zh-Hans/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理专用浏览器</a></li>
+            <li><a class="task" href="/zh-Hans/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>全代理共享连接器</a></li>
+            <li><a class="task" href="/zh-Hans/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>手机远程操控</a></li>
+            <li><a class="task" href="/zh-Hans/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>放心试用</a></li>
+            <li><a class="task" href="/zh-Hans/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安装</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文档">
+          <p class="group">文档</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隐私政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用条款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日志</a></li>
+            <li><a class="task" href="/zh-Hans/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>博客</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免费开源，MIT 许可证</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">博客</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hans/#what">Yardlet 是什么</a></li>
+            <li><a href="/zh-Hans/#accounts">各账号限额一览</a></li>
+            <li><a href="/zh-Hans/#together">代理协同工作</a></li>
+            <li><a href="/zh-Hans/#agents">不同代理，统一操作</a></li>
+            <li><a href="/zh-Hans/#approvals">原话传递审批</a></li>
+            <li><a href="/zh-Hans/#review">审查并合并</a></li>
+            <li><a href="/zh-Hans/#browser">代理专用浏览器</a></li>
+            <li><a href="/zh-Hans/#connectors">全代理共享连接器</a></li>
+            <li><a href="/zh-Hans/#phone">手机远程操控</a></li>
+            <li><a href="/zh-Hans/#trust">放心试用</a></li>
+            <li><a href="/zh-Hans/#install">安装</a></li>
+            <li class="sep"><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/terms.html">使用条款</a></li>
+            <li><a href="/changelog.html">更新日志</a></li>
+            <li><a href="/zh-Hans/blog/">博客</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 源码</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">博客</span></p>
+        <nav class="bar-links" aria-label="站点导航">
+          <details class="lang-switch">
+            <summary aria-label="语言: 简体中文" title="语言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">简体</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hans/">首页</a>
+          <a class="btn btn-small btn-github bar-gh" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下载</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">工程实践</span><span><time datetime="2026-12-26">2026年12月26日</time></span><span>阅读约 9 分钟</span></p>
+<h1>什么在消耗 Claude Code 周限额：四种 Token 逐项实测</h1>
+<p class="dek">我们在 Claude Opus 5.6 和 Sonnet 5.6 上拆分测试了新增输入、1 小时缓存写入、缓存读取和输出四类 Token，并以 0.1% 精度记录周限额变化。缓存读取会计入限额，1 小时缓存写入接近 5 分钟缓存费率，Sonnet 单 Token 限额消耗约为 Opus 的 0.65x 到 0.74x。</p>
+</header>
+<div class="post-body">
+<p>网上关于 Claude Code 周限额的说法互相打架。有的帖子说提示词缓存读取几乎不算进订阅额度；也有人假设限额按 API 标价一美元对一美元扣减，或者声称 Opus 烧周额度的速度是 Sonnet 的 2x 到 11x。</p>
+<p>Anthropic 没有公开订阅限额的权重公式，日常混合开发日志又很难把各类 Token 拆开。2026 年十二月 26 日，我们在 <code>claude 2.1.358</code> 上用 <code>claude-opus-5-6</code> 和 <code>claude-sonnet-5-6</code> 跑了一组对照负载，每次只消耗一种 Token（新增输入、一小时缓存写入、缓存读取、输出），并在每组测试前后记录七天限额的变化。</p>
+<p>缓存读取确实会计入周限额，但比 API 标价多打大约 45% 的折扣。在 Opus 5.6 上读取 <code>140.8M</code> 缓存 Token 让七天仪表盘上升了 <code>+0.5%</code>，在 Sonnet 5.6 上读取 <code>176.5M</code> 同样上升了 <code>+0.5%</code>。按 Opus 折算，缓存读取单 Token 权重约为未缓存输入的 <code>0.027x</code>，低于 <code>0.05x</code> 的 API 标价比例，但在长会话里累积起来很明显。</p>
+<p>一小时缓存写入的额度消耗接近 5 分钟缓存的费率。未缓存输入和输出基本按 API 标价 1:5 的比例消耗额度（Opus 5.6 上每 <code>0.1%</code> 约合 <code>$3.0</code>）。一小时缓存写入的 API 标价是未缓存输入的 <code>2.0x</code>，实际额度消耗却只有未缓存输入的 <code>1.16x</code> 到 <code>1.29x</code>（Opus 上每 <code>0.1%</code> 约合 <code>$5.2</code>），正好落在 <code>1.25x</code> 的 5 分钟缓存倍率附近。</p>
+<p>从 Opus 5.6 切到 Sonnet 5.6，单 Token 额度消耗只减少约 <code>26%</code> 到 <code>35%</code>，尽管 Sonnet 5.6 的 API 标价只有一半（<code>0.50x</code>）。在全部四种 Token 上，Sonnet 5.6 单 Token 消耗的额度约为 Opus 5.6 的 <code>0.65x</code> 到 <code>0.74x</code>。同样花掉 <code>1%</code> 的周限额，Opus 5.6 折算出的 API 标价美元值比 Sonnet 5.6 高约 <code>1.3x</code> 到 <code>1.5x</code>。</p>
+<h2 id="0-1"><a class="anchor" href="#0-1" aria-hidden="true">#</a>以 0.1% 精度测限额</h2>
+<p><code>/usage</code> 界面会把套餐用量向上取整到整数百分比，小幅变化全被吞掉了。直接发送 Claude Code 内部的 <code>get_usage</code> 控制请求（和 <code>/usage</code> 走的是同一条本地调用，不触发任何模型轮次），就能拿到以 <code>0.1%</code> 步进的 <code class="long">seven_day.utilization_precise</code> 字段，以及每 60 到 90 秒刷新一次的服务端 <code>as_of</code> 时间戳。</p>
+<p>全部测试于 2026 年十二月 26 日在同一个个人 Claude 订阅账号上完成（只有 <code>seven_day</code> 窗口，<code>five_hour: null</code>，用量分类中 <code>Claude Code</code> 占 100%，客户端版本 <code>claude 2.1.358</code>）。当天 Anthropic 公布的 API 标价与 CLI 返回的 <code>total_cost_usd</code> 一致到小数点后第七位：</p>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>模型</th><th>新增输入 (<code>/1M</code>)</th><th>5m 缓存写入 (<code>/1M</code>)</th><th>1h 缓存写入 (<code>/1M</code>)</th><th>缓存读取 (<code>/1M</code>)</th><th>输出 (<code>/1M</code>)</th></tr></thead><tbody><tr><td data-label="模型"><span><code>claude-opus-5-6</code></span></td><td data-label="新增输入 (/1M)"><span><code>$4.00</code></span></td><td data-label="5m 缓存写入 (/1M)"><span><code>$5.00</code></span></td><td data-label="1h 缓存写入 (/1M)"><span><code>$8.00</code></span></td><td data-label="缓存读取 (/1M)"><span><code>$0.20</code></span></td><td data-label="输出 (/1M)"><span><code>$20.00</code></span></td></tr><tr><td data-label="模型"><span><code>claude-sonnet-5-6</code></span></td><td data-label="新增输入 (/1M)"><span><code>$2.00</code></span></td><td data-label="5m 缓存写入 (/1M)"><span><code>$2.50</code></span></td><td data-label="1h 缓存写入 (/1M)"><span><code>$4.00</code></span></td><td data-label="缓存读取 (/1M)"><span><code>$0.10</code></span></td><td data-label="输出 (/1M)"><span><code>$10.00</code></span></td></tr></tbody></table></div>
+<p>为了把四类 Token 彻底隔离开，我们通过 <code class="long">/opt/homebrew/bin/claude -p --output-format stream-json --strict-mcp-config --no-session-persistence</code> 跑了四种负载，每组开始前和结束后都等到新的 <code>as_of</code> 读数再记录。</p>
+<p>测新增输入（<code>in</code>）时，设置 <code>DISABLE_PROMPT_CACHING=1</code> 让 <code class="long">cache_creation_input_tokens</code> 和 <code>cache_read_input_tokens</code> 保持为 <code>0</code>，然后发送内容互不相同的 565K Token 合成提示词（Opus <code>12</code> 轮，Sonnet <code>24</code> 轮），只要求回复 <code>"OK"</code>（输出 4 个 Token）。</p>
+<p>测一小时缓存写入（<code>cc_1h</code>）时，保持默认缓存开启（Claude Code 订阅默认启用一小时临时缓存），在全新会话中发送唯一提示词，分两种长度测试（低于 200K 的 <code>160K</code> 与高于 200K 的 <code>554K</code>），让 <code>99.8%+</code> 的标价成本都落在 <code class="long">ephemeral_1h_input_tokens</code> 上。</p>
+<p>测缓存读取（<code>cr</code>）时，打开一个长连的 <code>stream-json</code> 会话，先发一次 <code>687K</code> Token 的语料完成预热，等预热后的新 <code>as_of</code> 出现再定基线以排除写入部分，随后连续发送 <code>200</code> 轮（Opus）或 <code>250</code> 轮（Sonnet）<code class="long">"Ping N: reply with only OK"</code>，让预热后 <code>99.7%</code> 的成本全部来自 <code>cache_read_input_tokens</code>。</p>
+<p>测输出（<code>out</code>）时，并行启动 <code>14</code> 个新会话，每轮生成 <code>~50K</code> 输出 Token（Opus 每个会话跑 <code>1</code> 轮共 <code>705K</code> 输出；Sonnet 每个会话跑 <code>2</code> 轮共 <code>1.39M</code> 输出），把 <code>85%</code> 到 <code>88%</code> 的标价成本集中在 <code>output_tokens</code>，并扣除每轮固定的 <code>17K</code> 系统提示词缓存写入。</p>
+<p>静置 54 分钟、零请求的对照组读数纹丝不动（<code>10.1% -&gt; 10.1%</code>，<code>+0.0%</code>）。由于 <code class="long">seven_day.utilization_precise</code> 按 <code>0.1%</code> 步进，每次差值有 <code>+-0.05%</code> 的舍入误差（<code>+0.5%</code> 的组约 <code>+-10%</code>，<code>+0.9%</code> 到 <code>+1.2%</code> 的组约 <code>+-5%</code>）。我们还核对了本地 <code>~/.claude/projects</code> 下的 JSONL 日志，把每个测试窗口内同一账号的并发后台消耗全部列了出来。不同套餐档位、地区、高峰负载以及 Anthropic 后续服务端调整，都可能改变每 <code>1%</code> 对应的绝对美元数和相对权重。</p>
+<h2 id="10"><a class="anchor" href="#10" aria-hidden="true">#</a>全部 10 组测试结果</h2>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>组别</th><th>模型</th><th>Token 类型</th><th>主目标 Token</th><th>API 标价</th><th>同账号后台消耗</th><th><code>7d precise</code> 变化</th><th>每 <code>0.1%</code> 标价 <code>$</code></th><th>每 <code>1M</code> Token 限额消耗</th></tr></thead><tbody><tr><td data-label="组别"><span>1</span></td><td data-label="模型"><span>Opus 5.6</span></td><td data-label="Token 类型"><span>新增输入 (<code>565K x 12</code>)</span></td><td data-label="主目标 Token"><span><code>6.786M</code></span></td><td data-label="API 标价"><span><code>$27.15</code></span></td><td data-label="同账号后台消耗"><span><code>$0.25</code></span></td><td data-label="7d precise 变化"><span><code>12.9 -&gt; 13.8</code> (<code>+0.9%</code>)</span></td><td data-label="每 0.1% 标价 $"><span><code>$3.02</code></span></td><td data-label="每 1M Token 限额消耗"><span><code>0.1326%</code></span></td></tr><tr><td data-label="组别"><span>2</span></td><td data-label="模型"><span>Opus 5.6</span></td><td data-label="Token 类型"><span>1h 缓存写入 (<code>554K x 6</code>)</span></td><td data-label="主目标 Token"><span><code>3.321M</code></span></td><td data-label="API 标价"><span><code>$26.59</code></span></td><td data-label="同账号后台消耗"><span><code>$0.00</code></span></td><td data-label="7d precise 变化"><span><code>7.3 -&gt; 7.8</code> (<code>+0.5%</code>)</span></td><td data-label="每 0.1% 标价 $"><span><code>$5.32</code></span></td><td data-label="每 1M Token 限额消耗"><span><code>0.1505%</code></span></td></tr><tr><td data-label="组别"><span>3</span></td><td data-label="模型"><span>Opus 5.6</span></td><td data-label="Token 类型"><span>1h 缓存写入 (<code>160K x 20</code>)</span></td><td data-label="主目标 Token"><span><code>3.206M</code></span></td><td data-label="API 标价"><span><code>$25.70</code></span></td><td data-label="同账号后台消耗"><span><code>$0.80</code></span></td><td data-label="7d precise 变化"><span><code>10.9 -&gt; 11.4</code> (<code>+0.5%</code>)</span></td><td data-label="每 0.1% 标价 $"><span><code>$5.14</code></span></td><td data-label="每 1M Token 限额消耗"><span><code>0.1560%</code></span></td></tr><tr><td data-label="组别"><span>4</span></td><td data-label="模型"><span>Opus 5.6</span></td><td data-label="Token 类型"><span>缓存读取 (<code>700K x 200</code>)</span></td><td data-label="主目标 Token"><span><code>140.820M</code></span></td><td data-label="API 标价"><span><code>$28.26</code></span></td><td data-label="同账号后台消耗"><span><code>$0.73</code></span></td><td data-label="7d precise 变化"><span><code>7.9 -&gt; 8.4</code> (<code>+0.5%</code>)</span></td><td data-label="每 0.1% 标价 $"><span><code>$5.65</code></span></td><td data-label="每 1M Token 限额消耗"><span><code>0.0036%</code></span></td></tr><tr><td data-label="组别"><span>5</span></td><td data-label="模型"><span>Opus 5.6</span></td><td data-label="Token 类型"><span>输出 (<code>50K x 14</code>)</span></td><td data-label="主目标 Token"><span><code>0.705M</code></span></td><td data-label="API 标价"><span><code>$16.09</code> (输出 <code>$14.11</code>)</span></td><td data-label="同账号后台消耗"><span><code>$2.98</code></span></td><td data-label="7d precise 变化"><span><code>11.4 -&gt; 11.9</code> (<code>+0.5%</code>)</span></td><td data-label="每 0.1% 标价 $"><span><code>~$3.3</code> (净输出)</span></td><td data-label="每 1M Token 限额消耗"><span><code>~0.61%</code></span></td></tr><tr><td data-label="组别"><span>6</span></td><td data-label="模型"><span>Sonnet 5.6</span></td><td data-label="Token 类型"><span>新增输入 (<code>565K x 24</code>)</span></td><td data-label="主目标 Token"><span><code>13.581M</code></span></td><td data-label="API 标价"><span><code>$27.17</code></span></td><td data-label="同账号后台消耗"><span><code>$0.64</code></span></td><td data-label="7d precise 变化"><span><code>13.8 -&gt; 15.0</code> (<code>+1.2%</code>)</span></td><td data-label="每 0.1% 标价 $"><span><code>$2.26</code></span></td><td data-label="每 1M Token 限额消耗"><span><code>0.0884%</code></span></td></tr><tr><td data-label="组别"><span>7</span></td><td data-label="模型"><span>Sonnet 5.6</span></td><td data-label="Token 类型"><span>1h 缓存写入 (<code>554K x 12</code>)</span></td><td data-label="主目标 Token"><span><code>6.649M</code></span></td><td data-label="API 标价"><span><code>$26.61</code></span></td><td data-label="同账号后台消耗"><span><code>$1.55</code></span></td><td data-label="7d precise 变化"><span><code>8.5 -&gt; 9.3</code> (<code>+0.8%</code>)</span></td><td data-label="每 0.1% 标价 $"><span><code>$3.33</code></span></td><td data-label="每 1M Token 限额消耗"><span><code>0.1203%</code></span></td></tr><tr><td data-label="组别"><span>8</span></td><td data-label="模型"><span>Sonnet 5.6</span></td><td data-label="Token 类型"><span>1h 缓存写入 (<code>160K x 40</code>)</span></td><td data-label="主目标 Token"><span><code>6.426M</code></span></td><td data-label="API 标价"><span><code>$25.75</code></span></td><td data-label="同账号后台消耗"><span><code>$0.79</code></span></td><td data-label="7d precise 变化"><span><code>10.2 -&gt; 10.9</code> (<code>+0.7%</code>)</span></td><td data-label="每 0.1% 标价 $"><span><code>$3.68</code></span></td><td data-label="每 1M Token 限额消耗"><span><code>0.1089%</code></span></td></tr><tr><td data-label="组别"><span>9</span></td><td data-label="模型"><span>Sonnet 5.6</span></td><td data-label="Token 类型"><span>缓存读取 (<code>706K x 250</code>)</span></td><td data-label="主目标 Token"><span><code>176.509M</code></span></td><td data-label="API 标价"><span><code>$17.71</code></span></td><td data-label="同账号后台消耗"><span><code>$3.37</code></span></td><td data-label="7d precise 变化"><span><code>15.8 -&gt; 16.3</code> (<code>+0.5%</code>)</span></td><td data-label="每 0.1% 标价 $"><span><code>~$4.1</code> (净读取)</span></td><td data-label="每 1M Token 限额消耗"><span><code>~0.0024%</code></span></td></tr><tr><td data-label="组别"><span>10</span></td><td data-label="模型"><span>Sonnet 5.6</span></td><td data-label="Token 类型"><span>输出 (<code>50K x 28</code>)</span></td><td data-label="主目标 Token"><span><code>1.387M</code></span></td><td data-label="API 标价"><span><code>$15.89</code> (输出 <code>$13.87</code>)</span></td><td data-label="同账号后台消耗"><span><code>$6.09</code></span></td><td data-label="7d precise 变化"><span><code>15.0 -&gt; 15.7</code> (<code>+0.7%</code>)</span></td><td data-label="每 0.1% 标价 $"><span><code>~$2.6</code> (净输出)</span></td><td data-label="每 1M Token 限额消耗"><span><code>~0.39%</code></span></td></tr></tbody></table></div>
+<p><em>(第 5、9、10 组的“净值”按实测的 Opus 缓存比率扣除了固定的系统提示词缓存写入和后台消耗。第 1、2、3、6、8 这五组短时核心测试的后台消耗在 <code>$0.00</code> 到 <code>$0.80</code> 之间，低于限额的 <code>0.02%</code>。即便直接看未修正的原始数据，各类 Token 的方向也完全一致。)</em></p>
+<figure class="modes-diagram" role="img" aria-label="按 Token 类型与模型实测的 Claude Code 每周配额权重"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">Opus 5.6：实测权重对比 API 标价</span><span class="mode-meta">以常规输入 = 1.00x 为基准</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">常规输入与输出</span><span class="mode-node-code">1.00x · ~4.6x</span><span class="mode-node-sub">贴近 API 1:5 (~$3 / 0.1%)</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node step"><span class="mode-node-title">1小时缓存写入 ($8/M)</span><span class="mode-node-code">实测 1.16x (低于 2.0x)</span><span class="mode-node-sub">接近 5 分钟费率 (~$5.2 / 0.1%)</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node light"><span class="mode-node-title">缓存读取 ($0.20/M)</span><span class="mode-node-code">0.027x (低于 0.05x)</span><span class="mode-node-sub">较标价再降约 45% (~$5.6)</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">Sonnet 5.6 对比 Opus 5.6 (标价约 $26)</span><span class="mode-meta">API 标价减半，单 Token 配额约省 30%</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">常规输入 ($27.2)</span><span class="mode-node-code">Opus +0.9% · Sonnet +1.2%</span><span class="mode-node-sub">单 Token 0.67x</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node sandbox"><span class="mode-node-title">1小时写入 ($25.7)</span><span class="mode-node-code">Opus +0.5% · Sonnet +0.7%</span><span class="mode-node-sub">0.70–0.74x (每 1% 约 1.49x)</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node light"><span class="mode-node-title">缓存读取 (141M vs 177M)</span><span class="mode-node-code">Opus +0.5% · Sonnet +0.5%</span><span class="mode-node-sub">单 Token ~0.68x</span></div></div></div></figure>
+<h2 id="45"><a class="anchor" href="#45" aria-hidden="true">#</a>缓存读取会计入限额，比标价多省约 45%</h2>
+<p>在 API 上，Opus 5.6 的缓存读取比未缓存输入便宜 95%（<code>$0.20/M</code> 对 <code>$4.00/M</code>，比例为 <code>0.05x</code>）。因为部分模型的 API 每分钟输入 Token 限流（ITPM）不计算命中缓存的 Token，不少文章把这条规则直接套到了 Claude 订阅上，认为缓存读取几乎不扣额度。</p>
+<p>实测结果相反，它确实扣额度。对着已经预热好的 <code>700K</code> Token 上下文连发 200 次只回 <code>"OK"</code> 的短请求，跑出 <code>140.82M</code> 缓存读取 Token（标价 <code>$28.26</code>），<code class="long">seven_day.utilization_precise</code> 从 <code>7.9%</code> 涨到 <code>8.4%</code>（<code>+0.5%</code>）。换到 Sonnet 5.6 连发 250 次（<code>176.51M</code> 缓存读取 Token，标价 <code>$17.71</code>），读数也从 <code>15.8%</code> 涨到 <code>16.3%</code>（<code>+0.5%</code>）。</p>
+<p>拿 <code>0.0036% / 1M</code> 除以新增输入的 <code>0.1326% / 1M</code>，两个模型的缓存读取权重都大约是未缓存输入的 <code>0.027x</code>。按每一美元标价来算，这比新增输入或输出轻了约 45%，所以热缓存会话确实比冷启动省得多。但每百万 Token <code>0.0036%</code> 在代理循环里一样会攒出可观的消耗：带着 <code>500K</code> Token 的上下文跑 200 轮工具调用，光是重放上下文就要读掉 <code>100M</code> 缓存（Opus 上约 <code>~0.36%</code>），还没算新写入和生成的代码。</p>
+<h2 id="5"><a class="anchor" href="#5" aria-hidden="true">#</a>一小时缓存写入按接近 5 分钟的费率扣减</h2>
+<p>Claude Code 订阅默认开启一小时临时提示词缓存（<code class="long">ephemeral_1h_input_tokens</code>），API 标价是基础输入的 <code>2.0x</code>（Opus 5.6 为 <code>$8/M</code>，Sonnet 5.6 为 <code>$4/M</code>）。如果周限额也按 <code>2.0x</code> 算，Opus 写 <code>3.32M</code> 个一小时缓存 Token（<code>$26.59</code>）理应消耗 <code>~0.88%</code>，和 <code>6.79M</code> 个新增输入 Token（<code>$27.15 -&gt; +0.9%</code>）持平。</p>
+<p>实际两组 Opus 一小时缓存写入都只消耗了 <code>+0.5%</code>：</p>
+<ul>
+<li><code>554K</code> 提示词（<code>3.321M</code> Token，<code>$26.59</code>，后台消耗 <code>$0.00</code>）：<code>7.3% -&gt; 7.8%</code>（<code>+0.5%</code>，<code>0.1505% / 1M</code>）</li>
+<li><code>160K</code> 提示词（<code>3.206M</code> Token，<code>$25.70</code>，后台消耗 <code>$0.80</code>）：<code>10.9% -&gt; 11.4%</code>（<code>+0.5%</code>，<code>0.1560% / 1M</code>）</li>
+</ul>
+<p>用 <code>0.153% / 1M</code> 除以新增输入的 <code>0.1326% / 1M</code>，倍率是 <code>1.16x</code>。Sonnet 5.6 上（<code>0.114% / 1M</code> 对 <code>0.0884% / 1M</code>）是 <code>1.29x</code>。两边都落在 <code>1.25x</code> 附近，也就是 5 分钟缓存写入的 API 倍率（Opus <code>$5/M</code>，Sonnet <code>$2.50/M</code>）。</p>
+<p>对比 <code>160K</code> 和 <code>554K</code> 两组，输入超过 <code>200K</code> Token 后并没有出现额外加价，Opus 5.6（每 <code>0.1%</code> 对应 <code>$5.14</code> 与 <code>$5.32</code>）和 Sonnet 5.6（每 <code>0.1%</code> 对应 <code>$3.68</code> 与 <code>$3.33</code>）都是如此。</p>
+<h2 id="sonnet-5-6-token-30"><a class="anchor" href="#sonnet-5-6-token-30" aria-hidden="true">#</a>Sonnet 5.6 标价减半，但单 Token 限额只省约 30%</h2>
+<p>在 Anthropic 的 API 价目表上，Sonnet 5.6 每一列都是 Opus 5.6 的一半（<code>$2/$4/$0.10/$10</code> 对 <code>$4/$8/$0.20/$20</code>）。原本我们以为两个模型花掉同样的 API 标价金额（<code>~$26</code>），周限额降幅应该差不多。</p>
+<p>但间隔一分钟连续跑完的 <code>160K</code> 对照组里，标价消耗几乎一样（<code>$25.75</code> 对 <code>$25.70</code>，后台消耗 <code>$0.79</code> 对 <code>$0.80</code>），Sonnet 5.6 却推高了 <code>+0.7%</code>，Opus 5.6 只推高了 <code>+0.5%</code>。全部四种 Token 上都有同样的差距：</p>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>Token 类型</th><th>Opus 5.6 (<code>每 1% 标价 $</code>)</th><th>Sonnet 5.6 (<code>每 1% 标价 $</code>)</th><th>每 <code>1%</code> 标价美元值比 (Opus / Sonnet)</th><th>单 Token 限额消耗比 (Sonnet / Opus)</th></tr></thead><tbody><tr><td data-label="Token 类型"><span>新增输入</span></td><td data-label="Opus 5.6 (每 1% 标价 $)"><span><code>$30.2</code></span></td><td data-label="Sonnet 5.6 (每 1% 标价 $)"><span><code>$22.6</code></span></td><td data-label="每 1% 标价美元值比 (Opus / Sonnet)"><span><code>1.34x</code></span></td><td data-label="单 Token 限额消耗比 (Sonnet / Opus)"><span><code>0.67x</code></span></td></tr><tr><td data-label="Token 类型"><span>1h 缓存写入</span></td><td data-label="Opus 5.6 (每 1% 标价 $)"><span><code>$52.3</code></span></td><td data-label="Sonnet 5.6 (每 1% 标价 $)"><span><code>$35.0</code></span></td><td data-label="每 1% 标价美元值比 (Opus / Sonnet)"><span><code>1.49x</code></span></td><td data-label="单 Token 限额消耗比 (Sonnet / Opus)"><span><code>0.74x</code></span></td></tr><tr><td data-label="Token 类型"><span>缓存读取</span></td><td data-label="Opus 5.6 (每 1% 标价 $)"><span><code>$56.5</code></span></td><td data-label="Sonnet 5.6 (每 1% 标价 $)"><span><code>~$41</code></span></td><td data-label="每 1% 标价美元值比 (Opus / Sonnet)"><span><code>~1.38x</code></span></td><td data-label="单 Token 限额消耗比 (Sonnet / Opus)"><span><code>~0.68x</code></span></td></tr><tr><td data-label="Token 类型"><span>输出</span></td><td data-label="Opus 5.6 (每 1% 标价 $)"><span><code>~$33</code></span></td><td data-label="Sonnet 5.6 (每 1% 标价 $)"><span><code>~$26</code></span></td><td data-label="每 1% 标价美元值比 (Opus / Sonnet)"><span><code>~1.27x</code></span></td><td data-label="单 Token 限额消耗比 (Sonnet / Opus)"><span><code>~0.65x</code></span></td></tr></tbody></table></div>
+<p>Anthropic 没有说明为什么 Sonnet 5.6 每美元 API 标价对应的限额权重比 Opus 5.6 高（可能是订阅权重仍沿用旧版 <code>$3/$15</code> 的 Sonnet 基线，也可能是内部推理成本所致）。不管后台公式怎么定，从 Opus 5.6 切到 Sonnet 5.6，每个 Token 省下的额度大约只有 <code>26%</code> 到 <code>35%</code>，达不到价目表暗示的 <code>50%</code>。</p>
+<h2 id="省周限额的实用原则"><a class="anchor" href="#省周限额的实用原则" aria-hidden="true">#</a>省周限额的实用原则</h2>
+<p>切换任务时及时重置或压缩长会话。带着 <code>500K</code> Token 的历史记录跑几百轮工具调用，单是上下文重放就会实打实吃掉周限额（Opus 每 200 轮约 <code>~0.36%</code>），把昨天的调试日志一路带下去比新开会话更费额度。</p>
+<p>稳住提示词缓存前缀，同时控制输出篇幅。按每一美元 API 标价算，未缓存输入和输出消耗限额的速度比命中缓存的流量快 <code>1.6x</code> 到 <code>1.8x</code>（每 <code>0.1%</code> 约 <code>~$3.0</code> 对 <code>~$5.2</code> 到 <code>$5.6</code>）。改动前段提示词会触发缓存失效，而让模型写长篇解释或整份吐出大文件，则会直接撞上单价最陡的那一档（Opus 5.6 每 <code>1M</code> 输出 Token 约 <code>~0.61%</code>）。</p>
+<p>只有在轮数基本相同的情况下，切去 Sonnet 才划算。Sonnet 5.6 单 Token 省的是 <code>~30%</code> 而不是 <code>50%</code>，如果 Opus 5.6 一次就能改对的问题换 Sonnet 需要多返工两轮，反而会花掉更多周限额。</p>
+<p>不要拿 API 折算美元去反推剩余订阅限额。哪怕在同一个账号上，<code>1%</code> 周限额对应的标价也从 <code>$22.6</code>（Sonnet 新增输入）一路横跨到 <code>$56.5</code>（Opus 缓存读取），光靠模型和缓存占比就能拉开 <code>2.5x</code> 的差距。正因如此，我们在 <a href="https://github.com/zzunkie/yardlet">Yardlet</a> 的用量界面里把本地按 API 折算的 Token 费用和服务端实时的 <code>get_usage</code> 限额分开展示，不互相换算。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hans/">Yardlet</a></strong> 是一款免费开源的原生 Mac 应用，可并行运行真正的 Claude Code、Codex 及其他编程代理 CLI，各自保留原有的登录态与会话历史。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hans/#install">下载 Mac 版</a><a class="btn btn-small btn-github" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>在 GitHub 上查看</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章导航"><a href="./">← 所有文章</a><a href="feed.xml">订阅源</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="页脚">
+            <a href="/zh-Hans/">首页</a>
+            <a href="/privacy.html">隐私政策</a>
+            <a href="/terms.html">使用条款</a>
+            <a href="/changelog.html">更新日志</a>
+            <a href="/zh-Hans/blog/">博客</a>
+            <a href="/support.html">支持</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是一个基于 MIT 许可证发布的个人开源项目。本网站不使用 Cookie 或第三方追踪器，仅做匿名的访问与下载计数。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

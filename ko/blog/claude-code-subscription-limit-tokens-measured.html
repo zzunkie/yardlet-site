@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Claude Code 주간 한도 1%의 구성: 토큰 4종별 소모량 실측 · Yardlet 블로그</title>
+<meta name="description" content="Claude Opus 5.6과 Sonnet 5.6에서 비캐시 입력, 1시간 캐시 쓰기, 캐시 읽기, 출력 토큰을 각각 분리해 0.1% 단위로 주간 한도 소모량을 측정했습니다. 캐시 읽기도 한도를 차감하고, 1시간 캐시 쓰기는 5분 캐시 요율 수준으로 계산되며, Sonnet은 Opus의 절반에 못 미치는 약 0.65~0.74배를 소모합니다.">
+<link rel="canonical" href="https://yardlet.app/ko/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 블로그" href="https://yardlet.app/ko/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/ko/blog/claude-code-subscription-limit-tokens-measured.html">
+<meta property="og:title" content="Claude Code 주간 한도 1%의 구성: 토큰 4종별 소모량 실측">
+<meta property="og:description" content="Claude Opus 5.6과 Sonnet 5.6에서 비캐시 입력, 1시간 캐시 쓰기, 캐시 읽기, 출력 토큰을 각각 분리해 0.1% 단위로 주간 한도 소모량을 측정했습니다. 캐시 읽기도 한도를 차감하고, 1시간 캐시 쓰기는 5분 캐시 요율 수준으로 계산되며, Sonnet은 Opus의 절반에 못 미치는 약 0.65~0.74배를 소모합니다.">
+<meta property="og:image" content="https://yardlet.app/blog/og/claude-code-subscription-limit-tokens-measured.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Claude Code 주간 한도 1%의 구성: 토큰 4종별 소모량 실측">
+<meta property="article:published_time" content="2026-12-26">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Code 주간 한도 1%의 구성: 토큰 4종별 소모량 실측">
+<meta name="twitter:description" content="Claude Opus 5.6과 Sonnet 5.6에서 비캐시 입력, 1시간 캐시 쓰기, 캐시 읽기, 출력 토큰을 각각 분리해 0.1% 단위로 주간 한도 소모량을 측정했습니다. 캐시 읽기도 한도를 차감하고, 1시간 캐시 쓰기는 5분 캐시 요율 수준으로 계산되며, Sonnet은 Opus의 절반에 못 미치는 약 0.65~0.74배를 소모합니다.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/claude-code-subscription-limit-tokens-measured.png">
+<meta name="twitter:image:alt" content="Claude Code 주간 한도 1%의 구성: 토큰 4종별 소모량 실측">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ko", "headline": "Claude Code 주간 한도 1%의 구성: 토큰 4종별 소모량 실측", "description": "Claude Opus 5.6과 Sonnet 5.6에서 비캐시 입력, 1시간 캐시 쓰기, 캐시 읽기, 출력 토큰을 각각 분리해 0.1% 단위로 주간 한도 소모량을 측정했습니다. 캐시 읽기도 한도를 차감하고, 1시간 캐시 쓰기는 5분 캐시 요율 수준으로 계산되며, Sonnet은 Opus의 절반에 못 미치는 약 0.65~0.74배를 소모합니다.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "wordCount": 3664, "url": "https://yardlet.app/ko/blog/claude-code-subscription-limit-tokens-measured.html", "image": "https://yardlet.app/blog/og/claude-code-subscription-limit-tokens-measured.png", "mainEntityOfPage": "https://yardlet.app/ko/blog/claude-code-subscription-limit-tokens-measured.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "Claude Code 한도, Claude Code 주간 한도, Claude Code 캐시 읽기 한도, Opus 5.6 Sonnet 5.6 한도 비교, Claude Code utilization_precise, 구독 한도 계산"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="섹션">
+      <div class="side-inner">
+        <a class="brand" href="/ko/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="홈페이지 섹션">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/ko/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 소개</a></li>
+            <li><a class="task" href="/ko/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>계정별 한도</a></li>
+            <li><a class="task" href="/ko/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>협업하는 에이전트</a></li>
+            <li><a class="task" href="/ko/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>어느 에이전트든 같은 조작</a></li>
+            <li><a class="task" href="/ko/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>내가 쓴 말 그대로 승인</a></li>
+            <li><a class="task" href="/ko/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>리뷰 후 병합</a></li>
+            <li><a class="task" href="/ko/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>에이전트용 브라우저</a></li>
+            <li><a class="task" href="/ko/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>모든 에이전트를 위한 커넥터</a></li>
+            <li><a class="task" href="/ko/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>휴대폰에서</a></li>
+            <li><a class="task" href="/ko/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>부담 없이 시작</a></li>
+            <li><a class="task" href="/ko/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>설치</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="문서">
+          <p class="group">문서</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>개인정보 처리방침</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>이용약관</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>변경 이력</a></li>
+            <li><a class="task" href="/ko/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>블로그</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>무료 오픈 소스, MIT 라이선스</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">블로그</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/ko/#what">Yardlet 소개</a></li>
+            <li><a href="/ko/#accounts">계정별 한도</a></li>
+            <li><a href="/ko/#together">협업하는 에이전트</a></li>
+            <li><a href="/ko/#agents">어느 에이전트든 같은 조작</a></li>
+            <li><a href="/ko/#approvals">내가 쓴 말 그대로 승인</a></li>
+            <li><a href="/ko/#review">리뷰 후 병합</a></li>
+            <li><a href="/ko/#browser">에이전트용 브라우저</a></li>
+            <li><a href="/ko/#connectors">모든 에이전트를 위한 커넥터</a></li>
+            <li><a href="/ko/#phone">휴대폰에서</a></li>
+            <li><a href="/ko/#trust">부담 없이 시작</a></li>
+            <li><a href="/ko/#install">설치</a></li>
+            <li class="sep"><a href="/privacy.html">개인정보 처리방침</a></li>
+            <li><a href="/terms.html">이용약관</a></li>
+            <li><a href="/changelog.html">변경 이력</a></li>
+            <li><a href="/ko/blog/">블로그</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 소스 코드</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">블로그</span></p>
+        <nav class="bar-links" aria-label="사이트">
+          <details class="lang-switch">
+            <summary aria-label="언어: 한국어" title="언어"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">한국어</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="ko" lang="ko" aria-current="page">한국어</a></li>
+              <li><a href="/ja/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/ko/">홈</a>
+          <a class="btn btn-small btn-github bar-gh" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">다운로드</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">엔지니어링</span><span><time datetime="2026-12-26">2026년 12월 26일</time></span><span>9분 읽기</span></p>
+<h1>Claude Code 주간 한도 1%의 구성: 토큰 4종별 소모량 실측</h1>
+<p class="dek">Claude Opus 5.6과 Sonnet 5.6에서 비캐시 입력, 1시간 캐시 쓰기, 캐시 읽기, 출력 토큰을 각각 분리해 0.1% 단위로 주간 한도 소모량을 측정했습니다. 캐시 읽기도 한도를 차감하고, 1시간 캐시 쓰기는 5분 캐시 요율 수준으로 계산되며, Sonnet은 Opus의 절반에 못 미치는 약 0.65~0.74배를 소모합니다.</p>
+</header>
+<div class="post-body">
+<p>Claude Code 구독의 주간 한도는 어떤 날은 거의 줄지 않다가 어느 날은 빠르게 소진됩니다. 웹의 설명도 서로 다릅니다. 프롬프트 캐시 읽기는 구독 한도에 거의 반영되지 않는다는 글이 있는 반면, API 정가 비율 그대로 차감된다는 글과 Opus가 Sonnet보다 한도를 2배에서 11배까지 빨리 쓴다는 글도 있습니다.</p>
+<p>Anthropic은 구독 한도 계산에 쓰는 토큰별 가중치를 공개하지 않습니다. 일반 작업 로그에는 여러 종류의 토큰이 섞여 있어 비율을 분리하기 어렵습니다. 2026년 12월 26일 <code>claude 2.1.358</code>에서 <code>claude-opus-5-6</code>과 <code>claude-sonnet-5-6</code>을 대상으로 <strong>비캐시 입력, 1시간 캐시 쓰기, 캐시 읽기, 출력 토큰 4종을 각각 분리 실행</strong>하고 7일 한도 변화량을 측정했습니다.</p>
+<p>캐시 읽기도 주간 한도를 차감합니다. Opus 5.6에서 캐시 읽기 <code>140.8M</code> 토큰을 실행했을 때 7일 한도가 <code>+0.5%</code> 올랐고, Sonnet 5.6에서 <code>176.5M</code> 토큰을 실행했을 때도 <code>+0.5%</code> 올랐습니다. Opus 기준 토큰당 가중치는 비캐시 입력의 약 <code>0.027배</code>입니다. API 정가 비율(<code>0.05배</code>)보다 약 45% 더 낮지만, 세션이 길어지면 누적 차감량이 커집니다.</p>
+<p>1시간 캐시 쓰기는 5분 캐시 요율(<code>~1.25배</code>) 수준으로 차감됐습니다. 비캐시 입력과 출력은 API 정가의 1:5 비율과 거의 같게 한도를 소모했습니다(Opus 5.6 기준 <code>0.1%</code>당 약 <code>$3.0</code>). 1시간 캐시 쓰기는 API 정가가 비캐시 입력의 <code>2.0배</code>이지만 실제 한도 차감은 <code>1.16배~1.29배</code>였습니다(Opus 기준 <code>0.1%</code>당 약 <code>$5.2</code>).</p>
+<p>Sonnet 5.6은 API 정가가 Opus 5.6의 절반(<code>0.50배</code>)이지만, 구독 한도는 토큰당 약 <code>26%~35%</code>만 줄어듭니다. 4종 토큰 모두에서 Sonnet 5.6은 Opus 5.6의 약 <code>0.65배~0.74배</code>를 소모했습니다. 주간 한도 <code>1%</code>에 해당하는 API 정가 환산액은 Opus 5.6이 Sonnet 5.6보다 약 <code>1.3배~1.5배</code> 큽니다.</p>
+<h2 id="0-1"><a class="anchor" href="#0-1" aria-hidden="true">#</a>0.1% 단위 측정 방법</h2>
+<p><code>/usage</code> 화면은 사용률을 정수로 올림 표시하므로 짧은 구간의 차이를 확인하기 어렵습니다. <code>/usage</code>가 내부적으로 호출하는 <code>get_usage</code> 요청을 전송하면 모델 턴을 쓰지 않고도 <code class="long">seven_day.utilization_precise</code> 필드에서 <code>0.1%</code> 단위 사용률을 얻을 수 있습니다. 서버 기준 시각(<code>as_of</code>)은 약 60~90초 간격으로 갱신됩니다.</p>
+<p>측정은 2026년 12월 26일 5시간 창 없이 7일 단일 창(<code>five_hour: null</code>)을 쓰는 개인 구독 계정 하나에서 진행했습니다. 사용처 분류는 <code>Claude Code</code>가 100%였습니다. 2026년 12월 26일 기준 Anthropic 공식 API 정가는 <code>claude 2.1.358</code>이 반환하는 <code>total_cost_usd</code>와 소수점 일곱째 자리까지 일치했습니다.</p>
+<div class="table wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>모델</th><th>비캐시 입력 (<code>/1M</code>)</th><th>5분 캐시 쓰기 (<code>/1M</code>)</th><th>1시간 캐시 쓰기 (<code>/1M</code>)</th><th>캐시 읽기 (<code>/1M</code>)</th><th>출력 (<code>/1M</code>)</th></tr></thead><tbody><tr><td data-label="모델"><span><code>claude-opus-5-6</code></span></td><td data-label="비캐시 입력 (/1M)"><span><code>$4.00</code></span></td><td data-label="5분 캐시 쓰기 (/1M)"><span><code>$5.00</code></span></td><td data-label="1시간 캐시 쓰기 (/1M)"><span><code>$8.00</code></span></td><td data-label="캐시 읽기 (/1M)"><span><code>$0.20</code></span></td><td data-label="출력 (/1M)"><span><code>$20.00</code></span></td></tr><tr><td data-label="모델"><span><code>claude-sonnet-5-6</code></span></td><td data-label="비캐시 입력 (/1M)"><span><code>$2.00</code></span></td><td data-label="5분 캐시 쓰기 (/1M)"><span><code>$2.50</code></span></td><td data-label="1시간 캐시 쓰기 (/1M)"><span><code>$4.00</code></span></td><td data-label="캐시 읽기 (/1M)"><span><code>$0.10</code></span></td><td data-label="출력 (/1M)"><span><code>$10.00</code></span></td></tr></tbody></table></div>
+<p>토큰 종류가 섞이지 않도록 네 가지 부하를 분리해 <code class="long">/opt/homebrew/bin/claude -p --output-format stream-json --strict-mcp-config --no-session-persistence</code>로 실행했습니다. 각 구간 시작 전과 종료 후에는 <code>as_of</code> 시각이 갱신된 뒤 사용률을 기록했습니다.</p>
+<p>비캐시 입력(<code>in</code>) 구간은 <code>DISABLE_PROMPT_CACHING=1</code>을 설정해 <code class="long">cache_creation_input_tokens</code>와 <code>cache_read_input_tokens</code>를 <code>0</code>으로 고정했습니다. 매 턴 내용이 다른 <code>565K</code> 토큰 문서를 보내고 <code>"OK"</code>(4토큰)만 응답받았습니다(Opus 12턴, Sonnet 24턴).</p>
+<p>1시간 캐시 쓰기(<code>cc_1h</code>) 구간은 기본 캐시 설정(구독 계정 1시간 임시 캐시 자동 적용)으로 매번 새 세션에 고유 문서를 보냈습니다. 200K 토큰 초과 할증 여부를 확인하기 위해 문서 크기를 <code>160K</code>(200K 미만)와 <code>554K</code>(200K 초과)로 나눴습니다. 전체 정가의 <code>99.8%</code> 이상이 <code class="long">ephemeral_1h_input_tokens</code>였습니다.</p>
+<p>캐시 읽기(<code>cr</code>) 구간은 <code>stream-json</code> 단일 세션에서 측정했습니다. <code>687K</code> 토큰 문서를 한 번 전송해 캐시를 생성하고, 쓰기 비용을 제외하기 위해 직후 갱신된 <code>as_of</code>를 새 기준점으로 사용했습니다. 이어서 같은 세션에 <code class="long">"Ping N: reply with only OK"</code>를 Opus 200턴, Sonnet 250턴 연속 전송해 기준점 이후 정가의 <code>99.7%</code>를 <code>cache_read_input_tokens</code>로 채웠습니다.</p>
+<p>출력(<code>out</code>) 구간은 새 세션 14개를 병렬 실행해 턴당 약 <code>50K</code> 토큰을 생성했습니다(Opus 워커당 1턴 = <code>705K</code>, Sonnet 워커당 2턴 = <code>1.39M</code>). 전체 정가의 <code>85%~88%</code>가 출력이었고, 턴당 고정 <code>17K</code> 시스템 프롬프트 캐시 쓰기 비용은 별도로 차감했습니다.</p>
+<p>요청 없이 54분간 대기한 대조 구간에서는 사용률 변동이 없었습니다(<code>10.1% -&gt; 10.1%</code>, <code>+0.0%</code>). <code>0.1%</code> 눈금 특성상 각 변화량에는 <code>+-0.05%</code>의 반올림 오차가 발생합니다(<code>+0.5%</code> 구간 약 <code>+-10%</code>, <code>+0.9%~+1.2%</code> 구간 약 <code>+-5%</code>). 같은 시간대에 동일 계정의 다른 작업이 소비한 금액은 로컬 <code>~/.claude/projects</code> JSONL 기록에서 추출해 <code>배경 소비</code> 열에 적었습니다. 요금제 등급, 지역, 피크 시간대 부하, 향후 Anthropic 정책 변경에 따라 <code>1%</code>당 금액과 배수는 달라질 수 있습니다.</p>
+<h2 id="10"><a class="anchor" href="#10" aria-hidden="true">#</a>10개 구간 측정 결과</h2>
+<div class="table wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>번호</th><th>모델</th><th>토큰 종류</th><th>측정 대상 토큰</th><th>API 정가</th><th>같은 계정 배경 소비</th><th><code>7d precise</code> 변화</th><th><code>0.1%</code>당 API 정가</th><th><code>1M</code> 토큰당 한도 소모</th></tr></thead><tbody><tr><td data-label="번호"><span>1</span></td><td data-label="모델"><span>Opus 5.6</span></td><td data-label="토큰 종류"><span>비캐시 입력 (<code>565K x 12</code>)</span></td><td data-label="측정 대상 토큰"><span><code>6.786M</code></span></td><td data-label="API 정가"><span><code>$27.15</code></span></td><td data-label="같은 계정 배경 소비"><span><code>$0.25</code></span></td><td data-label="7d precise 변화"><span><code>12.9 -&gt; 13.8</code> (<code>+0.9%</code>)</span></td><td data-label="0.1%당 API 정가"><span><code>$3.02</code></span></td><td data-label="1M 토큰당 한도 소모"><span><code>0.1326%</code></span></td></tr><tr><td data-label="번호"><span>2</span></td><td data-label="모델"><span>Opus 5.6</span></td><td data-label="토큰 종류"><span>1h 캐시 쓰기 (<code>554K x 6</code>)</span></td><td data-label="측정 대상 토큰"><span><code>3.321M</code></span></td><td data-label="API 정가"><span><code>$26.59</code></span></td><td data-label="같은 계정 배경 소비"><span><code>$0.00</code></span></td><td data-label="7d precise 변화"><span><code>7.3 -&gt; 7.8</code> (<code>+0.5%</code>)</span></td><td data-label="0.1%당 API 정가"><span><code>$5.32</code></span></td><td data-label="1M 토큰당 한도 소모"><span><code>0.1505%</code></span></td></tr><tr><td data-label="번호"><span>3</span></td><td data-label="모델"><span>Opus 5.6</span></td><td data-label="토큰 종류"><span>1h 캐시 쓰기 (<code>160K x 20</code>)</span></td><td data-label="측정 대상 토큰"><span><code>3.206M</code></span></td><td data-label="API 정가"><span><code>$25.70</code></span></td><td data-label="같은 계정 배경 소비"><span><code>$0.80</code></span></td><td data-label="7d precise 변화"><span><code>10.9 -&gt; 11.4</code> (<code>+0.5%</code>)</span></td><td data-label="0.1%당 API 정가"><span><code>$5.14</code></span></td><td data-label="1M 토큰당 한도 소모"><span><code>0.1560%</code></span></td></tr><tr><td data-label="번호"><span>4</span></td><td data-label="모델"><span>Opus 5.6</span></td><td data-label="토큰 종류"><span>캐시 읽기 (<code>700K x 200</code>)</span></td><td data-label="측정 대상 토큰"><span><code>140.820M</code></span></td><td data-label="API 정가"><span><code>$28.26</code></span></td><td data-label="같은 계정 배경 소비"><span><code>$0.73</code></span></td><td data-label="7d precise 변화"><span><code>7.9 -&gt; 8.4</code> (<code>+0.5%</code>)</span></td><td data-label="0.1%당 API 정가"><span><code>$5.65</code></span></td><td data-label="1M 토큰당 한도 소모"><span><code>0.0036%</code></span></td></tr><tr><td data-label="번호"><span>5</span></td><td data-label="모델"><span>Opus 5.6</span></td><td data-label="토큰 종류"><span>출력 (<code>50K x 14</code>)</span></td><td data-label="측정 대상 토큰"><span><code>0.705M</code></span></td><td data-label="API 정가"><span><code>$16.09</code> (출력 <code>$14.11</code>)</span></td><td data-label="같은 계정 배경 소비"><span><code>$2.98</code></span></td><td data-label="7d precise 변화"><span><code>11.4 -&gt; 11.9</code> (<code>+0.5%</code>)</span></td><td data-label="0.1%당 API 정가"><span><code>~$3.3</code> (순출력 보정)</span></td><td data-label="1M 토큰당 한도 소모"><span><code>~0.61%</code></span></td></tr><tr><td data-label="번호"><span>6</span></td><td data-label="모델"><span>Sonnet 5.6</span></td><td data-label="토큰 종류"><span>비캐시 입력 (<code>565K x 24</code>)</span></td><td data-label="측정 대상 토큰"><span><code>13.581M</code></span></td><td data-label="API 정가"><span><code>$27.17</code></span></td><td data-label="같은 계정 배경 소비"><span><code>$0.64</code></span></td><td data-label="7d precise 변화"><span><code>13.8 -&gt; 15.0</code> (<code>+1.2%</code>)</span></td><td data-label="0.1%당 API 정가"><span><code>$2.26</code></span></td><td data-label="1M 토큰당 한도 소모"><span><code>0.0884%</code></span></td></tr><tr><td data-label="번호"><span>7</span></td><td data-label="모델"><span>Sonnet 5.6</span></td><td data-label="토큰 종류"><span>1h 캐시 쓰기 (<code>554K x 12</code>)</span></td><td data-label="측정 대상 토큰"><span><code>6.649M</code></span></td><td data-label="API 정가"><span><code>$26.61</code></span></td><td data-label="같은 계정 배경 소비"><span><code>$1.55</code></span></td><td data-label="7d precise 변화"><span><code>8.5 -&gt; 9.3</code> (<code>+0.8%</code>)</span></td><td data-label="0.1%당 API 정가"><span><code>$3.33</code></span></td><td data-label="1M 토큰당 한도 소모"><span><code>0.1203%</code></span></td></tr><tr><td data-label="번호"><span>8</span></td><td data-label="모델"><span>Sonnet 5.6</span></td><td data-label="토큰 종류"><span>1h 캐시 쓰기 (<code>160K x 40</code>)</span></td><td data-label="측정 대상 토큰"><span><code>6.426M</code></span></td><td data-label="API 정가"><span><code>$25.75</code></span></td><td data-label="같은 계정 배경 소비"><span><code>$0.79</code></span></td><td data-label="7d precise 변화"><span><code>10.2 -&gt; 10.9</code> (<code>+0.7%</code>)</span></td><td data-label="0.1%당 API 정가"><span><code>$3.68</code></span></td><td data-label="1M 토큰당 한도 소모"><span><code>0.1089%</code></span></td></tr><tr><td data-label="번호"><span>9</span></td><td data-label="모델"><span>Sonnet 5.6</span></td><td data-label="토큰 종류"><span>캐시 읽기 (<code>706K x 250</code>)</span></td><td data-label="측정 대상 토큰"><span><code>176.509M</code></span></td><td data-label="API 정가"><span><code>$17.71</code></span></td><td data-label="같은 계정 배경 소비"><span><code>$3.37</code></span></td><td data-label="7d precise 변화"><span><code>15.8 -&gt; 16.3</code> (<code>+0.5%</code>)</span></td><td data-label="0.1%당 API 정가"><span><code>~$4.1</code> (순읽기 보정)</span></td><td data-label="1M 토큰당 한도 소모"><span><code>~0.0024%</code></span></td></tr><tr><td data-label="번호"><span>10</span></td><td data-label="모델"><span>Sonnet 5.6</span></td><td data-label="토큰 종류"><span>출력 (<code>50K x 28</code>)</span></td><td data-label="측정 대상 토큰"><span><code>1.387M</code></span></td><td data-label="API 정가"><span><code>$15.89</code> (출력 <code>$13.87</code>)</span></td><td data-label="같은 계정 배경 소비"><span><code>$6.09</code></span></td><td data-label="7d precise 변화"><span><code>15.0 -&gt; 15.7</code> (<code>+0.7%</code>)</span></td><td data-label="0.1%당 API 정가"><span><code>~$2.6</code> (순출력 보정)</span></td><td data-label="1M 토큰당 한도 소모"><span><code>~0.39%</code></span></td></tr></tbody></table></div>
+<p><em>(5·9·10번의 보정값은 시스템 프롬프트 캐시 쓰기와 배경 소비를 실측 Opus 캐시 비율로 환산해 차감한 수치입니다. 짧은 핵심 구간 5개(1·2·3·6·8번)의 배경 소비는 <code>$0.00~$0.80</code>(한도 <code>0.02%</code> 미만)이었습니다. 보정하지 않은 원수치로 비교해도 각 토큰과 모델 간 경향은 같습니다.)</em></p>
+<figure class="modes-diagram" role="img" aria-label="토큰 종류 및 모델별 Claude Code 주간 한도 실측 가중치"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">Opus 5.6: 실측 가중치 대 API 정가</span><span class="mode-meta">비캐시 입력 = 1.00배 기준</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">비캐시 입력·출력</span><span class="mode-node-code">1.00배 · ~4.6배</span><span class="mode-node-sub">API 1:5 근접 (~$3 / 0.1%)</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node step"><span class="mode-node-title">1h 캐시 쓰기 ($8/M 정가)</span><span class="mode-node-code">실측 1.16배 (2.0배 미만)</span><span class="mode-node-sub">5분 캐시 수준 (~$5.2 / 0.1%)</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node light"><span class="mode-node-title">캐시 읽기 ($0.20/M)</span><span class="mode-node-code">0.027배 (0.05배 미만)</span><span class="mode-node-sub">정가 대비 ~45% 할인 (~$5.6)</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">Sonnet 5.6 대 Opus 5.6 (정가 ~$26 기준)</span><span class="mode-meta">정가는 절반, 토큰당 한도는 약 30% 절감</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">비캐시 ($27.2)</span><span class="mode-node-code">Opus +0.9% · Sonnet +1.2%</span><span class="mode-node-sub">토큰당 0.67배</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node sandbox"><span class="mode-node-title">1h 캐시 쓰기 ($25.7)</span><span class="mode-node-code">Opus +0.5% · Sonnet +0.7%</span><span class="mode-node-sub">토큰당 0.70~0.74배 (1%당 1.49배)</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node light"><span class="mode-node-title">캐시 읽기 (141M 대 177M)</span><span class="mode-node-code">Opus +0.5% · Sonnet +0.5%</span><span class="mode-node-sub">토큰당 ~0.68배</span></div></div></div></figure>
+<h2 id="api-45-0"><a class="anchor" href="#api-45-0" aria-hidden="true">#</a>캐시 읽기는 API 정가보다 약 45% 낮지만 <code>0</code>은 아니다</h2>
+<p>API에서 Opus 5.6 캐시 읽기는 비캐시 입력보다 95% 저렴합니다(<code>$0.20/M</code> 대 <code>$4.00/M</code>, <code>0.05배</code>). 일부 모델의 API 분당 입력 토큰 제한(ITPM)에서 캐시 읽기가 제외된다는 점을 구독 한도에 그대로 적용해, 구독에서도 캐시 읽기가 거의 반영되지 않는다고 설명한 글이 많습니다.</p>
+<p>실측에서는 한도가 분명히 차감됐습니다. 캐시에 저장된 <code>700K</code> 문맥에 <code>"OK"</code> 핑을 200회 전송해 캐시 읽기 <code>140.82M</code> 토큰(<code>$28.26</code>)을 소비하자 <code class="long">seven_day.utilization_precise</code>가 <code>7.9%</code>에서 <code>8.4%</code>로 <code>+0.5%</code> 상승했습니다. Sonnet 5.6에서도 250회(<code>176.51M</code> 토큰, <code>$17.71</code>) 전송 시 <code>15.8%</code>에서 <code>16.3%</code>로 <code>+0.5%</code> 상승했습니다.</p>
+<p>Opus 기준 캐시 읽기는 <code>0.0036% / 1M</code>으로 비캐시 입력(<code>0.1326% / 1M</code>)의 약 <code>0.027배</code>입니다. API 정가 비율(<code>0.05배</code>)과 비교하면 달러당 약 45% 덜 차감됩니다. 캐시 적중률이 높은 긴 세션이 유리한 이유는 여기에 있습니다. 다만 문맥이 <code>500K</code>까지 찬 세션에서 도구 호출을 200턴 반복하면 문맥 재전송만으로 캐시 읽기 <code>100M</code> 토큰이 누적되며, 새 캐시 쓰기와 코드 생성을 제외해도 Opus 기준 약 <code>0.36%</code>가 소모됩니다.</p>
+<h2 id="1-5"><a class="anchor" href="#1-5" aria-hidden="true">#</a>1시간 캐시 쓰기는 5분 캐시 요율에 가깝다</h2>
+<p>Claude Code 구독은 기본으로 1시간 임시 캐시(<code class="long">ephemeral_1h_input_tokens</code>)를 사용하며, API 정가는 기본 입력의 <code>2.0배</code>입니다(Opus <code>$8/M</code>, Sonnet <code>$4/M</code>). 구독 한도에도 <code>2.0배</code>가 그대로 적용된다면 Opus 1시간 캐시 쓰기 <code>3.32M</code> 토큰(<code>$26.59</code>)은 비슷한 금액의 비캐시 입력 <code>6.79M</code> 토큰(<code>$27.15 -&gt; +0.9%</code>)처럼 약 <code>0.88%</code>를 소모해야 합니다.</p>
+<p>그러나 Opus 1시간 캐시 쓰기 두 구간 모두 <code>+0.5%</code>만 소모됐습니다.</p>
+<ul>
+<li><code>554K</code> 프롬프트 (<code>3.321M</code> 토큰, <code>$26.59</code>, 배경 소비 <code>$0.00</code>): <code>7.3% -&gt; 7.8%</code> (<code>+0.5%</code>, <code>0.1505% / 1M</code>)</li>
+<li><code>160K</code> 프롬프트 (<code>3.206M</code> 토큰, <code>$25.70</code>, 배경 소비 <code>$0.80</code>): <code>10.9% -&gt; 11.4%</code> (<code>+0.5%</code>, <code>0.1560% / 1M</code>)</li>
+</ul>
+<p>비캐시 입력(<code>0.1326% / 1M</code>)의 <code>1.16배</code>입니다. Sonnet 5.6 역시 1시간 캐시 쓰기 <code>0.114% / 1M</code>, 비캐시 입력 <code>0.0884% / 1M</code>으로 <code>1.29배</code>였습니다. 두 모델 모두 API의 5분 캐시 쓰기 배수인 <code>1.25배</code>(Opus <code>$5/M</code>, Sonnet <code>$2.50/M</code>)에 수렴합니다.</p>
+<p><code>160K</code>와 <code>554K</code>를 비교한 결과 200K 토큰 초과에 따른 추가 할증은 관찰되지 않았습니다. <code>0.1%</code>당 API 정가는 Opus 5.6이 <code>$5.14</code> 대 <code>$5.32</code>, Sonnet 5.6이 <code>$3.68</code> 대 <code>$3.33</code>이었습니다.</p>
+<h2 id="sonnet-5-6-api-30"><a class="anchor" href="#sonnet-5-6-api-30" aria-hidden="true">#</a>Sonnet 5.6은 API 정가가 절반이지만 한도는 약 30%만 줄어든다</h2>
+<p>Anthropic 공식 API 가격표에서 Sonnet 5.6은 모든 항목이 Opus 5.6의 정확히 절반입니다(<code>$2/$4/$0.10/$10</code> 대 <code>$4/$8/$0.20/$20</code>). 동일한 <code>$26</code>어치를 소비하면 두 모델의 한도 차감도 비슷할 것으로 예상했습니다.</p>
+<p>실제 측정은 달랐습니다. <code>160K</code> 문서 크기로 1분 간격 연속 실행했을 때 API 정가(<code>$25.75</code> 대 <code>$25.70</code>)와 배경 소비(<code>$0.79</code> 대 <code>$0.80</code>)가 거의 같았는데도 Sonnet 5.6은 <code>+0.7%</code>, Opus 5.6은 <code>+0.5%</code>를 소모했습니다. 네 가지 토큰 종류 전체에서 같은 격차가 확인됐습니다.</p>
+<div class="table wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>토큰 종류</th><th>Opus 5.6 (<code>1%</code>당 API 정가)</th><th>Sonnet 5.6 (<code>1%</code>당 API 정가)</th><th><code>1%</code>당 API 정가 비율 (Opus / Sonnet)</th><th>토큰당 한도 소모 비율 (Sonnet / Opus)</th></tr></thead><tbody><tr><td data-label="토큰 종류"><span>비캐시 입력</span></td><td data-label="Opus 5.6 (1%당 API 정가)"><span><code>$30.2</code></span></td><td data-label="Sonnet 5.6 (1%당 API 정가)"><span><code>$22.6</code></span></td><td data-label="1%당 API 정가 비율 (Opus / Sonnet)"><span><code>1.34배</code></span></td><td data-label="토큰당 한도 소모 비율 (Sonnet / Opus)"><span><code>0.67배</code></span></td></tr><tr><td data-label="토큰 종류"><span>1시간 캐시 쓰기</span></td><td data-label="Opus 5.6 (1%당 API 정가)"><span><code>$52.3</code></span></td><td data-label="Sonnet 5.6 (1%당 API 정가)"><span><code>$35.0</code></span></td><td data-label="1%당 API 정가 비율 (Opus / Sonnet)"><span><code>1.49배</code></span></td><td data-label="토큰당 한도 소모 비율 (Sonnet / Opus)"><span><code>0.74배</code></span></td></tr><tr><td data-label="토큰 종류"><span>캐시 읽기</span></td><td data-label="Opus 5.6 (1%당 API 정가)"><span><code>$56.5</code></span></td><td data-label="Sonnet 5.6 (1%당 API 정가)"><span><code>~$41</code></span></td><td data-label="1%당 API 정가 비율 (Opus / Sonnet)"><span><code>~1.38배</code></span></td><td data-label="토큰당 한도 소모 비율 (Sonnet / Opus)"><span><code>~0.68배</code></span></td></tr><tr><td data-label="토큰 종류"><span>출력</span></td><td data-label="Opus 5.6 (1%당 API 정가)"><span><code>~$33</code></span></td><td data-label="Sonnet 5.6 (1%당 API 정가)"><span><code>~$26</code></span></td><td data-label="1%당 API 정가 비율 (Opus / Sonnet)"><span><code>~1.27배</code></span></td><td data-label="토큰당 한도 소모 비율 (Sonnet / Opus)"><span><code>~0.65배</code></span></td></tr></tbody></table></div>
+<p>Sonnet 5.6의 API 1달러당 한도 차감이 더 큰 이유는 공개돼 있지 않습니다. 예전 Sonnet 단가(<code>$3/$15</code>)가 내부 기준에 남아 있거나 서버 추론 비용 비중이 반영됐을 가능성이 있습니다. 확인된 사실은 Opus 5.6에서 Sonnet 5.6으로 전환해도 토큰당 한도 절감 폭이 가격표 기준 <code>50%</code>에 못 미치는 약 <code>26%~35%</code>라는 점입니다.</p>
+<h2 id="한도를-아끼는-기준"><a class="anchor" href="#한도를-아끼는-기준" aria-hidden="true">#</a>한도를 아끼는 기준</h2>
+<p>작업 주제가 바뀌면 새 세션을 열거나 <code>/compact</code>로 문맥을 정리하는 것이 유리합니다. 이전 디버깅 로그까지 <code>500K</code> 문맥을 유지한 채 수백 턴을 돌리면 문맥 재전송만으로 Opus 기준 200턴당 약 <code>0.36%</code>가 차감됩니다.</p>
+<p>API 정가 1달러당 한도를 가장 빠르게 소모하는 항목은 비캐시 입력과 출력입니다. 캐시 쓰기나 읽기보다 약 <code>1.6배~1.8배</code> 빠르게 차감됩니다(<code>0.1%</code>당 약 <code>$3.0</code> 대 <code>$5.2~$5.6</code>). 프롬프트 앞부분을 유지해 캐시 미스를 줄이고, 짧은 패치로 끝낼 작업에는 긴 설명이나 파일 전체 출력을 요청하지 않는 것이 효과적입니다(Opus 기준 출력 <code>1M</code>당 약 <code>0.61%</code>).</p>
+<p>무조건 Sonnet으로 전환하면 오히려 불리할 수 있습니다. 토큰당 절감 폭이 약 <code>30%</code>이므로 Opus가 한 번에 해결할 문제를 Sonnet이 두세 턴에 걸쳐 처리하면 주간 한도를 더 소모합니다.</p>
+<p>API 환산 금액만으로 구독 한도를 역산하면 오차가 큽니다. 같은 계정에서도 주간 한도 <code>1%</code>에 해당하는 금액이 Sonnet 비캐시 입력 <code>$22.6</code>에서 Opus 캐시 읽기 <code>$56.5</code>까지 <code>2.5배</code> 벌어졌습니다. <a href="https://github.com/zzunkie/yardlet">Yardlet</a> 사용량 화면에서 로컬 토큰의 API 환산 금액과 서버 <code>get_usage</code> 한도를 분리 표시하고 서로 환산하지 않는 이유도 여기에 있습니다.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/ko/">Yardlet</a></strong>은 Claude Code, Codex 같은 코딩 에이전트의 실제 CLI를 로그인과 기록은 그대로 둔 채 나란히 실행하는 무료 오픈 소스 네이티브 Mac 앱입니다.</p>
+<p class="links"><a class="btn btn-small" href="/ko/#install">Mac용 다운로드</a><a class="btn btn-small btn-github" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub에서 보기</a></p></div>
+</div>
+<nav class="post-nav" aria-label="글 탐색"><a href="./">← 전체 글</a><a href="feed.xml">피드</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="바닥글">
+            <a href="/ko/">홈</a>
+            <a href="/privacy.html">개인정보 처리방침</a>
+            <a href="/terms.html">이용약관</a>
+            <a href="/changelog.html">변경 이력</a>
+            <a href="/ko/blog/">블로그</a>
+            <a href="/support.html">지원</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet은 MIT 라이선스로 배포되는 개인 오픈 소스 프로젝트입니다. 이 사이트는 쿠키나 서드파티 추적기 없이 익명 방문·다운로드 수만 집계합니다.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

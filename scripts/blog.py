@@ -1329,12 +1329,119 @@ def two_track_matte_diagram_html(table, lang="en", arrows=(True, True)):
     )
 
 
+CLAUDE_LIMIT_WEIGHTS = {
+    "en": {
+        "aria": "Measured Claude Code weekly quota weights by token type and model",
+        "t1": "Opus 5.6: Quota Weight vs API Price", "m1": "Normalized to fresh input = 1.00x",
+        "a1": ("Fresh & Output", "1.00x · ~4.6x", "Tracks 1:5 API (~$3 / 0.1%)"),
+        "a2": ("1h Cache Write ($8/M API)", "1.16x measured (not 2.0x)", "Matches ~5m rate (~$5.2 / 0.1%)"),
+        "a3": ("Cache Read ($0.20/M)", "0.027x (not 0.05x)", "~45% extra off (~$5.6 / 0.1%)"),
+        "t2": "Sonnet 5.6 vs Opus 5.6 (~$26 API Spend)", "m2": "Half API price, ~30% less quota per token",
+        "b1": ("Fresh ($27.2)", "Opus +0.9% · Sonnet +1.2%", "0.67x quota / tok"),
+        "b2": ("1h Cache Write ($25.7)", "Opus +0.5% · Sonnet +0.7%", "0.70–0.74x / tok (~1.49x $/1%)"),
+        "b3": ("Cache Read (141M vs 177M)", "Opus +0.5% · Sonnet +0.5%", "~0.68x quota / tok"),
+    },
+    "ko": {
+        "aria": "토큰 종류 및 모델별 Claude Code 주간 한도 실측 가중치",
+        "t1": "Opus 5.6: 실측 가중치 대 API 정가", "m1": "비캐시 입력 = 1.00배 기준",
+        "a1": ("비캐시 입력·출력", "1.00배 · ~4.6배", "API 1:5 근접 (~$3 / 0.1%)"),
+        "a2": ("1h 캐시 쓰기 ($8/M 정가)", "실측 1.16배 (2.0배 미만)", "5분 캐시 수준 (~$5.2 / 0.1%)"),
+        "a3": ("캐시 읽기 ($0.20/M)", "0.027배 (0.05배 미만)", "정가 대비 ~45% 할인 (~$5.6)"),
+        "t2": "Sonnet 5.6 대 Opus 5.6 (정가 ~$26 기준)", "m2": "정가는 절반, 토큰당 한도는 약 30% 절감",
+        "b1": ("비캐시 ($27.2)", "Opus +0.9% · Sonnet +1.2%", "토큰당 0.67배"),
+        "b2": ("1h 캐시 쓰기 ($25.7)", "Opus +0.5% · Sonnet +0.7%", "토큰당 0.70~0.74배 (1%당 1.49배)"),
+        "b3": ("캐시 읽기 (141M 대 177M)", "Opus +0.5% · Sonnet +0.5%", "토큰당 ~0.68배"),
+    },
+    "ja": {
+        "aria": "トークン種別・モデル別のClaude Code週間制限の実測重み",
+        "t1": "Opus 5.6：実測重みとAPI定価", "m1": "通常入力 = 1.00倍を基準",
+        "a1": ("通常入力・出力", "1.00倍 · ~4.6倍", "API 1:5に連動 (~$3 / 0.1%)"),
+        "a2": ("1時間キャッシュ書込 ($8/M)", "実測1.16倍 (2.0倍未満)", "5分キャッシュ水準 (~$5.2 / 0.1%)"),
+        "a3": ("キャッシュ読込 ($0.20/M)", "0.027倍 (0.05倍未満)", "定価比さらに約45%減 (~$5.6)"),
+        "t2": "Sonnet 5.6 対 Opus 5.6 (定価約$26)", "m2": "定価は半額、消費枠は約30%減",
+        "b1": ("通常入力 ($27.2)", "Opus +0.9% · Sonnet +1.2%", "トークンあたり0.67倍"),
+        "b2": ("1時間書込 ($25.7)", "Opus +0.5% · Sonnet +0.7%", "0.70〜0.74倍 (1%あたり1.49倍)"),
+        "b3": ("読込 (141M 対 177M)", "Opus +0.5% · Sonnet +0.5%", "トークンあたり~0.68倍"),
+    },
+    "zh-Hans": {
+        "aria": "按 Token 类型与模型实测的 Claude Code 每周配额权重",
+        "t1": "Opus 5.6：实测权重对比 API 标价", "m1": "以常规输入 = 1.00x 为基准",
+        "a1": ("常规输入与输出", "1.00x · ~4.6x", "贴近 API 1:5 (~$3 / 0.1%)"),
+        "a2": ("1小时缓存写入 ($8/M)", "实测 1.16x (低于 2.0x)", "接近 5 分钟费率 (~$5.2 / 0.1%)"),
+        "a3": ("缓存读取 ($0.20/M)", "0.027x (低于 0.05x)", "较标价再降约 45% (~$5.6)"),
+        "t2": "Sonnet 5.6 对比 Opus 5.6 (标价约 $26)", "m2": "API 标价减半，单 Token 配额约省 30%",
+        "b1": ("常规输入 ($27.2)", "Opus +0.9% · Sonnet +1.2%", "单 Token 0.67x"),
+        "b2": ("1小时写入 ($25.7)", "Opus +0.5% · Sonnet +0.7%", "0.70–0.74x (每 1% 约 1.49x)"),
+        "b3": ("缓存读取 (141M vs 177M)", "Opus +0.5% · Sonnet +0.5%", "单 Token ~0.68x"),
+    },
+    "zh-Hant": {
+        "aria": "依 Token 類型與模型實測的 Claude Code 每週額度權重",
+        "t1": "Opus 5.6：實測權重對比 API 定價", "m1": "以一般輸入 = 1.00x 為基準",
+        "a1": ("一般輸入與輸出", "1.00x · ~4.6x", "貼近 API 1:5 (~$3 / 0.1%)"),
+        "a2": ("1小時快取寫入 ($8/M)", "實測 1.16x (低於 2.0x)", "接近 5 分鐘費率 (~$5.2 / 0.1%)"),
+        "a3": ("快取讀取 ($0.20/M)", "0.027x (低於 0.05x)", "較定價再折約 45% (~$5.6)"),
+        "t2": "Sonnet 5.6 對比 Opus 5.6 (定價約 $26)", "m2": "API 定價減半，單 Token 額度約省 30%",
+        "b1": ("一般輸入 ($27.2)", "Opus +0.9% · Sonnet +1.2%", "單 Token 0.67x"),
+        "b2": ("1小時寫入 ($25.7)", "Opus +0.5% · Sonnet +0.7%", "0.70–0.74x (每 1% 約 1.49x)"),
+        "b3": ("快取讀取 (141M vs 177M)", "Opus +0.5% · Sonnet +0.5%", "單 Token ~0.68x"),
+    },
+    "de": {
+        "aria": "Gemessene Claude-Code-Wochenlimit-Gewichte nach Token-Typ und Modell",
+        "t1": "Opus 5.6: Limit-Gewicht vs. API-Preis", "m1": "Normiert auf Fresh Input = 1.00x",
+        "a1": ("Fresh & Output", "1.00x · ~4.6x", "Folgt 1:5-API (~$3 / 0.1%)"),
+        "a2": ("1h-Cache-Write ($8/M API)", "1.16x gemessen (statt 2.0x)", "Nahe 5m-Rate (~$5.2 / 0.1%)"),
+        "a3": ("Cache-Read ($0.20/M)", "0.027x (statt 0.05x)", "~45% extra Rabatt (~$5.6)"),
+        "t2": "Sonnet 5.6 vs. Opus 5.6 (~$26 API-Wert)", "m2": "Halber API-Preis, ~30% weniger Limit pro Token",
+        "b1": ("Fresh ($27.2)", "Opus +0.9% · Sonnet +1.2%", "0.67x Limit / Tok"),
+        "b2": ("1h-Cache-Write ($25.7)", "Opus +0.5% · Sonnet +0.7%", "0.70–0.74x / Tok (~1.49x $/1%)"),
+        "b3": ("Cache-Read (141M vs 177M)", "Opus +0.5% · Sonnet +0.5%", "~0.68x Limit / Tok"),
+    },
+    "fr": {
+        "aria": "Poids mesurés du quota hebdomadaire Claude Code par type de jeton et modèle",
+        "t1": "Opus 5.6 : poids mesuré vs tarif API", "m1": "Normalisé sur entrée brute = 1.00x",
+        "a1": ("Entrée et sortie", "1.00x · ~4.6x", "Suit le ratio 1:5 (~$3 / 0.1%)"),
+        "a2": ("Écriture cache 1h ($8/M)", "1.16x mesuré (pas 2.0x)", "Proche du tarif 5m (~$5.2 / 0.1%)"),
+        "a3": ("Lecture cache ($0.20/M)", "0.027x (pas 0.05x)", "~45% en moins (~$5.6 / 0.1%)"),
+        "t2": "Sonnet 5.6 vs Opus 5.6 (~$26 tarif API)", "m2": "Moitié prix API, ~30% de quota en moins par jeton",
+        "b1": ("Entrée ($27.2)", "Opus +0.9% · Sonnet +1.2%", "0.67x quota / jeton"),
+        "b2": ("Écriture 1h ($25.7)", "Opus +0.5% · Sonnet +0.7%", "0.70–0.74x (~1.49x $/1%)"),
+        "b3": ("Lecture (141M vs 177M)", "Opus +0.5% · Sonnet +0.5%", "~0.68x quota / jeton"),
+    },
+    "es": {
+        "aria": "Pesos medidos del límite semanal de Claude Code por tipo de token y modelo",
+        "t1": "Opus 5.6: peso medido vs. precio API", "m1": "Normalizado a entrada directa = 1.00x",
+        "a1": ("Entrada y salida", "1.00x · ~4.6x", "Sigue el 1:5 API (~$3 / 0.1%)"),
+        "a2": ("Escritura caché 1h ($8/M)", "1.16x medido (no 2.0x)", "Cerca de tarifa 5m (~$5.2 / 0.1%)"),
+        "a3": ("Lectura caché ($0.20/M)", "0.027x (no 0.05x)", "~45% menos extra (~$5.6 / 0.1%)"),
+        "t2": "Sonnet 5.6 vs. Opus 5.6 (~$26 en API)", "m2": "Mitad de precio API, ~30% menos cuota por token",
+        "b1": ("Entrada ($27.2)", "Opus +0.9% · Sonnet +1.2%", "0.67x cuota / tok"),
+        "b2": ("Escritura 1h ($25.7)", "Opus +0.5% · Sonnet +0.7%", "0.70–0.74x (~1.49x $/1%)"),
+        "b3": ("Lectura (141M vs 177M)", "Opus +0.5% · Sonnet +0.5%", "~0.68x cuota / tok"),
+    },
+    "pt-BR": {
+        "aria": "Pesos medidos do limite semanal do Claude Code por tipo de token e modelo",
+        "t1": "Opus 5.6: peso medido vs. preço API", "m1": "Normalizado em entrada nova = 1.00x",
+        "a1": ("Entrada e saída", "1.00x · ~4.6x", "Segue o 1:5 API (~$3 / 0.1%)"),
+        "a2": ("Escrita cache 1h ($8/M)", "1.16x medido (não 2.0x)", "Perto da taxa 5m (~$5.2 / 0.1%)"),
+        "a3": ("Leitura cache ($0.20/M)", "0.027x (não 0.05x)", "~45% a menos extra (~$5.6)"),
+        "t2": "Sonnet 5.6 vs. Opus 5.6 (~$26 em API)", "m2": "Metade do preço API, ~30% menos cota por token",
+        "b1": ("Entrada ($27.2)", "Opus +0.9% · Sonnet +1.2%", "0.67x cota / tok"),
+        "b2": ("Escrita 1h ($25.7)", "Opus +0.5% · Sonnet +0.7%", "0.70–0.74x (~1.49x $/1%)"),
+        "b3": ("Leitura (141M vs 177M)", "Opus +0.5% · Sonnet +0.5%", "~0.68x cota / tok"),
+    },
+}
+
+
 def browser_auth_boundary_html(lang="en"):
     return two_track_matte_diagram_html(BROWSER_AUTH_BOUNDARY, lang, arrows=(True, False))
 
 
 def lazy_profile_split_html(lang="en"):
     return two_track_matte_diagram_html(LAZY_PROFILE_SPLIT, lang, arrows=(True, True))
+
+
+def claude_limit_weights_html(lang="en"):
+    return two_track_matte_diagram_html(CLAUDE_LIMIT_WEIGHTS, lang, arrows=(False, False))
 
 
 def protocol_layers_html(lang="en"):
@@ -1500,6 +1607,8 @@ def body_html(markdown, lang="en", ui=None, blog_ui=None, localized_slugs=None):
                 blocks.append(browser_auth_boundary_html(lang))
             elif lang_name == "diagram" and given.strip() == "lazy-profile-split":
                 blocks.append(lazy_profile_split_html(lang))
+            elif lang_name == "diagram" and given.strip() == "claude-limit-weights":
+                blocks.append(claude_limit_weights_html(lang))
             else:
                 default_label = output_label if lang_name in ("", "text") else LANGUAGE_NAMES.get(lang_name, lang_name.capitalize())
                 label = given.strip() or default_label

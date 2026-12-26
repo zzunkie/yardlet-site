@@ -133,6 +133,9 @@
 <p class="feed"><a href="feed.xml">訂閱 Feed</a></p>
 </header>
 <ul class="post-list">
+<li><p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-12-26">2026年12月26日</time></span><span>閱讀約 9 分鐘</span></p>
+<h2><a href="claude-code-subscription-limit-tokens-measured.html">什麼在消耗 Claude Code 每週額度：四種 token 逐項實測</a></h2>
+<p>我們在 Claude Opus 5.6 與 Sonnet 5.6 上分別隔離測試新輸入、1 小時快取寫入、快取讀取與輸出四種 token，並以 0.1% 精度記錄每週額度變化。快取讀取會計入額度，1 小時快取寫入接近 5 分鐘快取費率，Sonnet 單 token 消耗約為 Opus 的 0.65x 到 0.74x。</p></li>
 <li><p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-12-18">2026年12月18日</time></span><span>閱讀約 9 分鐘</span></p>
 <h2><a href="ai-agent-browser-login-vault-passkeys-cookie-isolation.html">AI 代理瀏覽器登入：不暴露密碼處理 2FA、通行密鑰與 Cookie</a></h2>
 <p>如何讓編碼代理登入真實網站，同時不讓密碼、TOTP 種子或通行密鑰私鑰進入 LLM 上下文：封鎖自動填入後的 6 條側通道外洩、暫時性 CDP WebAuthn 通行密鑰，以及 Chromium Cookie 陷阱。</p></li>

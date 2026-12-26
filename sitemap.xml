@@ -149,7 +149,7 @@
   </url>
   <url>
     <loc>https://yardlet.app/blog/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
@@ -163,7 +163,7 @@
   </url>
   <url>
     <loc>https://yardlet.app/ko/blog/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
@@ -177,7 +177,7 @@
   </url>
   <url>
     <loc>https://yardlet.app/ja/blog/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
@@ -191,7 +191,7 @@
   </url>
   <url>
     <loc>https://yardlet.app/zh-Hans/blog/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
@@ -205,7 +205,7 @@
   </url>
   <url>
     <loc>https://yardlet.app/zh-Hant/blog/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
@@ -219,7 +219,7 @@
   </url>
   <url>
     <loc>https://yardlet.app/es/blog/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
@@ -233,7 +233,7 @@
   </url>
   <url>
     <loc>https://yardlet.app/de/blog/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
@@ -247,7 +247,7 @@
   </url>
   <url>
     <loc>https://yardlet.app/fr/blog/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
@@ -261,7 +261,7 @@
   </url>
   <url>
     <loc>https://yardlet.app/pt-BR/blog/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/"/>
@@ -272,6 +272,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html</loc>
@@ -498,6 +512,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
   </url>
   <url>
+    <loc>https://yardlet.app/ko/blog/claude-code-subscription-limit-tokens-measured.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html"/>
+  </url>
+  <url>
     <loc>https://yardlet.app/ko/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html</loc>
     <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html"/>
@@ -720,6 +748,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/ja/blog/claude-code-subscription-limit-tokens-measured.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/ja/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html</loc>
@@ -946,6 +988,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
   </url>
   <url>
+    <loc>https://yardlet.app/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html"/>
+  </url>
+  <url>
     <loc>https://yardlet.app/zh-Hans/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html</loc>
     <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html"/>
@@ -1168,6 +1224,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/zh-Hant/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html</loc>
@@ -1394,6 +1464,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
   </url>
   <url>
+    <loc>https://yardlet.app/es/blog/claude-code-subscription-limit-tokens-measured.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html"/>
+  </url>
+  <url>
     <loc>https://yardlet.app/es/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html</loc>
     <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html"/>
@@ -1616,6 +1700,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/de/blog/claude-code-subscription-limit-tokens-measured.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/de/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html</loc>
@@ -1842,6 +1940,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
   </url>
   <url>
+    <loc>https://yardlet.app/fr/blog/claude-code-subscription-limit-tokens-measured.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html"/>
+  </url>
+  <url>
     <loc>https://yardlet.app/fr/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html</loc>
     <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html"/>
@@ -2064,6 +2176,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/logger-isenabled-macos-15.html"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/logger-isenabled-macos-15.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/logger-isenabled-macos-15.html"/>
+  </url>
+  <url>
+    <loc>https://yardlet.app/pt-BR/blog/claude-code-subscription-limit-tokens-measured.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-subscription-limit-tokens-measured.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html"/>
   </url>
   <url>
     <loc>https://yardlet.app/pt-BR/blog/ai-agent-browser-login-vault-passkeys-cookie-isolation.html</loc>

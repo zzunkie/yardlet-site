@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>什麼在消耗 Claude Code 每週額度：四種 token 逐項實測 · Yardlet 部落格</title>
+<meta name="description" content="我們在 Claude Opus 5.6 與 Sonnet 5.6 上分別隔離測試新輸入、1 小時快取寫入、快取讀取與輸出四種 token，並以 0.1% 精度記錄每週額度變化。快取讀取會計入額度，1 小時快取寫入接近 5 分鐘快取費率，Sonnet 單 token 消耗約為 Opus 的 0.65x 到 0.74x。">
+<link rel="canonical" href="https://yardlet.app/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 部落格" href="https://yardlet.app/zh-Hant/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html">
+<meta property="og:title" content="什麼在消耗 Claude Code 每週額度：四種 token 逐項實測">
+<meta property="og:description" content="我們在 Claude Opus 5.6 與 Sonnet 5.6 上分別隔離測試新輸入、1 小時快取寫入、快取讀取與輸出四種 token，並以 0.1% 精度記錄每週額度變化。快取讀取會計入額度，1 小時快取寫入接近 5 分鐘快取費率，Sonnet 單 token 消耗約為 Opus 的 0.65x 到 0.74x。">
+<meta property="og:image" content="https://yardlet.app/blog/og/claude-code-subscription-limit-tokens-measured.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="什麼在消耗 Claude Code 每週額度：四種 token 逐項實測">
+<meta property="article:published_time" content="2026-12-26">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="什麼在消耗 Claude Code 每週額度：四種 token 逐項實測">
+<meta name="twitter:description" content="我們在 Claude Opus 5.6 與 Sonnet 5.6 上分別隔離測試新輸入、1 小時快取寫入、快取讀取與輸出四種 token，並以 0.1% 精度記錄每週額度變化。快取讀取會計入額度，1 小時快取寫入接近 5 分鐘快取費率，Sonnet 單 token 消耗約為 Opus 的 0.65x 到 0.74x。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/claude-code-subscription-limit-tokens-measured.png">
+<meta name="twitter:image:alt" content="什麼在消耗 Claude Code 每週額度：四種 token 逐項實測">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hant", "headline": "什麼在消耗 Claude Code 每週額度：四種 token 逐項實測", "description": "我們在 Claude Opus 5.6 與 Sonnet 5.6 上分別隔離測試新輸入、1 小時快取寫入、快取讀取與輸出四種 token，並以 0.1% 精度記錄每週額度變化。快取讀取會計入額度，1 小時快取寫入接近 5 分鐘快取費率，Sonnet 單 token 消耗約為 Opus 的 0.65x 到 0.74x。", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "wordCount": 3190, "url": "https://yardlet.app/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html", "image": "https://yardlet.app/blog/og/claude-code-subscription-limit-tokens-measured.png", "mainEntityOfPage": "https://yardlet.app/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "Claude Code 額度, Claude Code 每週額度, Claude Code 快取讀取額度, Opus 5.6 Sonnet 5.6 訂閱額度比較, Claude Code utilization_precise, Claude Code token 權重"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章節">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hant/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首頁章節">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hant/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>什麼是 Yardlet</a></li>
+            <li><a class="task" href="/zh-Hant/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>掌握各帳號額度</a></li>
+            <li><a class="task" href="/zh-Hant/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>讓代理協同作業</a></li>
+            <li><a class="task" href="/zh-Hant/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>各家代理，統一操作</a></li>
+            <li><a class="task" href="/zh-Hant/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原句傳遞你的核准</a></li>
+            <li><a class="task" href="/zh-Hant/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>審查後直接合併</a></li>
+            <li><a class="task" href="/zh-Hant/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理專用的瀏覽器</a></li>
+            <li><a class="task" href="/zh-Hant/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>所有代理共用的連結器</a></li>
+            <li><a class="task" href="/zh-Hant/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>用手機隨時掌握</a></li>
+            <li><a class="task" href="/zh-Hant/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>安心試用</a></li>
+            <li><a class="task" href="/zh-Hant/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安裝</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文件">
+          <p class="group">文件</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隱私權政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用條款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日誌</a></li>
+            <li><a class="task" href="/zh-Hant/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>部落格</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免費且開源，MIT 授權</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">部落格</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hant/#what">什麼是 Yardlet</a></li>
+            <li><a href="/zh-Hant/#accounts">掌握各帳號額度</a></li>
+            <li><a href="/zh-Hant/#together">讓代理協同作業</a></li>
+            <li><a href="/zh-Hant/#agents">各家代理，統一操作</a></li>
+            <li><a href="/zh-Hant/#approvals">原句傳遞你的核准</a></li>
+            <li><a href="/zh-Hant/#review">審查後直接合併</a></li>
+            <li><a href="/zh-Hant/#browser">代理專用的瀏覽器</a></li>
+            <li><a href="/zh-Hant/#connectors">所有代理共用的連結器</a></li>
+            <li><a href="/zh-Hant/#phone">用手機隨時掌握</a></li>
+            <li><a href="/zh-Hant/#trust">安心試用</a></li>
+            <li><a href="/zh-Hant/#install">安裝</a></li>
+            <li class="sep"><a href="/privacy.html">隱私權政策</a></li>
+            <li><a href="/terms.html">使用條款</a></li>
+            <li><a href="/changelog.html">更新日誌</a></li>
+            <li><a href="/zh-Hant/blog/">部落格</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 原始碼</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">部落格</span></p>
+        <nav class="bar-links" aria-label="網站導覽">
+          <details class="lang-switch">
+            <summary aria-label="語言: 繁體中文" title="語言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">繁體</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a></li>
+              <li><a href="/es/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hant/">首頁</a>
+          <a class="btn btn-small btn-github bar-gh" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下載</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-12-26">2026年12月26日</time></span><span>閱讀約 9 分鐘</span></p>
+<h1>什麼在消耗 Claude Code 每週額度：四種 token 逐項實測</h1>
+<p class="dek">我們在 Claude Opus 5.6 與 Sonnet 5.6 上分別隔離測試新輸入、1 小時快取寫入、快取讀取與輸出四種 token，並以 0.1% 精度記錄每週額度變化。快取讀取會計入額度，1 小時快取寫入接近 5 分鐘快取費率，Sonnet 單 token 消耗約為 Opus 的 0.65x 到 0.74x。</p>
+</header>
+<div class="post-body">
+<p>網路上關於 Claude Code 每週額度的說法互相矛盾。有些文章說提示詞快取讀取幾乎不算進訂閱上限；也有人假設上限照 API 定價一美元換一美元扣減，或宣稱 Opus 耗盡每週配額的速度是 Sonnet 的 2x 到 11x。</p>
+<p>Anthropic 沒有公開訂閱額度的權重公式，日常混合開發的紀錄也分不清各類 token 的佔比。2026 年十二月 26 日，我們在 <code>claude 2.1.358</code> 上針對 <code>claude-opus-5-6</code> 與 <code>claude-sonnet-5-6</code> 執行一組對照負載，每次只花單一種 token（新輸入、一小時快取寫入、快取讀取、輸出），並在每個區段前後記錄七天額度的變化。</p>
+<p>快取讀取確實會計入每週額度，但比 API 定價再多折約 45%。在 Opus 5.6 上讀取 <code>140.8M</code> 快取 token 讓七天量表上升 <code>+0.5%</code>，在 Sonnet 5.6 上讀取 <code>176.5M</code> 同樣上升 <code>+0.5%</code>。以 Opus 換算，快取讀取每 token 的權重約為未快取輸入的 <code>0.027x</code>，比 API 定價的 <code>0.05x</code> 輕，但在長工作階段裡累積起來很有感。</p>
+<p>一小時快取寫入的額度消耗接近 5 分鐘快取的費率。未快取輸入與輸出大致沿著 API 定價 1:5 的比例扣減（Opus 5.6 每 <code>0.1%</code> 約合 <code>$3.0</code>）。一小時快取寫入的 API 定價是未快取輸入的 <code>2.0x</code>，實際扣掉的額度卻只有未快取輸入的 <code>1.16x</code> 到 <code>1.29x</code>（Opus 每 <code>0.1%</code> 約合 <code>$5.2</code>），正好對上 5 分鐘快取 <code>1.25x</code> 的倍率。</p>
+<p>從 Opus 5.6 改用 Sonnet 5.6，單 token 額度消耗只少掉約 <code>26%</code> 到 <code>35%</code>，即使 Sonnet 5.6 的 API 定價只有一半（<code>0.50x</code>）。在四種 token 上，Sonnet 5.6 單 token 消耗的額度大約都是 Opus 5.6 的 <code>0.65x</code> 到 <code>0.74x</code>。同樣花 <code>1%</code> 每週額度，Opus 5.6 換到的 API 定價美元值比 Sonnet 5.6 多出約 <code>1.3x</code> 到 <code>1.5x</code>。</p>
+<h2 id="0-1"><a class="anchor" href="#0-1" aria-hidden="true">#</a>以 0.1% 解析度量測</h2>
+<p><code>/usage</code> 畫面會把方案使用率無條件進位到整數百分比，小幅度變化全被蓋掉。直接送出 Claude Code 內部的 <code>get_usage</code> 控制請求（與 <code>/usage</code> 走同一條本機呼叫，不消耗任何模型輪次），就能取得以 <code>0.1%</code> 遞增的 <code class="long">seven_day.utilization_precise</code> 欄位，以及每 60 到 90 秒更新一次的伺服器 <code>as_of</code> 時間戳記。</p>
+<p>所有測試都在 2026 年十二月 26 日於同一個個人 Claude 訂閱帳號執行（僅有 <code>seven_day</code> 視窗，<code>five_hour: null</code>，用量佔比中 <code>Claude Code</code> 為 100%，版本 <code>claude 2.1.358</code>）。當天 Anthropic 公開的 API 定價與 CLI 回傳的 <code>total_cost_usd</code> 吻合到小數點後第七位：</p>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>模型</th><th>新輸入 (<code>/1M</code>)</th><th>5m 快取寫入 (<code>/1M</code>)</th><th>1h 快取寫入 (<code>/1M</code>)</th><th>快取讀取 (<code>/1M</code>)</th><th>輸出 (<code>/1M</code>)</th></tr></thead><tbody><tr><td data-label="模型"><span><code>claude-opus-5-6</code></span></td><td data-label="新輸入 (/1M)"><span><code>$4.00</code></span></td><td data-label="5m 快取寫入 (/1M)"><span><code>$5.00</code></span></td><td data-label="1h 快取寫入 (/1M)"><span><code>$8.00</code></span></td><td data-label="快取讀取 (/1M)"><span><code>$0.20</code></span></td><td data-label="輸出 (/1M)"><span><code>$20.00</code></span></td></tr><tr><td data-label="模型"><span><code>claude-sonnet-5-6</code></span></td><td data-label="新輸入 (/1M)"><span><code>$2.00</code></span></td><td data-label="5m 快取寫入 (/1M)"><span><code>$2.50</code></span></td><td data-label="1h 快取寫入 (/1M)"><span><code>$4.00</code></span></td><td data-label="快取讀取 (/1M)"><span><code>$0.10</code></span></td><td data-label="輸出 (/1M)"><span><code>$10.00</code></span></td></tr></tbody></table></div>
+<p>為了把四種 token 分乾淨，我們透過 <code class="long">/opt/homebrew/bin/claude -p --output-format stream-json --strict-mcp-config --no-session-persistence</code> 跑四種負載，每個區段前後都等到新的 <code>as_of</code> 讀數再記錄。</p>
+<p>測新輸入（<code>in</code>）時，設定 <code>DISABLE_PROMPT_CACHING=1</code>，讓 <code class="long">cache_creation_input_tokens</code> 與 <code>cache_read_input_tokens</code> 維持在 <code>0</code>，接著送出內容互不重複的 565K token 合成提示詞（Opus <code>12</code> 輪、Sonnet <code>24</code> 輪），只要求回 <code>"OK"</code>（輸出 4 個 token）。</p>
+<p>測一小時快取寫入（<code>cc_1h</code>）時，維持預設快取開啟（Claude Code 訂閱會自動套用一小時暫時快取），在全新的工作階段送出不重複提示詞，分兩種大小測試（小於 200K 的 <code>160K</code> 與大於 200K 的 <code>554K</code>），讓 <code>99.8%+</code> 的定價費用落在 <code class="long">ephemeral_1h_input_tokens</code>。</p>
+<p>測快取讀取（<code>cr</code>）時，開一個持久的 <code>stream-json</code> 工作階段，先送一次 <code>687K</code> token 語料預熱快取，等預熱後的新 <code>as_of</code> 出現再定基準線以排除寫入成本，接著連續送 <code>200</code> 輪（Opus）或 <code>250</code> 輪（Sonnet）<code class="long">"Ping N: reply with only OK"</code>，讓預熱後 <code>99.7%</code> 的費用都來自 <code>cache_read_input_tokens</code>。</p>
+<p>測輸出（<code>out</code>）時，並行開 <code>14</code> 個全新工作階段，每輪產出 <code>~50K</code> 輸出 token（Opus 每個工作階段跑 <code>1</code> 輪共 <code>705K</code> 輸出；Sonnet 每個工作階段跑 <code>2</code> 輪共 <code>1.39M</code> 輸出），讓 <code>85%</code> 到 <code>88%</code> 的定價費用集中在 <code>output_tokens</code>，再扣掉每輪固定的 <code>17K</code> 系統提示詞快取寫入。</p>
+<p>零請求閒置 54 分鐘的對照區段完全沒動（<code>10.1% -&gt; 10.1%</code>，<code>+0.0%</code>）。因為 <code class="long">seven_day.utilization_precise</code> 以 <code>0.1%</code> 跳動，每次差值帶有 <code>+-0.05%</code> 的四捨五入誤差（<code>+0.5%</code> 的區段約 <code>+-10%</code>，<code>+0.9%</code> 到 <code>+1.2%</code> 的區段約 <code>+-5%</code>）。我們也比對了本機 <code>~/.claude/projects</code> 的 JSONL 檔案，把每個視窗內同一帳號並行的背景花費一併列出。方案等級、地區、尖峰負載，以及未來 Anthropic 伺服器端調整，都可能改變每 <code>1%</code> 的絕對美元數與相對權重。</p>
+<h2 id="10"><a class="anchor" href="#10" aria-hidden="true">#</a>全部 10 次測試結果</h2>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>次數</th><th>模型</th><th>Token 類型</th><th>主要 token</th><th>API 定價</th><th>同帳號背景花費</th><th><code>7d precise</code> 變化</th><th>每 <code>0.1%</code> 定價 <code>$</code></th><th>每 <code>1M</code> token 額度消耗</th></tr></thead><tbody><tr><td data-label="次數"><span>1</span></td><td data-label="模型"><span>Opus 5.6</span></td><td data-label="Token 類型"><span>新輸入 (<code>565K x 12</code>)</span></td><td data-label="主要 token"><span><code>6.786M</code></span></td><td data-label="API 定價"><span><code>$27.15</code></span></td><td data-label="同帳號背景花費"><span><code>$0.25</code></span></td><td data-label="7d precise 變化"><span><code>12.9 -&gt; 13.8</code> (<code>+0.9%</code>)</span></td><td data-label="每 0.1% 定價 $"><span><code>$3.02</code></span></td><td data-label="每 1M token 額度消耗"><span><code>0.1326%</code></span></td></tr><tr><td data-label="次數"><span>2</span></td><td data-label="模型"><span>Opus 5.6</span></td><td data-label="Token 類型"><span>1h 快取寫入 (<code>554K x 6</code>)</span></td><td data-label="主要 token"><span><code>3.321M</code></span></td><td data-label="API 定價"><span><code>$26.59</code></span></td><td data-label="同帳號背景花費"><span><code>$0.00</code></span></td><td data-label="7d precise 變化"><span><code>7.3 -&gt; 7.8</code> (<code>+0.5%</code>)</span></td><td data-label="每 0.1% 定價 $"><span><code>$5.32</code></span></td><td data-label="每 1M token 額度消耗"><span><code>0.1505%</code></span></td></tr><tr><td data-label="次數"><span>3</span></td><td data-label="模型"><span>Opus 5.6</span></td><td data-label="Token 類型"><span>1h 快取寫入 (<code>160K x 20</code>)</span></td><td data-label="主要 token"><span><code>3.206M</code></span></td><td data-label="API 定價"><span><code>$25.70</code></span></td><td data-label="同帳號背景花費"><span><code>$0.80</code></span></td><td data-label="7d precise 變化"><span><code>10.9 -&gt; 11.4</code> (<code>+0.5%</code>)</span></td><td data-label="每 0.1% 定價 $"><span><code>$5.14</code></span></td><td data-label="每 1M token 額度消耗"><span><code>0.1560%</code></span></td></tr><tr><td data-label="次數"><span>4</span></td><td data-label="模型"><span>Opus 5.6</span></td><td data-label="Token 類型"><span>快取讀取 (<code>700K x 200</code>)</span></td><td data-label="主要 token"><span><code>140.820M</code></span></td><td data-label="API 定價"><span><code>$28.26</code></span></td><td data-label="同帳號背景花費"><span><code>$0.73</code></span></td><td data-label="7d precise 變化"><span><code>7.9 -&gt; 8.4</code> (<code>+0.5%</code>)</span></td><td data-label="每 0.1% 定價 $"><span><code>$5.65</code></span></td><td data-label="每 1M token 額度消耗"><span><code>0.0036%</code></span></td></tr><tr><td data-label="次數"><span>5</span></td><td data-label="模型"><span>Opus 5.6</span></td><td data-label="Token 類型"><span>輸出 (<code>50K x 14</code>)</span></td><td data-label="主要 token"><span><code>0.705M</code></span></td><td data-label="API 定價"><span><code>$16.09</code> (輸出 <code>$14.11</code>)</span></td><td data-label="同帳號背景花費"><span><code>$2.98</code></span></td><td data-label="7d precise 變化"><span><code>11.4 -&gt; 11.9</code> (<code>+0.5%</code>)</span></td><td data-label="每 0.1% 定價 $"><span><code>~$3.3</code> (淨輸出)</span></td><td data-label="每 1M token 額度消耗"><span><code>~0.61%</code></span></td></tr><tr><td data-label="次數"><span>6</span></td><td data-label="模型"><span>Sonnet 5.6</span></td><td data-label="Token 類型"><span>新輸入 (<code>565K x 24</code>)</span></td><td data-label="主要 token"><span><code>13.581M</code></span></td><td data-label="API 定價"><span><code>$27.17</code></span></td><td data-label="同帳號背景花費"><span><code>$0.64</code></span></td><td data-label="7d precise 變化"><span><code>13.8 -&gt; 15.0</code> (<code>+1.2%</code>)</span></td><td data-label="每 0.1% 定價 $"><span><code>$2.26</code></span></td><td data-label="每 1M token 額度消耗"><span><code>0.0884%</code></span></td></tr><tr><td data-label="次數"><span>7</span></td><td data-label="模型"><span>Sonnet 5.6</span></td><td data-label="Token 類型"><span>1h 快取寫入 (<code>554K x 12</code>)</span></td><td data-label="主要 token"><span><code>6.649M</code></span></td><td data-label="API 定價"><span><code>$26.61</code></span></td><td data-label="同帳號背景花費"><span><code>$1.55</code></span></td><td data-label="7d precise 變化"><span><code>8.5 -&gt; 9.3</code> (<code>+0.8%</code>)</span></td><td data-label="每 0.1% 定價 $"><span><code>$3.33</code></span></td><td data-label="每 1M token 額度消耗"><span><code>0.1203%</code></span></td></tr><tr><td data-label="次數"><span>8</span></td><td data-label="模型"><span>Sonnet 5.6</span></td><td data-label="Token 類型"><span>1h 快取寫入 (<code>160K x 40</code>)</span></td><td data-label="主要 token"><span><code>6.426M</code></span></td><td data-label="API 定價"><span><code>$25.75</code></span></td><td data-label="同帳號背景花費"><span><code>$0.79</code></span></td><td data-label="7d precise 變化"><span><code>10.2 -&gt; 10.9</code> (<code>+0.7%</code>)</span></td><td data-label="每 0.1% 定價 $"><span><code>$3.68</code></span></td><td data-label="每 1M token 額度消耗"><span><code>0.1089%</code></span></td></tr><tr><td data-label="次數"><span>9</span></td><td data-label="模型"><span>Sonnet 5.6</span></td><td data-label="Token 類型"><span>快取讀取 (<code>706K x 250</code>)</span></td><td data-label="主要 token"><span><code>176.509M</code></span></td><td data-label="API 定價"><span><code>$17.71</code></span></td><td data-label="同帳號背景花費"><span><code>$3.37</code></span></td><td data-label="7d precise 變化"><span><code>15.8 -&gt; 16.3</code> (<code>+0.5%</code>)</span></td><td data-label="每 0.1% 定價 $"><span><code>~$4.1</code> (淨讀取)</span></td><td data-label="每 1M token 額度消耗"><span><code>~0.0024%</code></span></td></tr><tr><td data-label="次數"><span>10</span></td><td data-label="模型"><span>Sonnet 5.6</span></td><td data-label="Token 類型"><span>輸出 (<code>50K x 28</code>)</span></td><td data-label="主要 token"><span><code>1.387M</code></span></td><td data-label="API 定價"><span><code>$15.89</code> (輸出 <code>$13.87</code>)</span></td><td data-label="同帳號背景花費"><span><code>$6.09</code></span></td><td data-label="7d precise 變化"><span><code>15.0 -&gt; 15.7</code> (<code>+0.7%</code>)</span></td><td data-label="每 0.1% 定價 $"><span><code>~$2.6</code> (淨輸出)</span></td><td data-label="每 1M token 額度消耗"><span><code>~0.39%</code></span></td></tr></tbody></table></div>
+<p><em>(第 5、9、10 次的「淨值」欄位以實測的 Opus 快取費率扣除固定系統提示詞快取寫入與背景花費。第 1、2、3、6、8 這五次短程核心測試的背景花費落在 <code>$0.00</code> 到 <code>$0.80</code>，低於額度的 <code>0.02%</code>。就算直接看未調整的原始數字，每種 token 的走向都相同。)</em></p>
+<figure class="modes-diagram" role="img" aria-label="依 Token 類型與模型實測的 Claude Code 每週額度權重"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">Opus 5.6：實測權重對比 API 定價</span><span class="mode-meta">以一般輸入 = 1.00x 為基準</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">一般輸入與輸出</span><span class="mode-node-code">1.00x · ~4.6x</span><span class="mode-node-sub">貼近 API 1:5 (~$3 / 0.1%)</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node step"><span class="mode-node-title">1小時快取寫入 ($8/M)</span><span class="mode-node-code">實測 1.16x (低於 2.0x)</span><span class="mode-node-sub">接近 5 分鐘費率 (~$5.2 / 0.1%)</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node light"><span class="mode-node-title">快取讀取 ($0.20/M)</span><span class="mode-node-code">0.027x (低於 0.05x)</span><span class="mode-node-sub">較定價再折約 45% (~$5.6)</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">Sonnet 5.6 對比 Opus 5.6 (定價約 $26)</span><span class="mode-meta">API 定價減半，單 Token 額度約省 30%</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">一般輸入 ($27.2)</span><span class="mode-node-code">Opus +0.9% · Sonnet +1.2%</span><span class="mode-node-sub">單 Token 0.67x</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node sandbox"><span class="mode-node-title">1小時寫入 ($25.7)</span><span class="mode-node-code">Opus +0.5% · Sonnet +0.7%</span><span class="mode-node-sub">0.70–0.74x (每 1% 約 1.49x)</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node light"><span class="mode-node-title">快取讀取 (141M vs 177M)</span><span class="mode-node-code">Opus +0.5% · Sonnet +0.5%</span><span class="mode-node-sub">單 Token ~0.68x</span></div></div></div></figure>
+<h2 id="45"><a class="anchor" href="#45" aria-hidden="true">#</a>快取讀取會扣額度，比定價再輕約 45%</h2>
+<p>在 API 上，Opus 5.6 的快取讀取比未快取輸入便宜 95%（<code>$0.20/M</code> 對 <code>$4.00/M</code>，比率為 <code>0.05x</code>）。由於多數模型的 API 每分鐘輸入 token 限流（ITPM）也排除快取命中的 token，不少文章把同一套規則套進 Claude 訂閱，說快取讀取幾乎不扣額度。</p>
+<p>實測證明會扣。對預熱完成的 <code>700K</code> token 上下文連發 200 次只回 <code>"OK"</code> 的短訊，累積 <code>140.82M</code> 快取讀取 token（定價 <code>$28.26</code>），<code class="long">seven_day.utilization_precise</code> 就從 <code>7.9%</code> 升到 <code>8.4%</code>（<code>+0.5%</code>）。換到 Sonnet 5.6 跑 250 次（<code>176.51M</code> 快取讀取 token，定價 <code>$17.71</code>），量表也從 <code>15.8%</code> 升到 <code>16.3%</code>（<code>+0.5%</code>）。</p>
+<p>拿 <code>0.0036% / 1M</code> 對照新輸入的 <code>0.1326% / 1M</code>，兩款模型的快取讀取大約都是未快取輸入的 <code>0.027x</code>。以每美元定價來算，這比新輸入或輸出輕了約 45%，所以快取命中的工作階段確實比冷啟動撐得久。不過每百萬 token <code>0.0036%</code> 在代理迴圈裡一樣會越滾越大：在 <code>500K</code> token 上下文跑 200 輪工具呼叫，光是上下文重播就會吃掉 <code>100M</code> 快取讀取（Opus 上約 <code>~0.36%</code>），還沒算新的寫入與產出的程式碼。</p>
+<h2 id="5"><a class="anchor" href="#5" aria-hidden="true">#</a>一小時快取寫入的消耗接近 5 分鐘費率</h2>
+<p>Claude Code 訂閱預設開啟一小時暫時性提示詞快取（<code class="long">ephemeral_1h_input_tokens</code>），API 定價是基本輸入的 <code>2.0x</code>（Opus 5.6 為 <code>$8/M</code>，Sonnet 5.6 為 <code>$4/M</code>）。如果每週額度也按 <code>2.0x</code> 計算，Opus 寫入 <code>3.32M</code> 個一小時快取 token（<code>$26.59</code>）應該會扣掉 <code>~0.88%</code>，對齊 <code>6.79M</code> 個新輸入 token（<code>$27.15 -&gt; +0.9%</code>）。</p>
+<p>實際上兩組 Opus 一小時快取寫入都只扣了 <code>+0.5%</code>：</p>
+<ul>
+<li><code>554K</code> 提示詞大小（<code>3.321M</code> token，<code>$26.59</code>，背景花費 <code>$0.00</code>）：<code>7.3% -&gt; 7.8%</code>（<code>+0.5%</code>，<code>0.1505% / 1M</code>）</li>
+<li><code>160K</code> 提示詞大小（<code>3.206M</code> token，<code>$25.70</code>，背景花費 <code>$0.80</code>）：<code>10.9% -&gt; 11.4%</code>（<code>+0.5%</code>，<code>0.1560% / 1M</code>）</li>
+</ul>
+<p>用 <code>0.153% / 1M</code> 除以新輸入的 <code>0.1326% / 1M</code> 得到 <code>1.16x</code>。Sonnet 5.6（<code>0.114% / 1M</code> 對 <code>0.0884% / 1M</code>）則是 <code>1.29x</code>。兩者都落在 <code>1.25x</code> 附近，也就是 5 分鐘快取寫入的 API 倍率（Opus <code>$5/M</code>，Sonnet <code>$2.50/M</code>）。</p>
+<p>把 <code>160K</code> 與 <code>554K</code> 兩組並排比較，輸入超過 <code>200K</code> token 後也沒有額外加價，不論 Opus 5.6（每 <code>0.1%</code> 對應 <code>$5.14</code> 與 <code>$5.32</code>）或 Sonnet 5.6（每 <code>0.1%</code> 對應 <code>$3.68</code> 與 <code>$3.33</code>）都一樣。</p>
+<h2 id="sonnet-5-6-token-30"><a class="anchor" href="#sonnet-5-6-token-30" aria-hidden="true">#</a>Sonnet 5.6 定價減半，單 token 額度只省約 30%</h2>
+<p>在 Anthropic 的 API 價目表上，Sonnet 5.6 每一欄都正好是 Opus 5.6 的一半（<code>$2/$4/$0.10/$10</code> 對 <code>$4/$8/$0.20/$20</code>）。我們原先預期兩款模型花掉等額 API 定價（<code>~$26</code>）時，扣掉的百分比應該一致。</p>
+<p>然而在間隔一分鐘連續跑完的 <code>160K</code> 配對測試中，兩者定價花費幾乎相同（<code>$25.75</code> 對 <code>$25.70</code>，背景花費 <code>$0.79</code> 對 <code>$0.80</code>），Sonnet 5.6 卻讓量表前進 <code>+0.7%</code>，Opus 5.6 只前進 <code>+0.5%</code>。這個落差在四種 token 上全都成立：</p>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>Token 類型</th><th>Opus 5.6 (<code>每 1% 定價 $</code>)</th><th>Sonnet 5.6 (<code>每 1% 定價 $</code>)</th><th>每 <code>1%</code> 定價美元值比 (Opus / Sonnet)</th><th>單 token 額度消耗比 (Sonnet / Opus)</th></tr></thead><tbody><tr><td data-label="Token 類型"><span>新輸入</span></td><td data-label="Opus 5.6 (每 1% 定價 $)"><span><code>$30.2</code></span></td><td data-label="Sonnet 5.6 (每 1% 定價 $)"><span><code>$22.6</code></span></td><td data-label="每 1% 定價美元值比 (Opus / Sonnet)"><span><code>1.34x</code></span></td><td data-label="單 token 額度消耗比 (Sonnet / Opus)"><span><code>0.67x</code></span></td></tr><tr><td data-label="Token 類型"><span>1h 快取寫入</span></td><td data-label="Opus 5.6 (每 1% 定價 $)"><span><code>$52.3</code></span></td><td data-label="Sonnet 5.6 (每 1% 定價 $)"><span><code>$35.0</code></span></td><td data-label="每 1% 定價美元值比 (Opus / Sonnet)"><span><code>1.49x</code></span></td><td data-label="單 token 額度消耗比 (Sonnet / Opus)"><span><code>0.74x</code></span></td></tr><tr><td data-label="Token 類型"><span>快取讀取</span></td><td data-label="Opus 5.6 (每 1% 定價 $)"><span><code>$56.5</code></span></td><td data-label="Sonnet 5.6 (每 1% 定價 $)"><span><code>~$41</code></span></td><td data-label="每 1% 定價美元值比 (Opus / Sonnet)"><span><code>~1.38x</code></span></td><td data-label="單 token 額度消耗比 (Sonnet / Opus)"><span><code>~0.68x</code></span></td></tr><tr><td data-label="Token 類型"><span>輸出</span></td><td data-label="Opus 5.6 (每 1% 定價 $)"><span><code>~$33</code></span></td><td data-label="Sonnet 5.6 (每 1% 定價 $)"><span><code>~$26</code></span></td><td data-label="每 1% 定價美元值比 (Opus / Sonnet)"><span><code>~1.27x</code></span></td><td data-label="單 token 額度消耗比 (Sonnet / Opus)"><span><code>~0.65x</code></span></td></tr></tbody></table></div>
+<p>Anthropic 並未說明為什麼 Sonnet 5.6 每美元 API 定價的額度權重高於 Opus 5.6（可能是訂閱權重仍沿用舊版 <code>$3/$15</code> 的 Sonnet 基準，也可能是內部推論服務成本的差異）。不論背後公式為何，從 Opus 5.6 切換到 Sonnet 5.6，每個 token 省下的額度大約只有 <code>26%</code> 到 <code>35%</code>，不到價目表暗示的 <code>50%</code>。</p>
+<h2 id="省下每週額度的做法"><a class="anchor" href="#省下每週額度的做法" aria-hidden="true">#</a>省下每週額度的做法</h2>
+<p>切換任務時就重開或壓縮長工作階段。讓 <code>500K</code> token 的對話紀錄橫跨數百輪工具呼叫，光是上下文重播就會扎實消耗每週額度（Opus 每 200 輪約 <code>~0.36%</code>），帶著昨天的除錯紀錄繼續跑比重新開始更花額度。</p>
+<p>保護好提示詞快取前綴，也讓輸出保持簡短。以每美元 API 定價換算，未快取輸入與輸出消耗額度的速度比快取流量快約 <code>1.6x</code> 到 <code>1.8x</code>（每 <code>0.1%</code> 約 <code>~$3.0</code> 對 <code>~$5.2</code> 到 <code>$5.6</code>）。改動前段提示詞會造成快取失效，而要求長篇解釋或傾印整個檔案，會直接踩在量表最陡的那一段（Opus 5.6 每 <code>1M</code> 輸出 token 約 <code>~0.61%</code>）。</p>
+<p>只在輪數差不多時才切降到 Sonnet。因為 Sonnet 5.6 每 token 省的是 <code>~30%</code> 而不是 <code>50%</code>，只要 Sonnet 得花額外兩輪重試才能修好 Opus 5.6 第一輪就解決的問題，最後扣掉的每週額度反而更多。</p>
+<p>不要用等值 API 金額去推估剩餘訂閱額度。光是這一個帳號上，<code>1%</code> 每週額度就能從 <code>$22.6</code>（Sonnet 新輸入）一路拉開到 <code>$56.5</code>（Opus 快取讀取），全看模型與快取比例，差距高達 <code>2.5x</code>。這也是為什麼我們在 <a href="https://github.com/zzunkie/yardlet">Yardlet</a> 的用量畫面中，把本機的等值 API token 費用與伺服器即時的 <code>get_usage</code> 額度分開顯示，而不互相換算。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hant/">Yardlet</a></strong> 是一款免費、開源的原生 Mac 應用程式，可並行執行真正的 Claude Code、Codex 與其他編碼代理 CLI，各自保留原有的登入狀態與對話紀錄。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hant/#install">下載 Mac 版</a><a class="btn btn-small btn-github" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>在 GitHub 檢視</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章導覽"><a href="./">← 所有文章</a><a href="feed.xml">Feed</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="頁尾">
+            <a href="/zh-Hant/">首頁</a>
+            <a href="/privacy.html">隱私權政策</a>
+            <a href="/terms.html">使用條款</a>
+            <a href="/changelog.html">更新日誌</a>
+            <a href="/zh-Hant/blog/">部落格</a>
+            <a href="/support.html">支援</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是以 MIT 授權釋出的個人開源專案。本網站不使用 Cookie 或第三方追蹤器，僅做匿名的造訪與下載計數。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

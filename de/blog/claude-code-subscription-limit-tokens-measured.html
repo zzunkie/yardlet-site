@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Was dein Claude-Code-Limit verbraucht: Jede Token-Art einzeln gemessen · Yardlet-Blog</title>
+<meta name="description" content="Wir haben frischen Input, 1-Stunden-Cache-Writes, Cache-Reads und Output-Tokens für Claude Opus 5.6 und Sonnet 5.6 in 0.1%-Schritten getrennt gemessen. Cache-Reads zählen mit, 1-Stunden-Cache-Writes verbrauchen fast so viel wie 5-Minuten-Writes, und Sonnet braucht ~0.65x bis 0.74x von Opus pro Token.">
+<link rel="canonical" href="https://yardlet.app/de/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/claude-code-subscription-limit-tokens-measured.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet-Blog" href="https://yardlet.app/de/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/de/blog/claude-code-subscription-limit-tokens-measured.html">
+<meta property="og:title" content="Was dein Claude-Code-Limit verbraucht: Jede Token-Art einzeln gemessen">
+<meta property="og:description" content="Wir haben frischen Input, 1-Stunden-Cache-Writes, Cache-Reads und Output-Tokens für Claude Opus 5.6 und Sonnet 5.6 in 0.1%-Schritten getrennt gemessen. Cache-Reads zählen mit, 1-Stunden-Cache-Writes verbrauchen fast so viel wie 5-Minuten-Writes, und Sonnet braucht ~0.65x bis 0.74x von Opus pro Token.">
+<meta property="og:image" content="https://yardlet.app/blog/og/claude-code-subscription-limit-tokens-measured.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Was dein Claude-Code-Limit verbraucht: Jede Token-Art einzeln gemessen">
+<meta property="article:published_time" content="2026-12-26">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Was dein Claude-Code-Limit verbraucht: Jede Token-Art einzeln gemessen">
+<meta name="twitter:description" content="Wir haben frischen Input, 1-Stunden-Cache-Writes, Cache-Reads und Output-Tokens für Claude Opus 5.6 und Sonnet 5.6 in 0.1%-Schritten getrennt gemessen. Cache-Reads zählen mit, 1-Stunden-Cache-Writes verbrauchen fast so viel wie 5-Minuten-Writes, und Sonnet braucht ~0.65x bis 0.74x von Opus pro Token.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/claude-code-subscription-limit-tokens-measured.png">
+<meta name="twitter:image:alt" content="Was dein Claude-Code-Limit verbraucht: Jede Token-Art einzeln gemessen">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "de", "headline": "Was dein Claude-Code-Limit verbraucht: Jede Token-Art einzeln gemessen", "description": "Wir haben frischen Input, 1-Stunden-Cache-Writes, Cache-Reads und Output-Tokens für Claude Opus 5.6 und Sonnet 5.6 in 0.1%-Schritten getrennt gemessen. Cache-Reads zählen mit, 1-Stunden-Cache-Writes verbrauchen fast so viel wie 5-Minuten-Writes, und Sonnet braucht ~0.65x bis 0.74x von Opus pro Token.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "wordCount": 2255, "url": "https://yardlet.app/de/blog/claude-code-subscription-limit-tokens-measured.html", "image": "https://yardlet.app/blog/og/claude-code-subscription-limit-tokens-measured.png", "mainEntityOfPage": "https://yardlet.app/de/blog/claude-code-subscription-limit-tokens-measured.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "Claude Code Rate-Limit, Claude Code Wochenlimit, Claude Code Prompt-Cache-Read-Limit, Opus 5.6 vs Sonnet 5.6 Abo-Limit, Claude Code utilization_precise, Claude Code Token-Gewichtung"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Abschnitte">
+      <div class="side-inner">
+        <a class="brand" href="/de/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Abschnitte der Startseite">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/de/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Was Yardlet ist</a></li>
+            <li><a class="task" href="/de/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Limits pro Konto</a></li>
+            <li><a class="task" href="/de/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agents im Zusammenspiel</a></li>
+            <li><a class="task" href="/de/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Alle Agents, ein Interface</a></li>
+            <li><a class="task" href="/de/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Freigaben im Wortlaut</a></li>
+            <li><a class="task" href="/de/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Prüfen, dann mergen</a></li>
+            <li><a class="task" href="/de/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>Browser für Agents</a></li>
+            <li><a class="task" href="/de/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Konnektoren für alle Agents</a></li>
+            <li><a class="task" href="/de/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>Vom Smartphone</a></li>
+            <li><a class="task" href="/de/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Sicher ausprobieren</a></li>
+            <li><a class="task" href="/de/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Installieren</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Dokumente">
+          <p class="group">Dokumente</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Datenschutz</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Nutzungsbedingungen</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Änderungsprotokoll</a></li>
+            <li><a class="task" href="/de/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Kostenlos &amp; Open Source, MIT-Lizenz</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/de/#what">Was Yardlet ist</a></li>
+            <li><a href="/de/#accounts">Limits pro Konto</a></li>
+            <li><a href="/de/#together">Agents im Zusammenspiel</a></li>
+            <li><a href="/de/#agents">Alle Agents, ein Interface</a></li>
+            <li><a href="/de/#approvals">Freigaben im Wortlaut</a></li>
+            <li><a href="/de/#review">Prüfen, dann mergen</a></li>
+            <li><a href="/de/#browser">Browser für Agents</a></li>
+            <li><a href="/de/#connectors">Konnektoren für alle Agents</a></li>
+            <li><a href="/de/#phone">Vom Smartphone</a></li>
+            <li><a href="/de/#trust">Sicher ausprobieren</a></li>
+            <li><a href="/de/#install">Installieren</a></li>
+            <li class="sep"><a href="/privacy.html">Datenschutz</a></li>
+            <li><a href="/terms.html">Nutzungsbedingungen</a></li>
+            <li><a href="/changelog.html">Änderungsprotokoll</a></li>
+            <li><a href="/de/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Quellcode auf GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Website">
+          <details class="lang-switch">
+            <summary aria-label="Sprache: Deutsch" title="Sprache"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">DE</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="de" lang="de" aria-current="page">Deutsch</a></li>
+              <li><a href="/fr/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/claude-code-subscription-limit-tokens-measured.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/de/">Startseite</a>
+          <a class="btn btn-small btn-github bar-gh" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Download</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">Engineering</span><span><time datetime="2026-12-26">26. Dezember 2026</time></span><span>10 Min. Lesezeit</span></p>
+<h1>Was dein Claude-Code-Limit verbraucht: Jede Token-Art einzeln gemessen</h1>
+<p class="dek">Wir haben frischen Input, 1-Stunden-Cache-Writes, Cache-Reads und Output-Tokens für Claude Opus 5.6 und Sonnet 5.6 in 0.1%-Schritten getrennt gemessen. Cache-Reads zählen mit, 1-Stunden-Cache-Writes verbrauchen fast so viel wie 5-Minuten-Writes, und Sonnet braucht ~0.65x bis 0.74x von Opus pro Token.</p>
+</header>
+<div class="post-body">
+<p>Öffentliche Ratschläge zum Wochenlimit von Claude Code widersprechen sich. Manche Beiträge behaupten, Prompt-Cache-Reads würden beim Abo-Limit kaum ins Gewicht fallen. Andere nehmen an, das Limit folge eins zu eins den API-Listenpreisen, oder schreiben, Opus verbrauche das Wochenkontingent 2x bis 11x schneller als Sonnet.</p>
+<p>Anthropic veröffentlicht keine Gewichtungen für Abo-Rate-Limits, und aus gemischten Coding-Logs lassen sie sich nicht sauber trennen. Am 26. Dezember 2026 führten wir kontrollierte Lasttests mit <code>claude 2.1.358</code> auf <code>claude-opus-5-6</code> und <code>claude-sonnet-5-6</code> durch. Dabei verbrauchten wir immer nur eine Token-Art pro Lauf (frischer Input, 1-Stunden-Cache-Writes, Cache-Reads und Output) und notierten das Sieben-Tage-Limit vor und nach jedem Block.</p>
+<p>Cache-Reads zählen auf das Wochenlimit mit, allerdings mit rund 45% zusätzlichem Rabatt gegenüber dem API-Listenpreis. Das Lesen von <code>140.8M</code> gecachten Tokens auf Opus 5.6 hob die Sieben-Tage-Anzeige um <code>+0.5%</code>, und <code>176.5M</code> auf Sonnet 5.6 hoben sie ebenfalls um <code>+0.5%</code>. Bei Opus entspricht das pro Token rund <code>0.027x</code> von ungecachtem Input. Das ist leichter als das API-Listenverhältnis von <code>0.05x</code>, macht sich in langen Sitzungen aber deutlich bemerkbar.</p>
+<p>Einstündige Cache-Writes verbrauchten Kontingent nahe am 5-Minuten-Tarif. Ungecachter Input und Output folgten ihrem 1:5-API-Listenverhältnis (<code>~$3.0</code> pro <code>0.1%</code> auf Opus 5.6). Einstündige Cache-Writes stehen in der API-Preisliste mit <code>2.0x</code>, verbrauchten im Limit aber nur <code>1.16x</code> bis <code>1.29x</code> von ungecachtem Input (<code>~$5.2</code> pro <code>0.1%</code> auf Opus) und lagen damit beim <code>1.25x</code>-Faktor für 5-Minuten-Cache-Writes.</p>
+<p>Der Wechsel von Opus 5.6 auf Sonnet 5.6 senkte den Kontingentverbrauch pro Token um rund <code>26%</code> bis <code>35%</code>, obwohl Sonnet 5.6 auf der API-Preisliste nur die Hälfte kostet (<code>0.50x</code>). Über alle vier Token-Arten hinweg verbrauchte Sonnet 5.6 pro Token rund <code>0.65x</code> bis <code>0.74x</code> so viel Kontingent wie Opus 5.6. Pro <code>1%</code> Wochenkontingent lieferte Opus 5.6 damit rund <code>1.3x</code> bis <code>1.5x</code> mehr Listenpreis-Gegenwert als Sonnet 5.6.</p>
+<h2 id="messen-mit-0-1-aufl-sung"><a class="anchor" href="#messen-mit-0-1-aufl-sung" aria-hidden="true">#</a>Messen mit 0.1%-Auflösung</h2>
+<p>Die Anzeige von <code>/usage</code> rundet den Tarifverbrauch auf ganze Prozentpunkte auf und verdeckt kleine Sprünge. Die interne Steueranfrage <code>get_usage</code> von Claude Code (derselbe lokale Aufruf, den <code>/usage</code> ohne Modell-Turn absetzt) liefert dagegen <code class="long">seven_day.utilization_precise</code> in <code>0.1%</code>-Schritten zusammen mit einem Server-Zeitstempel <code>as_of</code>, der alle 60 bis 90 Sekunden aktualisiert wird.</p>
+<p>Alle Läufe nutzten am 26. Dezember 2026 ein einzelnes persönliches Claude-Abo (ausschließlich <code>seven_day</code>-Fenster, <code>five_hour: null</code>, <code>Claude Code</code> mit 100% Anteil in der Verbrauchsaufschlüsselung, <code>claude 2.1.358</code>). Die an diesem Tag von Anthropic veröffentlichten API-Listenpreise stimmten bis auf die siebte Nachkommastelle mit dem von der CLI gemeldeten <code>total_cost_usd</code> überein:</p>
+<div class="table wrap" role="region" aria-label="Tabelle" tabindex="0"><table><thead><tr><th>Modell</th><th>Frischer Input (<code>/1M</code>)</th><th>5m Cache-Write (<code>/1M</code>)</th><th>1h Cache-Write (<code>/1M</code>)</th><th>Cache-Read (<code>/1M</code>)</th><th>Output (<code>/1M</code>)</th></tr></thead><tbody><tr><td data-label="Modell"><span><code>claude-opus-5-6</code></span></td><td data-label="Frischer Input (/1M)"><span><code>$4.00</code></span></td><td data-label="5m Cache-Write (/1M)"><span><code>$5.00</code></span></td><td data-label="1h Cache-Write (/1M)"><span><code>$8.00</code></span></td><td data-label="Cache-Read (/1M)"><span><code>$0.20</code></span></td><td data-label="Output (/1M)"><span><code>$20.00</code></span></td></tr><tr><td data-label="Modell"><span><code>claude-sonnet-5-6</code></span></td><td data-label="Frischer Input (/1M)"><span><code>$2.00</code></span></td><td data-label="5m Cache-Write (/1M)"><span><code>$2.50</code></span></td><td data-label="1h Cache-Write (/1M)"><span><code>$4.00</code></span></td><td data-label="Cache-Read (/1M)"><span><code>$0.10</code></span></td><td data-label="Output (/1M)"><span><code>$10.00</code></span></td></tr></tbody></table></div>
+<p>Um jede Token-Kategorie sauber zu isolieren, starteten wir vier Workloads über <code class="long">/opt/homebrew/bin/claude -p --output-format stream-json --strict-mcp-config --no-session-persistence</code> und warteten vor und nach jedem Block auf einen frischen <code>as_of</code>-Messwert.</p>
+<p>Für frischen Input (<code>in</code>) setzten wir <code>DISABLE_PROMPT_CACHING=1</code>, sodass <code class="long">cache_creation_input_tokens</code> und <code>cache_read_input_tokens</code> bei <code>0</code> blieben. Anschließend schickten wir eindeutige synthetische Prompts mit 565K Tokens (<code>12</code> Turns auf Opus, <code>24</code> Turns auf Sonnet) und baten um <code>"OK"</code> (4 Output-Tokens).</p>
+<p>Für einstündige Cache-Writes (<code>cc_1h</code>) ließen wir das Standard-Caching aktiv (Claude-Code-Abos nutzen automatisch 1-Stunden-Ephemeral-Caching) und schickten eindeutige Prompts in frischen Sitzungen in zwei Größen (<code>160K</code> unterhalb von 200K und <code>554K</code> darüber). Dadurch landeten <code>99.8%+</code> der Listenkosten in <code class="long">ephemeral_1h_input_tokens</code>.</p>
+<p>Für Cache-Reads (<code>cr</code>) öffneten wir eine persistente <code>stream-json</code>-Sitzung, wärmten einmal einen Korpus mit <code>687K</code> Tokens auf, warteten nach dem Aufwärmen auf eine frische <code>as_of</code>-Basislinie, um den Schreibvorgang auszuschließen, und sendeten danach <code>200</code> (Opus) beziehungsweise <code>250</code> (Sonnet) aufeinanderfolgende Turns mit <code class="long">"Ping N: reply with only OK"</code>. So stammten <code>99.7%</code> der Kosten nach dem Aufwärmen aus <code>cache_read_input_tokens</code>.</p>
+<p>Für Output (<code>out</code>) starteten wir <code>14</code> parallele frische Sitzungen, die <code>~50K</code> Output-Tokens pro Turn erzeugten (<code>1</code> Turn pro Worker auf Opus = <code>705K</code> Output; <code>2</code> Turns pro Worker auf Sonnet = <code>1.39M</code> Output). Dabei lagen <code>85%</code> bis <code>88%</code> der Listenkosten in <code>output_tokens</code>, und den festen Cache-Write von <code>17K</code> für den System-Prompt pro Turn rechneten wir heraus.</p>
+<p>Ein 54-minütiger Leerlauf-Kontrolllauf ohne Anfragen blieb unverändert (<code>10.1% -&gt; 10.1%</code>, <code>+0.0%</code>). Da <code class="long">seven_day.utilization_precise</code> in Schritten von <code>0.1%</code> springt, trägt jedes Delta eine Rundungsunschärfe von <code>+-0.05%</code> (rund <code>+-10%</code> bei einem Lauf mit <code>+0.5%</code> und <code>+-5%</code> bei <code>+0.9%</code> bis <code>+1.2%</code>). Außerdem prüften wir für jedes Messfenster die lokalen JSONL-Dateien in <code>~/.claude/projects</code>, um parallelen Hintergrundverbrauch auf demselben Konto auszuweisen. Tarifstufen, Regionen, Spitzenlasten oder künftige Änderungen auf Anthropics Servern können sowohl die absoluten Dollarbeträge pro <code>1%</code> als auch die relativen Gewichtungen verschieben.</p>
+<h2 id="ergebnisse-aller-10-l-ufe"><a class="anchor" href="#ergebnisse-aller-10-l-ufe" aria-hidden="true">#</a>Ergebnisse aller 10 Läufe</h2>
+<div class="table wrap" role="region" aria-label="Tabelle" tabindex="0"><table><thead><tr><th>Lauf</th><th>Modell</th><th>Token-Art</th><th>Haupt-Tokens</th><th>Listenkosten</th><th>Hintergrund auf Konto</th><th><code>7d precise</code>-Delta</th><th>Liste <code>$</code> pro <code>0.1%</code></th><th>Kontingent pro <code>1M</code> Tokens</th></tr></thead><tbody><tr><td data-label="Lauf"><span>1</span></td><td data-label="Modell"><span>Opus 5.6</span></td><td data-label="Token-Art"><span>Frischer Input (<code>565K x 12</code>)</span></td><td data-label="Haupt-Tokens"><span><code>6.786M</code></span></td><td data-label="Listenkosten"><span><code>$27.15</code></span></td><td data-label="Hintergrund auf Konto"><span><code>$0.25</code></span></td><td data-label="7d precise-Delta"><span><code>12.9 -&gt; 13.8</code> (<code>+0.9%</code>)</span></td><td data-label="Liste $ pro 0.1%"><span><code>$3.02</code></span></td><td data-label="Kontingent pro 1M Tokens"><span><code>0.1326%</code></span></td></tr><tr><td data-label="Lauf"><span>2</span></td><td data-label="Modell"><span>Opus 5.6</span></td><td data-label="Token-Art"><span>1h Cache-Write (<code>554K x 6</code>)</span></td><td data-label="Haupt-Tokens"><span><code>3.321M</code></span></td><td data-label="Listenkosten"><span><code>$26.59</code></span></td><td data-label="Hintergrund auf Konto"><span><code>$0.00</code></span></td><td data-label="7d precise-Delta"><span><code>7.3 -&gt; 7.8</code> (<code>+0.5%</code>)</span></td><td data-label="Liste $ pro 0.1%"><span><code>$5.32</code></span></td><td data-label="Kontingent pro 1M Tokens"><span><code>0.1505%</code></span></td></tr><tr><td data-label="Lauf"><span>3</span></td><td data-label="Modell"><span>Opus 5.6</span></td><td data-label="Token-Art"><span>1h Cache-Write (<code>160K x 20</code>)</span></td><td data-label="Haupt-Tokens"><span><code>3.206M</code></span></td><td data-label="Listenkosten"><span><code>$25.70</code></span></td><td data-label="Hintergrund auf Konto"><span><code>$0.80</code></span></td><td data-label="7d precise-Delta"><span><code>10.9 -&gt; 11.4</code> (<code>+0.5%</code>)</span></td><td data-label="Liste $ pro 0.1%"><span><code>$5.14</code></span></td><td data-label="Kontingent pro 1M Tokens"><span><code>0.1560%</code></span></td></tr><tr><td data-label="Lauf"><span>4</span></td><td data-label="Modell"><span>Opus 5.6</span></td><td data-label="Token-Art"><span>Cache-Read (<code>700K x 200</code>)</span></td><td data-label="Haupt-Tokens"><span><code>140.820M</code></span></td><td data-label="Listenkosten"><span><code>$28.26</code></span></td><td data-label="Hintergrund auf Konto"><span><code>$0.73</code></span></td><td data-label="7d precise-Delta"><span><code>7.9 -&gt; 8.4</code> (<code>+0.5%</code>)</span></td><td data-label="Liste $ pro 0.1%"><span><code>$5.65</code></span></td><td data-label="Kontingent pro 1M Tokens"><span><code>0.0036%</code></span></td></tr><tr><td data-label="Lauf"><span>5</span></td><td data-label="Modell"><span>Opus 5.6</span></td><td data-label="Token-Art"><span>Output (<code>50K x 14</code>)</span></td><td data-label="Haupt-Tokens"><span><code>0.705M</code></span></td><td data-label="Listenkosten"><span><code>$16.09</code> (<code>$14.11</code> out)</span></td><td data-label="Hintergrund auf Konto"><span><code>$2.98</code></span></td><td data-label="7d precise-Delta"><span><code>11.4 -&gt; 11.9</code> (<code>+0.5%</code>)</span></td><td data-label="Liste $ pro 0.1%"><span><code>~$3.3</code> (netto out)</span></td><td data-label="Kontingent pro 1M Tokens"><span><code>~0.61%</code></span></td></tr><tr><td data-label="Lauf"><span>6</span></td><td data-label="Modell"><span>Sonnet 5.6</span></td><td data-label="Token-Art"><span>Frischer Input (<code>565K x 24</code>)</span></td><td data-label="Haupt-Tokens"><span><code>13.581M</code></span></td><td data-label="Listenkosten"><span><code>$27.17</code></span></td><td data-label="Hintergrund auf Konto"><span><code>$0.64</code></span></td><td data-label="7d precise-Delta"><span><code>13.8 -&gt; 15.0</code> (<code>+1.2%</code>)</span></td><td data-label="Liste $ pro 0.1%"><span><code>$2.26</code></span></td><td data-label="Kontingent pro 1M Tokens"><span><code>0.0884%</code></span></td></tr><tr><td data-label="Lauf"><span>7</span></td><td data-label="Modell"><span>Sonnet 5.6</span></td><td data-label="Token-Art"><span>1h Cache-Write (<code>554K x 12</code>)</span></td><td data-label="Haupt-Tokens"><span><code>6.649M</code></span></td><td data-label="Listenkosten"><span><code>$26.61</code></span></td><td data-label="Hintergrund auf Konto"><span><code>$1.55</code></span></td><td data-label="7d precise-Delta"><span><code>8.5 -&gt; 9.3</code> (<code>+0.8%</code>)</span></td><td data-label="Liste $ pro 0.1%"><span><code>$3.33</code></span></td><td data-label="Kontingent pro 1M Tokens"><span><code>0.1203%</code></span></td></tr><tr><td data-label="Lauf"><span>8</span></td><td data-label="Modell"><span>Sonnet 5.6</span></td><td data-label="Token-Art"><span>1h Cache-Write (<code>160K x 40</code>)</span></td><td data-label="Haupt-Tokens"><span><code>6.426M</code></span></td><td data-label="Listenkosten"><span><code>$25.75</code></span></td><td data-label="Hintergrund auf Konto"><span><code>$0.79</code></span></td><td data-label="7d precise-Delta"><span><code>10.2 -&gt; 10.9</code> (<code>+0.7%</code>)</span></td><td data-label="Liste $ pro 0.1%"><span><code>$3.68</code></span></td><td data-label="Kontingent pro 1M Tokens"><span><code>0.1089%</code></span></td></tr><tr><td data-label="Lauf"><span>9</span></td><td data-label="Modell"><span>Sonnet 5.6</span></td><td data-label="Token-Art"><span>Cache-Read (<code>706K x 250</code>)</span></td><td data-label="Haupt-Tokens"><span><code>176.509M</code></span></td><td data-label="Listenkosten"><span><code>$17.71</code></span></td><td data-label="Hintergrund auf Konto"><span><code>$3.37</code></span></td><td data-label="7d precise-Delta"><span><code>15.8 -&gt; 16.3</code> (<code>+0.5%</code>)</span></td><td data-label="Liste $ pro 0.1%"><span><code>~$4.1</code> (netto cr)</span></td><td data-label="Kontingent pro 1M Tokens"><span><code>~0.0024%</code></span></td></tr><tr><td data-label="Lauf"><span>10</span></td><td data-label="Modell"><span>Sonnet 5.6</span></td><td data-label="Token-Art"><span>Output (<code>50K x 28</code>)</span></td><td data-label="Haupt-Tokens"><span><code>1.387M</code></span></td><td data-label="Listenkosten"><span><code>$15.89</code> (<code>$13.87</code> out)</span></td><td data-label="Hintergrund auf Konto"><span><code>$6.09</code></span></td><td data-label="7d precise-Delta"><span><code>15.0 -&gt; 15.7</code> (<code>+0.7%</code>)</span></td><td data-label="Liste $ pro 0.1%"><span><code>~$2.6</code> (netto out)</span></td><td data-label="Kontingent pro 1M Tokens"><span><code>~0.39%</code></span></td></tr></tbody></table></div>
+<p><em>(Bei den Läufen 5, 9 und 10 zieht die Spalte „netto“ den festen System-Prompt-Cache-Write sowie den Hintergrundverbrauch des Kontos zum gemessenen Opus-Cache-Satz ab. Die fünf kurzen Kernläufe 1, 2, 3, 6 und 8 hatten <code>$0.00</code> bis <code>$0.80</code> Hintergrundverbrauch, also unter <code>0.02%</code> Kontingent. Die Rohwerte zeigen bei jeder Token-Art in dieselbe Richtung.)</em></p>
+<figure class="modes-diagram" role="img" aria-label="Gemessene Claude-Code-Wochenlimit-Gewichte nach Token-Typ und Modell"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">Opus 5.6: Limit-Gewicht vs. API-Preis</span><span class="mode-meta">Normiert auf Fresh Input = 1.00x</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">Fresh &amp; Output</span><span class="mode-node-code">1.00x · ~4.6x</span><span class="mode-node-sub">Folgt 1:5-API (~$3 / 0.1%)</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node step"><span class="mode-node-title">1h-Cache-Write ($8/M API)</span><span class="mode-node-code">1.16x gemessen (statt 2.0x)</span><span class="mode-node-sub">Nahe 5m-Rate (~$5.2 / 0.1%)</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node light"><span class="mode-node-title">Cache-Read ($0.20/M)</span><span class="mode-node-code">0.027x (statt 0.05x)</span><span class="mode-node-sub">~45% extra Rabatt (~$5.6)</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">Sonnet 5.6 vs. Opus 5.6 (~$26 API-Wert)</span><span class="mode-meta">Halber API-Preis, ~30% weniger Limit pro Token</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">Fresh ($27.2)</span><span class="mode-node-code">Opus +0.9% · Sonnet +1.2%</span><span class="mode-node-sub">0.67x Limit / Tok</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node sandbox"><span class="mode-node-title">1h-Cache-Write ($25.7)</span><span class="mode-node-code">Opus +0.5% · Sonnet +0.7%</span><span class="mode-node-sub">0.70–0.74x / Tok (~1.49x $/1%)</span></div><span class="mode-arrow" aria-hidden="true">·</span><div class="mode-node light"><span class="mode-node-title">Cache-Read (141M vs 177M)</span><span class="mode-node-code">Opus +0.5% · Sonnet +0.5%</span><span class="mode-node-sub">~0.68x Limit / Tok</span></div></div></div></figure>
+<h2 id="cache-reads-z-hlen-mit-bei-rund-45-zus-tzlichem-rabatt"><a class="anchor" href="#cache-reads-z-hlen-mit-bei-rund-45-zus-tzlichem-rabatt" aria-hidden="true">#</a>Cache-Reads zählen mit, bei rund 45% zusätzlichem Rabatt</h2>
+<p>In der API kosten Cache-Reads auf Opus 5.6 95% weniger als ungecachter Input (<code>$0.20/M</code> statt <code>$4.00/M</code>, ein Verhältnis von <code>0.05x</code>). Da die API-Limits für Input-Tokens pro Minute gecachte Tokens bei mehreren Modellen ausnehmen, übertrugen viele Artikel diese Regel auf Claude-Abos und behaupteten, Cache-Reads zählten kaum.</p>
+<p>Sie zählen sehr wohl. 200 winzige <code>"OK"</code>-Pings auf einen aufgewärmten Kontext mit <code>700K</code> Tokens erzeugten <code>140.82M</code> Cache-Read-Tokens (<code>$28.26</code> Listenpreis) und bewegten <code class="long">seven_day.utilization_precise</code> von <code>7.9%</code> auf <code>8.4%</code> (<code>+0.5%</code>). Derselbe Test auf Sonnet 5.6 mit 250 Pings (<code>176.51M</code> Cache-Read-Tokens, <code>$17.71</code> Listenpreis) bewegte die Anzeige von <code>15.8%</code> auf <code>16.3%</code> (<code>+0.5%</code>).</p>
+<p>Vergleicht man <code>0.0036% / 1M</code> mit <code>0.1326% / 1M</code> für frischen Input, liegen Cache-Reads bei beiden Modellen bei rund <code>0.027x</code> von ungecachtem Input. Pro Dollar Listenpreis wiegen sie damit rund 45% leichter als frischer Input oder Output. Das erklärt, warum warme gecachte Sitzungen viel weiter reichen als kalte Prompts. Trotzdem summieren sich <code>0.0036%</code> pro Million Tokens in Agent-Schleifen spürbar: 200 Tool-Call-Turns bei einem Kontext von <code>500K</code> Tokens erzeugen <code>100M</code> Cache-Reads (<code>~0.36%</code> auf Opus) allein durch das erneute Einlesen des Verlaufs, noch bevor neue Schreibvorgänge oder generierter Code dazukommen.</p>
+<h2 id="einst-ndige-cache-writes-verhalten-sich-wie-5-minuten-writes"><a class="anchor" href="#einst-ndige-cache-writes-verhalten-sich-wie-5-minuten-writes" aria-hidden="true">#</a>Einstündige Cache-Writes verhalten sich wie 5-Minuten-Writes</h2>
+<p>Claude-Code-Abos aktivieren standardmäßig 1-Stunden-Ephemeral-Caching (<code class="long">ephemeral_1h_input_tokens</code>), das in der API mit <code>2.0x</code> des Basis-Inputs gelistet ist (<code>$8/M</code> auf Opus 5.6, <code>$4/M</code> auf Sonnet 5.6). Würden Abos im Wochenlimit tatsächlich <code>2.0x</code> anrechnen, müssten <code>3.32M</code> Tokens an Opus-1-Stunden-Cache-Writes (<code>$26.59</code>) rund <code>~0.88%</code> verbrauchen, also genauso viel wie <code>6.79M</code> Tokens frischer Input (<code>$27.15 -&gt; +0.9%</code>).</p>
+<p>Beide Läufe mit Opus-1-Stunden-Cache-Writes verbrauchten stattdessen <code>+0.5%</code>:</p>
+<ul>
+<li>Prompt-Größe <code>554K</code> (<code>3.321M</code> Tokens, <code>$26.59</code>, <code>$0.00</code> Hintergrund): <code>7.3% -&gt; 7.8%</code> (<code>+0.5%</code>, <code>0.1505% / 1M</code>)</li>
+<li>Prompt-Größe <code>160K</code> (<code>3.206M</code> Tokens, <code>$25.70</code>, <code>$0.80</code> Hintergrund): <code>10.9% -&gt; 11.4%</code> (<code>+0.5%</code>, <code>0.1560% / 1M</code>)</li>
+</ul>
+<p>Teilt man <code>0.153% / 1M</code> durch die <code>0.1326% / 1M</code> von frischem Input, ergibt sich <code>1.16x</code>. Bei Sonnet 5.6 (<code>0.114% / 1M</code> gegen <code>0.0884% / 1M</code>) liegt das Verhältnis bei <code>1.29x</code>. Beide Werte landen nahe bei <code>1.25x</code>, dem API-Multiplikator für 5-Minuten-Cache-Writes (<code>$5/M</code> auf Opus, <code>$2.50/M</code> auf Sonnet).</p>
+<p>Der Vergleich der Paare mit <code>160K</code> und <code>554K</code> zeigte keinen Aufschlag oberhalb von <code>200K</code> Input-Tokens, weder bei Opus 5.6 (<code>$5.14</code> vs <code>$5.32</code> pro <code>0.1%</code>) noch bei Sonnet 5.6 (<code>$3.68</code> vs <code>$3.33</code> pro <code>0.1%</code>).</p>
+<h2 id="sonnet-5-6-spart-trotz-halbem-api-preis-nur-30-kontingent-pro-token"><a class="anchor" href="#sonnet-5-6-spart-trotz-halbem-api-preis-nur-30-kontingent-pro-token" aria-hidden="true">#</a>Sonnet 5.6 spart trotz halbem API-Preis nur ~30% Kontingent pro Token</h2>
+<p>In Anthropics API-Preistabelle kostet Sonnet 5.6 in jeder Spalte genau die Hälfte von Opus 5.6 (<code>$2/$4/$0.10/$10</code> statt <code>$4/$8/$0.20/$20</code>). Wir erwarteten deshalb, dass gleiche API-Dollarbeträge (<code>~$26</code>) bei beiden Modellen denselben Prozentabzug auslösen.</p>
+<p>In direkt aufeinanderfolgenden Vergleichsläufen im Abstand von einer Minute bei identischer Prompt-Größe von <code>160K</code> und fast gleichen Listenkosten (<code>$25.75</code> vs <code>$25.70</code>, Hintergrund <code>$0.79</code> vs <code>$0.80</code>) bewegte Sonnet 5.6 die Anzeige um <code>+0.7%</code>, Opus 5.6 dagegen nur um <code>+0.5%</code>. Dieser Abstand hielt über alle vier Token-Arten an:</p>
+<div class="table wrap" role="region" aria-label="Tabelle" tabindex="0"><table><thead><tr><th>Token-Art</th><th>Opus 5.6 (<code>$ Liste / 1%</code>)</th><th>Sonnet 5.6 (<code>$ Liste / 1%</code>)</th><th>Opus / Sonnet Dollarwert pro <code>1%</code></th><th>Sonnet / Opus Kontingent pro Token</th></tr></thead><tbody><tr><td data-label="Token-Art"><span>Frischer Input</span></td><td data-label="Opus 5.6 ($ Liste / 1%)"><span><code>$30.2</code></span></td><td data-label="Sonnet 5.6 ($ Liste / 1%)"><span><code>$22.6</code></span></td><td data-label="Opus / Sonnet Dollarwert pro 1%"><span><code>1.34x</code></span></td><td data-label="Sonnet / Opus Kontingent pro Token"><span><code>0.67x</code></span></td></tr><tr><td data-label="Token-Art"><span>1h Cache-Write</span></td><td data-label="Opus 5.6 ($ Liste / 1%)"><span><code>$52.3</code></span></td><td data-label="Sonnet 5.6 ($ Liste / 1%)"><span><code>$35.0</code></span></td><td data-label="Opus / Sonnet Dollarwert pro 1%"><span><code>1.49x</code></span></td><td data-label="Sonnet / Opus Kontingent pro Token"><span><code>0.74x</code></span></td></tr><tr><td data-label="Token-Art"><span>Cache-Read</span></td><td data-label="Opus 5.6 ($ Liste / 1%)"><span><code>$56.5</code></span></td><td data-label="Sonnet 5.6 ($ Liste / 1%)"><span><code>~$41</code></span></td><td data-label="Opus / Sonnet Dollarwert pro 1%"><span><code>~1.38x</code></span></td><td data-label="Sonnet / Opus Kontingent pro Token"><span><code>~0.68x</code></span></td></tr><tr><td data-label="Token-Art"><span>Output</span></td><td data-label="Opus 5.6 ($ Liste / 1%)"><span><code>~$33</code></span></td><td data-label="Sonnet 5.6 ($ Liste / 1%)"><span><code>~$26</code></span></td><td data-label="Opus / Sonnet Dollarwert pro 1%"><span><code>~1.27x</code></span></td><td data-label="Sonnet / Opus Kontingent pro Token"><span><code>~0.65x</code></span></td></tr></tbody></table></div>
+<p>Anthropic nennt keinen Grund dafür, warum Sonnet 5.6 pro API-Dollar stärker aufs Kontingent schlägt als Opus 5.6 (etwa ob die Abo-Gewichtungen noch eine ältere Sonnet-Basis von <code>$3/$15</code> oder interne Betriebskosten abbilden). Unabhängig von der internen Formel senkte der Wechsel von Opus 5.6 auf Sonnet 5.6 den Kontingentverbrauch pro Token um rund <code>26%</code> bis <code>35%</code>, also weniger als die <code>50%</code> aus der Preisliste.</p>
+<h2 id="so-sparst-du-wochenkontingent"><a class="anchor" href="#so-sparst-du-wochenkontingent" aria-hidden="true">#</a>So sparst du Wochenkontingent</h2>
+<p>Setze lange Sitzungen beim Aufgabenwechsel zurück oder komprimiere sie. Ein Transkript mit <code>500K</code> Tokens über Hunderte von Tool-Calls hinweg mitzuschleppen, frisst allein durch das erneute Lesen des Kontexts spürbares Wochenkontingent (<code>~0.36%</code> pro 200 Turns auf Opus). Alte Debug-Logs von gestern weiterzuführen kostet deshalb mehr als ein sauberer Neustart.</p>
+<p>Schütze Prompt-Cache-Präfixe und halte generierten Output knapp. Ungecachter Input und Output verbrauchen pro API-Listen-Dollar rund <code>1.6x</code> bis <code>1.8x</code> schneller Kontingent als gecachte Anfragen (<code>~$3.0</code> pro <code>0.1%</code> gegen <code>~$5.2</code> bis <code>$5.6</code> pro <code>0.1%</code>). Änderungen früh im Prompt lösen Cache-Misses aus, und ausführliche Erklärungen oder vollständige Dateiausgaben treffen den teuersten Teil der Skala (<code>~0.61%</code> pro <code>1M</code> Output-Tokens auf Opus 5.6).</p>
+<p>Wechsle nur dann auf Sonnet herunter, wenn es in ungefähr derselben Anzahl Turns fertig wird. Da Sonnet 5.6 pro Token <code>~30%</code> statt <code>50%</code> spart, verbraucht jede Aufgabe mehr Wochenkontingent, bei der Sonnet zwei zusätzliche Korrekturrunden braucht, um das zu beheben, was Opus 5.6 im ersten Durchgang löst.</p>
+<p>Rechne verbleibendes Abo-Kontingent nicht aus API-Äquivalent-Dollar hoch. Auf diesem einzelnen Konto reichte <code>1%</code> Wochenkontingent von <code>$22.6</code> (Sonnet frischer Input) bis <code>$56.5</code> (Opus Cache-Reads), eine Spanne von <code>2.5x</code> allein abhängig von Modell und Cache-Anteil. Genau deshalb zeigen wir in der Verbrauchsansicht von <a href="https://github.com/zzunkie/yardlet">Yardlet</a> lokale API-Vergleichskosten und die Live-Serverlimits aus <code>get_usage</code> getrennt an, statt das eine in das andere umzurechnen.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/de/">Yardlet</a></strong> ist eine kostenlose, quelloffene native Mac-App, die die echten CLIs von Claude Code, Codex und anderen Coding-Agents parallel ausführt, jeweils mit eigenem Login und eigenem Verlauf.</p>
+<p class="links"><a class="btn btn-small" href="/de/#install">Für Mac laden</a><a class="btn btn-small btn-github" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Auf GitHub ansehen</a></p></div>
+</div>
+<nav class="post-nav" aria-label="Beiträge"><a href="./">← Alle Beiträge</a><a href="feed.xml">Feed</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Fußzeile">
+            <a href="/de/">Startseite</a>
+            <a href="/privacy.html">Datenschutz</a>
+            <a href="/terms.html">Nutzungsbedingungen</a>
+            <a href="/changelog.html">Änderungsprotokoll</a>
+            <a href="/de/blog/">Blog</a>
+            <a href="/support.html">Support</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet ist ein persönliches Open-Source-Projekt unter der MIT-Lizenz. Diese Website verwendet weder Cookies noch Drittanbieter-Tracker, sondern zählt nur anonym Seitenaufrufe und Downloads.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
