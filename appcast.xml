@@ -3,6 +3,35 @@
     <channel>
         <title>Yardlet</title>
         <item>
+            <title>0.11.37</title>
+            <pubDate>Mon, 28 Dec 2026 18:40:44 +0900</pubDate>
+            <link>https://yardlet.app</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>59</sparkle:version>
+            <sparkle:shortVersionString>0.11.37</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[### Performance and responsiveness
+- Decode browser DevTools messages off the main thread and lay out only conversation turns near the viewport (#1467).
+- Fold very long lines in the Files pane so a single minified or generated line cannot stall the main thread (#1472).
+- Move token usage summary deduplication and deallocation off the main thread (#1588), touch only unsettled entries when detaching a task runtime (#1475), and stop repeated same-frame SwiftUI updates (#1469, #1572).
+- Remove the legacy SwiftUI conversation stack and retire earlier dotted preference keys (#1470, #1466).
+
+### Tasks, sessions, and accounts
+- Allow switching and moving Claude Code tasks back to the default login (`~/.claude`) across manual account selection, usage-limit continuation, automatic account moves, and Settings › Move and Remove (#1596).
+- Show every pull request a task has opened in the header, Changes card, and auto-fix tracking, and follow moved Claude Code sessions when their original folder is gone (#1354, #1360, thanks @boherna; #1476).
+- Keep messages sent from another task in view when surrounding turn work folds (#1599, fixes #1597, thanks @kdamghani).
+- Deliver a child task's final reply automatically to its calling task when its turn ends, while keeping mid-turn messages from suppressing the final reply (#1584, #1591).
+- Avoid resuming unpersisted or temporary Claude Code sessions and show a clear recovery notice when a session file is missing (#1576).
+- Keep a local full-history conversation archive and improve context bundling for Side Chat (#1585, #1587, #1589).
+
+### Reliability and security
+- Tighten credential redaction and guard against unexpected or deeply nested external inputs (#1466, #1453, #1578, #1586).
+- Show a paired host task's full state on window and split tabs, keep subagent and child-task requests tracked through to completion, and preserve undelivered messages and drafts across restarts (#1590, #1601).
+]]></description>
+            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.37/Yardlet-0.11.37.dmg" length="202292812" type="application/octet-stream" sparkle:edSignature="/3xxcgryOhv7TVgykorTn4E+ias8ASlPnpqBZnI5B+7SC0BHra4GfLCGxFodDWzzmHKSuzNbDon0bEH4sP2aCg=="/>
+        </item>
+        <item>
             <title>0.11.36</title>
             <pubDate>Fri, 25 Dec 2026 09:04:41 +0900</pubDate>
             <link>https://yardlet.app</link>
@@ -47,26 +76,6 @@
 - Automatically recycle idle shared ACP processes (such as `agy`) when physical footprint exceeds 1.5 GiB and all attached sessions are idle, restoring seamlessly on the next message, and shortened off-screen idle ACP session retention (#1346).
 ]]></description>
             <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.35/Yardlet-0.11.35.dmg" length="200458000" type="application/octet-stream" sparkle:edSignature="4lsfjTXJa8BrC9PISCbaLNKZrHdc0VVepCNkOgxckJO+mQ+6RxjsuZQXHrhbwmzHz5qk58MSZgaHVAg0/VJ1Bg=="/>
-        </item>
-        <item>
-            <title>0.11.34</title>
-            <pubDate>Sat, 19 Dec 2026 08:05:56 +0900</pubDate>
-            <link>https://yardlet.app</link>
-            <sparkle:fullReleaseNotesLink>https://github.com/zzunkie/yardlet/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:version>56</sparkle:version>
-            <sparkle:shortVersionString>0.11.34</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## Highlights
-- **Steer and continue `run_agent` subagents:** `send_message_to_task` now accepts a `run_agent` subagent's `agent_id` to steer it mid-run or continue a completed subagent in the same headless session for follow-up turns, while keeping it out of the sidebar and automatically reclaiming idle handles after 15 minutes or above the 4-handle LRU cap (#1344).
-- **Faster update checks:** Automatic update checks now run every four hours instead of once a day on both macOS and Windows (#1342).
-
-## Fixes & Polish
-- **Legacy scrollbar layout on macOS:** Aligned the conversation timeline with the composer (#1340) and made the session rail and Dot details panel adapt to the scroll view's viewport width (#1341) when macOS shows permanent scrollbars (e.g. with an external mouse or "Show scroll bars: Always").
-- **Browser agent-hold pill:** Gave the "Take control" button a concentric capsule shape and balanced padding on macOS and iOS (#1343).
-- **Localization:** Synced the updated 4-hour update-check string across Korean, Japanese, and Simplified Chinese (#1345).
-]]></description>
-            <enclosure url="https://github.com/zzunkie/yardlet/releases/download/v0.11.34/Yardlet-0.11.34.dmg" length="200395155" type="application/octet-stream" sparkle:edSignature="ylJzw6j06eSAbaXO/Nyhp5tweLpG4XnIWCyAl8kEIiATkSsWb/gsFGN+ao8C+RE56yE06l3npEm/KZ48Teq5Bg=="/>
         </item>
     </channel>
 </rss>

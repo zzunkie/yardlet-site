@@ -102,6 +102,32 @@
     <h1>Yardlet Changelog</h1>
     <p class="summary">What changed in each version of the Yardlet app. Yardlet updates itself, and <a href="https://github.com/zzunkie/yardlet/releases">GitHub Releases</a> has the downloads. Changes on <code>main</code> that are not released yet are not listed.</p>
 
+    <section class="release" id="v0.11.37" aria-labelledby="v0.11.37-title">
+      <h2 id="v0.11.37-title">Yardlet 0.11.37</h2>
+      <p class="updated"><time datetime="2026-12-28">December 28, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.37">Release on GitHub</a></p>
+      <p>### Performance and responsiveness</p>
+      <ul>
+        <li>Decode browser DevTools messages off the main thread and lay out only conversation turns near the viewport (#1467).</li>
+        <li>Fold very long lines in the Files pane so a single minified or generated line cannot stall the main thread (#1472).</li>
+        <li>Move token usage summary deduplication and deallocation off the main thread (#1588), touch only unsettled entries when detaching a task runtime (#1475), and stop repeated same-frame SwiftUI updates (#1469, #1572).</li>
+        <li>Remove the legacy SwiftUI conversation stack and retire earlier dotted preference keys (#1470, #1466).</li>
+      </ul>
+      <p>### Tasks, sessions, and accounts</p>
+      <ul>
+        <li>Allow switching and moving Claude Code tasks back to the default login (<code>~/.claude</code>) across manual account selection, usage-limit continuation, automatic account moves, and Settings › Move and Remove (#1596).</li>
+        <li>Show every pull request a task has opened in the header, Changes card, and auto-fix tracking, and follow moved Claude Code sessions when their original folder is gone (#1354, #1360, thanks @boherna; #1476).</li>
+        <li>Keep messages sent from another task in view when surrounding turn work folds (#1599, fixes #1597, thanks @kdamghani).</li>
+        <li>Deliver a child task's final reply automatically to its calling task when its turn ends, while keeping mid-turn messages from suppressing the final reply (#1584, #1591).</li>
+        <li>Avoid resuming unpersisted or temporary Claude Code sessions and show a clear recovery notice when a session file is missing (#1576).</li>
+        <li>Keep a local full-history conversation archive and improve context bundling for Side Chat (#1585, #1587, #1589).</li>
+      </ul>
+      <p>### Reliability and security</p>
+      <ul>
+        <li>Tighten credential redaction and guard against unexpected or deeply nested external inputs (#1466, #1453, #1578, #1586).</li>
+        <li>Show a paired host task's full state on window and split tabs, keep subagent and child-task requests tracked through to completion, and preserve undelivered messages and drafts across restarts (#1590, #1601).</li>
+      </ul>
+    </section>
+
     <section class="release" id="v0.11.36" aria-labelledby="v0.11.36-title">
       <h2 id="v0.11.36-title">Yardlet 0.11.36</h2>
       <p class="updated"><time datetime="2026-12-25">December 25, 2026</time> · <a href="https://github.com/zzunkie/yardlet/releases/tag/v0.11.36">Release on GitHub</a></p>
