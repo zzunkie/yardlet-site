@@ -196,3 +196,32 @@ function handleLinkEvent(event) {
 
 document.addEventListener('click', handleLinkEvent);
 document.addEventListener('auxclick', handleLinkEvent);
+
+// When embedded in an iframe on another site, keep home/blog reading inside the frame and open external,
+// download, language, and standalone document links in a new tab.
+let inFrame = false;
+try {
+  inFrame = window.self !== window.top;
+} catch {
+  inFrame = true;
+}
+
+if (inFrame) {
+  document.addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!link || (link.protocol !== 'http:' && link.protocol !== 'https:')) return;
+    const reads =
+      link.origin === location.origin &&
+      !link.hreflang &&
+      !link.pathname.endsWith('.xml') &&
+      (link.pathname.endsWith('/') || link.pathname.endsWith('/index.html') || link.pathname.includes('/blog/'));
+    if (reads) {
+      link.removeAttribute('target');
+    } else {
+      link.target = '_blank';
+      const rel = new Set((link.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
+      rel.add('noopener');
+      link.setAttribute('rel', [...rel].join(' '));
+    }
+  }, true);
+}
