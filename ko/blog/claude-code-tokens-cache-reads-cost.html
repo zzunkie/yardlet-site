@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
-<title>우리 Claude Code 토큰의 98%는 캐시 읽기였지만, 비용 비중은 52%뿐이었다 · Yardlet 블로그</title>
-<meta name="description" content="내 Mac에 쌓인 8일 치 Claude Code 대화 기록을 집계해 보니 캐시 읽기가 전체 토큰의 98%를 차지했지만 API 환산 비용에서는 52%였고, 캐시 쓰기와 출력이 각각 35%와 13%를 차지했다.">
+<title>Claude Code 토큰의 98%는 캐시 읽기, 비용 비중은 52% · Yardlet 블로그</title>
+<meta name="description" content="Mac에 저장된 8일 치 Claude Code 대화 기록을 집계했습니다. 캐시 읽기는 전체 토큰의 98%였지만 API 환산 비용에서는 52%였습니다. 나머지 비용은 캐시 쓰기가 35%, 출력이 13%를 차지했습니다.">
 <link rel="canonical" href="https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html">
 <link rel="alternate" hreflang="en" href="https://yardlet.app/blog/claude-code-tokens-cache-reads-cost.html">
 <link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html">
@@ -30,19 +30,19 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:url" content="https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html">
-<meta property="og:title" content="우리 Claude Code 토큰의 98%는 캐시 읽기였지만, 비용 비중은 52%뿐이었다">
-<meta property="og:description" content="내 Mac에 쌓인 8일 치 Claude Code 대화 기록을 집계해 보니 캐시 읽기가 전체 토큰의 98%를 차지했지만 API 환산 비용에서는 52%였고, 캐시 쓰기와 출력이 각각 35%와 13%를 차지했다.">
+<meta property="og:title" content="Claude Code 토큰의 98%는 캐시 읽기, 비용 비중은 52%">
+<meta property="og:description" content="Mac에 저장된 8일 치 Claude Code 대화 기록을 집계했습니다. 캐시 읽기는 전체 토큰의 98%였지만 API 환산 비용에서는 52%였습니다. 나머지 비용은 캐시 쓰기가 35%, 출력이 13%를 차지했습니다.">
 <meta property="og:image" content="https://yardlet.app/blog/og/claude-code-tokens-cache-reads-cost.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="우리 Claude Code 토큰의 98%는 캐시 읽기였지만, 비용 비중은 52%뿐이었다">
+<meta property="og:image:alt" content="Claude Code 토큰의 98%는 캐시 읽기, 비용 비중은 52%">
 <meta property="article:published_time" content="2026-11-23">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="우리 Claude Code 토큰의 98%는 캐시 읽기였지만, 비용 비중은 52%뿐이었다">
-<meta name="twitter:description" content="내 Mac에 쌓인 8일 치 Claude Code 대화 기록을 집계해 보니 캐시 읽기가 전체 토큰의 98%를 차지했지만 API 환산 비용에서는 52%였고, 캐시 쓰기와 출력이 각각 35%와 13%를 차지했다.">
+<meta name="twitter:title" content="Claude Code 토큰의 98%는 캐시 읽기, 비용 비중은 52%">
+<meta name="twitter:description" content="Mac에 저장된 8일 치 Claude Code 대화 기록을 집계했습니다. 캐시 읽기는 전체 토큰의 98%였지만 API 환산 비용에서는 52%였습니다. 나머지 비용은 캐시 쓰기가 35%, 출력이 13%를 차지했습니다.">
 <meta name="twitter:image" content="https://yardlet.app/blog/og/claude-code-tokens-cache-reads-cost.png">
-<meta name="twitter:image:alt" content="우리 Claude Code 토큰의 98%는 캐시 읽기였지만, 비용 비중은 52%뿐이었다">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ko", "headline": "우리 Claude Code 토큰의 98%는 캐시 읽기였지만, 비용 비중은 52%뿐이었다", "description": "내 Mac에 쌓인 8일 치 Claude Code 대화 기록을 집계해 보니 캐시 읽기가 전체 토큰의 98%를 차지했지만 API 환산 비용에서는 52%였고, 캐시 쓰기와 출력이 각각 35%와 13%를 차지했다.", "datePublished": "2026-11-23", "dateModified": "2026-11-23", "wordCount": 1399, "url": "https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html", "image": "https://yardlet.app/blog/og/claude-code-tokens-cache-reads-cost.png", "mainEntityOfPage": "https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
+<meta name="twitter:image:alt" content="Claude Code 토큰의 98%는 캐시 읽기, 비용 비중은 52%">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ko", "headline": "Claude Code 토큰의 98%는 캐시 읽기, 비용 비중은 52%", "description": "Mac에 저장된 8일 치 Claude Code 대화 기록을 집계했습니다. 캐시 읽기는 전체 토큰의 98%였지만 API 환산 비용에서는 52%였습니다. 나머지 비용은 캐시 쓰기가 35%, 출력이 13%를 차지했습니다.", "datePublished": "2026-11-23", "dateModified": "2026-11-23", "wordCount": 1427, "url": "https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html", "image": "https://yardlet.app/blog/og/claude-code-tokens-cache-reads-cost.png", "mainEntityOfPage": "https://yardlet.app/ko/blog/claude-code-tokens-cache-reads-cost.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}}</script>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -146,26 +146,26 @@
 <article class="post">
 <header class="post-head">
 <p class="post-meta"><span class="kind">엔지니어링</span><span><time datetime="2026-11-23">2026년 11월 23일</time></span><span>4분 읽기</span></p>
-<h1>우리 Claude Code 토큰의 98%는 캐시 읽기였지만, 비용 비중은 52%뿐이었다</h1>
-<p class="dek">내 Mac에 쌓인 8일 치 Claude Code 대화 기록을 집계해 보니 캐시 읽기가 전체 토큰의 98%를 차지했지만 API 환산 비용에서는 52%였고, 캐시 쓰기와 출력이 각각 35%와 13%를 차지했다.</p>
+<h1>Claude Code 토큰의 98%는 캐시 읽기, 비용 비중은 52%</h1>
+<p class="dek">Mac에 저장된 8일 치 Claude Code 대화 기록을 집계했습니다. 캐시 읽기는 전체 토큰의 98%였지만 API 환산 비용에서는 52%였습니다. 나머지 비용은 캐시 쓰기가 35%, 출력이 13%를 차지했습니다.</p>
 </header>
 <div class="post-body">
-<p>11월 3일 오후 6시 39분(한국 시각), 나는 다른 세션들에 일을 배분하는 총괄 세션에 "사람들이 토큰 사용량 같은 거 모니터링하는 걸 좋아하는 것 같아. 홈 화면이나 어울리는 곳에 넣어 볼까?"라고 적었다. 6시 49분에는 "사람들이 뭘 좋아하는지 찾아보고 벤치마크해 보자"고 덧붙였다.</p>
-<p><a href="https://github.com/zzunkie/yardlet">Yardlet</a>은 내가 만들고 있는 무료 오픈 소스 Mac 앱으로, Claude Code와 Codex 같은 코딩 에이전트를 창 하나에서 나란히 실행한다. 세션 하나를 띄워 에이전트 공식 앱의 사용량 화면과 커뮤니티 도구를 조사하게 했다. 공식 앱 화면은 요금제 한도(5시간·주간 구간 사용률)와 초기화 시각을 맨 앞에 둔다. 어느 작업이나 프로젝트가 토큰을 썼는지, 지금 속도면 한도가 언제 바닥나는지, API로 환산하면 얼마인지는 보여 주지 않는다. 그 빈자리를 커뮤니티 도구가 채우고 있었다.</p>
-<p>홈 화면에 사용량 띠를 둘지, 홈에도 API 환산 비용을 띄울지, 집계를 기본으로 켤지, 기록을 1년간 보관할지를 묻는 선택지 네 개가 올라왔다. 판단은 총괄 세션에 맡겼고, 항목마다 추천안을 그대로 받아들였다.</p>
-<h2 id="8"><a class="anchor" href="#8" aria-hidden="true">#</a>8일 치 대화 기록이 보여 준 비중</h2>
-<p>구현에 들어가기 전에 세션 하나가 내 Mac에 저장된 10월 27일부터 11월 3일까지 8일 치 Claude Code 대화 기록을 읽기 전용으로 집계했다.</p>
-<p>그 8일 동안 Claude Code 토큰의 98%는 캐시 읽기였지만, API 환산 비용에서 캐시 읽기가 차지한 비중은 52%였다. 캐시 쓰기는 토큰의 2%이면서 비용의 35%를, 출력은 토큰의 0.2%이면서 비용의 13%를 차지했다. 캐시되지 않은 새 입력은 토큰과 비용 모두 0.01% 미만이었다. 11월 17일에 출시한 집계 기능으로 같은 8일을 다시 세어도 비중은 똑같았다. 그다음 2주(11월 4일~16일)를 같은 방식으로 세어 보니 캐시 읽기는 토큰의 98%, 비용의 49%였고 캐시 쓰기가 비용의 35%, 출력이 비용의 16%였다.</p>
+<p>11월 3일 오후 6시 39분(한국 시각), 다른 세션에 일을 배분하는 총괄 세션에 "사람들이 토큰 사용량 같은 거 모니터링하는 걸 좋아하는 것 같아. 홈 화면이나 어울리는 곳에 넣어 볼까?"라고 적었습니다. 6시 49분에는 "사람들이 뭘 좋아하는지 찾아보고 벤치마크해 보자"고 이어서 적었습니다.</p>
+<p><a href="https://github.com/zzunkie/yardlet">Yardlet</a>은 Claude Code와 Codex 같은 코딩 에이전트를 창 하나에서 나란히 실행하는 무료 오픈 소스 Mac 앱입니다. 기능을 넣기 전에 세션 하나를 띄워 에이전트 공식 앱의 사용량 화면과 커뮤니티 도구를 조사하게 했습니다. 공식 앱은 요금제 한도(5시간·주간 구간 사용률)와 초기화 시각을 맨 앞에 표시합니다. 작업별·프로젝트별 토큰 사용량이나 현재 속도로 계산한 한도 소진 시각, API 환산 금액은 나오지 않습니다. 이런 정보는 커뮤니티 도구에서 볼 수 있었습니다.</p>
+<p>조사가 끝나자 정할 것이 네 가지 올라왔습니다. 홈 화면의 사용량 띠, 홈의 API 환산 비용 표시, 집계 기본 활성화, 기록 1년 보관 여부였습니다. 판단은 총괄 세션에 맡겼고 모두 추천안대로 정했습니다.</p>
+<h2 id="8"><a class="anchor" href="#8" aria-hidden="true">#</a>8일 치 대화 기록 집계 결과</h2>
+<p>구현에 들어가기 전에 세션 하나가 Mac에 저장된 10월 27일부터 11월 3일까지 8일 치 Claude Code 대화 기록을 읽기 전용으로 집계했습니다.</p>
+<p>Claude Code 토큰의 98%는 캐시 읽기였지만, API 환산 비용에서는 52%에 그쳤습니다. 캐시 쓰기는 토큰의 2%로 비용의 35%를, 출력은 토큰의 0.2%로 비용의 13%를 차지했습니다. 캐시되지 않은 새 입력은 토큰과 비용 모두 0.01% 미만이었습니다. 11월 17일에 출시한 집계 기능으로 같은 8일을 다시 세어도 비중은 똑같았습니다. 그다음 2주(11월 4일~16일)도 같은 방식으로 집계했습니다. 캐시 읽기는 토큰의 98%, 비용의 49%였고 캐시 쓰기가 비용의 35%, 출력이 비용의 16%였습니다.</p>
 <div class="table" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>구분</th><th>토큰 비중</th><th>API 환산 비용 비중</th></tr></thead><tbody><tr><td>캐시 읽기</td><td>98%</td><td>52%</td></tr><tr><td>캐시 쓰기</td><td>2%</td><td>35%</td></tr><tr><td>출력</td><td>0.2%</td><td>13%</td></tr><tr><td>새 입력</td><td>0.01% 미만</td><td>0.01% 미만</td></tr></tbody></table></div>
-<p>이 토큰의 99.6%는 Claude Opus 5.5였다. 11월 3일 Yardlet에 반영한 Anthropic 공개 가격표 기준으로 100만 토큰당 단가는 입력 $4, 5분 캐시 쓰기 $5, 1시간 캐시 쓰기 $8, 캐시 읽기 $0.20, 출력 $20다. 캐시 읽기는 새 입력의 1/20 가격이고, 캐시 쓰기는 캐시 읽기의 25~40배, 출력은 캐시 읽기의 100배다.</p>
-<p>이 금액은 API 환산치다. 구독 요금제에서는 달러를 직접 내지 않고 요금제 한도가 줄어들기 때문에, 앱 화면에도 "API equivalent"라고 적어 둔다. 홈 화면의 띠와 사용량 페이지는 토큰 수가 아니라 API 환산 비용으로 막대를 그린다. 종류별 구성은 토큰 막대 아래에 비용 막대를 두어 두 그림을 함께 볼 수 있게 했다.</p>
-<h2 id="집계에서-어긋났던-지점들"><a class="anchor" href="#집계에서-어긋났던-지점들" aria-hidden="true">#</a>집계에서 어긋났던 지점들</h2>
-<p>Claude Code는 응답의 콘텐츠 블록마다 대화 기록을 한 줄씩 쓰고, 출력 토큰이 최종 값에 이를 때까지 줄마다 그 응답의 사용량을 함께 적는다. 그래서 응답(<code>message.id</code>)마다 한 번만 세고, 출력 토큰은 가장 큰 값을 쓴다.</p>
-<p>대화를 포크하거나 분기하면 이전 응답이 새 파일에 복사된다. 처음에는 파일 생성 시각으로 복사본을 가려내려 했지만 통하지 않았다. 최근 3일 치 파일 222개 중 94개에서 계정 폴더 정리 같은 이유로 첫 응답 시각이 파일 생성 시각보다 앞섰기 때문이다. 대신 최근 14일 치 응답 ID를 작은 SQLite 파일에 보관하고, 이미 본 ID가 다시 나오면 아직 세지 않은 추가 출력만 더하도록 바꿨다. 약 79,000건 중 두 파일에 같은 ID가 나타난 경우가 152건 있었다.</p>
-<p>Codex는 누적 합계를 기록하므로 직전 기록과의 차이를 더한다. Codex 서브에이전트 파일은 맨 앞에서 부모 세션 기록을 다시 재생하므로 그 부분은 건너뛴다.</p>
+<p>이 토큰의 99.6%는 Claude Opus 5.5에서 나왔습니다. 11월 3일 Yardlet에 반영한 Anthropic 공개 가격표 기준으로 100만 토큰당 단가는 입력 $4, 5분 캐시 쓰기 $5, 1시간 캐시 쓰기 $8, 캐시 읽기 $0.20, 출력 $20입니다. 캐시 읽기는 새 입력의 1/20 가격입니다. 캐시 쓰기는 캐시 읽기의 25~40배, 출력은 100배입니다.</p>
+<p>금액은 모두 API 환산치입니다. 구독 요금제에서는 달러를 직접 내지 않고 요금제 한도가 줄어들기 때문에 앱 화면에도 "API equivalent"라고 적어 두었습니다. 홈 화면의 띠와 사용량 페이지의 막대는 API 환산 비용을 기준으로 그립니다. 종류별 구성에서는 토큰 막대 아래에 비용 막대를 두어 둘을 함께 볼 수 있게 했습니다.</p>
+<h2 id="중복-집계를-막은-방법"><a class="anchor" href="#중복-집계를-막은-방법" aria-hidden="true">#</a>중복 집계를 막은 방법</h2>
+<p>Claude Code는 응답의 콘텐츠 블록마다 대화 기록을 한 줄씩 씁니다. 줄마다 그 응답의 사용량도 함께 적는데, 출력 토큰은 최종 값에 이를 때까지 계속 바뀝니다. 그래서 응답(<code>message.id</code>)마다 한 번만 세고, 출력 토큰은 가장 큰 값을 씁니다.</p>
+<p>대화를 포크하거나 분기하면 이전 응답이 새 파일에 복사됩니다. 처음에는 파일 생성 시각으로 복사본을 가려내려 했지만 쓸 수 없는 방법이었습니다. 최근 3일 치 파일 222개 중 94개에서 계정 폴더 정리 같은 이유로 첫 응답 시각이 파일 생성 시각보다 앞섰기 때문입니다. 대신 최근 14일 치 응답 ID를 작은 SQLite 파일에 보관하고, 이미 본 ID가 다시 나오면 아직 세지 않은 추가 출력만 더하도록 바꿨습니다. 약 79,000건 중 두 파일에 같은 ID가 나타난 경우는 152건이었습니다.</p>
+<p>Codex는 누적 합계를 기록하므로 직전 기록과의 차이를 더합니다. Codex 서브에이전트 파일은 맨 앞에 부모 세션 기록이 다시 들어 있어 그 부분은 건너뜁니다.</p>
 <h2 id="요금제-한도-읽기"><a class="anchor" href="#요금제-한도-읽기" aria-hidden="true">#</a>요금제 한도 읽기</h2>
-<p>요금제 한도는 로컬 토큰 수로 추정하지 않고, 제공자가 돌려준 수치만 보여 준다. "소진 예정 시간(runs out in)"은 최근 1시간 안에 15분 이상 간격을 두고 받은, 같은 구간의 제공자 응답 두 개로 계산한다. 처음에는 홈 화면이 열려 있는 동안 5분마다 한도를 조회했는데, 그러면 계정 3개의 CLI를 시간당 36번이나 띄우게 되어 주기를 15분으로 늘렸다.</p>
-<p>사용량 집계는 Yardlet 0.11.9부터 기본으로 켜져 있다. 설정에서 끄면 집계 폴더(<code>~/.yardlet/usage/</code>)도 지워진다.</p>
+<p>요금제 한도는 로컬 토큰 수로 추정하지 않고 제공자가 돌려준 수치만 표시합니다. "소진 예정 시간(runs out in)"은 최근 1시간 안에 15분 이상 간격을 두고 받은, 같은 구간의 제공자 응답 두 개로 계산합니다. 처음에는 홈 화면이 열려 있는 동안 5분마다 한도를 조회했습니다. 그렇게 하면 계정 3개의 CLI를 시간당 36번이나 띄우게 되어 주기를 15분으로 늘렸습니다.</p>
+<p>사용량 집계는 Yardlet 0.11.9부터 기본으로 켜져 있습니다. 설정에서 끄면 집계 폴더(<code>~/.yardlet/usage/</code>)도 지워집니다.</p>
 </div>
 </article>
 <footer class="post-end">
