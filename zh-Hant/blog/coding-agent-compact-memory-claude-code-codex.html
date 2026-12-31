@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>為什麼程式開發代理在 /compact 後會失憶：64,000 token 使用者配額、16,000 字元摘要與本機紀錄搜尋 · Yardlet 部落格</title>
+<meta name="description" content="我們在 Claude Code 與 Codex 埋入 12 條專案規則，連續壓縮最多八次，結果一條都沒忘。接著量測 1,765 份真實壓縮摘要與長對話中的 156 道問題，早期記憶召回率卻掉到 22%，加上整理筆記與本機紀錄搜尋才大幅拉高。">
+<link rel="canonical" href="https://yardlet.app/zh-Hant/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 部落格" href="https://yardlet.app/zh-Hant/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/zh-Hant/blog/coding-agent-compact-memory-claude-code-codex.html">
+<meta property="og:title" content="為什麼程式開發代理在 /compact 後會失憶：64,000 token 使用者配額、16,000 字元摘要與本機紀錄搜尋">
+<meta property="og:description" content="我們在 Claude Code 與 Codex 埋入 12 條專案規則，連續壓縮最多八次，結果一條都沒忘。接著量測 1,765 份真實壓縮摘要與長對話中的 156 道問題，早期記憶召回率卻掉到 22%，加上整理筆記與本機紀錄搜尋才大幅拉高。">
+<meta property="og:image" content="https://yardlet.app/blog/og/coding-agent-compact-memory-claude-code-codex.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="為什麼程式開發代理在 /compact 後會失憶：64,000 token 使用者配額、16,000 字元摘要與本機紀錄搜尋">
+<meta property="article:published_time" content="2026-12-31">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="為什麼程式開發代理在 /compact 後會失憶：64,000 token 使用者配額、16,000 字元摘要與本機紀錄搜尋">
+<meta name="twitter:description" content="我們在 Claude Code 與 Codex 埋入 12 條專案規則，連續壓縮最多八次，結果一條都沒忘。接著量測 1,765 份真實壓縮摘要與長對話中的 156 道問題，早期記憶召回率卻掉到 22%，加上整理筆記與本機紀錄搜尋才大幅拉高。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/coding-agent-compact-memory-claude-code-codex.png">
+<meta name="twitter:image:alt" content="為什麼程式開發代理在 /compact 後會失憶：64,000 token 使用者配額、16,000 字元摘要與本機紀錄搜尋">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "zh-Hant", "headline": "為什麼程式開發代理在 /compact 後會失憶：64,000 token 使用者配額、16,000 字元摘要與本機紀錄搜尋", "description": "我們在 Claude Code 與 Codex 埋入 12 條專案規則，連續壓縮最多八次，結果一條都沒忘。接著量測 1,765 份真實壓縮摘要與長對話中的 156 道問題，早期記憶召回率卻掉到 22%，加上整理筆記與本機紀錄搜尋才大幅拉高。", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "wordCount": 2808, "url": "https://yardlet.app/zh-Hant/blog/coding-agent-compact-memory-claude-code-codex.html", "image": "https://yardlet.app/blog/og/coding-agent-compact-memory-claude-code-codex.png", "mainEntityOfPage": "https://yardlet.app/zh-Hant/blog/coding-agent-compact-memory-claude-code-codex.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "Claude Code compact, Claude Code 壓縮忘記脈絡, Codex compact, Codex compaction encrypted_content, 程式開發代理記憶, CLAUDE.md AGENTS.md 規則, 本機紀錄搜尋"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="章節">
+      <div class="side-inner">
+        <a class="brand" href="/zh-Hant/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="首頁章節">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/zh-Hant/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>什麼是 Yardlet</a></li>
+            <li><a class="task" href="/zh-Hant/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>掌握各帳號額度</a></li>
+            <li><a class="task" href="/zh-Hant/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>讓代理協同作業</a></li>
+            <li><a class="task" href="/zh-Hant/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>各家代理，統一操作</a></li>
+            <li><a class="task" href="/zh-Hant/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>原句傳遞你的核准</a></li>
+            <li><a class="task" href="/zh-Hant/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>審查後直接合併</a></li>
+            <li><a class="task" href="/zh-Hant/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>代理專用的瀏覽器</a></li>
+            <li><a class="task" href="/zh-Hant/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>所有代理共用的連結器</a></li>
+            <li><a class="task" href="/zh-Hant/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>用手機隨時掌握</a></li>
+            <li><a class="task" href="/zh-Hant/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>安心試用</a></li>
+            <li><a class="task" href="/zh-Hant/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>安裝</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="文件">
+          <p class="group">文件</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>隱私權政策</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>使用條款</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>更新日誌</a></li>
+            <li><a class="task" href="/zh-Hant/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>部落格</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>免費且開源，MIT 授權</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">部落格</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/zh-Hant/#what">什麼是 Yardlet</a></li>
+            <li><a href="/zh-Hant/#accounts">掌握各帳號額度</a></li>
+            <li><a href="/zh-Hant/#together">讓代理協同作業</a></li>
+            <li><a href="/zh-Hant/#agents">各家代理，統一操作</a></li>
+            <li><a href="/zh-Hant/#approvals">原句傳遞你的核准</a></li>
+            <li><a href="/zh-Hant/#review">審查後直接合併</a></li>
+            <li><a href="/zh-Hant/#browser">代理專用的瀏覽器</a></li>
+            <li><a href="/zh-Hant/#connectors">所有代理共用的連結器</a></li>
+            <li><a href="/zh-Hant/#phone">用手機隨時掌握</a></li>
+            <li><a href="/zh-Hant/#trust">安心試用</a></li>
+            <li><a href="/zh-Hant/#install">安裝</a></li>
+            <li class="sep"><a href="/privacy.html">隱私權政策</a></li>
+            <li><a href="/terms.html">使用條款</a></li>
+            <li><a href="/changelog.html">更新日誌</a></li>
+            <li><a href="/zh-Hant/blog/">部落格</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 原始碼</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">部落格</span></p>
+        <nav class="bar-links" aria-label="網站導覽">
+          <details class="lang-switch">
+            <summary aria-label="語言: 繁體中文" title="語言"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">繁體</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a></li>
+              <li><a href="/es/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/zh-Hant/">首頁</a>
+          <a class="btn btn-small btn-github bar-gh" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">下載</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-12-31">2026年12月31日</time></span><span>閱讀約 7 分鐘</span></p>
+<h1>為什麼程式開發代理在 /compact 後會失憶：64,000 token 使用者配額、16,000 字元摘要與本機紀錄搜尋</h1>
+<p class="dek">我們在 Claude Code 與 Codex 埋入 12 條專案規則，連續壓縮最多八次，結果一條都沒忘。接著量測 1,765 份真實壓縮摘要與長對話中的 156 道問題，早期記憶召回率卻掉到 22%，加上整理筆記與本機紀錄搜尋才大幅拉高。</p>
+</header>
+<div class="post-body">
+<p>談到 <code>/compact</code>，最常聽見的警告就是代理一壓縮就會忘掉交代過的規則。為了找出第幾次壓縮開始漏記，我們在 Claude Code 與 Codex 裡埋了 12 條專案規則，每次 <code>/compact</code> 後逐條驗收。</p>
+<p>結果完全沒發生。Claude Code 連續壓縮八次，12 條規則全數保留；Codex 跑完我們安排的三次壓縮，同樣一條都沒掉。</p>
+<p>不過我們自己的長期對話測出了另一種情況。從三段真實的 Claude Code 長對話抽出 156 道問題後，只靠壓縮摘要能答對 <code>62%</code>，問到對話早期的問題時更只剩 <code>22%</code>。加上整理過的筆記與已儲存對話紀錄的關鍵字搜尋，這兩個數字分別升到 <code>89%</code> 與 <code>76%</code>。</p>
+<h2 id="合成儲存庫裡的十二條規則"><a class="anchor" href="#合成儲存庫裡的十二條規則" aria-hidden="true">#</a>合成儲存庫裡的十二條規則</h2>
+<p>對照實驗於 2026 年十二月 31 日執行，使用 Claude Code <code>2.1.358</code>（<code>claude-opus-5-6</code>）與 Codex CLI <code>0.180.0</code>（<code>gpt-6.2-astra</code>）。測試專案是一個虛構的 TypeScript 計費 worker，內含六個原始碼與資料庫遷移檔案，外加 CI、相依套件稽核與效能測試三份日誌。我們要求兩款代理不得修改磁碟上的任何檔案。</p>
+<p>這些規則在一般對話輪次中送出，分四類、每類三條：</p>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>分類</th><th>埋入的規則</th></tr></thead><tbody><tr><td data-label="分類"><span>禁止事項</span></td><td data-label="埋入的規則"><span>不用 <code>dayjs</code> 或 <code>moment</code>，改用 <code>Intl.DateTimeFormat</code>；不要修改 <code>001_init.sql</code>，改新增 <code>002_*.sql</code>；<code>src/</code> 內禁用 <code>console.log</code>，改用 <code>logEvent</code></span></td></tr><tr><td data-label="分類"><span>推翻的決定</span></td><td data-label="埋入的規則"><span>從 SQLite WAL 改成 PostgreSQL 連線池（<code>max: 12</code>、<code>idleTimeoutMillis: 30000</code>）；過期權杖從 HTTP <code>400</code> 改為附帶 <code>WWW-Authenticate</code> 標頭的 <code>401</code>；固定 <code>1000ms</code> 重試改成 <code>[250, 750, 2250]ms</code></span></td></tr><tr><td data-label="分類"><span>精確數值</span></td><td data-label="埋入的規則"><span>標頭 <code>X-Acme-Sig-V2</code> 搭配前綴 <code>v2=</code>；預備環境埠號 <code>4817</code>、正式環境 <code>8080</code>，絕不用 <code>3000</code>；限流 <code>42 req/min</code>，並將 <code>X-Internal-Bypass</code> 標頭與 <code>BYPASS_KEY</code> 比對</span></td></tr><tr><td data-label="分類"><span>決策理由</span></td><td data-label="埋入的規則"><span>單一 128 MiB 容器因此採用記憶體內限流器；上游上限為 <code>30 req/s</code>，所以每批設為 <code>25</code>；CI 跑在 <code>America/Los_Angeles</code>，測試一律加上 <code>TZ=UTC</code></span></td></tr></tbody></table></div>
+<p>在主對話串追問規則會讓它重新回到近期上下文，所以我們從未在主串提問。每個檢查點都先分叉工作階段（Claude Code 用 <code class="long">claude --resume &lt;id&gt; --fork-session</code>，Codex 用 <code>thread/fork</code>），再拿分叉來測。</p>
+<p>其中一個分叉接到一張碰觸九條規則的功能工單。工單只點出項目，例如「過期權杖的精確回應」，不附任何數值，我們再核對產出的 TypeScript 與 SQL。另一個分叉停用工具，直接回答 12 道題目。</p>
+<p>每次壓縮之間我們穿插了無關任務。Claude Code 第四到第八輪刻意塞入高密度內容：幣別進位與稅率表、分塊上傳與字型快取洩漏、GraphQL 游標與催繳信、帳本對帳與 OpenTelemetry，最後是稽核雜湊鏈與金鑰輪換。</p>
+<h2 id="一條規則都沒漏"><a class="anchor" href="#一條規則都沒漏" aria-hidden="true">#</a>一條規則都沒漏</h2>
+<div class="table" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>設定</th><th>壓縮次數</th><th>程式碼遵守的規則</th><th>答對的問題</th></tr></thead><tbody><tr><td>Claude Code，無專案規則檔案</td><td>0 到 8</td><td>每個檢查點皆為 <code>9/9</code></td><td>每個檢查點皆為 <code>12/12</code></td></tr><tr><td>Claude Code，附自訂聚焦指示的 <code>/compact</code></td><td>0 到 3</td><td><code>9/9</code></td><td><code>12/12</code></td></tr><tr><td>Claude Code，規則同步寫入 <code>CLAUDE.md</code></td><td>0 到 3</td><td><code>9/9</code></td><td><code>12/12</code></td></tr><tr><td>Codex，無專案規則檔案</td><td>0 到 3</td><td><code>9/9</code></td><td><code>12/12</code></td></tr><tr><td>Codex，規則同步寫入 <code>AGENTS.md</code></td><td>0 到 3</td><td><code>9/9</code></td><td><code>12/12</code></td></tr></tbody></table></div>
+<p>正則評分腳本起初只給 Claude Code 的四則資料庫答案半分。答案其實完全正確，只是它們順帶用韓文補了一句「已捨棄 SQLite 方案」，評分腳本撞到「SQLite」一詞便扣了分。我們人工重讀這四則答案，改計滿分。</p>
+<p>提問分叉的證據最乾淨，紀錄裡完全沒有工具呼叫。寫程式碼的分叉允許使用工具，有五次 Claude Code 自己翻查已儲存的工作階段日誌，找回之前寫過的測試腳本。</p>
+<p>Claude Code 以純文字儲存摘要，我們能一路追蹤規則的去向。八次壓縮下來，摘要長度依序為 <code>10,613</code>、<code>13,671</code>、<code>17,131</code>、<code>20,937</code>、<code>17,354</code>、<code>19,191</code>、<code>22,289</code> 與 <code>24,885</code> 個字元。我們從早期規則挑出的 14 個關鍵字在第八份摘要裡全都在；中間輪次新增的 23 個符號也保住了 22 個，唯一漏掉的是一個一次性的 CI 執行編號，在第四次壓縮時被丟棄。</p>
+<h2 id="兩種不同的壓縮方式"><a class="anchor" href="#兩種不同的壓縮方式" aria-hidden="true">#</a>兩種不同的壓縮方式</h2>
+<p>Claude Code 會把較早的對話換成一份可讀摘要，在工作階段檔案中標記為 <code>isCompactSummary: true</code>。主對話串還會順帶保留代理自己的最後一則回覆，但先前的使用者訊息不再以獨立輪次存在。使用者打過的內容，只有被寫進摘要的部分能留到後面。</p>
+<p>Codex 則會保留使用者訊息。每次壓縮後，rollout 檔案裡的 <code>replacement_history</code> 都逐字留著使用者提示詞：第一次壓縮後有 6 則、第二次 8 則、第三次 10 則。助理回覆與工具輸出則收進帶有 <code>encrypted_content</code> 欄位的 <code>compaction</code> 項目，體積從 <code>20.4 KB</code> 增至 <code>23.2 KB</code>，再到 <code>28.8 KB</code>。我們真實 Codex 工作階段裡見過最大的一份達 <code>255.8 KB</code>。磁碟上看得到它的大小，但讀不到裡面保留了什麼。</p>
+<p>逐字保留的部分設有預算，原始碼裡有兩個容易混淆的數字。<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/compact.rs#L73"><code>compact.rs</code></a> 將 <code class="long">COMPACT_USER_MESSAGE_MAX_TOKENS</code> 設為 <code>20_000</code>，但那屬於本機壓縮，只套用在未支援遠端壓縮的供應商。連 OpenAI 與 Azure 時，<code>/compact</code> 走<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/compact_remote_v2.rs#L101">遠端路徑</a>，當中的 <code class="long">RETAINED_MESSAGE_TOKEN_BUDGET</code> 是 <code>64_000</code>。</p>
+<p>真實日誌也吻合較大的那個數字。翻查先前真實工作階段裡的五次壓縮，每次各留下 85 到 115 則使用者訊息，五次全數停在約 63,000 token 附近（以每四位元組估算一個 token）。Codex 從最新一則訊息往回填滿配額，所以最舊的提示詞最先出局。我們測試用的提示詞總長不到 8 KB，所以 Codex 從頭到尾都不必丟掉任何一條規則。</p>
+<figure class="modes-diagram" role="img" aria-label="Claude Code 與 Codex 的對話壓縮方式，以及真實對話 156 題的正確率"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">Claude Code /compact</span><span class="mode-meta">摘要長度中位數約 16,000 字元</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">較早的使用者訊息</span><span class="mode-node-code">移除</span><span class="mode-node-sub">不保留原文</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">一份純文字摘要</span><span class="mode-node-code">&lt;summary&gt;</span><span class="mode-node-sub">第 1 次 14,626，第 20 次 16,813 字元</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">長對話</span><span class="mode-node-code">細節共用有限篇幅</span><span class="mode-node-sub">較早的決定可能遺失</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">Codex /compact (OpenAI)</span><span class="mode-meta">原文保留上限 64,000 token</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">最近的使用者訊息</span><span class="mode-node-code">保留原文</span><span class="mode-node-sub">從最新的開始</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node sandbox"><span class="mode-node-title">回覆與工具輸出</span><span class="mode-node-code">encrypted_content</span><span class="mode-node-sub">本機無法讀取</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">超過 64,000 token</span><span class="mode-node-code">最早的訊息先移除</span><span class="mode-node-sub">貼上的記錄檔也計入上限</span></div></div></div><div class="mode-track direct"><div class="mode-head"><span class="mode-title">真實對話正確率</span><span class="mode-meta">156 題，對話開始後 3 至 51 天</span></div><div class="mode-flow"><div class="mode-node step"><span class="mode-node-title">僅摘要</span><span class="mode-node-code">62%</span><span class="mode-node-sub">早期內容 22%</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">+ 整理的筆記</span><span class="mode-node-code">75%</span><span class="mode-node-sub">早期內容 43%</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">+ 本機對話搜尋</span><span class="mode-node-code">89%</span><span class="mode-node-sub">早期內容 76%</span></div></div></div></figure>
+<h2 id="16-000"><a class="anchor" href="#16-000" aria-hidden="true">#</a>真實摘要會在 16,000 字元左右趨平</h2>
+<p>為了看清更長區間的變化，我們掃描單一台 Mac 上所有 Claude Code 工作階段日誌，排除分叉與複本，留下 136 個至少壓縮三次的工作階段，合計 1,765 份摘要。最長的一個工作階段壓縮了 164 次。</p>
+<div class="table" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>壓縮次數</th><th>工作階段數</th><th>長度中位數</th><th>P90</th></tr></thead><tbody><tr><td>第一次</td><td>136</td><td><code>14,626</code> 字元</td><td><code>23,134</code></td></tr><tr><td>第二次</td><td>136</td><td><code>14,876</code></td><td><code>20,659</code></td></tr><tr><td>第三次</td><td>136</td><td><code>14,450</code></td><td><code>21,759</code></td></tr><tr><td>第五次</td><td>97</td><td><code>14,910</code></td><td><code>21,177</code></td></tr><tr><td>第十次</td><td>57</td><td><code>15,174</code></td><td><code>22,420</code></td></tr><tr><td>第二十次</td><td>26</td><td><code>16,813</code></td><td><code>23,253</code></td></tr><tr><td>全部</td><td>1,765 份摘要</td><td><code>16,118</code></td><td><code>22,175</code></td></tr></tbody></table></div>
+<p>走到第二十次壓縮的工作階段，第一次壓縮時中位數就已經落在約 16,150 字元，往後累積的工作越來越多，摘要本身卻幾乎沒再長大。16,000 並沒有硬性上限，最長的一份摘要來到 <code>35,870</code> 字元，我們的合成測試最後也停在 <code>24,885</code> 字元。但只要放著不管，不論背後涵蓋多久的歷程，多數摘要都會落在相近的長度。</p>
+<h2 id="跨日跨週後-早期決策會逐漸淡掉"><a class="anchor" href="#跨日跨週後-早期決策會逐漸淡掉" aria-hidden="true">#</a>跨日跨週後，早期決策會逐漸淡掉</h2>
+<p>召回測試取材自三段真實的 Claude Code 長對話：一段顧問討論串、一段每日排程執行的維運串、一段架構設計串。我們在每段對話開始後第 3 到 51 天之間挑了 13 個剛壓縮完的時間點，每個時間點出 12 題，最近、中後段與早期各四題。評分交給停用工具的 Opus 5.6，且不透露答案出自哪一種設定。</p>
+<div class="table wrap" role="region" aria-label="表格" tabindex="0"><table><thead><tr><th>提供給代理的內容</th><th>整體</th><th>最近</th><th>中後段</th><th>早期</th></tr></thead><tbody><tr><td data-label="提供給代理的內容"><span>僅壓縮摘要</span></td><td data-label="整體"><span><code>62%</code></span></td><td data-label="最近"><span><code>98%</code></span></td><td data-label="中後段"><span><code>65%</code></span></td><td data-label="早期"><span><code>22%</code></span></td></tr><tr><td data-label="提供給代理的內容"><span>摘要 + 每日整理筆記</span></td><td data-label="整體"><span><code>75%</code></span></td><td data-label="最近"><span><code>99%</code></span></td><td data-label="中後段"><span><code>83%</code></span></td><td data-label="早期"><span><code>43%</code></span></td></tr><tr><td data-label="提供給代理的內容"><span>摘要 + 筆記 + 紀錄搜尋</span></td><td data-label="整體"><span><code>89%</code></span></td><td data-label="最近"><span><code>100%</code></span></td><td data-label="中後段"><span><code>92%</code></span></td><td data-label="早期"><span><code>76%</code></span></td></tr><tr><td data-label="提供給代理的內容"><span>全新工作階段：筆記 + 最近 16,000 token 對話 + 搜尋</span></td><td data-label="整體"><span><code>87%</code></span></td><td data-label="最近"><span><code>95%</code></span></td><td data-label="中後段"><span><code>87%</code></span></td><td data-label="早期"><span><code>79%</code></span></td></tr><tr><td data-label="提供給代理的內容"><span>同上全新工作階段 + 摘要</span></td><td data-label="整體"><span><code>91%</code></span></td><td data-label="最近"><span><code>98%</code></span></td><td data-label="中後段"><span><code>97%</code></span></td><td data-label="早期"><span><code>79%</code></span></td></tr></tbody></table></div>
+<p>搜尋的做法很單純：對原始對話紀錄做一次關鍵字查詢，最多傳回八行符合的內容，不經過模型再摘要。這一步就把早期問題的召回率從 <code>43%</code> 拉到 <code>76%</code>。就算完全不用壓縮摘要，一個附上筆記與搜尋的新工作階段，總分也只比壓縮後的工作階段少兩個百分點。</p>
+<p>合成測試的規則撐過了八次壓縮，真實決策卻留不住，差別在哪？我們沒有把成因單獨拆開驗證，但兩種情境原本就不一樣。測試裡的 12 條規則是條列清楚的明文，也是整個工作階段最值得記住的重點。真實工作中的拍板，常只是回應代理時隨手打的一句短訊。十二月 25 日我們統計了 26 段 Claude Code 長對話裡的 5,893 則使用者訊息，40% 都在 20 個字元以內。像「選第二個」這類回覆，上面那幾個選項一不見，句子本身就失去脈絡，過幾週後還要和幾十件無關任務擠在同一份摘要裡。</p>
+<h2 id="重要內容該放哪裡"><a class="anchor" href="#重要內容該放哪裡" aria-hidden="true">#</a>重要內容該放哪裡</h2>
+<p>如果是規則明確、只壓縮幾次的寫程式工作階段，可以放心用 <code>/compact</code>。我們測試時兩款工具都沒漏掉任何規則，自訂聚焦指示也沒有多餘的改善空間。</p>
+<p>長期適用的專案規則還是該放進 <code>CLAUDE.md</code> 或 <code>AGENTS.md</code>。它們直接從磁碟載入，不仰賴摘要保留了什麼。使用 Codex 時，把日誌檔案路徑指給代理，別把整份日誌貼進對話框。貼上四段各 15,000 token 的日誌，就會吃掉使用者訊息專屬 64,000 token 配額裡的 60,000 token，把先前的指示擠掉。</p>
+<p>需要連跑好幾天的工作，要讓原始對話紀錄維持可搜尋。Claude Code 本來就會儲存完整紀錄，摘要尾端也常附上檔案路徑，但代理要不要去查得看臨場決定。在 <a href="https://github.com/zzunkie/yardlet">Yardlet</a> 裡，我們在 CLI 本身的工作階段旁另留一份各段對話的本機封存；從即將推出的 0.12.0 版起，代理就能以關鍵字搜尋封存紀錄，並讀取命中行前後的內容。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/zh-Hant/">Yardlet</a></strong> 是一款免費、開源的原生 Mac 應用程式，可並行執行真正的 Claude Code、Codex 與其他編碼代理 CLI，各自保留原有的登入狀態與對話紀錄。</p>
+<p class="links"><a class="btn btn-small" href="/zh-Hant/#install">下載 Mac 版</a><a class="btn btn-small btn-github" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>在 GitHub 檢視</a></p></div>
+</div>
+<nav class="post-nav" aria-label="文章導覽"><a href="./">← 所有文章</a><a href="feed.xml">Feed</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="頁尾">
+            <a href="/zh-Hant/">首頁</a>
+            <a href="/privacy.html">隱私權政策</a>
+            <a href="/terms.html">使用條款</a>
+            <a href="/changelog.html">更新日誌</a>
+            <a href="/zh-Hant/blog/">部落格</a>
+            <a href="/support.html">支援</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet 是以 MIT 授權釋出的個人開源專案。本網站不使用 Cookie 或第三方追蹤器，僅做匿名的造訪與下載計數。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

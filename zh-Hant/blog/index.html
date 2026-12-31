@@ -133,6 +133,9 @@
 <p class="feed"><a href="feed.xml">訂閱 Feed</a></p>
 </header>
 <ul class="post-list">
+<li><p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-12-31">2026年12月31日</time></span><span>閱讀約 7 分鐘</span></p>
+<h2><a href="coding-agent-compact-memory-claude-code-codex.html">為什麼程式開發代理在 /compact 後會失憶：64,000 token 使用者配額、16,000 字元摘要與本機紀錄搜尋</a></h2>
+<p>我們在 Claude Code 與 Codex 埋入 12 條專案規則，連續壓縮最多八次，結果一條都沒忘。接著量測 1,765 份真實壓縮摘要與長對話中的 156 道問題，早期記憶召回率卻掉到 22%，加上整理筆記與本機紀錄搜尋才大幅拉高。</p></li>
 <li><p class="post-meta"><span class="kind">工程筆記</span><span><time datetime="2026-12-26">2026年12月26日</time></span><span>閱讀約 9 分鐘</span></p>
 <h2><a href="claude-code-subscription-limit-tokens-measured.html">什麼在消耗 Claude Code 每週額度：四種 token 逐項實測</a></h2>
 <p>我們在 Claude Opus 5.6 與 Sonnet 5.6 上分別隔離測試新輸入、1 小時快取寫入、快取讀取與輸出四種 token，並以 0.1% 精度記錄每週額度變化。快取讀取會計入額度，1 小時快取寫入接近 5 分鐘快取費率，Sonnet 單 token 消耗約為 Opus 的 0.65x 到 0.74x。</p></li>

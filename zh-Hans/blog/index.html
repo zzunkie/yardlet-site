@@ -133,6 +133,9 @@
 <p class="feed"><a href="feed.xml">订阅 RSS / Atom</a></p>
 </header>
 <ul class="post-list">
+<li><p class="post-meta"><span class="kind">工程实践</span><span><time datetime="2026-12-31">2026年12月31日</time></span><span>阅读约 7 分钟</span></p>
+<h2><a href="coding-agent-compact-memory-claude-code-codex.html">为什么编程代理在 /compact 后会失忆：64,000 Token 用户缓存、16,000 字符摘要与本地记录检索</a></h2>
+<p>我们在 Claude Code 和 Codex 里埋入 12 条项目规则，连续压缩最多八次，一条规则也没丢。随后我们统计了 1,765 份真实压缩摘要，并用长对话里的 156 道问题实测，发现早期记忆召回率跌到了 22%，加上整理笔记和本地记录检索才大幅拉回。</p></li>
 <li><p class="post-meta"><span class="kind">工程实践</span><span><time datetime="2026-12-26">2026年12月26日</time></span><span>阅读约 9 分钟</span></p>
 <h2><a href="claude-code-subscription-limit-tokens-measured.html">什么在消耗 Claude Code 周限额：四种 Token 逐项实测</a></h2>
 <p>我们在 Claude Opus 5.6 和 Sonnet 5.6 上拆分测试了新增输入、1 小时缓存写入、缓存读取和输出四类 Token，并以 0.1% 精度记录周限额变化。缓存读取会计入限额，1 小时缓存写入接近 5 分钟缓存费率，Sonnet 单 Token 限额消耗约为 Opus 的 0.65x 到 0.74x。</p></li>

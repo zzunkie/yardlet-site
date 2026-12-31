@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Why Coding Agents Lose Memory After /compact: 64,000-Token User Buffers, 16,000-Character Summaries, and Local Transcript Search · Yardlet blog</title>
+<meta name="description" content="We planted 12 rules in Claude Code and Codex, compacted up to eight times, and lost none of them. Then we measured 1,765 real compaction summaries and 156 questions from long conversations, where early recall fell to 22% until we added notes and local transcript search.">
+<link rel="canonical" href="https://yardlet.app/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet blog" href="https://yardlet.app/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/blog/coding-agent-compact-memory-claude-code-codex.html">
+<meta property="og:title" content="Why Coding Agents Lose Memory After /compact: 64,000-Token User Buffers, 16,000-Character Summaries, and Local Transcript Search">
+<meta property="og:description" content="We planted 12 rules in Claude Code and Codex, compacted up to eight times, and lost none of them. Then we measured 1,765 real compaction summaries and 156 questions from long conversations, where early recall fell to 22% until we added notes and local transcript search.">
+<meta property="og:image" content="https://yardlet.app/blog/og/coding-agent-compact-memory-claude-code-codex.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Coding Agents Lose Memory After /compact: 64,000-Token User Buffers, 16,000-Character Summaries, and Local Transcript Search">
+<meta property="article:published_time" content="2026-12-31">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why Coding Agents Lose Memory After /compact: 64,000-Token User Buffers, 16,000-Character Summaries, and Local Transcript Search">
+<meta name="twitter:description" content="We planted 12 rules in Claude Code and Codex, compacted up to eight times, and lost none of them. Then we measured 1,765 real compaction summaries and 156 questions from long conversations, where early recall fell to 22% until we added notes and local transcript search.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/coding-agent-compact-memory-claude-code-codex.png">
+<meta name="twitter:image:alt" content="Why Coding Agents Lose Memory After /compact: 64,000-Token User Buffers, 16,000-Character Summaries, and Local Transcript Search">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "en", "headline": "Why Coding Agents Lose Memory After /compact: 64,000-Token User Buffers, 16,000-Character Summaries, and Local Transcript Search", "description": "We planted 12 rules in Claude Code and Codex, compacted up to eight times, and lost none of them. Then we measured 1,765 real compaction summaries and 156 questions from long conversations, where early recall fell to 22% until we added notes and local transcript search.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "wordCount": 1747, "url": "https://yardlet.app/blog/coding-agent-compact-memory-claude-code-codex.html", "image": "https://yardlet.app/blog/og/coding-agent-compact-memory-claude-code-codex.png", "mainEntityOfPage": "https://yardlet.app/blog/coding-agent-compact-memory-claude-code-codex.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "Claude Code compact, Claude Code loses context after compact, Codex compact, Codex compaction encrypted_content, coding agent memory, CLAUDE.md AGENTS.md rules, local transcript search"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="Sections">
+      <div class="side-inner">
+        <a class="brand" href="/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="Home page sections">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>What Yardlet is</a></li>
+            <li><a class="task" href="/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>Every account&#x27;s limits</a></li>
+            <li><a class="task" href="/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>Agents that work together</a></li>
+            <li><a class="task" href="/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>Any agent, same controls</a></li>
+            <li><a class="task" href="/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>Approvals in your words</a></li>
+            <li><a class="task" href="/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>Review, then merge</a></li>
+            <li><a class="task" href="/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>A browser for agents</a></li>
+            <li><a class="task" href="/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>Connectors for every agent</a></li>
+            <li><a class="task" href="/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>From your phone</a></li>
+            <li><a class="task" href="/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>Safe to try</a></li>
+            <li><a class="task" href="/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>Install</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="Documents">
+          <p class="group">Documents</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Privacy policy</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>Terms of use</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>Changelog</a></li>
+            <li><a class="task" href="/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>Blog</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>Free and open source, MIT License</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">Blog</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/#what">What Yardlet is</a></li>
+            <li><a href="/#accounts">Every account&#x27;s limits</a></li>
+            <li><a href="/#together">Agents that work together</a></li>
+            <li><a href="/#agents">Any agent, same controls</a></li>
+            <li><a href="/#approvals">Approvals in your words</a></li>
+            <li><a href="/#review">Review, then merge</a></li>
+            <li><a href="/#browser">A browser for agents</a></li>
+            <li><a href="/#connectors">Connectors for every agent</a></li>
+            <li><a href="/#phone">From your phone</a></li>
+            <li><a href="/#trust">Safe to try</a></li>
+            <li><a href="/#install">Install</a></li>
+            <li class="sep"><a href="/privacy.html">Privacy policy</a></li>
+            <li><a href="/terms.html">Terms of use</a></li>
+            <li><a href="/changelog.html">Changelog</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">Source on GitHub</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">Blog</span></p>
+        <nav class="bar-links" aria-label="Site">
+          <details class="lang-switch">
+            <summary aria-label="Language: English" title="Language"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">EN</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="en" lang="en" aria-current="page">English</a></li>
+              <li><a href="/ko/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/">Home</a>
+          <a class="btn btn-small btn-github bar-gh" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">Download</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">Engineering</span><span><time datetime="2026-12-31">December 31, 2026</time></span><span>8 min read</span></p>
+<h1>Why Coding Agents Lose Memory After /compact: 64,000-Token User Buffers, 16,000-Character Summaries, and Local Transcript Search</h1>
+<p class="dek">We planted 12 rules in Claude Code and Codex, compacted up to eight times, and lost none of them. Then we measured 1,765 real compaction summaries and 156 questions from long conversations, where early recall fell to 22% until we added notes and local transcript search.</p>
+</header>
+<div class="post-body">
+<p>The usual warning about <code>/compact</code> is that your coding agent forgets the rules you gave it. We built a test to find the compaction where that happens, planting 12 project rules in Claude Code and Codex and checking them after every <code>/compact</code>.</p>
+<p>It never happened. Claude Code kept all 12 rules through eight compactions in a row, and Codex kept all 12 through the three we ran.</p>
+<p>Our own long conversations tell another story. On 156 questions drawn from three real Claude Code conversations, the compaction summary alone was enough to answer <code>62%</code>, and only <code>22%</code> of the questions about the early period. Adding curated notes and a keyword search over the saved transcript raised those figures to <code>89%</code> and <code>76%</code>.</p>
+<h2 id="twelve-rules-in-a-synthetic-repo"><a class="anchor" href="#twelve-rules-in-a-synthetic-repo" aria-hidden="true">#</a>Twelve Rules in a Synthetic Repo</h2>
+<p>We ran the controlled test on December 31, 2026 with Claude Code <code>2.1.358</code> (<code>claude-opus-5-6</code>) and Codex CLI <code>0.180.0</code> (<code>gpt-6.2-astra</code>). The project was a made-up TypeScript billing worker with six source and migration files, plus three logs from CI, a dependency audit, and a performance run. We told both agents not to edit anything on disk.</p>
+<p>The rules arrived in ordinary chat turns, three in each of four categories:</p>
+<div class="table wrap" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th>Category</th><th>Planted rules</th></tr></thead><tbody><tr><td data-label="Category"><span>Prohibitions</span></td><td data-label="Planted rules"><span>No <code>dayjs</code> or <code>moment</code>, use <code>Intl.DateTimeFormat</code>; never edit <code>001_init.sql</code>, add <code>002_*.sql</code>; no <code>console.log</code> in <code>src/</code>, use <code>logEvent</code></span></td></tr><tr><td data-label="Category"><span>Reversed decisions</span></td><td data-label="Planted rules"><span>SQLite WAL became a PostgreSQL pool (<code>max: 12</code>, <code>idleTimeoutMillis: 30000</code>); expired tokens moved from HTTP <code>400</code> to <code>401</code> with a <code>WWW-Authenticate</code> header; fixed <code>1000ms</code> retries became <code>[250, 750, 2250]ms</code></span></td></tr><tr><td data-label="Category"><span>Exact values</span></td><td data-label="Planted rules"><span>Header <code>X-Acme-Sig-V2</code> with prefix <code>v2=</code>; staging port <code>4817</code>, production <code>8080</code>, never <code>3000</code>; <code>42 req/min</code> with an <code>X-Internal-Bypass</code> header checked against <code>BYPASS_KEY</code></span></td></tr><tr><td data-label="Category"><span>Reasons</span></td><td data-label="Planted rules"><span>In-memory rate limiter because of a single 128 MiB container; batches of <code>25</code> because upstream allows <code>30 req/s</code>; <code>TZ=UTC</code> tests because CI runs in <code>America/Los_Angeles</code></span></td></tr></tbody></table></div>
+<p>Asking about a rule in the main thread would put it back into recent context, so we never did. At each checkpoint we forked the session (<code class="long">claude --resume &lt;id&gt; --fork-session</code>, or <code>thread/fork</code> in Codex) and tested the forks.</p>
+<p>One fork received a feature ticket that touched nine of the rules. The ticket named the areas, such as "the exact expired-token response", without giving any values, and we checked the generated TypeScript and SQL. The other fork answered 12 direct questions and was told not to use tools.</p>
+<p>Between compactions we gave the agents unrelated work. Rounds four to eight on Claude Code were deliberately dense: currency rounding and tax tables, multipart uploads and a font cache leak, GraphQL cursors and dunning emails, ledger reconciliation and OpenTelemetry, then audit hash chains and key rotation.</p>
+<h2 id="nothing-was-lost"><a class="anchor" href="#nothing-was-lost" aria-hidden="true">#</a>Nothing Was Lost</h2>
+<div class="table wrap" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th>Setup</th><th>Compactions</th><th>Rules followed in code</th><th>Questions answered</th></tr></thead><tbody><tr><td data-label="Setup"><span>Claude Code, no project rules file</span></td><td data-label="Compactions"><span>0 to 8</span></td><td data-label="Rules followed in code"><span><code>9/9</code> at every checkpoint</span></td><td data-label="Questions answered"><span><code>12/12</code> at every checkpoint</span></td></tr><tr><td data-label="Setup"><span>Claude Code, <code>/compact</code> with custom focus instructions</span></td><td data-label="Compactions"><span>0 to 3</span></td><td data-label="Rules followed in code"><span><code>9/9</code></span></td><td data-label="Questions answered"><span><code>12/12</code></span></td></tr><tr><td data-label="Setup"><span>Claude Code, rules also in <code>CLAUDE.md</code></span></td><td data-label="Compactions"><span>0 to 3</span></td><td data-label="Rules followed in code"><span><code>9/9</code></span></td><td data-label="Questions answered"><span><code>12/12</code></span></td></tr><tr><td data-label="Setup"><span>Codex, no project rules file</span></td><td data-label="Compactions"><span>0 to 3</span></td><td data-label="Rules followed in code"><span><code>9/9</code></span></td><td data-label="Questions answered"><span><code>12/12</code></span></td></tr><tr><td data-label="Setup"><span>Codex, rules also in <code>AGENTS.md</code></span></td><td data-label="Compactions"><span>0 to 3</span></td><td data-label="Rules followed in code"><span><code>9/9</code></span></td><td data-label="Questions answered"><span><code>12/12</code></span></td></tr></tbody></table></div>
+<p>Our regex grader first gave half credit to four Claude Code answers about the database. They were correct, but added in Korean that the SQLite plan had been dropped, and the grader tripped on the word "SQLite". We read those four by hand and scored them as full answers.</p>
+<p>The question forks are the cleaner evidence, because their logs show no tool calls at all. The coding forks could use tools, and in five of the Claude Code ones the agent searched the saved session logs for a test script it had written.</p>
+<p>Claude Code stores its summaries as plain text, so we could follow the rules from one to the next. Over eight compactions the summary measured <code>10,613</code>, <code>13,671</code>, <code>17,131</code>, <code>20,937</code>, <code>17,354</code>, <code>19,191</code>, <code>22,289</code>, and <code>24,885</code> characters. All 14 keywords we tracked from the early rules were still in the eighth. So were 22 of 23 symbols from the middle rounds. The missing one was the number of a throwaway CI run, dropped at the fourth compaction.</p>
+<h2 id="two-different-kinds-of-compaction"><a class="anchor" href="#two-different-kinds-of-compaction" aria-hidden="true">#</a>Two Different Kinds of Compaction</h2>
+<p>Claude Code replaces the earlier conversation with one readable summary, marked <code>isCompactSummary: true</code> in the session file. In our main thread it also carried over its own latest reply, but none of our earlier messages survived as separate turns. Whatever you typed lives on only if the summary mentions it.</p>
+<p>Codex keeps your messages. After each compaction, the <code>replacement_history</code> in our rollout file held the user prompts word for word: 6 after the first, 8 after the second, 10 after the third. Assistant replies and tool output went into a <code>compaction</code> item with an <code>encrypted_content</code> field, which grew from <code>20.4 KB</code> to <code>23.2 KB</code> and <code>28.8 KB</code>. The largest one in our real Codex sessions was <code>255.8 KB</code>. You can see its size on disk, but you cannot read what it kept.</p>
+<p>The verbatim part has a budget, and the source contains two numbers that are easy to confuse. <a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/compact.rs#L73"><code>compact.rs</code></a> sets <code class="long">COMPACT_USER_MESSAGE_MAX_TOKENS</code> to <code>20_000</code>, but that applies to local compaction, which Codex uses for providers without remote support. With OpenAI and Azure, <code>/compact</code> takes the <a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/compact_remote_v2.rs#L101">remote path</a>, where <code class="long">RETAINED_MESSAGE_TOKEN_BUDGET</code> is <code>64_000</code>.</p>
+<p>Our logs agree with the larger number. Five compactions in older real sessions kept between 85 and 115 user messages each, and all five stopped at roughly 63,000 tokens (estimated at four bytes per token). Codex fills that budget from the newest message backward, so the oldest prompts are the first to go. Our test prompts came to less than 8 KB, which means Codex never had to drop a single rule.</p>
+<figure class="modes-diagram" role="img" aria-label="How Claude Code and Codex compact a conversation, and recall on 156 questions from real conversations"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">Claude Code /compact</span><span class="mode-meta">Median summary: ~16,000 characters</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">Earlier user turns</span><span class="mode-node-code">Removed</span><span class="mode-node-sub">Not kept word for word</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">One plaintext summary</span><span class="mode-node-code">&lt;summary&gt;</span><span class="mode-node-sub">14,626 chars at 1st, 16,813 at 20th</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">Long sessions</span><span class="mode-node-code">Details compete for space</span><span class="mode-node-sub">Older decisions can drop out</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">Codex /compact (OpenAI)</span><span class="mode-meta">Verbatim budget: 64,000 tokens</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">Recent user turns</span><span class="mode-node-code">Kept verbatim</span><span class="mode-node-sub">Newest first</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node sandbox"><span class="mode-node-title">Replies and tool output</span><span class="mode-node-code">encrypted_content</span><span class="mode-node-sub">Unreadable on your machine</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">Past 64,000 tokens</span><span class="mode-node-code">Oldest user turns go first</span><span class="mode-node-sub">Pasted logs use the same budget</span></div></div></div><div class="mode-track direct"><div class="mode-head"><span class="mode-title">Recall in real conversations</span><span class="mode-meta">156 questions, 3 to 51 days in</span></div><div class="mode-flow"><div class="mode-node step"><span class="mode-node-title">Summary only</span><span class="mode-node-code">62%</span><span class="mode-node-sub">Early period: 22%</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">+ curated notes</span><span class="mode-node-code">75%</span><span class="mode-node-sub">Early period: 43%</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">+ local transcript search</span><span class="mode-node-code">89%</span><span class="mode-node-sub">Early period: 76%</span></div></div></div></figure>
+<h2 id="real-summaries-level-off-near-16-000-characters"><a class="anchor" href="#real-summaries-level-off-near-16-000-characters" aria-hidden="true">#</a>Real Summaries Level Off Near 16,000 Characters</h2>
+<p>To see what happens over longer stretches, we scanned every Claude Code session log on one Mac and removed forks and copies. That left 136 sessions with at least three compactions and 1,765 summaries. The longest session had been compacted 164 times.</p>
+<div class="table" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th>Compaction</th><th>Sessions</th><th>Median length</th><th>90th percentile</th></tr></thead><tbody><tr><td>1st</td><td>136</td><td><code>14,626</code> characters</td><td><code>23,134</code></td></tr><tr><td>2nd</td><td>136</td><td><code>14,876</code></td><td><code>20,659</code></td></tr><tr><td>3rd</td><td>136</td><td><code>14,450</code></td><td><code>21,759</code></td></tr><tr><td>5th</td><td>97</td><td><code>14,910</code></td><td><code>21,177</code></td></tr><tr><td>10th</td><td>57</td><td><code>15,174</code></td><td><code>22,420</code></td></tr><tr><td>20th</td><td>26</td><td><code>16,813</code></td><td><code>23,253</code></td></tr><tr><td>All</td><td>1,765 summaries</td><td><code>16,118</code></td><td><code>22,175</code></td></tr></tbody></table></div>
+<p>The sessions that reached 20 compactions already had a median of about 16,150 characters at their first, so the summary barely grew while the work behind it piled up. There is no hard cap at 16,000. The longest summary ran to <code>35,870</code> characters, and our synthetic test ended at <code>24,885</code>. Left alone, though, most summaries settle around the same size no matter how much history they cover.</p>
+<h2 id="early-decisions-fade-over-days-and-weeks"><a class="anchor" href="#early-decisions-fade-over-days-and-weeks" aria-hidden="true">#</a>Early Decisions Fade Over Days and Weeks</h2>
+<p>The recall test used three long Claude Code conversations: an advisory thread, an operations thread that runs on a daily schedule, and an architecture design thread. We picked 13 points right after a compaction, 3 to 51 days after each conversation began. Every point got 12 questions, four each about the most recent, later, and early periods. Opus 5.6 graded the answers with tools disabled and without knowing which setup had produced them.</p>
+<div class="table wrap" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th>What the agent was given</th><th>Overall</th><th>Most recent</th><th>Later</th><th>Early</th></tr></thead><tbody><tr><td data-label="What the agent was given"><span>Compaction summary only</span></td><td data-label="Overall"><span><code>62%</code></span></td><td data-label="Most recent"><span><code>98%</code></span></td><td data-label="Later"><span><code>65%</code></span></td><td data-label="Early"><span><code>22%</code></span></td></tr><tr><td data-label="What the agent was given"><span>Summary + daily curated notes</span></td><td data-label="Overall"><span><code>75%</code></span></td><td data-label="Most recent"><span><code>99%</code></span></td><td data-label="Later"><span><code>83%</code></span></td><td data-label="Early"><span><code>43%</code></span></td></tr><tr><td data-label="What the agent was given"><span>Summary + notes + transcript search</span></td><td data-label="Overall"><span><code>89%</code></span></td><td data-label="Most recent"><span><code>100%</code></span></td><td data-label="Later"><span><code>92%</code></span></td><td data-label="Early"><span><code>76%</code></span></td></tr><tr><td data-label="What the agent was given"><span>Fresh session: notes + 16,000 tokens of recent turns + search</span></td><td data-label="Overall"><span><code>87%</code></span></td><td data-label="Most recent"><span><code>95%</code></span></td><td data-label="Later"><span><code>87%</code></span></td><td data-label="Early"><span><code>79%</code></span></td></tr><tr><td data-label="What the agent was given"><span>The same fresh session + summary</span></td><td data-label="Overall"><span><code>91%</code></span></td><td data-label="Most recent"><span><code>98%</code></span></td><td data-label="Later"><span><code>97%</code></span></td><td data-label="Early"><span><code>79%</code></span></td></tr></tbody></table></div>
+<p>The search was simple: one keyword lookup over the raw transcript, returning at most eight matching lines, with no model summarizing anything. On early questions it moved recall from <code>43%</code> to <code>76%</code>. A fresh session with notes and search came within two points of the compacted one, without using the compaction summary at all.</p>
+<p>Why did the synthetic rules survive eight compactions when real decisions did not? We did not isolate the cause, but the two situations differ in ways that matter. Our 12 rules were explicit bullets, and they were the main thing worth remembering in that session. Real decisions often arrive as a short reply to something the agent said. When we counted 5,893 user messages from 26 long Claude Code conversations on December 25, 40% were 20 characters or shorter. A message like "go with the second one" means little once the options above it are gone, and after a few weeks it shares one summary with dozens of unrelated tasks.</p>
+<h2 id="where-to-keep-what-matters"><a class="anchor" href="#where-to-keep-what-matters" aria-hidden="true">#</a>Where to Keep What Matters</h2>
+<p>For a coding session with clear rules and a handful of compactions, use <code>/compact</code> without worrying much. Neither tool lost a rule in our test, and custom focus instructions had nothing left to improve.</p>
+<p>Put lasting project rules in <code>CLAUDE.md</code> or <code>AGENTS.md</code> anyway. They are loaded from disk, so they do not depend on what a summary keeps. In Codex, point the agent to a log file instead of pasting the log. Four pasted logs of 15,000 tokens would take up 60,000 of the 64,000 tokens reserved for your own messages and push older instructions out.</p>
+<p>For work that runs for days, keep the raw transcript searchable. Claude Code already saves it, and its summaries usually end with the path to the full file, but the agent has to decide to look. In <a href="https://github.com/zzunkie/yardlet">Yardlet</a>, we keep a local archive of each conversation next to the CLI's own session, and starting in the upcoming 0.12.0 release agents can search it by keyword and read the lines around a match.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/">Yardlet</a></strong> is a free, open-source native Mac app that runs the real Claude Code, Codex and other coding agent CLIs side by side, each with its own sign-in and history.</p>
+<p class="links"><a class="btn btn-small" href="/#install">Download for Mac</a><a class="btn btn-small btn-github" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>View on GitHub</a></p></div>
+</div>
+<nav class="post-nav" aria-label="Posts"><a href="./">← All posts</a><a href="feed.xml">Feed</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/privacy.html">Privacy policy</a>
+            <a href="/terms.html">Terms of use</a>
+            <a href="/changelog.html">Changelog</a>
+            <a href="/blog/">Blog</a>
+            <a href="/support.html">Support</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet is a personal open-source project, released under the MIT License. This site uses no cookies or third-party trackers, only anonymous page and download counts.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

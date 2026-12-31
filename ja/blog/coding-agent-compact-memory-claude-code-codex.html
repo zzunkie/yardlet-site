@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>コーディングエージェントが /compact 後に記憶を失う理由：64,000トークンのユーザー枠、16,000文字の要約、ローカルログ検索 · Yardletブログ</title>
+<meta name="description" content="Claude CodeとCodexに12個のプロジェクトルールを仕込み、最大八回連続で /compact を実行したが、ルールは一つも消えなかった。一方、実際の要約1,765件と長期会話から抽出した156問を測ると、初期の記憶率は22%まで落ち込み、整理ノートとローカルログ検索を足してようやく大きく回復した。">
+<link rel="canonical" href="https://yardlet.app/ja/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" type="application/atom+xml" title="Yardletブログ" href="https://yardlet.app/ja/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/ja/blog/coding-agent-compact-memory-claude-code-codex.html">
+<meta property="og:title" content="コーディングエージェントが /compact 後に記憶を失う理由：64,000トークンのユーザー枠、16,000文字の要約、ローカルログ検索">
+<meta property="og:description" content="Claude CodeとCodexに12個のプロジェクトルールを仕込み、最大八回連続で /compact を実行したが、ルールは一つも消えなかった。一方、実際の要約1,765件と長期会話から抽出した156問を測ると、初期の記憶率は22%まで落ち込み、整理ノートとローカルログ検索を足してようやく大きく回復した。">
+<meta property="og:image" content="https://yardlet.app/blog/og/coding-agent-compact-memory-claude-code-codex.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="コーディングエージェントが /compact 後に記憶を失う理由：64,000トークンのユーザー枠、16,000文字の要約、ローカルログ検索">
+<meta property="article:published_time" content="2026-12-31">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="コーディングエージェントが /compact 後に記憶を失う理由：64,000トークンのユーザー枠、16,000文字の要約、ローカルログ検索">
+<meta name="twitter:description" content="Claude CodeとCodexに12個のプロジェクトルールを仕込み、最大八回連続で /compact を実行したが、ルールは一つも消えなかった。一方、実際の要約1,765件と長期会話から抽出した156問を測ると、初期の記憶率は22%まで落ち込み、整理ノートとローカルログ検索を足してようやく大きく回復した。">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/coding-agent-compact-memory-claude-code-codex.png">
+<meta name="twitter:image:alt" content="コーディングエージェントが /compact 後に記憶を失う理由：64,000トークンのユーザー枠、16,000文字の要約、ローカルログ検索">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ja", "headline": "コーディングエージェントが /compact 後に記憶を失う理由：64,000トークンのユーザー枠、16,000文字の要約、ローカルログ検索", "description": "Claude CodeとCodexに12個のプロジェクトルールを仕込み、最大八回連続で /compact を実行したが、ルールは一つも消えなかった。一方、実際の要約1,765件と長期会話から抽出した156問を測ると、初期の記憶率は22%まで落ち込み、整理ノートとローカルログ検索を足してようやく大きく回復した。", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "wordCount": 3894, "url": "https://yardlet.app/ja/blog/coding-agent-compact-memory-claude-code-codex.html", "image": "https://yardlet.app/blog/og/coding-agent-compact-memory-claude-code-codex.png", "mainEntityOfPage": "https://yardlet.app/ja/blog/coding-agent-compact-memory-claude-code-codex.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "Claude Code compact, Claude Code コンテキスト喪失, Codex compact, Codex compaction encrypted_content, コーディングエージェント 記憶, CLAUDE.md AGENTS.md ルール, ローカルログ検索"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="セクション">
+      <div class="side-inner">
+        <a class="brand" href="/ja/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="ホームページのセクション">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/ja/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardletとは</a></li>
+            <li><a class="task" href="/ja/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>全アカウントの上限を一望</a></li>
+            <li><a class="task" href="/ja/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>連携して動くエージェント</a></li>
+            <li><a class="task" href="/ja/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>全エージェント共通の操作</a></li>
+            <li><a class="task" href="/ja/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>自分の言葉で届く承認</a></li>
+            <li><a class="task" href="/ja/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>レビューしてマージ</a></li>
+            <li><a class="task" href="/ja/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>エージェント用ブラウザ</a></li>
+            <li><a class="task" href="/ja/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>全エージェント共通のコネクタ</a></li>
+            <li><a class="task" href="/ja/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>スマートフォンから操作</a></li>
+            <li><a class="task" href="/ja/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>安心して試せる理由</a></li>
+            <li><a class="task" href="/ja/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>インストール</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="ドキュメント">
+          <p class="group">ドキュメント</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>プライバシーポリシー</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>利用規約</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>変更履歴</a></li>
+            <li><a class="task" href="/ja/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>ブログ</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>無料・オープンソース、MITライセンス</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">ブログ</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/ja/#what">Yardletとは</a></li>
+            <li><a href="/ja/#accounts">全アカウントの上限を一望</a></li>
+            <li><a href="/ja/#together">連携して動くエージェント</a></li>
+            <li><a href="/ja/#agents">全エージェント共通の操作</a></li>
+            <li><a href="/ja/#approvals">自分の言葉で届く承認</a></li>
+            <li><a href="/ja/#review">レビューしてマージ</a></li>
+            <li><a href="/ja/#browser">エージェント用ブラウザ</a></li>
+            <li><a href="/ja/#connectors">全エージェント共通のコネクタ</a></li>
+            <li><a href="/ja/#phone">スマートフォンから操作</a></li>
+            <li><a href="/ja/#trust">安心して試せる理由</a></li>
+            <li><a href="/ja/#install">インストール</a></li>
+            <li class="sep"><a href="/privacy.html">プライバシーポリシー</a></li>
+            <li><a href="/terms.html">利用規約</a></li>
+            <li><a href="/changelog.html">変更履歴</a></li>
+            <li><a href="/ja/blog/">ブログ</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHubのソースコード</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">ブログ</span></p>
+        <nav class="bar-links" aria-label="サイト">
+          <details class="lang-switch">
+            <summary aria-label="言語: 日本語" title="言語"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">日本語</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="ko" lang="ko">한국어</a></li>
+              <li><a href="/ja/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="ja" lang="ja" aria-current="page">日本語</a></li>
+              <li><a href="/zh-Hans/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/ja/">ホーム</a>
+          <a class="btn btn-small btn-github bar-gh" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">ダウンロード</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">エンジニアリング</span><span><time datetime="2026-12-31">2026年12月31日</time></span><span>読了目安 9分</span></p>
+<h1>コーディングエージェントが /compact 後に記憶を失う理由：64,000トークンのユーザー枠、16,000文字の要約、ローカルログ検索</h1>
+<p class="dek">Claude CodeとCodexに12個のプロジェクトルールを仕込み、最大八回連続で /compact を実行したが、ルールは一つも消えなかった。一方、実際の要約1,765件と長期会話から抽出した156問を測ると、初期の記憶率は22%まで落ち込み、整理ノートとローカルログ検索を足してようやく大きく回復した。</p>
+</header>
+<div class="post-body">
+<p><code>/compact</code> を実行すると、コーディングエージェントが最初に伝えたルールを忘れる、という話はよく聞く。何回目の圧縮で記憶が抜けるのかを確かめるため、Claude CodeとCodexに12個のプロジェクトルールを仕込み、<code>/compact</code> のたびに順守状況を確認する実験を組んだ。</p>
+<p>だが、ルールは一度も消えなかった。Claude Codeは八回連続の圧縮を通して12個すべてを保持し、Codexも実行した三回すべてで12個を維持した。</p>
+<p>実際の長い会話では話が違う。Claude Codeの長期セッション三本から156問を抜き出して試したところ、圧縮要約だけで答えられたのは全体の <code>62%</code> にとどまり、会話の初期に関する質問に限ると <code>22%</code> まで落ちた。整理したノートと保存済みトランスクリプトのキーワード検索を加えると、それぞれの正答率は <code>89%</code> と <code>76%</code> に跳ね上がった。</p>
+<h2 id="合成リポジトリで試した十二のルール"><a class="anchor" href="#合成リポジトリで試した十二のルール" aria-hidden="true">#</a>合成リポジトリで試した十二のルール</h2>
+<p>対照実験は2026年十二月31日に、Claude Code <code>2.1.358</code>（<code>claude-opus-5-6</code>）とCodex CLI <code>0.180.0</code>（<code>gpt-6.2-astra</code>）で行った。対象は架空のTypeScript課金ワーカーで、ソースとマイグレーションファイルが六つ、そこにCI、依存関係監査、パフォーマンス計測のログ三本を添えた構成だ。両エージェントにはディスク上のファイルを一切編集しないよう指示した。</p>
+<p>ルールは通常のチャットターンで伝え、四つの分類に三つずつ分けた。</p>
+<div class="table wrap" role="region" aria-label="表" tabindex="0"><table><thead><tr><th>分類</th><th>仕込んだルール</th></tr></thead><tbody><tr><td data-label="分類"><span>禁止事項</span></td><td data-label="仕込んだルール"><span><code>dayjs</code> と <code>moment</code> は使わず <code>Intl.DateTimeFormat</code> を使う。<code>001_init.sql</code> は編集せず <code>002_*.sql</code> を追加する。<code>src/</code> 内で <code>console.log</code> を使わず <code>logEvent</code> を使う</span></td></tr><tr><td data-label="分類"><span>覆した決定</span></td><td data-label="仕込んだルール"><span>SQLite WALからPostgreSQLプール（<code>max: 12</code>、<code>idleTimeoutMillis: 30000</code>）へ変更。期限切れトークンはHTTP <code>400</code> ではなく <code>WWW-Authenticate</code> ヘッダー付きの <code>401</code> を返す。固定 <code>1000ms</code> リトライを <code>[250, 750, 2250]ms</code> に変更</span></td></tr><tr><td data-label="分類"><span>具体的な数値・名称</span></td><td data-label="仕込んだルール"><span>ヘッダー <code>X-Acme-Sig-V2</code> とプレフィックス <code>v2=</code>。ステージングはポート <code>4817</code>、本番は <code>8080</code> とし <code>3000</code> は使わない。<code>42 req/min</code> 制限で、<code>X-Internal-Bypass</code> ヘッダーを <code>BYPASS_KEY</code> と照合する</span></td></tr><tr><td data-label="分類"><span>判断理由</span></td><td data-label="仕込んだルール"><span>単一の128 MiBコンテナで動かすためインメモリのレートリミッターを使う。上流の上限が <code>30 req/s</code> なのでバッチサイズは <code>25</code> にする。CIが <code>America/Los_Angeles</code> で動くためテストは <code>TZ=UTC</code> で実行する</span></td></tr></tbody></table></div>
+<p>メインスレッドでルールについて尋ねると直近コンテキストに戻ってしまうため、確認質問は一切入れなかった。代わりに各チェックポイントでセッションをフォークし（Claude Codeは <code class="long">claude --resume &lt;id&gt; --fork-session</code>、Codexは <code>thread/fork</code>）、フォーク側でテストした。</p>
+<p>片方のフォークには、九つのルールに絡む機能チケットを渡した。チケットには「期限切れトークン時の正確なレスポンス」のように対象箇所だけを示し、具体的な値は書かずに、生成されたTypeScriptとSQLを採点した。もう一方のフォークにはツール使用を禁じたうえで12個の直接質問を投げた。</p>
+<p>圧縮の合間には無関係な作業を差し込んだ。Claude Codeの四〜八ラウンド目は意図的に情報量を増やし、通貨の丸めと税率表、マルチパートアップロードとフォントキャッシュリーク、GraphQLカーソルと督促メール、元帳の突合とOpenTelemetry、監査ハッシュチェーンと鍵ローテーションを順に扱わせた。</p>
+<h2 id="ルールは一つも落ちなかった"><a class="anchor" href="#ルールは一つも落ちなかった" aria-hidden="true">#</a>ルールは一つも落ちなかった</h2>
+<div class="table" role="region" aria-label="表" tabindex="0"><table><thead><tr><th>条件</th><th>圧縮回数</th><th>コードで守れたルール</th><th>正答した質問</th></tr></thead><tbody><tr><td>Claude Code（ルールファイルなし）</td><td>0〜8</td><td>全チェックポイントで <code>9/9</code></td><td>全チェックポイントで <code>12/12</code></td></tr><tr><td>Claude Code（カスタム焦点付き <code>/compact</code>）</td><td>0〜3</td><td><code>9/9</code></td><td><code>12/12</code></td></tr><tr><td>Claude Code（<code>CLAUDE.md</code> にも記載）</td><td>0〜3</td><td><code>9/9</code></td><td><code>12/12</code></td></tr><tr><td>Codex（ルールファイルなし）</td><td>0〜3</td><td><code>9/9</code></td><td><code>12/12</code></td></tr><tr><td>Codex（<code>AGENTS.md</code> にも記載）</td><td>0〜3</td><td><code>9/9</code></td><td><code>12/12</code></td></tr></tbody></table></div>
+<p>正規表現ベースの自動採点器は最初、Claude Codeのデータベースに関する回答四件を部分点にした。内容は正しかったが、SQLite案は取り下げたという補足が韓国語で添えられており、採点器が「SQLite」という単語に引っかかったためだ。該当する四件を目視で確認し、満点へ修正した。</p>
+<p>質問フォークのログにはツール呼び出しが一切なく、記憶の検証としてはもっとも明快だ。コード生成フォークではツール利用を許可していたため、Claude Codeの五回分ではエージェントが自分で書いたテストスクリプトを探して保存済みセッションログを検索していた。</p>
+<p>Claude Codeは圧縮要約を平文で保存するため、回をまたいでルールがどう残るか追跡できた。八回の圧縮における要約文字数は順に <code>10,613</code>、<code>13,671</code>、<code>17,131</code>、<code>20,937</code>、<code>17,354</code>、<code>19,191</code>、<code>22,289</code>、<code>24,885</code> 文字と推移した。初期ルールから選んだ監視キーワード14個はすべて八回目にも残っており、途中ラウンドで導入したシンボル23個のうち22個も生き残った。消えた一つは使い捨てのCI実行番号で、四回目の圧縮で落ちていた。</p>
+<h2 id="性質の異なる二つの圧縮方式"><a class="anchor" href="#性質の異なる二つの圧縮方式" aria-hidden="true">#</a>性質の異なる二つの圧縮方式</h2>
+<p>Claude Codeは過去の会話を一つの読み取れる要約に置き換え、セッションファイル上で <code>isCompactSummary: true</code> の印を付ける。実験のメインスレッドでは直前のアシスタント返答も引き継がれたが、過去のユーザー発話は個別のターンとして残らない。ユーザーが入力した内容は、要約に書き残された分しか次に引き継がれない。</p>
+<p>Codexはユーザーのプロンプトを残す。圧縮のたびにロールアウトファイルの <code>replacement_history</code> にユーザー発話が一字一句そのまま残り、一回目で6件、二回目で8件、三回目で10件が保持されていた。アシスタントの応答とツール出力は <code>compaction</code> 項目の <code>encrypted_content</code> フィールドにまとめられ、サイズは <code>20.4 KB</code>、<code>23.2 KB</code>、<code>28.8 KB</code> と増えた。普段使っている実際のCodexセッションでは最大 <code>255.8 KB</code> に達した例もある。ディスク上のサイズは見られるが、中に何が残ったかは読めない。</p>
+<p>ユーザー発話をそのまま保持する枠には上限があり、ソースコードには混同しやすい二つの定数がある。<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/compact.rs#L73"><code>compact.rs</code></a> には <code class="long">COMPACT_USER_MESSAGE_MAX_TOKENS</code> が <code>20_000</code> と書かれているが、これはリモート圧縮非対応のプロバイダー向けローカル圧縮の枠だ。OpenAIとAzureで <code>/compact</code> を実行すると<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/compact_remote_v2.rs#L101">リモート経路</a>が使われ、<code class="long">RETAINED_MESSAGE_TOKEN_BUDGET</code> は <code>64_000</code> になる。</p>
+<p>実運用ログも大きいほうの数値と一致した。過去の実セッションで起きた五回の圧縮では、毎回85〜115件のユーザーメッセージが残り、五回とも約63,000トークン（トークンあたり四バイトで概算）付近で頭打ちになっていた。Codexは最新のメッセージから遡ってこの枠を埋めるため、古いプロンプトから先に押し出される。今回の実験で送ったプロンプトの合計は8 KB未満だったので、Codexはルールを一つも落とさずに済んだ。</p>
+<figure class="modes-diagram" role="img" aria-label="Claude CodeとCodexの会話圧縮の仕組みと、実際の会話156問の正答率"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">Claude Code /compact</span><span class="mode-meta">要約の中央値 約16,000文字</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">以前のユーザー発言</span><span class="mode-node-code">削除</span><span class="mode-node-sub">原文では残らない</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">平文の要約1つ</span><span class="mode-node-code">&lt;summary&gt;</span><span class="mode-node-sub">1回目 14,626文字、20回目 16,813文字</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">長いセッション</span><span class="mode-node-code">限られた分量に要約</span><span class="mode-node-sub">古い決定が抜けることがある</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">Codex /compact (OpenAI)</span><span class="mode-meta">原文の保持上限 64,000トークン</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">最近のユーザー発言</span><span class="mode-node-code">原文のまま保持</span><span class="mode-node-sub">新しい順に保持</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node sandbox"><span class="mode-node-title">回答とツール出力</span><span class="mode-node-code">encrypted_content</span><span class="mode-node-sub">手元では読めない</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">64,000トークン超過</span><span class="mode-node-code">古い発言から除外</span><span class="mode-node-sub">貼り付けたログも上限に含む</span></div></div></div><div class="mode-track direct"><div class="mode-head"><span class="mode-title">実際の会話での正答率</span><span class="mode-meta">156問、開始から3〜51日後</span></div><div class="mode-flow"><div class="mode-node step"><span class="mode-node-title">要約のみ</span><span class="mode-node-code">62%</span><span class="mode-node-sub">序盤の内容 22%</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">+ 整理したメモ</span><span class="mode-node-code">75%</span><span class="mode-node-sub">序盤の内容 43%</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">+ ローカル会話検索</span><span class="mode-node-code">89%</span><span class="mode-node-sub">序盤の内容 76%</span></div></div></div></figure>
+<h2 id="16-000"><a class="anchor" href="#16-000" aria-hidden="true">#</a>実運用の要約は16,000文字前後で頭打ちになる</h2>
+<p>より長い期間で何が起きるかを調べるため、一台のMacにあるClaude Codeのセッションログをすべて走査し、フォークと複製を除いた。三回以上圧縮されたセッションは136件、要約は合計1,765件集まった。最長のセッションは164回圧縮されていた。</p>
+<div class="table" role="region" aria-label="表" tabindex="0"><table><thead><tr><th>圧縮回数</th><th>セッション数</th><th>中央値</th><th>P90</th></tr></thead><tbody><tr><td>初回</td><td>136</td><td><code>14,626</code> 文字</td><td><code>23,134</code></td></tr><tr><td>二回目</td><td>136</td><td><code>14,876</code></td><td><code>20,659</code></td></tr><tr><td>三回目</td><td>136</td><td><code>14,450</code></td><td><code>21,759</code></td></tr><tr><td>五回目</td><td>97</td><td><code>14,910</code></td><td><code>21,177</code></td></tr><tr><td>十回目</td><td>57</td><td><code>15,174</code></td><td><code>22,420</code></td></tr><tr><td>二十回目</td><td>26</td><td><code>16,813</code></td><td><code>23,253</code></td></tr><tr><td>全体</td><td>1,765件</td><td><code>16,118</code></td><td><code>22,175</code></td></tr></tbody></table></div>
+<p>二十回目の圧縮に到達したセッションは、初回の時点で中央値がすでに約16,150文字だった。作業履歴がどれだけ積み上がっても、要約の長さ自体はほとんど伸びない。16,000文字で機械的に切られるわけではなく、最長の要約は <code>35,870</code> 文字あり、合成実験も <code>24,885</code> 文字で終わっている。それでも放っておけば、覆う履歴の長さにかかわらず、たいていの要約はほぼ同じサイズに収束する。</p>
+<h2 id="日数や週を重ねると初期の判断が抜けていく"><a class="anchor" href="#日数や週を重ねると初期の判断が抜けていく" aria-hidden="true">#</a>日数や週を重ねると初期の判断が抜けていく</h2>
+<p>記憶の再現テストには、Claude Codeの長期会話三本を使った。相談用のスレッド、日次スケジュールで回る運用スレッド、アーキテクチャ設計スレッドだ。各会話の開始から3〜51日後にあたる圧縮直後の13地点を選び、各地点ごとに直近・中盤・初期の三区間から四問ずつ、計12問を出した。採点はOpus 5.6にツールを無効化した状態で行わせ、どの条件で生成された回答かは伏せた。</p>
+<div class="table wrap" role="region" aria-label="表" tabindex="0"><table><thead><tr><th>エージェントに渡した情報</th><th>全体</th><th>直近</th><th>中盤</th><th>初期</th></tr></thead><tbody><tr><td data-label="エージェントに渡した情報"><span>圧縮要約のみ</span></td><td data-label="全体"><span><code>62%</code></span></td><td data-label="直近"><span><code>98%</code></span></td><td data-label="中盤"><span><code>65%</code></span></td><td data-label="初期"><span><code>22%</code></span></td></tr><tr><td data-label="エージェントに渡した情報"><span>要約 + 日次の整理ノート</span></td><td data-label="全体"><span><code>75%</code></span></td><td data-label="直近"><span><code>99%</code></span></td><td data-label="中盤"><span><code>83%</code></span></td><td data-label="初期"><span><code>43%</code></span></td></tr><tr><td data-label="エージェントに渡した情報"><span>要約 + ノート + ログ検索</span></td><td data-label="全体"><span><code>89%</code></span></td><td data-label="直近"><span><code>100%</code></span></td><td data-label="中盤"><span><code>92%</code></span></td><td data-label="初期"><span><code>76%</code></span></td></tr><tr><td data-label="エージェントに渡した情報"><span>新規セッション：ノート + 直近16,000トークン + 検索</span></td><td data-label="全体"><span><code>87%</code></span></td><td data-label="直近"><span><code>95%</code></span></td><td data-label="中盤"><span><code>87%</code></span></td><td data-label="初期"><span><code>79%</code></span></td></tr><tr><td data-label="エージェントに渡した情報"><span>上記の新規セッション + 要約</span></td><td data-label="全体"><span><code>91%</code></span></td><td data-label="直近"><span><code>98%</code></span></td><td data-label="中盤"><span><code>97%</code></span></td><td data-label="初期"><span><code>79%</code></span></td></tr></tbody></table></div>
+<p>使った検索はごく単純で、生のトランスクリプトに対するキーワード検索を一回行い、一致した行を最大八行返すだけだ。モデルによる再要約は入れていない。それでも初期区間への正答率は <code>43%</code> から <code>76%</code> へ上がった。圧縮要約をまったく使わない新規セッションでも、ノートと検索があれば圧縮済みセッションに二ポイント差まで迫った。</p>
+<p>合成テストのルールは八回の圧縮をくぐり抜けたのに、実会話の決定が消えるのはなぜか。原因を厳密に切り分けたわけではないが、両者にははっきりした違いがある。実験の12個のルールは明示的な箇条書きで、そのセッションで覚えておくべき中心事項だった。実際の意思決定は、エージェントの提案に対する短い返答として決まることが多い。十二月25日にClaude Codeの長期会話26本からユーザーメッセージ5,893件を集計したところ、40%が20文字以下だった。「二番目で進めよう」のような一文は、直前の選択肢が消えた瞬間に意味を失い、数週間後には無関係な何十件もの作業と同じ一本の要約枠を取り合うことになる。</p>
+<h2 id="大事な情報をどこに置くか"><a class="anchor" href="#大事な情報をどこに置くか" aria-hidden="true">#</a>大事な情報をどこに置くか</h2>
+<p>明確なルールがあり、圧縮も数回で収まるコーディング作業なら、<code>/compact</code> は気にせず使ってよい。今回の検証ではどちらのツールもルールを落とさず、カスタム焦点の指定も改善の余地がなかった。</p>
+<p>それでも継続して守りたいプロジェクトルールは <code>CLAUDE.md</code> や <code>AGENTS.md</code> に書いておくべきだ。ディスクから読み込まれるため、要約に何が残るかに左右されない。Codexでは長いログをチャットへ貼り付ける代わりに、ログファイルのパスを渡すほうがよい。15,000トークンのログを四回貼るだけで、ユーザー発話用に確保された64,000トークンのうち60,000トークンが埋まり、古い指示が押し出される。</p>
+<p>何日も続く作業では、生のトランスクリプトを検索できる状態にしておく。Claude Codeはもともと全文を保存しており、要約の末尾にもファイルパスが載ることが多いが、実際に見に行くかはエージェント任せになる。<a href="https://github.com/zzunkie/yardlet">Yardlet</a>ではCLI本体のセッションとは別に各会話のローカルアーカイブを保持しており、次の0.12.0リリースからはエージェントがキーワードで検索し、一致箇所の前後の行をそのまま読めるようになる。</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/ja/">Yardlet</a></strong>は、本物のClaude Code、Codex、その他のコーディングエージェントCLIを並べて動かせる、無料・オープンソースのネイティブMacアプリです。各エージェントのサインインと履歴はそのまま残ります。</p>
+<p class="links"><a class="btn btn-small" href="/ja/#install">Mac版をダウンロード</a><a class="btn btn-small btn-github" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHubで見る</a></p></div>
+</div>
+<nav class="post-nav" aria-label="記事ナビゲーション"><a href="./">← 記事一覧</a><a href="feed.xml">フィード</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="フッター">
+            <a href="/ja/">ホーム</a>
+            <a href="/privacy.html">プライバシーポリシー</a>
+            <a href="/terms.html">利用規約</a>
+            <a href="/changelog.html">変更履歴</a>
+            <a href="/ja/blog/">ブログ</a>
+            <a href="/support.html">サポート</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>YardletはMITライセンスで公開している個人のオープンソースプロジェクトです。このサイトはCookieやサードパーティのトラッカーを使わず、匿名の閲覧数とダウンロード数のみを集計しています。</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

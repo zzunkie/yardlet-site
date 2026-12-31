@@ -1323,9 +1323,20 @@ def two_track_matte_diagram_html(table, lang="en", arrows=(True, True)):
         + node("light", c["b3"])
         + '</div></div>'
     )
+    # Optional third track for results that follow from both tracks.
+    track3 = (
+        '<div class="mode-track direct">'
+        f'<div class="mode-head"><span class="mode-title">{html.escape(c["t3"])}</span>'
+        f'<span class="mode-meta">{html.escape(c["m3"])}</span></div>'
+        '<div class="mode-flow">'
+        + node("step", c["c1"]) + sep2
+        + node("step", c["c2"]) + sep2
+        + node("light", c["c3"])
+        + '</div></div>'
+    ) if "t3" in c else ""
     return (
         f'<figure class="modes-diagram" role="img" aria-label="{html.escape(c["aria"], quote=True)}">'
-        + track1 + track2 + '</figure>'
+        + track1 + track2 + track3 + '</figure>'
     )
 
 
@@ -1432,6 +1443,145 @@ CLAUDE_LIMIT_WEIGHTS = {
 }
 
 
+COMPACT_MEMORY_ARCHITECTURE = {
+    "en": {
+        "aria": "How Claude Code and Codex compact a conversation, and recall on 156 questions from real conversations",
+        "t1": "Claude Code /compact", "m1": "Median summary: ~16,000 characters",
+        "a1": ("Earlier user turns", "Removed", "Not kept word for word"),
+        "a2": ("One plaintext summary", "<summary>", "14,626 chars at 1st, 16,813 at 20th"),
+        "a3": ("Long sessions", "Details compete for space", "Older decisions can drop out"),
+        "t2": "Codex /compact (OpenAI)", "m2": "Verbatim budget: 64,000 tokens",
+        "b1": ("Recent user turns", "Kept verbatim", "Newest first"),
+        "b2": ("Replies and tool output", "encrypted_content", "Unreadable on your machine"),
+        "b3": ("Past 64,000 tokens", "Oldest user turns go first", "Pasted logs use the same budget"),
+        "t3": "Recall in real conversations", "m3": "156 questions, 3 to 51 days in",
+        "c1": ("Summary only", "62%", "Early period: 22%"),
+        "c2": ("+ curated notes", "75%", "Early period: 43%"),
+        "c3": ("+ local transcript search", "89%", "Early period: 76%"),
+    },
+    "ko": {
+        "aria": "Claude Code와 Codex의 대화 압축 방식과 실제 대화 156문항 정답률",
+        "t1": "Claude Code /compact", "m1": "요약 길이 중앙값 약 16,000자",
+        "a1": ("이전 사용자 메시지", "제거", "원문으로 남지 않음"),
+        "a2": ("평문 요약 1개", "<summary>", "1회 14,626자, 20회 16,813자"),
+        "a3": ("긴 세션", "한정된 분량에 함께 요약", "오래된 결정이 빠질 수 있음"),
+        "t2": "Codex /compact (OpenAI)", "m2": "원문 보관 한도 64,000토큰",
+        "b1": ("최근 사용자 메시지", "원문 유지", "최신 메시지부터 보관"),
+        "b2": ("답변·도구 출력", "encrypted_content", "로컬에서 읽을 수 없음"),
+        "b3": ("64,000토큰 초과", "오래된 메시지부터 제외", "복사한 로그도 한도에 포함"),
+        "t3": "실제 대화 정답률", "m3": "156문항, 대화 시작 3~51일 후",
+        "c1": ("요약만", "62%", "초반 내용 22%"),
+        "c2": ("+ 정리한 메모", "75%", "초반 내용 43%"),
+        "c3": ("+ 로컬 대화 검색", "89%", "초반 내용 76%"),
+    },
+    "ja": {
+        "aria": "Claude CodeとCodexの会話圧縮の仕組みと、実際の会話156問の正答率",
+        "t1": "Claude Code /compact", "m1": "要約の中央値 約16,000文字",
+        "a1": ("以前のユーザー発言", "削除", "原文では残らない"),
+        "a2": ("平文の要約1つ", "<summary>", "1回目 14,626文字、20回目 16,813文字"),
+        "a3": ("長いセッション", "限られた分量に要約", "古い決定が抜けることがある"),
+        "t2": "Codex /compact (OpenAI)", "m2": "原文の保持上限 64,000トークン",
+        "b1": ("最近のユーザー発言", "原文のまま保持", "新しい順に保持"),
+        "b2": ("回答とツール出力", "encrypted_content", "手元では読めない"),
+        "b3": ("64,000トークン超過", "古い発言から除外", "貼り付けたログも上限に含む"),
+        "t3": "実際の会話での正答率", "m3": "156問、開始から3〜51日後",
+        "c1": ("要約のみ", "62%", "序盤の内容 22%"),
+        "c2": ("+ 整理したメモ", "75%", "序盤の内容 43%"),
+        "c3": ("+ ローカル会話検索", "89%", "序盤の内容 76%"),
+    },
+    "zh-Hans": {
+        "aria": "Claude Code 与 Codex 的对话压缩方式，以及真实对话 156 题的正确率",
+        "t1": "Claude Code /compact", "m1": "摘要长度中位数约 16,000 字符",
+        "a1": ("较早的用户消息", "移除", "不保留原文"),
+        "a2": ("一份明文摘要", "<summary>", "第 1 次 14,626，第 20 次 16,813 字符"),
+        "a3": ("长会话", "细节共用有限篇幅", "较早的决定可能丢失"),
+        "t2": "Codex /compact (OpenAI)", "m2": "原文保留上限 64,000 token",
+        "b1": ("最近的用户消息", "保留原文", "从最新的开始"),
+        "b2": ("回复与工具输出", "encrypted_content", "本地无法读取"),
+        "b3": ("超过 64,000 token", "最早的消息先移除", "粘贴的日志也计入上限"),
+        "t3": "真实对话正确率", "m3": "156 题，对话开始后 3 至 51 天",
+        "c1": ("仅摘要", "62%", "早期内容 22%"),
+        "c2": ("+ 整理的笔记", "75%", "早期内容 43%"),
+        "c3": ("+ 本地对话搜索", "89%", "早期内容 76%"),
+    },
+    "zh-Hant": {
+        "aria": "Claude Code 與 Codex 的對話壓縮方式，以及真實對話 156 題的正確率",
+        "t1": "Claude Code /compact", "m1": "摘要長度中位數約 16,000 字元",
+        "a1": ("較早的使用者訊息", "移除", "不保留原文"),
+        "a2": ("一份純文字摘要", "<summary>", "第 1 次 14,626，第 20 次 16,813 字元"),
+        "a3": ("長對話", "細節共用有限篇幅", "較早的決定可能遺失"),
+        "t2": "Codex /compact (OpenAI)", "m2": "原文保留上限 64,000 token",
+        "b1": ("最近的使用者訊息", "保留原文", "從最新的開始"),
+        "b2": ("回覆與工具輸出", "encrypted_content", "本機無法讀取"),
+        "b3": ("超過 64,000 token", "最早的訊息先移除", "貼上的記錄檔也計入上限"),
+        "t3": "真實對話正確率", "m3": "156 題，對話開始後 3 至 51 天",
+        "c1": ("僅摘要", "62%", "早期內容 22%"),
+        "c2": ("+ 整理的筆記", "75%", "早期內容 43%"),
+        "c3": ("+ 本機對話搜尋", "89%", "早期內容 76%"),
+    },
+    "de": {
+        "aria": "Wie Claude Code und Codex Gespräche komprimieren, und Trefferquote bei 156 Fragen aus echten Gesprächen",
+        "t1": "Claude Code /compact", "m1": "Median: ca. 16.000 Zeichen",
+        "a1": ("Ältere Nutzernachrichten", "Entfernt", "Nicht im Wortlaut erhalten"),
+        "a2": ("Eine Klartext-Zusammenfassung", "<summary>", "1.: 14.626, 20.: 16.813 Zeichen"),
+        "a3": ("Lange Sitzungen", "Details teilen sich den Platz", "Alte Entscheidungen können fehlen"),
+        "t2": "Codex /compact (OpenAI)", "m2": "Wortlaut-Budget: 64.000 Token",
+        "b1": ("Neuere Nutzernachrichten", "Im Wortlaut erhalten", "Neueste zuerst"),
+        "b2": ("Antworten und Tool-Ausgaben", "encrypted_content", "Lokal nicht lesbar"),
+        "b3": ("Über 64.000 Token", "Älteste Nachrichten fallen weg", "Eingefügte Logs zählen mit"),
+        "t3": "Trefferquote in echten Gesprächen", "m3": "156 Fragen, nach 3 bis 51 Tagen",
+        "c1": ("Nur Zusammenfassung", "62%", "Frühe Phase: 22%"),
+        "c2": ("+ gepflegte Notizen", "75%", "Frühe Phase: 43%"),
+        "c3": ("+ lokale Verlaufssuche", "89%", "Frühe Phase: 76%"),
+    },
+    "fr": {
+        "aria": "Comment Claude Code et Codex compactent une conversation, et taux de rappel sur 156 questions réelles",
+        "t1": "Claude Code /compact", "m1": "Médiane : env. 16 000 caractères",
+        "a1": ("Anciens messages utilisateur", "Supprimés", "Texte exact non conservé"),
+        "a2": ("Un résumé en clair", "<summary>", "1er : 14 626, 20e : 16 813 caractères"),
+        "a3": ("Longues sessions", "Les détails partagent la place", "D'anciennes décisions peuvent manquer"),
+        "t2": "Codex /compact (OpenAI)", "m2": "Budget mot pour mot : 64 000 jetons",
+        "b1": ("Messages récents", "Conservés mot pour mot", "Du plus récent au plus ancien"),
+        "b2": ("Réponses et sorties d'outils", "encrypted_content", "Illisible en local"),
+        "b3": ("Au-delà de 64 000 jetons", "Les plus anciens partent d'abord", "Les logs collés comptent aussi"),
+        "t3": "Rappel en conversation réelle", "m3": "156 questions, après 3 à 51 jours",
+        "c1": ("Résumé seul", "62%", "Début : 22%"),
+        "c2": ("+ notes triées", "75%", "Début : 43%"),
+        "c3": ("+ recherche locale", "89%", "Début : 76%"),
+    },
+    "es": {
+        "aria": "Cómo compactan una conversación Claude Code y Codex, y aciertos en 156 preguntas reales",
+        "t1": "Claude Code /compact", "m1": "Mediana: unos 16.000 caracteres",
+        "a1": ("Mensajes anteriores", "Eliminados", "No se guarda el texto literal"),
+        "a2": ("Un resumen en texto plano", "<summary>", "1.º: 14.626, 20.º: 16.813 caracteres"),
+        "a3": ("Sesiones largas", "Los detalles comparten espacio", "Pueden faltar decisiones antiguas"),
+        "t2": "Codex /compact (OpenAI)", "m2": "Límite literal: 64.000 tokens",
+        "b1": ("Mensajes recientes", "Texto literal", "Primero los más nuevos"),
+        "b2": ("Respuestas y herramientas", "encrypted_content", "No se puede leer en local"),
+        "b3": ("Más de 64.000 tokens", "Salen antes los más antiguos", "Los logs pegados también cuentan"),
+        "t3": "Aciertos en conversaciones reales", "m3": "156 preguntas, tras 3 a 51 días",
+        "c1": ("Solo resumen", "62%", "Etapa inicial: 22%"),
+        "c2": ("+ notas revisadas", "75%", "Etapa inicial: 43%"),
+        "c3": ("+ búsqueda local", "89%", "Etapa inicial: 76%"),
+    },
+    "pt-BR": {
+        "aria": "Como Claude Code e Codex compactam uma conversa, e acertos em 156 perguntas reais",
+        "t1": "Claude Code /compact", "m1": "Mediana: cerca de 16.000 caracteres",
+        "a1": ("Mensagens anteriores", "Removidas", "Texto literal não é mantido"),
+        "a2": ("Um resumo em texto puro", "<summary>", "1º: 14.626, 20º: 16.813 caracteres"),
+        "a3": ("Sessões longas", "Detalhes dividem o espaço", "Decisões antigas podem sumir"),
+        "t2": "Codex /compact (OpenAI)", "m2": "Limite literal: 64.000 tokens",
+        "b1": ("Mensagens recentes", "Texto literal", "Primeiro as mais novas"),
+        "b2": ("Respostas e ferramentas", "encrypted_content", "Não dá para ler localmente"),
+        "b3": ("Acima de 64.000 tokens", "As mais antigas saem primeiro", "Logs colados também contam"),
+        "t3": "Acertos em conversas reais", "m3": "156 perguntas, após 3 a 51 dias",
+        "c1": ("Só o resumo", "62%", "Fase inicial: 22%"),
+        "c2": ("+ notas organizadas", "75%", "Fase inicial: 43%"),
+        "c3": ("+ busca local", "89%", "Fase inicial: 76%"),
+    },
+}
+
+
 def browser_auth_boundary_html(lang="en"):
     return two_track_matte_diagram_html(BROWSER_AUTH_BOUNDARY, lang, arrows=(True, False))
 
@@ -1442,6 +1592,10 @@ def lazy_profile_split_html(lang="en"):
 
 def claude_limit_weights_html(lang="en"):
     return two_track_matte_diagram_html(CLAUDE_LIMIT_WEIGHTS, lang, arrows=(False, False))
+
+
+def compact_memory_architecture_html(lang="en"):
+    return two_track_matte_diagram_html(COMPACT_MEMORY_ARCHITECTURE, lang, arrows=(True, True))
 
 
 def protocol_layers_html(lang="en"):
@@ -1609,6 +1763,8 @@ def body_html(markdown, lang="en", ui=None, blog_ui=None, localized_slugs=None):
                 blocks.append(lazy_profile_split_html(lang))
             elif lang_name == "diagram" and given.strip() == "claude-limit-weights":
                 blocks.append(claude_limit_weights_html(lang))
+            elif lang_name == "diagram" and given.strip() == "compact-memory-architecture":
+                blocks.append(compact_memory_architecture_html(lang))
             else:
                 default_label = output_label if lang_name in ("", "text") else LANGUAGE_NAMES.get(lang_name, lang_name.capitalize())
                 label = given.strip() or default_label

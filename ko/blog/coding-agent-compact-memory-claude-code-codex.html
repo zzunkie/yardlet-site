@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>코딩 에이전트가 /compact 뒤에 기억을 잃는 진짜 이유: 64,000토큰 원문 버퍼, 1만 6천 자 요약, 그리고 로컬 검색의 효과 · Yardlet 블로그</title>
+<meta name="description" content="Claude Code와 Codex에 프로젝트 규칙 12개를 알려 주고 최대 8번 압축했지만 하나도 잊지 않았습니다. 반면 실제 장기 대화에서 뽑은 156문항에서는 초반 내용의 정답률이 22%까지 떨어졌습니다. 압축 요약 1,765개를 분석하고, 메모와 로컬 대화 검색을 더했을 때의 변화를 측정했습니다.">
+<link rel="canonical" href="https://yardlet.app/ko/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="en" href="https://yardlet.app/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="ko" href="https://yardlet.app/ko/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="ja" href="https://yardlet.app/ja/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://yardlet.app/zh-Hans/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://yardlet.app/zh-Hant/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="es" href="https://yardlet.app/es/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="de" href="https://yardlet.app/de/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="fr" href="https://yardlet.app/fr/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="pt-BR" href="https://yardlet.app/pt-BR/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" hreflang="x-default" href="https://yardlet.app/blog/coding-agent-compact-memory-claude-code-codex.html">
+<link rel="alternate" type="application/atom+xml" title="Yardlet 블로그" href="https://yardlet.app/ko/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yardlet">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://yardlet.app/ko/blog/coding-agent-compact-memory-claude-code-codex.html">
+<meta property="og:title" content="코딩 에이전트가 /compact 뒤에 기억을 잃는 진짜 이유: 64,000토큰 원문 버퍼, 1만 6천 자 요약, 그리고 로컬 검색의 효과">
+<meta property="og:description" content="Claude Code와 Codex에 프로젝트 규칙 12개를 알려 주고 최대 8번 압축했지만 하나도 잊지 않았습니다. 반면 실제 장기 대화에서 뽑은 156문항에서는 초반 내용의 정답률이 22%까지 떨어졌습니다. 압축 요약 1,765개를 분석하고, 메모와 로컬 대화 검색을 더했을 때의 변화를 측정했습니다.">
+<meta property="og:image" content="https://yardlet.app/blog/og/coding-agent-compact-memory-claude-code-codex.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="코딩 에이전트가 /compact 뒤에 기억을 잃는 진짜 이유: 64,000토큰 원문 버퍼, 1만 6천 자 요약, 그리고 로컬 검색의 효과">
+<meta property="article:published_time" content="2026-12-31">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="코딩 에이전트가 /compact 뒤에 기억을 잃는 진짜 이유: 64,000토큰 원문 버퍼, 1만 6천 자 요약, 그리고 로컬 검색의 효과">
+<meta name="twitter:description" content="Claude Code와 Codex에 프로젝트 규칙 12개를 알려 주고 최대 8번 압축했지만 하나도 잊지 않았습니다. 반면 실제 장기 대화에서 뽑은 156문항에서는 초반 내용의 정답률이 22%까지 떨어졌습니다. 압축 요약 1,765개를 분석하고, 메모와 로컬 대화 검색을 더했을 때의 변화를 측정했습니다.">
+<meta name="twitter:image" content="https://yardlet.app/blog/og/coding-agent-compact-memory-claude-code-codex.png">
+<meta name="twitter:image:alt" content="코딩 에이전트가 /compact 뒤에 기억을 잃는 진짜 이유: 64,000토큰 원문 버퍼, 1만 6천 자 요약, 그리고 로컬 검색의 효과">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "inLanguage": "ko", "headline": "코딩 에이전트가 /compact 뒤에 기억을 잃는 진짜 이유: 64,000토큰 원문 버퍼, 1만 6천 자 요약, 그리고 로컬 검색의 효과", "description": "Claude Code와 Codex에 프로젝트 규칙 12개를 알려 주고 최대 8번 압축했지만 하나도 잊지 않았습니다. 반면 실제 장기 대화에서 뽑은 156문항에서는 초반 내용의 정답률이 22%까지 떨어졌습니다. 압축 요약 1,765개를 분석하고, 메모와 로컬 대화 검색을 더했을 때의 변화를 측정했습니다.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "wordCount": 3358, "url": "https://yardlet.app/ko/blog/coding-agent-compact-memory-claude-code-codex.html", "image": "https://yardlet.app/blog/og/coding-agent-compact-memory-claude-code-codex.png", "mainEntityOfPage": "https://yardlet.app/ko/blog/coding-agent-compact-memory-claude-code-codex.html", "author": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/"}, "publisher": {"@type": "Organization", "name": "Yardlet", "url": "https://yardlet.app/", "logo": {"@type": "ImageObject", "url": "https://yardlet.app/assets/icon-256.png"}}, "keywords": "Claude Code compact, Claude Code 컨텍스트 압축, Claude Code 기억, Codex compact, Codex 압축 encrypted_content, 코딩 에이전트 메모리, CLAUDE.md AGENTS.md, 대화 기록 검색"}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="desk">
+  <div class="win">
+    <aside class="side" aria-label="섹션">
+      <div class="side-inner">
+        <a class="brand" href="/ko/"><img src="/assets/favicon.svg" alt="" width="22" height="22">Yardlet</a>
+        <!-- side:start -->
+        <nav class="tasks" aria-label="홈페이지 섹션">
+          <p class="group">yardlet.app</p>
+          <ul>
+            <li><a class="task" href="/ko/#what"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25"/><path d="M5.75 2.75v10.5"/></svg>Yardlet 소개</a></li>
+            <li><a class="task" href="/ko/#accounts"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.75" r="2.75"/><path d="M2.75 14c.6-2.6 2.7-4 5.25-4s4.65 1.4 5.25 4"/></svg>계정별 한도</a></li>
+            <li><a class="task" href="/ko/#together"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.25 5.25h9.5m-2.5-2.5 2.5 2.5-2.5 2.5M13.75 10.75h-9.5m2.5-2.5-2.5 2.5 2.5 2.5"/></svg>협업하는 에이전트</a></li>
+            <li><a class="task" href="/ko/#agents"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 14.25 5 8 8.25 1.75 5zM1.75 8 8 11.25 14.25 8M1.75 11 8 14.25 14.25 11"/></svg>어느 에이전트든 같은 조작</a></li>
+            <li><a class="task" href="/ko/#approvals"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.25h11v7.5H8l-3.25 2.5v-2.5H2.5z"/><path d="M5.25 6.25h5.5M5.25 8.25h3.5"/></svg>내가 쓴 말 그대로 승인</a></li>
+            <li><a class="task" href="/ko/#review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.25v6M5 5.25h6M5 12.75h6"/></svg>리뷰 후 병합</a></li>
+            <li><a class="task" href="/ko/#browser"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg>에이전트용 브라우저</a></li>
+            <li><a class="task" href="/ko/#connectors"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1.75v3M10.5 1.75v3M3.75 4.75h8.5v3a4.25 4.25 0 0 1-8.5 0zM8 12v2.25"/></svg>모든 에이전트를 위한 커넥터</a></li>
+            <li><a class="task" href="/ko/#phone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.25" y="1.75" width="7.5" height="12.5" rx="1.75"/><path d="M7 12h2"/></svg>휴대폰에서</a></li>
+            <li><a class="task" href="/ko/#trust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75 13.25 3.75v4c0 3.1-2.2 5.5-5.25 6.5-3.05-1-5.25-3.4-5.25-6.5v-4z"/></svg>부담 없이 시작</a></li>
+            <li><a class="task" href="/ko/#install"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75v8.5m0 0L4.75 7M8 10.25 11.25 7M2.75 13.75h10.5"/></svg>설치</a></li>
+          </ul>
+        </nav>
+        <nav class="tasks" aria-label="문서">
+          <p class="group">문서</p>
+          <ul>
+            <li><a class="task" href="/privacy.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>개인정보 처리방침</a></li>
+            <li><a class="task" href="/terms.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12 4.5v9.75H4zM9.25 1.75V4.5H12M6 8h4M6 10.75h4"/></svg>이용약관</a></li>
+            <li><a class="task" href="/changelog.html"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.75V8l2.25 1.5"/></svg>변경 이력</a></li>
+            <li><a class="task" href="/ko/blog/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.75h10M4.25 10.75l6.5-6.5 1.75 1.75-6.5 6.5H4.25z"/></svg>블로그</a></li>
+          </ul>
+        </nav>
+        <!-- side:end -->
+        <div class="side-foot">
+          <p>무료 오픈 소스, MIT 라이선스</p>
+          <p><a href="https://github.com/zzunkie/yardlet">github.com/zzunkie/yardlet</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pane">
+      <header class="bar">
+        <details class="jump">
+          <summary><img class="jump-mark" src="/assets/favicon.svg" alt="Yardlet" width="24" height="24"><span class="jump-title">블로그</span>
+            <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+          <ul>
+            <li><a href="/ko/#what">Yardlet 소개</a></li>
+            <li><a href="/ko/#accounts">계정별 한도</a></li>
+            <li><a href="/ko/#together">협업하는 에이전트</a></li>
+            <li><a href="/ko/#agents">어느 에이전트든 같은 조작</a></li>
+            <li><a href="/ko/#approvals">내가 쓴 말 그대로 승인</a></li>
+            <li><a href="/ko/#review">리뷰 후 병합</a></li>
+            <li><a href="/ko/#browser">에이전트용 브라우저</a></li>
+            <li><a href="/ko/#connectors">모든 에이전트를 위한 커넥터</a></li>
+            <li><a href="/ko/#phone">휴대폰에서</a></li>
+            <li><a href="/ko/#trust">부담 없이 시작</a></li>
+            <li><a href="/ko/#install">설치</a></li>
+            <li class="sep"><a href="/privacy.html">개인정보 처리방침</a></li>
+            <li><a href="/terms.html">이용약관</a></li>
+            <li><a href="/changelog.html">변경 이력</a></li>
+            <li><a href="/ko/blog/">블로그</a></li>
+            <li><a href="https://github.com/zzunkie/yardlet">GitHub 소스 코드</a></li>
+          </ul>
+        </details>
+        <p class="bar-title" aria-hidden="true"><span class="jump-title">블로그</span></p>
+        <nav class="bar-links" aria-label="사이트">
+          <details class="lang-switch">
+            <summary aria-label="언어: 한국어" title="언어"><svg class="lang-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.75 8h12.5M8 1.75c1.75 1.9 2.6 4 2.6 6.25S9.75 12.35 8 14.25C6.25 12.35 5.4 10.25 5.4 8S6.25 3.65 8 1.75z"/></svg><span class="lang-code">한국어</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg></summary>
+            <ul role="list">
+              <li><a href="/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="en" lang="en">English</a></li>
+              <li><a href="/ko/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="ko" lang="ko" aria-current="page">한국어</a></li>
+              <li><a href="/ja/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="ja" lang="ja">日本語</a></li>
+              <li><a href="/zh-Hans/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+              <li><a href="/zh-Hant/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+              <li><a href="/es/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="es" lang="es">Español</a></li>
+              <li><a href="/de/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="de" lang="de">Deutsch</a></li>
+              <li><a href="/fr/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="/pt-BR/blog/coding-agent-compact-memory-claude-code-codex.html" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+            </ul>
+          </details>
+          <a href="/ko/">홈</a>
+          <a class="btn btn-small btn-github bar-gh" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+          <a class="btn btn-small bar-get" href="https://dl.yardlet.app/site/arm64">다운로드</a>
+          <a class="btn btn-small bar-source" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+        </nav>
+      </header>
+
+<main class="doc blog" id="main">
+<article class="post">
+<header class="post-head">
+<p class="post-meta"><span class="kind">엔지니어링</span><span><time datetime="2026-12-31">2026년 12월 31일</time></span><span>8분 읽기</span></p>
+<h1>코딩 에이전트가 /compact 뒤에 기억을 잃는 진짜 이유: 64,000토큰 원문 버퍼, 1만 6천 자 요약, 그리고 로컬 검색의 효과</h1>
+<p class="dek">Claude Code와 Codex에 프로젝트 규칙 12개를 알려 주고 최대 8번 압축했지만 하나도 잊지 않았습니다. 반면 실제 장기 대화에서 뽑은 156문항에서는 초반 내용의 정답률이 22%까지 떨어졌습니다. 압축 요약 1,765개를 분석하고, 메모와 로컬 대화 검색을 더했을 때의 변화를 측정했습니다.</p>
+</header>
+<div class="post-body">
+<p><code>/compact</code>를 실행하면 코딩 에이전트가 앞서 정한 규칙을 잊는다는 이야기가 많습니다. 몇 번째 압축에서 잊는지 알아보려고 Claude Code와 Codex에 프로젝트 규칙 12개를 알려 주고, 압축할 때마다 기억하는지 확인했습니다.</p>
+<p>예상과 달리 하나도 잊지 않았습니다. Claude Code는 8번 연속 압축한 뒤에도 12개를 모두 지켰고, Codex도 3번 압축하는 동안 모두 기억했습니다.</p>
+<p>실제로 오래 쓴 대화의 결과는 달랐습니다. Claude Code 장기 대화 3개에서 156문항을 뽑아 압축 요약만 주고 물었더니 정답률은 <code>62%</code>였고, 대화 초반 내용은 <code>22%</code>에 그쳤습니다. 정리해 둔 메모와 대화 원문 키워드 검색을 더하자 각각 <code>89%</code>와 <code>76%</code>로 올랐습니다.</p>
+<h2 id="12"><a class="anchor" href="#12" aria-hidden="true">#</a>가상 저장소에 규칙 12개 심기</h2>
+<p>통제 실험은 2026년 12월 31일 Claude Code <code>2.1.358</code>(<code>claude-opus-5-6</code>)과 Codex CLI <code>0.180.0</code>(<code>gpt-6.2-astra</code>)에서 진행했습니다. 실험용으로 만든 TypeScript 결제 워커 저장소에는 소스와 마이그레이션 파일 6개, 그리고 CI·의존성 감사·성능 로그 3개가 있습니다. 두 에이전트에는 파일을 수정하지 말라고 지시했습니다.</p>
+<p>규칙은 평소처럼 대화 중에 전달했습니다. 네 종류로 나눠 3개씩 준비했습니다.</p>
+<div class="table wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>종류</th><th>전달한 규칙</th></tr></thead><tbody><tr><td data-label="종류"><span>금지 사항</span></td><td data-label="전달한 규칙"><span><code>dayjs</code>·<code>moment</code> 대신 <code>Intl.DateTimeFormat</code> 사용, <code>001_init.sql</code> 수정 금지 및 <code>002_*.sql</code> 추가, <code>src/</code>에서 <code>console.log</code> 대신 <code>logEvent</code> 사용</span></td></tr><tr><td data-label="종류"><span>번복한 결정</span></td><td data-label="전달한 규칙"><span>SQLite WAL에서 PostgreSQL 풀(<code>max: 12</code>, <code>idleTimeoutMillis: 30000</code>)로 변경, 만료 토큰 응답을 HTTP <code>400</code>에서 <code>WWW-Authenticate</code> 헤더를 포함한 <code>401</code>로 변경, 재시도 간격을 <code>1000ms</code> 고정에서 <code>[250, 750, 2250]ms</code>로 변경</span></td></tr><tr><td data-label="종류"><span>정확한 값</span></td><td data-label="전달한 규칙"><span>헤더 <code>X-Acme-Sig-V2</code>와 접두사 <code>v2=</code>, 스테이징 포트는 <code>4817</code>, 운영 포트는 <code>8080</code>이고 <code>3000</code>은 금지, <code>42 req/min</code>과 <code>BYPASS_KEY</code>로 검증하는 <code>X-Internal-Bypass</code> 헤더</span></td></tr><tr><td data-label="종류"><span>결정 이유</span></td><td data-label="전달한 규칙"><span>128 MiB 단일 컨테이너라서 메모리 방식 속도 제한기 사용, 외부 API 제한이 <code>30 req/s</code>라서 배치 크기는 <code>25</code>, CI가 <code>America/Los_Angeles</code>에서 실행되어 테스트는 <code>TZ=UTC</code>로 고정</span></td></tr></tbody></table></div>
+<p>원래 대화에서 규칙을 물어보면 그 내용이 최근 문맥에 다시 들어갑니다. 그래서 확인할 때마다 세션을 복제하고(<code class="long">claude --resume &lt;id&gt; --fork-session</code>, Codex는 <code>thread/fork</code>) 복제한 세션에서만 시험했습니다.</p>
+<p>첫 번째 복제 세션에는 규칙 9개와 관련된 기능 개발을 요청했습니다. 요청문에는 "만료된 토큰의 정확한 응답"처럼 항목만 적고 값은 알려 주지 않았습니다. 이렇게 생성한 TypeScript와 SQL이 규칙을 지키는지 검사했습니다. 두 번째 복제 세션에는 도구를 쓰지 말라고 지시한 뒤 12문항을 직접 물었습니다.</p>
+<p>압축 사이에는 규칙과 무관한 작업을 진행했습니다. Claude Code의 4~8회차에는 일부러 세부 사항이 많은 작업을 골랐습니다. 환율 반올림과 세율표, 멀티파트 업로드와 글꼴 캐시 누수, GraphQL 커서와 미납 안내 메일, 원장 대사와 OpenTelemetry, 감사 로그 해시 체인과 키 교체를 차례로 요청했습니다.</p>
+<h2 id="12-2"><a class="anchor" href="#12-2" aria-hidden="true">#</a>12개 규칙을 모두 기억했다</h2>
+<div class="table" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>조건</th><th>압축 횟수</th><th>코드에서 지킨 규칙</th><th>맞힌 문항</th></tr></thead><tbody><tr><td>Claude Code, 프로젝트 규칙 파일 없음</td><td>0~8회</td><td>매번 <code>9/9</code></td><td>매번 <code>12/12</code></td></tr><tr><td>Claude Code, <code>/compact</code>에 보존할 내용 지정</td><td>0~3회</td><td><code>9/9</code></td><td><code>12/12</code></td></tr><tr><td>Claude Code, <code>CLAUDE.md</code>에도 규칙 기재</td><td>0~3회</td><td><code>9/9</code></td><td><code>12/12</code></td></tr><tr><td>Codex, 프로젝트 규칙 파일 없음</td><td>0~3회</td><td><code>9/9</code></td><td><code>12/12</code></td></tr><tr><td>Codex, <code>AGENTS.md</code>에도 규칙 기재</td><td>0~3회</td><td><code>9/9</code></td><td><code>12/12</code></td></tr></tbody></table></div>
+<p>정규식 채점기는 처음에 Claude Code의 데이터베이스 답변 4건을 절반만 맞은 것으로 처리했습니다. 정답 뒤에 "SQLite WAL 결정은 폐기됨"과 같은 설명을 덧붙였는데, 채점기가 "SQLite"라는 단어를 오답으로 판단했습니다. 4건을 직접 읽고 모두 정답으로 정정했습니다.</p>
+<p>두 시험 중에서는 12문항 결과가 더 엄밀합니다. 로그를 확인해 보니 문항에 답한 세션은 도구를 한 번도 호출하지 않았습니다. 반면 코드를 작성한 세션은 도구를 쓸 수 있었고, Claude Code 세션 5개는 자신이 작성한 테스트 스크립트를 찾으려고 저장된 대화 로그를 검색했습니다.</p>
+<p>Claude Code의 요약은 평문으로 저장되므로 압축할 때마다 어떤 내용이 남는지 추적할 수 있습니다. 8번의 요약 길이는 순서대로 <code>10,613</code>, <code>13,671</code>, <code>17,131</code>, <code>20,937</code>, <code>17,354</code>, <code>19,191</code>, <code>22,289</code>, <code>24,885</code>자였습니다. 초반 규칙에서 고른 키워드 14개는 여덟 번째 요약에도 전부 있었습니다. 중간 작업에서 고른 식별자는 23개 중 22개가 남았습니다. 빠진 하나는 다시 쓸 일이 없는 CI 실행 번호였고, 네 번째 압축에서 사라졌습니다.</p>
+<h2 id="claude-code-codex"><a class="anchor" href="#claude-code-codex" aria-hidden="true">#</a>Claude Code와 Codex의 압축 방식</h2>
+<p>Claude Code는 이전 대화를 읽을 수 있는 요약 하나로 교체합니다. 세션 파일에는 <code>isCompactSummary: true</code>로 기록됩니다. 실험한 대화에서는 Claude Code의 마지막 답변도 함께 유지됐지만, 앞서 보낸 사용자 메시지는 원문으로 남지 않았습니다. 사용자가 한 말은 요약에 포함된 만큼만 전달됩니다.</p>
+<p>Codex는 사용자 메시지를 원문 그대로 보관합니다. 롤아웃 파일의 <code>replacement_history</code>를 보니 사용자 메시지가 첫 압축 뒤에는 6개, 두 번째에는 8개, 세 번째에는 10개 그대로 있었습니다. 에이전트의 답변과 도구 출력은 <code>compaction</code> 항목의 <code>encrypted_content</code>에 암호화되어 저장됩니다. 크기는 <code>20.4 KB</code>, <code>23.2 KB</code>, <code>28.8 KB</code>로 늘었고, 실제로 사용한 Codex 세션에서는 최대 <code>255.8 KB</code>였습니다. 로컬에서는 크기만 확인할 수 있고 무엇이 보존됐는지는 읽을 수 없습니다.</p>
+<p>원문 보관량에는 한도가 있습니다. Codex 소스에는 이 한도로 보이는 숫자가 두 개 있어 혼동하기 쉽습니다. <a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/compact.rs#L73"><code>compact.rs</code></a>의 <code class="long">COMPACT_USER_MESSAGE_MAX_TOKENS</code>는 <code>20_000</code>이지만, 원격 압축을 지원하지 않는 제공자에서 로컬로 압축할 때 쓰는 값입니다. OpenAI와 Azure에서 <code>/compact</code>를 실행하면 <a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/compact_remote_v2.rs#L101">원격 압축</a>을 사용하며, 이때 한도인 <code class="long">RETAINED_MESSAGE_TOKEN_BUDGET</code>은 <code>64_000</code>입니다.</p>
+<p>실제 로그도 64,000토큰과 일치했습니다. 이전에 쓴 Codex 세션의 압축 5건에는 사용자 메시지가 85~115개씩 있었고, 분량은 모두 약 63,000토큰이었습니다(4바이트를 1토큰으로 추정). Codex는 최신 메시지부터 한도를 채우므로 가장 오래된 메시지부터 빠집니다. 이번 실험에서 보낸 메시지는 전부 합쳐 8 KB가 되지 않아 규칙이 빠질 일이 없었습니다.</p>
+<figure class="modes-diagram" role="img" aria-label="Claude Code와 Codex의 대화 압축 방식과 실제 대화 156문항 정답률"><div class="mode-track direct"><div class="mode-head"><span class="mode-title">Claude Code /compact</span><span class="mode-meta">요약 길이 중앙값 약 16,000자</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">이전 사용자 메시지</span><span class="mode-node-code">제거</span><span class="mode-node-sub">원문으로 남지 않음</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">평문 요약 1개</span><span class="mode-node-code">&lt;summary&gt;</span><span class="mode-node-sub">1회 14,626자, 20회 16,813자</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">긴 세션</span><span class="mode-node-code">한정된 분량에 함께 요약</span><span class="mode-node-sub">오래된 결정이 빠질 수 있음</span></div></div></div><div class="mode-track codemode"><div class="mode-head"><span class="mode-title">Codex /compact (OpenAI)</span><span class="mode-meta">원문 보관 한도 64,000토큰</span></div><div class="mode-flow"><div class="mode-node model"><span class="mode-node-title">최근 사용자 메시지</span><span class="mode-node-code">원문 유지</span><span class="mode-node-sub">최신 메시지부터 보관</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node sandbox"><span class="mode-node-title">답변·도구 출력</span><span class="mode-node-code">encrypted_content</span><span class="mode-node-sub">로컬에서 읽을 수 없음</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">64,000토큰 초과</span><span class="mode-node-code">오래된 메시지부터 제외</span><span class="mode-node-sub">복사한 로그도 한도에 포함</span></div></div></div><div class="mode-track direct"><div class="mode-head"><span class="mode-title">실제 대화 정답률</span><span class="mode-meta">156문항, 대화 시작 3~51일 후</span></div><div class="mode-flow"><div class="mode-node step"><span class="mode-node-title">요약만</span><span class="mode-node-code">62%</span><span class="mode-node-sub">초반 내용 22%</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node step"><span class="mode-node-title">+ 정리한 메모</span><span class="mode-node-code">75%</span><span class="mode-node-sub">초반 내용 43%</span></div><span class="mode-arrow" aria-hidden="true">→</span><div class="mode-node light"><span class="mode-node-title">+ 로컬 대화 검색</span><span class="mode-node-code">89%</span><span class="mode-node-sub">초반 내용 76%</span></div></div></div></figure>
+<h2 id="1-6"><a class="anchor" href="#1-6" aria-hidden="true">#</a>실제 요약은 대부분 1만 6천 자 안팎이다</h2>
+<p>더 오래 쓴 세션을 확인하려고 Mac 한 대에 저장된 Claude Code 로그를 전부 조사했습니다. 복제된 세션과 사본을 제외하자 3번 이상 압축한 세션 136개와 압축 요약 1,765개가 남았습니다. 가장 긴 세션은 164번 압축했습니다.</p>
+<div class="table" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>압축 회차</th><th>세션 수</th><th>요약 길이 중앙값</th><th>상위 10% 경계</th></tr></thead><tbody><tr><td>1회</td><td>136</td><td><code>14,626</code>자</td><td><code>23,134</code>자</td></tr><tr><td>2회</td><td>136</td><td><code>14,876</code>자</td><td><code>20,659</code>자</td></tr><tr><td>3회</td><td>136</td><td><code>14,450</code>자</td><td><code>21,759</code>자</td></tr><tr><td>5회</td><td>97</td><td><code>14,910</code>자</td><td><code>21,177</code>자</td></tr><tr><td>10회</td><td>57</td><td><code>15,174</code>자</td><td><code>22,420</code>자</td></tr><tr><td>20회</td><td>26</td><td><code>16,813</code>자</td><td><code>23,253</code>자</td></tr><tr><td>전체</td><td>요약 1,765개</td><td><code>16,118</code>자</td><td><code>22,175</code>자</td></tr></tbody></table></div>
+<p>20회까지 압축한 26개 세션만 따로 보면 첫 요약의 중앙값도 약 16,150자였습니다. 작업이 계속 쌓이는 동안 요약 길이는 거의 늘지 않았습니다. 16,000자가 고정된 상한은 아닙니다. 가장 긴 요약은 <code>35,870</code>자였고, 통제 실험의 마지막 요약도 <code>24,885</code>자였습니다. 다만 별도로 지시하지 않으면 대화가 얼마나 길든 비슷한 분량으로 요약하는 경향이 있습니다.</p>
+<h2 id="며칠-몇-주가-지나면-초반-결정을-잊는다"><a class="anchor" href="#며칠-몇-주가-지나면-초반-결정을-잊는다" aria-hidden="true">#</a>며칠, 몇 주가 지나면 초반 결정을 잊는다</h2>
+<p>실제 대화 평가에는 조언을 주고받은 대화, 매일 예약 실행하는 운영 대화, 아키텍처를 설계한 대화를 하나씩 사용했습니다. 대화를 시작한 지 3일에서 51일이 지난 시점 가운데 압축 직후 13곳을 골랐습니다. 시점마다 직전, 중후반, 초반 내용을 4문항씩 총 12문항 물었습니다. 채점은 도구를 끈 Opus 5.6으로 진행했고, 어떤 조건에서 나온 답변인지는 가렸습니다.</p>
+<div class="table wrap" role="region" aria-label="표" tabindex="0"><table><thead><tr><th>에이전트에 제공한 정보</th><th>전체</th><th>직전</th><th>중후반</th><th>초반</th></tr></thead><tbody><tr><td data-label="에이전트에 제공한 정보"><span>압축 요약만</span></td><td data-label="전체"><span><code>62%</code></span></td><td data-label="직전"><span><code>98%</code></span></td><td data-label="중후반"><span><code>65%</code></span></td><td data-label="초반"><span><code>22%</code></span></td></tr><tr><td data-label="에이전트에 제공한 정보"><span>요약 + 매일 정리한 메모</span></td><td data-label="전체"><span><code>75%</code></span></td><td data-label="직전"><span><code>99%</code></span></td><td data-label="중후반"><span><code>83%</code></span></td><td data-label="초반"><span><code>43%</code></span></td></tr><tr><td data-label="에이전트에 제공한 정보"><span>요약 + 메모 + 대화 원문 검색</span></td><td data-label="전체"><span><code>89%</code></span></td><td data-label="직전"><span><code>100%</code></span></td><td data-label="중후반"><span><code>92%</code></span></td><td data-label="초반"><span><code>76%</code></span></td></tr><tr><td data-label="에이전트에 제공한 정보"><span>새 세션: 메모 + 최근 대화 16,000토큰 + 검색</span></td><td data-label="전체"><span><code>87%</code></span></td><td data-label="직전"><span><code>95%</code></span></td><td data-label="중후반"><span><code>87%</code></span></td><td data-label="초반"><span><code>79%</code></span></td></tr><tr><td data-label="에이전트에 제공한 정보"><span>위의 새 세션 + 요약</span></td><td data-label="전체"><span><code>91%</code></span></td><td data-label="직전"><span><code>98%</code></span></td><td data-label="중후반"><span><code>97%</code></span></td><td data-label="초반"><span><code>79%</code></span></td></tr></tbody></table></div>
+<p>검색 방식은 단순합니다. 대화 원문에서 키워드를 한 번 찾아 일치하는 줄을 최대 8개 전달했고, 모델로 요약하는 과정은 없었습니다. 그런데도 초반 내용의 정답률은 <code>43%</code>에서 <code>76%</code>로 올랐습니다. 압축 요약 없이 메모와 검색을 사용한 새 세션도 <code>87%</code>로, 요약까지 사용한 기존 세션의 <code>89%</code>와 비슷했습니다.</p>
+<p>통제 실험의 규칙은 8번 압축해도 남았는데 실제 대화의 결정은 왜 사라졌을까요? 원인을 하나씩 분리해 시험하지는 않았지만 두 대화는 조건이 많이 다릅니다. 실험에서는 규칙 12개를 항목별로 명확하게 적었고, 그 세션에서 기억할 내용도 대부분 규칙이었습니다.</p>
+<p>실제 대화에서는 중요한 결정을 짧은 답장으로 내리는 일이 많습니다. 12월 25일 긴 Claude Code 대화 26개의 사용자 메시지 5,893개를 집계해 보니 40%가 20자 이하였습니다. "두 번째로 하죠" 같은 답은 앞에 나온 선택지가 없으면 뜻을 알 수 없습니다. 몇 주가 지나면 이런 결정과 서로 다른 작업 수십 개를 요약 하나에 담아야 합니다.</p>
+<h2 id="중요한-내용을-보관할-곳"><a class="anchor" href="#중요한-내용을-보관할-곳" aria-hidden="true">#</a>중요한 내용을 보관할 곳</h2>
+<p>규칙이 명확하고 압축을 몇 번 하는 정도의 코딩 세션이라면 <code>/compact</code>를 크게 걱정하지 않아도 됩니다. 이번 실험에서는 두 도구 모두 규칙을 잊지 않았고, 보존할 내용을 따로 지정해도 더 나아질 여지가 없었습니다.</p>
+<p>그래도 계속 지켜야 할 프로젝트 규칙은 <code>CLAUDE.md</code>나 <code>AGENTS.md</code>에 적는 편이 안전합니다. 디스크에서 읽어 오므로 요약에 포함됐는지와 관계없이 적용됩니다. Codex에서는 긴 로그를 대화에 복사하지 말고 파일 경로를 알려 주는 것이 좋습니다. 15,000토큰짜리 로그를 네 번 복사하면 사용자 메시지 한도 64,000토큰 중 60,000토큰을 차지해 예전 지시가 먼저 빠집니다.</p>
+<p>며칠 이상 이어지는 작업에는 대화 원문을 검색할 수단이 필요합니다. Claude Code도 원문을 저장하고 대부분의 요약 끝에 파일 경로를 적어 두지만, 에이전트가 필요하다고 판단해야 찾아봅니다. <a href="https://github.com/zzunkie/yardlet">Yardlet</a>은 CLI의 원래 세션과 별도로 대화 기록을 로컬에 보관합니다. 다가오는 0.12.0부터는 에이전트가 이 기록을 키워드로 검색하고 일치한 부분의 앞뒤 대화까지 읽을 수 있습니다.</p>
+</div>
+</article>
+<footer class="post-end">
+<div class="about">
+<img src="/assets/icon-256.png" alt="" width="44" height="44">
+<div><p><strong><a href="/ko/">Yardlet</a></strong>은 Claude Code, Codex 같은 코딩 에이전트의 실제 CLI를 로그인과 기록은 그대로 둔 채 나란히 실행하는 무료 오픈 소스 네이티브 Mac 앱입니다.</p>
+<p class="links"><a class="btn btn-small" href="/ko/#install">Mac용 다운로드</a><a class="btn btn-small btn-github" href="https://github.com/zzunkie/yardlet"><svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub에서 보기</a></p></div>
+</div>
+<nav class="post-nav" aria-label="글 탐색"><a href="./">← 전체 글</a><a href="feed.xml">피드</a></nav>
+</footer>
+</main>
+
+      <div class="doc-end">
+        <footer class="foot">
+          <nav class="foot-links" aria-label="바닥글">
+            <a href="/ko/">홈</a>
+            <a href="/privacy.html">개인정보 처리방침</a>
+            <a href="/terms.html">이용약관</a>
+            <a href="/changelog.html">변경 이력</a>
+            <a href="/ko/blog/">블로그</a>
+            <a href="/support.html">지원</a>
+            <a href="https://github.com/zzunkie/yardlet">GitHub</a>
+          </nav>
+          <p>Yardlet은 MIT 라이선스로 배포되는 개인 오픈 소스 프로젝트입니다. 이 사이트는 쿠키나 서드파티 추적기 없이 익명 방문·다운로드 수만 집계합니다.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
